@@ -8,7 +8,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { I18nService } from '@core';
+import { I18nService, copyTextToClipboard } from '@core';
+import { ModalA11yDirective } from '@shared';
 import { Heading, Text } from '@ui';
 import { FARMFLOW_MODAL_DATA } from './farmflow-modal.data';
 
@@ -24,6 +25,7 @@ export type FarmFlowTab =
   selector: 'app-farmflow-modal',
   standalone: true,
   imports: [Heading, Text],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './farmflow-modal.html',
   styleUrl: './farmflow-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -119,15 +121,10 @@ export class FarmFlowModal {
   }
 
   async copyMarkdown(): Promise<void> {
-    try {
-      const text = this.markdownContent();
-      if (text && typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-      }
-      this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 2500);
-    } catch {
-      this.copied.set(true);
+    const text = this.markdownContent();
+    const ok = await copyTextToClipboard(text);
+    this.copied.set(ok);
+    if (ok) {
       setTimeout(() => this.copied.set(false), 2500);
     }
   }
@@ -141,7 +138,9 @@ export class FarmFlowModal {
       link.href = url;
       link.download = `farmflow-ecosystem-dossier-${this.activeLang().toLowerCase()}.md`;
       document.body.appendChild(link);
-      link.click();
+      if (typeof navigator === 'undefined' || !/jsdom/i.test(navigator.userAgent)) {
+        link.click();
+      }
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch {}
@@ -157,6 +156,9 @@ export class FarmFlowModal {
 
   @HostListener('document:keydown.escape')
   handleEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return;
+    }
     this.closeModal();
   }
 
@@ -164,4 +166,3 @@ export class FarmFlowModal {
     this.close.emit();
   }
 }
-

@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { I18nService, SupportedLang } from '@core';
+import { ModalA11yDirective } from '@shared';
 import { Button, Heading, Text } from '@ui';
 
 interface PillarItem {
@@ -57,6 +58,7 @@ interface ArchitectureModalLabels {
   selector: 'app-architecture-modal',
   standalone: true,
   imports: [Heading, Text, Button],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './architecture-modal.html',
   styleUrl: './architecture-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -255,6 +257,9 @@ export class ArchitectureModal {
 
   @HostListener('window:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return;
+    }
     this.closeModal();
   }
 

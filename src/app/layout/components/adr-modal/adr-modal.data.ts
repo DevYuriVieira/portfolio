@@ -32,6 +32,7 @@ export interface AdrModalLabels {
   readonly copiedAria: string;
   readonly closeAria: string;
   readonly navListAria: string;
+  readonly detailRegionAria: string;
   readonly emptySearch: string;
   readonly dateLabel: string;
   readonly categoryLabel: string;
@@ -58,6 +59,7 @@ export const ADR_MODAL_LABELS: Record<SupportedLang, AdrModalLabels> = {
     copiedAria: 'ADR copiado para a área de transferência',
     closeAria: 'Fechar modal de Registros de Decisões Arquiteturais',
     navListAria: 'Lista de Registros de Decisões Arquiteturais',
+    detailRegionAria: 'Detalhes do Registro de Decisão Arquitetural',
     emptySearch: 'Nenhum registro arquitetural corresponde aos seus critérios de busca.',
     dateLabel: 'Data:',
     categoryLabel: 'Categoria:',
@@ -82,6 +84,7 @@ export const ADR_MODAL_LABELS: Record<SupportedLang, AdrModalLabels> = {
     copiedAria: 'ADR copied to clipboard',
     closeAria: 'Close Architectural Decision Records modal',
     navListAria: 'Architectural Decision Records list',
+    detailRegionAria: 'ADR detail view',
     emptySearch: 'No architectural records match your filter criteria.',
     dateLabel: 'Date:',
     categoryLabel: 'Category:',
@@ -106,6 +109,7 @@ export const ADR_MODAL_LABELS: Record<SupportedLang, AdrModalLabels> = {
     copiedAria: 'ADR copiado al portapapeles',
     closeAria: 'Cerrar modal de Registros de Decisiones Arquitectónicas',
     navListAria: 'Lista de Registros de Decisiones Arquitectónicas',
+    detailRegionAria: 'Vista detallada del Registro de Decisión Arquitectónica',
     emptySearch: 'Ningún registro arquitectónico coincide con los criterios de búsqueda.',
     dateLabel: 'Fecha:',
     categoryLabel: 'Categoría:',

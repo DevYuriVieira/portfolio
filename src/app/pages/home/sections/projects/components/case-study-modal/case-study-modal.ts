@@ -9,7 +9,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { I18nService, SupportedLang } from '@core';
+import { I18nService, SupportedLang, copyTextToClipboard } from '@core';
+import { ModalA11yDirective } from '@shared';
 import { Heading } from '@ui';
 import { Project } from '../../project.model';
 
@@ -109,6 +110,7 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
   selector: 'app-case-study-modal',
   standalone: true,
   imports: [Heading],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './case-study-modal.html',
   styleUrl: './case-study-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -130,21 +132,23 @@ export class CaseStudyModal {
   });
 
   async copyCaseUrl(): Promise<void> {
-    try {
-      const origin = typeof window !== 'undefined' ? window.location.origin : 'https://devyurivieira.vercel.app';
-      const url = `${origin}/projects/${encodeURIComponent(this.project.id)}`;
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-      }
-      this.linkCopied.set(true);
+    const origin =
+      typeof window !== 'undefined'
+        ? window.location.origin
+        : 'https://devyurivieira.vercel.app';
+    const url = `${origin}/projects/${encodeURIComponent(this.project.id)}`;
+    const ok = await copyTextToClipboard(url);
+    this.linkCopied.set(ok);
+    if (ok) {
       setTimeout(() => this.linkCopied.set(false), 2500);
-    } catch {
-      this.linkCopied.set(false);
     }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return;
+    }
     this.closeModal();
   }
 
@@ -170,4 +174,3 @@ export class CaseStudyModal {
     this.openFarmFlow.emit();
   }
 }
-

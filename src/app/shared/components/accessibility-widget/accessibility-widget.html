@@ -1,4 +1,4 @@
-<aside class="a11y-trigger-wrapper" aria-label="Acessibilidade e Recursos Assistivos">
+<aside class="a11y-trigger-wrapper" [attr.aria-label]="i18nLabels().title">
   <button
     type="button"
     class="a11y-trigger-btn a11y-trigger-btn--panel"
@@ -22,6 +22,7 @@
   <div class="a11y-overlay" (click)="closePanel()">
     <div
       class="a11y-panel"
+      appModalA11y
       role="dialog"
       aria-modal="true"
       aria-labelledby="a11y-panel-title"

@@ -14,12 +14,13 @@ import {
   VlibrasService,
 } from '@core/accessibility';
 import { I18nService } from '@core';
+import { ModalA11yDirective } from '../../directives/modal-a11y.directive';
 import { ReadingGuide } from './reading-guide/reading-guide';
 
 @Component({
   selector: 'app-accessibility-widget',
   standalone: true,
-  imports: [CommonModule, ReadingGuide],
+  imports: [CommonModule, ReadingGuide, ModalA11yDirective],
   templateUrl: './accessibility-widget.html',
   styleUrl: './accessibility-widget.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -185,6 +186,9 @@ export class AccessibilityWidget {
 
   @HostListener('window:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return;
+    }
     if (this.isPanelOpen()) {
       this.closePanel();
     }

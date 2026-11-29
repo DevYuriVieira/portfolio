@@ -9,7 +9,8 @@ import {
   signal,
 } from '@angular/core';
 import { UpperCasePipe } from '@angular/common';
-import { I18nService, TelemetryService, TelemetryTab } from '@core';
+import { I18nService, TelemetryService, TelemetryTab, copyTextToClipboard } from '@core';
+import { ModalA11yDirective } from '@shared';
 import {
   TELEMETRY_MODAL_LABELS,
   TelemetryModalLabels,
@@ -19,6 +20,7 @@ import {
   selector: 'app-telemetry-modal',
   standalone: true,
   imports: [UpperCasePipe],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './telemetry-modal.html',
   styleUrl: './telemetry-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -140,6 +142,7 @@ export class TelemetryModal {
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) return;
     this.close.emit();
   }
 
@@ -165,14 +168,12 @@ export class TelemetryModal {
   }
 
   async copyDiagnostics(): Promise<void> {
-    try {
-      const json = this.telemetry.exportSnapshotJson();
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(json);
-      }
+    const json = this.telemetry.exportSnapshotJson();
+    const ok = await copyTextToClipboard(json);
+    if (ok) {
       this.copied.set(true);
       setTimeout(() => this.copied.set(false), 2500);
-    } catch {
+    } else {
       this.copied.set(false);
     }
   }

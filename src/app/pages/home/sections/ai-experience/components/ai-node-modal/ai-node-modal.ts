@@ -9,6 +9,7 @@ import {
   inject,
 } from '@angular/core';
 import { I18nService, SupportedLang } from '@core';
+import { ModalA11yDirective } from '@shared';
 import { Button, Heading, Text } from '@ui';
 import { AiNodeDetail } from '../../ai-experience.model';
 
@@ -24,6 +25,7 @@ interface AiNodeModalLabels {
   selector: 'app-ai-node-modal',
   standalone: true,
   imports: [Heading, Text, Button],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './ai-node-modal.html',
   styleUrl: './ai-node-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,6 +66,9 @@ export class AiNodeModal {
 
   @HostListener('window:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return;
+    }
     this.closeModal();
   }
 

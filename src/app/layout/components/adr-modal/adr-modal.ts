@@ -8,7 +8,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { I18nService } from '@core';
+import { I18nService, copyTextToClipboard } from '@core';
+import { ModalA11yDirective } from '@shared';
 import {
   ADR_MODAL_LABELS,
   AdrModalLabels,
@@ -20,6 +21,7 @@ import {
   selector: 'app-adr-modal',
   standalone: true,
   imports: [],
+  hostDirectives: [ModalA11yDirective],
   templateUrl: './adr-modal.html',
   styleUrl: './adr-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -66,6 +68,7 @@ export class AdrModal {
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) return;
     this.close.emit();
   }
 
@@ -103,13 +106,11 @@ export class AdrModal {
       ...adr.alternatives.map((a) => `- ${a}`),
     ].join('\n');
 
-    try {
-      if (typeof navigator !== 'undefined' && navigator.clipboard) {
-        await navigator.clipboard.writeText(content);
-        this.copied.set(true);
-        setTimeout(() => this.copied.set(false), 2500);
-      }
-    } catch {}
+    const ok = await copyTextToClipboard(content);
+    if (ok) {
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2500);
+    }
   }
 
   onBackdropClick(event: MouseEvent): void {
