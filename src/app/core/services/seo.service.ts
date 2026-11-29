@@ -60,12 +60,14 @@ export class SeoService {
 
   private readonly defaultUrl = 'https://devyurivieira.vercel.app/';
   private readonly defaultImage = 'https://devyurivieira.vercel.app/og-image.png';
+  private activeCustomConfig: SeoConfig = {};
 
   constructor() {
-    effect(() => this.updateSeoForLanguage(this.i18n.currentLang()));
+    effect(() => this.updateSeoForLanguage(this.i18n.currentLang(), this.activeCustomConfig));
   }
 
   public updateSeo(config: SeoConfig = {}): void {
+    this.activeCustomConfig = config;
     this.updateSeoForLanguage(this.i18n.currentLang(), config);
   }
 
@@ -81,6 +83,7 @@ export class SeoService {
     this.document.documentElement.lang = defaults.htmlLang;
 
     this.titleService.setTitle(title);
+    this.updateCanonicalLink(url);
 
     this.metaService.updateTag({ name: 'description', content: description });
     this.metaService.updateTag({ name: 'keywords', content: keywords });
@@ -96,5 +99,16 @@ export class SeoService {
     this.metaService.updateTag({ name: 'twitter:title', content: title });
     this.metaService.updateTag({ name: 'twitter:description', content: description });
     this.metaService.updateTag({ name: 'twitter:image', content: image });
+  }
+
+  private updateCanonicalLink(url: string): void {
+    if (!this.document?.head) return;
+    let link = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
   }
 }

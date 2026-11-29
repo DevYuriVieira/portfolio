@@ -52,4 +52,17 @@ describe('SeoService', () => {
     const descTag = metaService.getTag('name="description"');
     expect(descTag?.content).toBe('Custom Description');
   });
+
+  it('should synchronize canonical link href on custom and default SEO updates', () => {
+    service.updateSeo({
+      title: 'GateSight Case Study',
+      url: 'https://devyurivieira.vercel.app/projects/gatesight',
+    });
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    expect(canonical?.getAttribute('href')).toBe('https://devyurivieira.vercel.app/projects/gatesight');
+
+    service.updateSeo();
+    expect(canonical?.getAttribute('href')).toBe('https://devyurivieira.vercel.app/');
+  });
 });
