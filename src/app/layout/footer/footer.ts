@@ -60,7 +60,7 @@ export class FooterComponent {
       viewSourceText: 'Source Code, Architecture & Tests on GitHub',
       viewSourceAria:
         'Source Code, Architecture & Tests on GitHub (opens in a new tab)',
-      badgeTestsMetric: '160+ Automated Tests',
+      badgeTestsMetric: '225+ Automated Tests',
       badgeTestsLabel: 'Vitest Unit Suites & Playwright E2E',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Accessibility Suite & Native VLibras',
@@ -85,7 +85,7 @@ export class FooterComponent {
       viewSourceText: 'Código-fonte, Arquitetura & Testes no GitHub',
       viewSourceAria:
         'Código-fonte, Arquitetura & Testes no GitHub (abre em nova aba)',
-      badgeTestsMetric: '160+ Testes Automatizados',
+      badgeTestsMetric: '225+ Testes Automatizados',
       badgeTestsLabel: 'Suítes Vitest & E2E com Playwright',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Suíte de Acessibilidade & VLibras Nativo',
@@ -110,7 +110,7 @@ export class FooterComponent {
       viewSourceText: 'Código Fuente, Arquitectura & Pruebas en GitHub',
       viewSourceAria:
         'Código Fuente, Arquitectura & Pruebas en GitHub (abre en nueva pestaña)',
-      badgeTestsMetric: '160+ Pruebas Automatizadas',
+      badgeTestsMetric: '225+ Pruebas Automatizadas',
       badgeTestsLabel: 'Suites Vitest & E2E con Playwright',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Suite de Accesibilidad & VLibras Nativo',

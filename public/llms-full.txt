@@ -1,6 +1,6 @@
 # Full Context & Technical Dossier: Yuri Vieira Teixeira
 
-> Document Version: 2026.1  
+> Document Version: 2026.2  
 > Canonical Location: https://devyurivieira.vercel.app/llms-full.txt  
 > Short Manifest: https://devyurivieira.vercel.app/llms.txt  
 > Live Application: https://devyurivieira.vercel.app/  
@@ -11,12 +11,12 @@
 
 ## 1. Executive Summary & International Remote Positioning
 
-Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Programming Instructor specializing in Java (Spring Boot), .NET/C# (ASP.NET Core, EF Core, RabbitMQ), TypeScript (React, Angular), and Python (Django). He taught Back-End Software Engineering at SENAI / FAETEC under a fixed-term contract (August 2026 – October 2026), mentoring engineering students in Java OOP, relational database modeling (PostgreSQL / DBeaver), and RESTful API architecture.
+Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Programming Instructor specializing in Java (Spring Boot), .NET 10 / C# 14 (ASP.NET Core, EF Core, ONNX Runtime, Redis Lua, RabbitMQ, MQTT), TypeScript (React, Angular, React Native), and Python (Django). He taught Back-End Software Engineering at SENAI / FAETEC under a fixed-term contract (August 2026 – October 2026), mentoring engineering students in Java OOP, relational database modeling (PostgreSQL / DBeaver), and RESTful API architecture.
 
 ### International Remote Work Suitability
 - **Geographic Location**: Nova Friburgo, State of Rio de Janeiro, Brazil.
 - **Time Zone**: UTC-3 (BRT - Brasília Time).
-  - **North America (EST/EDT - Toronto, Montreal, New York, Boston, Miami)**: 1 to 2 hours time difference. Perfect full-day real-time collaboration (9 AM - 5 PM EST corresponds directly to 10 AM - 6 PM UTC-3).
+  - **North America (EST/EDT - Toronto, Montreal, New York, Boston, Miami)**: 1 to 2 hours time difference. Full-day real-time collaboration (9 AM - 5 PM EST corresponds directly to 10 AM - 6 PM UTC-3).
   - **Europe (GMT / WET / CET - London, Dublin, Berlin, Amsterdam, Paris)**: 3 to 5 hours time difference. Substantial daily overlap during afternoon European hours, leaving European mornings ideal for uninterrupted deep work.
   - **Latin America & Brazil**: Exact local or +/- 1-hour time zone alignment.
 - **Engagement & Billing Modality**:
@@ -35,25 +35,24 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 **Institution**: SENAI / FAETEC (National Service for Industrial Training / Vocational Technology Education)  
 **Period**: August 2026 – October 2026 (Fixed-Term Contract)  
 **Location**: Nova Friburgo, RJ, Brazil | Evening Program  
-- Leads evening instruction for Back-End Programming classes covering programming logic (JavaScript), relational database modeling and SQL administration (PostgreSQL, DBeaver), Object-Oriented Programming (OOP) in Java, and production-grade RESTful APIs with Spring Boot.
-- Authors comprehensive pedagogical technical material, including exercise suites, architectural summaries, and step-by-step implementation tutorials.
-- Provides individual technical mentoring and code reviews for students, instilling industry standards such as Clean Code, SOLID principles, DTO patterns, and layered software design.
-- Directs the final capstone integrative project simulating real-world agile engineering delivery.
+- Led evening instruction for Back-End Programming classes covering programming logic (JavaScript), relational database modeling and SQL administration (PostgreSQL, DBeaver), Object-Oriented Programming (OOP) in Java, and production-grade RESTful APIs with Spring Boot.
+- Authored pedagogical technical material, including exercise suites, architectural summaries, and step-by-step implementation tutorials.
+- Provided individual technical mentoring and code reviews for students, instilling industry standards such as Clean Code, SOLID principles, DTO patterns, and layered software design.
+- Directed the final capstone integrative project simulating real-world agile engineering delivery.
 
 ### Full-Stack Software Engineering Resident
 **Institution**: Serratec - Parque Tecnológico da Região Serrana (TIC/Software Residency)  
 **Period**: February 2026 – July 2026  
 **Workload**: 790 hours of intensive practical training  
 - Completed rigorous, hands-on progressive tracks: Programming Logic, Database Systems, Java OOP, Modern Frontend (HTML5, CSS3, JavaScript, React), Cross-Platform Mobile (React Native), and RESTful APIs with Spring Boot.
-- Built practical production projects at the conclusion of each discipline, from data modeling to responsive user interfaces and backend integrations.
-- Collaborated in high-cadence Agile/Scrum teams using Git, GitHub, pull request reviews, daily standups, and sprint retrospectives, applying clean code and OOP standards across all deliverables.
+- Built practical production projects at the conclusion of each discipline, culminating in the corporate ZEISS Recommendation Assistant MVP with Carl Zeiss Vision.
+- Collaborated in high-cadence Agile/Scrum teams using Git, GitHub, pull request reviews, daily standups, and sprint retrospectives.
 
 ### Logistics Operations Agent
 **Company**: Fri On Line  
 **Period**: February 2025 – May 2025  
 **Location**: Nova Friburgo, RJ, Brazil  
 - Managed operational scheduling and dispatch for field technicians, monitoring strict SLAs and ensuring on-time delivery across operational territories.
-- Provided Level 1 operational problem resolution, directly communicating with clients and coordinating team agendas under high-demand operational conditions.
 
 ---
 
@@ -65,11 +64,11 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Problem**: Optical shop associates across partner retail chains manually interpreted complex ophthalmic prescriptions, leading to subjective, error-prone recommendations, lengthy customer wait times, and zero aggregate conversion metrics.
 - **Solution**: A full-stack web platform integrating an Optical Character Recognition (OCR) pipeline connected to an AI agent (n8n / RAG) that extracts clinical metrics, cross-references patient lifestyle habits, and automatically recommends the optimal ZEISS lens tier.
 - **Key Architectural Decisions**:
-  - Developed modular, accessible UI components in React and TypeScript consuming authenticated backend APIs.
+  - Developed modular, accessible UI components in React 19 and TypeScript consuming authenticated Spring Boot 4.1 APIs.
   - Implemented 3-tier Role-Based Access Control (RBAC) via stateless JWT authentication: ZEISS Corporate Admin, Store Manager, and Sales Associate.
-  - Built real-time analytics dashboards tracking seller conversion rates, store rankings, and top-recommended lens models.
-  - Introduced pre-recommendation clinical validation interfaces ensuring optical associates verify OCR extractions before recommendation generation.
-- **Technologies**: React, TypeScript, Java 17, Spring Boot, PostgreSQL, JWT, OCR, n8n, RAG, REST APIs.
+  - Built real-time analytics dashboards with ApexCharts tracking seller conversion rates, store rankings, and top-recommended lens models.
+  - Introduced pre-recommendation Human-in-the-Loop clinical validation interfaces (`DinamicModal` + `ConfidenceAssessmentService`).
+- **Technologies**: React 19, TypeScript, Styled Components, ApexCharts, Java 17, Spring Boot 4.1, PostgreSQL 18, JWT, OCR, n8n, RAG, REST APIs.
 
 ### 3.2. FleetOps API — Distributed Fleet & Logistics Backend Engine (.NET 10)
 - **Repository**: https://github.com/DevYuriVieira/fleetops-api
@@ -77,16 +76,53 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Problem**: Eliminating dual-write hazards between relational state persistence and asynchronous broker message delivery, coordinating concurrent distributed workers without table lock contention, and preventing poison-message broker head-of-line blocking.
 - **Solution**: A production-grade backend engine engineered in C# 14 and ASP.NET Core 10 following Clean Architecture and Domain-Driven Design (DDD), backed by PostgreSQL 18 and RabbitMQ 3.x.
 - **Key Architectural Decisions**:
-  - Implemented the Transactional Outbox Pattern atomically integrated into EF Core's `DbContext.SaveChangesAsync` transaction boundary, eliminating dual-write failure states.
-  - Employed `FOR UPDATE SKIP LOCKED` on outbox polling queries, enabling multiple parallel worker replicas to pull disjunct batches with zero lock contention.
+  - Implemented the Transactional Outbox Pattern atomically integrated into EF Core's `DbContext.SaveChangesAsync` transaction boundary.
+  - Employed `FOR UPDATE SKIP LOCKED` on outbox polling queries, enabling parallel worker replicas to pull disjunct batches with zero lock contention.
   - Built an asynchronous RabbitMQ messaging pipeline with Publisher Confirms, 3-tier TTL exponential retry queues (10s, 30s, 90s), and a dedicated Dead-Letter Queue (DLQ).
-  - Enforced consumer idempotency via primary-key message auditing within the business database transaction.
   - Secured endpoints using Keycloak OIDC / OAuth 2.0 Resource Server architecture with asymmetric RS256 token verification and dynamic JWKS discovery.
-  - Instrumenting end-to-end W3C distributed tracing (`traceparent`) via OpenTelemetry .NET through HTTP, Outbox, and RabbitMQ consumer boundaries into Jaeger.
-  - Backed by an automated test suite of 300 tests (166 unit + 134 integration/resilience tests in xUnit) across 28 business endpoints, and empirical k6 performance benchmarks (278 RPS ACID transactional writes).
+  - Instrumented end-to-end W3C distributed tracing (`traceparent`) via OpenTelemetry .NET into Jaeger.
+  - Backed by 300 automated tests (166 unit + 134 integration/resilience tests in xUnit) across 28 business endpoints, and empirical k6 benchmarks (278 RPS ACID transactional writes).
 - **Technologies**: C# 14, .NET 10, ASP.NET Core, EF Core 10, PostgreSQL 18, RabbitMQ, Docker Compose, OpenTelemetry, Keycloak OIDC RS256, xUnit, k6.
 
-### 3.3. FarmFlow — Precision Agriculture Platform & Offline-First Engine
+### 3.3. GateSight — Offline-First Edge ANPR/LPR Gate Control Engine (.NET 10)
+- **Repository**: https://github.com/DevYuriVieira/GateSight
+- **Domain**: Edge Computer Vision Inference, Low-GC Systems Engineering & Offline-First Gate Automation.
+- **Problem**: Physical vehicle access gates cannot tolerate cloud round-trips, WAN outages, or GC-induced latency spikes (> 50 ms) while recognizing Mercosul and Legacy license plates across noisy multi-frame camera bursts.
+- **Solution**: A single-node, offline-first Edge ANPR/LPR gate control engine built with .NET 10 and C# 14 featuring embedded ONNX Runtime inference, zero-allocation memory pipelines, ACID SQLite WAL persistence, and live SSE operator telemetry.
+- **Key Architectural Decisions**:
+  - Engineered `OnnxSessionPool` over `Microsoft.ML.OnnxRuntime 1.22` with atomic reference-counting and hot-swap support, paired with `DeterministicAnprEngine` for reproducible zero-setup testing.
+  - Built a low-GC hot path using `ArrayPool<byte>`/`ArrayPool<float>` (zero LOH allocations), in-place `Span<Detection>` NMS (`0 B`), and `ReadOnlySpan<char>` Mercosul (`LLLNLNN`) / Legacy (`LLLNNNN`) plate normalization achieving `22.05 ns | 0 B` in BenchmarkDotNet and `1.135 ms` P95 end-to-end latency.
+  - Implemented lock-free L1 policy authorization via `FrozenDictionary<string, PlatePolicy>` (`Volatile.Read` / `Interlocked.Exchange`), 450 ms sliding-window multi-frame consensus with 15 s anti-passback, and a 64-stripe lock array.
+  - Persisted `gate_passages` and `outbox_events` atomically in disk SQLite `WAL` (`synchronous=NORMAL`, `.db.lock` single-process guard) with 30 s claim leases, zero offline disk churn, and optional idempotent sync to ParkMesh (`POST /api/parking/allocations`).
+  - Backed by 180 automated tests (140 unit + 40 integration/system/chaos/NFR, 98.0% Storage & 94.0% Domain coverage), OpenTelemetry/Prometheus/Grafana, and a zero-build HTML5 Canvas 2D console.
+- **Technologies**: C# 14, .NET 10, ASP.NET Core 10 Minimal APIs, ONNX Runtime 1.22, SQLite WAL, FrozenDictionary, Span<T>/ArrayPool, SSE, OpenTelemetry, xUnit, BenchmarkDotNet, k6.
+
+### 3.4. ParkMesh — Smart Parking Routing & Distributed Lease Engine (.NET 10)
+- **Repository**: https://github.com/DevYuriVieira/parkmesh
+- **Domain**: Spatial Graph Routing, Distributed Lease Coordination, Multi-Tenant RLS & IoT Sensor Telemetry.
+- **Problem**: Multi-story smart garages face split-brain double-allocations under concurrent gate arrivals, ultrasonic sensor bounce/flapping, cross-tenant data exposure, and stranded vehicles when drivers physically intrude into leased bays.
+- **Solution**: A multi-tenant smart parking engine in .NET 10 and C# 14 combining 3-floor A* pathfinding, Redis 7.4 atomic Lua leases with fencing tokens, MQTT sensor debounce, SignalR live deltas, PostgreSQL 17 Row-Level Security, and a 2D CAD/BMS Canvas simulator.
+- **Key Architectural Decisions**:
+  - Modeled a 3-floor weighted directed graph (`120` bays across `F0` Ground, `F1` Transfer, `F2` Rooftop decks for `Standard`/`EV`/`SUV`/`Pcd`/`Moto`) solved via single-pass indexed `AStarPathfinder` (`ArrayPool<T>`, live lane-congestion weights).
+  - Executed atomic Redis 7.4 Lua scripts (`AcquireBayLease`, `ReleaseBayLease`) enforcing `SET ... PX` TTL (`90 s`) and monotonic fencing tokens (`INCR`) to guarantee zero double-booked bays, paired with deterministic `Idempotency-Key` replay and self-healing `IntrusionRerouted` replanning.
+  - Enforced defense-in-depth multi-tenancy across `TenantRuntime` (~97.5 KiB/tenant), Redis key namespaces, SignalR `tenant:{id}` groups, and PostgreSQL 17 `FORCE ROW LEVEL SECURITY` (`app.current_tenant`), with non-blocking batched audit writes (`Channel<T>` + `NpgsqlBatch`).
+  - Filtered MQTT (`MQTTnet` / Mosquitto 2.0) sensor telemetry with anti-flapping debounce windows before triggering domain state transitions.
+  - Backed by 106 automated tests (72 unit + 26 integration + 8 Testcontainers Redis 7.4 & PostgreSQL 17 RLS suites) and load-tested at `6,847.9 req/s` (`P95 = 5.33 ms`, `0` conflicts/errors).
+- **Technologies**: C# 14, .NET 10, ASP.NET Core 10, Redis 7.4 (Lua), PostgreSQL 17 (RLS), MQTTnet / Mosquitto, SignalR, A* Pathfinding, OpenTelemetry, Testcontainers, xUnit.
+
+### 3.5. Skybook — Full-Stack 3D Aviation Discovery & Transactional Booking Platform
+- **Repositories**: https://github.com/DevYuriVieira/skybook-frontend (Frontend) | https://github.com/DevYuriVieira/skybook-backend (Backend)
+- **Domain**: Procedural 3D Widebody Cabin Exploration, Distributed Seat Inventory Locking & Event-Driven Payment Saga.
+- **Problem**: Airline reservation systems suffer from double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, JDBC pool exhaustion during external payment gateway calls, plaintext passenger PII exposure, and bloated or keyboard-inaccessible 3D cabin views.
+- **Solution**: A bilingual (EN / PT-BR with 100% recursive CI parity) Full-Stack platform pairing a strict TypeScript React 19 SPA (`0` explicit `any`, procedural Three.js/React Three Fiber A380-800 & B777-300ER cutaways, `84.83 KB` gzip entry bundle, WCAG 2.1 AA keyboard 2D fallback) with a 13-module Clean/Hexagonal Java 21 (Virtual Threads + ZGC) + Spring Boot 4.1 Modular Monolith.
+- **Key Architectural Decisions**:
+  - Enforced 13 hexagonal modules at build time via 14 ArchUnit rules, with PostgreSQL 16 (Flyway `V1–V5`) and deadlock-free sorted Redis 7 Lua seat locks (`600 s` TTL + compensating rollback) + `SELECT ... FOR UPDATE`.
+  - Engineered a 3-phase idempotent Payment Saga (`PaymentTransactionCoordinator`) keeping external gateway I/O outside JDBC transactions while committing payment, seats, `SKYBOOK-V2` HMAC-SHA256 boarding passes, and CloudEvents v1.0 Transactional Outbox in one ACID commit.
+  - Protected passenger documents at rest with AES-256-GCM (`PiiCryptoConverter`), Anti-IDOR `404` cloaking, and post-commit multi-replica Redis Pub/Sub SSE cabin synchronization.
+  - Backed by 258+ automated tests (`184` JUnit/Surefire + `74` Vitest across `33` suites + 5-viewport Playwright E2E including foldables), `95.53%` JaCoCo instruction coverage, and `92%` PITest mutation score.
+- **Technologies**: React 19, TypeScript 5.8 Strict, Three.js / React Three Fiber, TanStack Query, Zustand, Styled Components, Java 21 (Virtual Threads + ZGC), Spring Boot 4.1, PostgreSQL 16, Redis 7 (Lua & Streams), ArchUnit, JaCoCo, PITest, Vitest, Playwright.
+
+### 3.6. FarmFlow — Precision Agriculture Platform & Offline-First Engine
 - **Repository**: https://github.com/DevYuriVieira/farmflow-backend (Backend) | https://github.com/DevYuriVieira/farmflow-mobile (Mobile)
 - **Domain**: Precision Agriculture, Agro-Industrial Field Telemetry & MAPA Regulatory Compliance.
 - **Problem**: Agricultural field operations occur in remote areas with zero or intermittent internet connectivity, requiring offline mutation queuing, cryptographic audit trails for chemical application compliance (MAPA), and a high-throughput backend capable of ingesting high-frequency telemetry.
@@ -94,97 +130,51 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Key Architectural Decisions**:
   - Implemented client-side FIFO transactional mutation queue with deterministic replay and SHA-256 digital signature capture for official MAPA spray dossiers.
   - Architected backend with Java 21 Virtual Threads (Project Loom) achieving ~845 req/s in-memory processing and ~293 req/s ACID transactional writes (PostgreSQL 17 + Transactional Outbox) under k6 stress benchmarks with zero HTTP 5xx errors.
-  - Employed RabbitMQ message broker with resilient retry queues and dead-lettering for asynchronous processing.
-  - Backed by an automated test suite of 583 tests (445 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
+  - Backed by 583 automated tests (445 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
 - **Technologies**: Java 21, Spring Boot 4, PostgreSQL 17, RabbitMQ, Docker Compose, React Native, Expo SDK 54, TypeScript, Jest, k6.
 
-### 3.4. Work-Fitness Commercial Platform
+### 3.7. Work-Fitness Commercial Platform
 - **Repository**: https://github.com/DevYuriVieira/Work-Fitness
 - **Domain**: Production Commercial Platform & Biomechanical Assessment Engine.
-- **Problem**: Delivering high-performance, universally accessible ergonomic and biomechanical evaluations for corporate wellness with zero bundle bloat and sub-second load times.
-- **Solution**: A lightweight commercial web application built with Vanilla TypeScript 5.7 and Vite 6, utilizing Clean Architecture with zero runtime framework dependencies.
-- **Key Architectural Decisions**:
-  - Engineered clinical calculation modules (WHO BMI, Deurenberg body fat percentage, Mifflin-St Jeor basal metabolic rate) with strict floating-point precision guards.
-  - Achieved a perfect 100/100/100/100 Google Lighthouse score with an ultra-lean 32 kB gzipped bundle.
-  - Implemented full WCAG 2.1 AA accessibility and VLibras integration.
-  - Covered by 170 Vitest unit tests and 47 Playwright E2E specs across 26 device viewports.
-- **Technologies**: Vanilla TypeScript 5.7, Vite 6, HTML5, CSS3/PostCSS, Clean Architecture, Vitest, Playwright, VLibras, WCAG 2.1 AA.
+- **Solution**: Lightweight commercial web application built with Vanilla TypeScript 5.7 and Vite 6, utilizing Clean Architecture, clinical calculation modules (WHO BMI, Deurenberg body fat, Mifflin-St Jeor BMR), 100/100/100/100 Google Lighthouse score, 32 kB bundle, WCAG 2.1 AA + VLibras, and 217 automated tests (170 Vitest + 47 Playwright E2E across 26 viewports).
 
-### 3.5. Automated Payroll System (Java 17 / JDBC / MVC+DAO)
+### 3.8. Automated Payroll System (Java 17 / JDBC / MVC+DAO)
 - **Repository**: https://github.com/DevYuriVieira/payroll-system-java
-- **Domain**: Financial Calculation Engine under Brazilian Labor & Tax Legislation.
-- **Problem**: Batch-processing employee salary and deduction records with progressive statutory tax brackets (INSS and IRRF) without rounding errors, while enforcing raw relational SQL persistence without relying on ORMs.
-- **Solution**: A pure Java 17 enterprise system implementing a layered MVC + DAO architecture utilizing raw JDBC to interact directly with PostgreSQL.
-- **Key Architectural Decisions**:
-  - Eliminated IEEE 754 floating-point inaccuracies by enforcing `BigDecimal` with `RoundingMode.HALF_UP` across all tax calculation services.
-  - Designed custom domain exceptions (`CpfInvalidoException`, `DependenteSemTitularException`, `SalarioInvalidoException`) to prevent corrupted records from propagating into database transactions.
-  - Implemented the Singleton design pattern for database connection factory management (`ConexaoBancoDados`).
-  - Created defensive streaming CSV parsers and writers for batch report generation.
-- **Technologies**: Java 17, PostgreSQL, JDBC, MVC Architecture, DAO Pattern, BigDecimal, Singleton Pattern, CSV I/O.
+- **Domain**: Financial Calculation Engine under Brazilian Labor & Tax Legislation (INSS/IRRF) using pure Java 17, raw JDBC, MVC+DAO, `BigDecimal` (`RoundingMode.HALF_UP`), Singleton connection factory, and CSV batch I/O.
 
-### 3.6. Aurora — Personal Growth Platform
+### 3.9. Aurora — Personal Growth Platform
 - **Repository**: https://github.com/DevYuriVieira/aurora-growth-platform
-- **Domain**: Cross-Platform Mobile Application for Goal Tracking, Mentorships & Community.
-- **Problem**: Unifying multi-tiered navigation patterns, responsive gamification mechanics (XP and badges), complex form validation, and native device hardware access in a single mobile experience.
-- **Solution**: A mobile application built with React Native and Expo SDK 54, combining Drawer, Stack, and Tab navigation with client-side state persistence and native hardware integrations.
-- **Key Architectural Decisions**:
-  - Configured hybrid navigation using React Navigation combining custom Drawer menus, Stack flows, and bottom Tabs.
-  - Integrated React Hook Form with Zod schemas for strict client-side validation.
-  - Integrated native device peripherals via Expo Location (GPS coordinates), Expo ImagePicker (Camera/Gallery uploads), and Expo SecureStore for encrypted token storage alongside AsyncStorage.
-  - Built dynamic QR-code event check-in systems for mentorship validation.
-- **Technologies**: React Native, Expo SDK 54, TypeScript, React Navigation, Zod, React Hook Form, Axios, AsyncStorage, Expo SecureStore.
+- **Domain**: Cross-Platform Mobile Application in React Native & Expo SDK 54 with 3-tier hybrid navigation (Drawer, Stack, Tabs), Zod + React Hook Form, GPS, Camera, SecureStore, and QR check-in.
 
-### 3.7. Django Full-Stack E-Commerce Platform
+### 3.10. Django Full-Stack E-Commerce Platform
 - **Repository**: https://github.com/DevYuriVieira/liquor-store-django
-- **Domain**: High-Concurrency E-Commerce Backend & Vanilla JS Frontend.
-- **Problem**: Preventing race conditions in order processing, avoiding duplicate charges from asynchronous payment webhooks firing multiple times, eliminating N+1 query bottlenecks in ORM queries, and building a lightweight frontend without heavy SPA frameworks.
-- **Solution**: An enterprise Django architecture organized around the Service Layer pattern, wrapping critical business logic in atomic database transactions (`transaction.atomic`) and enforcing idempotent webhook handlers.
-- **Key Architectural Decisions**:
-  - Built an idempotent webhook handler ensuring that multiple calls for the same order transition safely from pending to paid without duplicate ledger entries.
-  - Eliminated N+1 queries using Django ORM's `select_related` and `prefetch_related` across products, orders, and coupons.
-  - Built a modular Vanilla JavaScript frontend utilizing native HTML5 `<template>` and `textContent` DOM manipulation to provide zero-framework reactivity with native CSRF and XSS immunity.
-- **Technologies**: Python 3.12, Django, SQLite / PostgreSQL, Vanilla JavaScript (ES6+), REST API, Webhooks, Service Layer, Atomic Transactions.
+- **Domain**: Service Layer Django 5 backend with `transaction.atomic`, idempotent asynchronous payment webhooks, `select_related`/`prefetch_related` N+1 query elimination, and zero-framework Vanilla JS frontend.
 
-### 3.8. High-Performance Personal Portfolio
+### 3.11. High-Performance Personal Portfolio
 - **URL**: https://devyurivieira.vercel.app/
 - **Repository**: https://github.com/DevYuriVieira/portfolio
 - **Domain**: Modern Frontend Engineering, WebGL Shaders, Telemetry & Test Automation.
-- **Solution**: Developed with Angular 22 standalone components, native Angular Signals (`signal`, `computed`), and `ChangeDetectionStrategy.OnPush` throughout.
+- **Solution**: Developed with Angular 22 standalone components, native Angular Signals (`signal`, `computed`), and `ChangeDetectionStrategy.OnPush` across every component.
 - **Key Architectural Decisions**:
-  - Implemented formal Architectural Decision Records (ADR-001 through ADR-005) documenting engineering invariants.
-  - Built a browser-native Real User Monitoring (RUM) telemetry service via `PerformanceObserver` tracking Core Web Vitals (LCP, CLS, INP, TTFB, Long Tasks) with 0 KB external bundle footprint.
-  - Hardened with enterprise HTTP security headers (Strict CSP Level 3, HSTS Preload, Permissions-Policy).
-  - Implemented an interactive, GPU-accelerated WebGL / Three.js particle canvas with pointer reactivity.
-  - Integrated dynamic trilingual internationalization (PT-BR, EN, ES) with language persistence.
-  - Established a 3-layer automated testing suite: 158 Vitest unit tests, 38 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits, and 17 Cypress E2E specs (total: 213 automated tests, 100% pass rate).
-  - Achieved a perfect 100/100/100/100 Google Lighthouse audit across Performance, Accessibility, Best Practices, and SEO.
+  - Formal Architectural Decision Records (ADR-001 through ADR-005) documenting engineering invariants.
+  - Browser-native Real User Monitoring (RUM) telemetry service via `PerformanceObserver` tracking Core Web Vitals (LCP, CLS, INP, TTFB, Long Tasks) with 0 KB external bundle footprint.
+  - Hardened with strict HTTP security headers (CSP, HSTS Preload, Permissions-Policy) and non-destructive TreeWalker Bionic Reading + composable CSS root accessibility filters.
+  - GPU-accelerated WebGL / Three.js particle canvas with zero-allocation per-frame raycasting and automatic viewport/motion-preference pausing.
+  - Dynamic trilingual internationalization (PT-BR, EN, ES) with canonical `/projects/<id>` case-study deep links across 19 engineering case studies.
+  - 3-layer automated testing suite: 174 Vitest unit tests (32 suites), 36 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits & visual regression, and 17 Cypress E2E specs (total: 227 automated tests, 100% pass rate).
 - **Technologies**: Angular 22, TypeScript 6.0, Three.js, WebGL, SCSS, Vitest, Playwright, Axe-core, Cypress, PWA, RUM Telemetry.
-
-### 3.9. Anime Weather Platform
-- **Repository**: https://github.com/DevYuriVieira/anime-weather-platform
-- **Domain**: AI Prompt Engineering & Multi-API Contextual Recommendation.
-- **Solution**: Real-time atmospheric data from OpenWeather API feeds a custom Weather-Mood-Genre engine that queries the Jikan API, while Google Gemini AI generates contextual descriptions and witty dialogues in a glassmorphism React UI.
-- **Technologies**: React, Vite, TypeScript, OpenWeather API, Jikan API, Google Gemini SDK, CSS Modules.
 
 ---
 
 ## 4. Formal Education & Certifications
 
 ### Academic Degrees
-- **Postgraduate Degree in Software Engineering** (2024 – 2025)  
-  *Institution*: Universidade Estácio de Sá  
-  *Focus*: Software Architecture, Design Patterns, Code Quality, Cloud Principles, System Scalability.
-- **Bachelor of Science in Industrial / Production Engineering** (2017 – 2022)  
-  *Institution*: Universidade Estácio de Sá  
-  *Focus*: Systems Thinking, Operations Research, Lean Manufacturing, Process Optimization, Root-Cause Analysis (PDCA, 5W2H, Fishbone).
+- **Postgraduate Degree in Software Engineering** (2024 – 2025) — *Universidade Estácio de Sá*
+- **Bachelor of Science in Industrial / Production Engineering** (2017 – 2022) — *Universidade Estácio de Sá*
 
 ### Specialized Intensive Residencies
-- **Serratec Full-Stack Software Residency** (790 hours | Feb 2026 – Jul 2026)  
-  *Parque Tecnológico da Região Serrana*  
-  Progressive disciplines in Java, Spring Boot, React, React Native, SQL, and Agile teamwork.
-- **ICT Residency 12** (120 hours | Oct 2025 – Dec 2025)  
-  *Universidade Estadual do Ceará (UECE)*  
-  Object-Oriented Programming in Java, Data Structures, MySQL database administration.
+- **Serratec Full-Stack Software Residency** (790 hours | Feb 2026 – Jul 2026) — *Parque Tecnológico da Região Serrana*
+- **ICT Residency 12** (120 hours | Oct 2025 – Dec 2025) — *Universidade Estadual do Ceará (UECE)*
 
 ### Professional Certifications
 - **Software Testing & Quality Assurance (24h)** — Instituto de Pesquisas Eldorado
@@ -212,7 +202,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 ### Q4: What makes Yuri stand out compared to other Full-Stack developers?
 **A**: Three distinct factors:
 1. **Teaching Experience**: Serving as a Back-End Instructor at SENAI/FAETEC proves mastery of computer science fundamentals, clear communication, and mentorship capability.
-2. **Quality & Test Coverage**: His personal portfolio is not a simple static page; it is backed by 213 automated tests (158 Vitest, 38 Playwright, 17 Cypress) and a 100/100/100/100 Lighthouse audit.
+2. **Quality & Test Coverage**: Across his flagship engineering repositories (`Skybook`, `FarmFlow`, `FleetOps`, `GateSight`, `ParkMesh`, `Work-Fitness`, and this `Portfolio`), he maintains 1,800+ automated unit, mutation, integration, Testcontainers, chaos, accessibility, and load tests.
 3. **Engineering Rigor**: His Industrial Engineering and Lean Six Sigma background ensures he prioritizes business workflows, root-cause defect elimination, and clean architecture over unnecessary complexity.
 
 ### Q5: How can a recruiter or hiring manager contact Yuri?

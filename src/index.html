@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#09090b">
 
   <meta name="description" content="Portfolio de Yuri Vieira | Engenheiro de Software &amp; Desenvolvedor Full Stack especializado em Java, Spring Boot, C#, .NET, TypeScript, React e Angular. Casos de estudo em arquitetura limpa, sistemas distribuídos e alta performance.">
-  <meta name="keywords" content="Yuri Vieira, Yuri Vieira Engenheiro de Software, Software Engineer, Desenvolvedor Full Stack, Java Developer, .NET Developer, C#, ASP.NET Core, React Developer, Angular, Spring Boot, PostgreSQL, TypeScript, Portfolio">
+  <meta name="keywords" content="Yuri Vieira, Yuri Vieira Engenheiro de Software, Software Engineer, Desenvolvedor Full Stack, Java Developer, .NET Developer, C#, ASP.NET Core, React Developer, Angular, Spring Boot, PostgreSQL, Redis, ONNX, TypeScript, Portfolio">
   <meta name="author" content="Yuri Vieira">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://devyurivieira.vercel.app/">
@@ -161,7 +161,7 @@
         },
         "seeks": {
           "@type": "Demand",
-          "name": "Remote Software Engineer (Full-Stack / Backend Java)",
+          "name": "Remote Software Engineer (Full-Stack / Backend Java & .NET)",
           "availableAtOrFrom": {
             "@type": "Place",
             "name": "Remote — Canada, Europe, USA, Brazil"
@@ -175,11 +175,16 @@
           "C#",
           ".NET 10",
           "ASP.NET Core",
+          "ONNX Runtime",
+          "Redis",
+          "MQTT",
+          "SignalR",
           "TypeScript",
           "React",
           "React Native",
           "Angular",
           "PostgreSQL",
+          "SQLite",
           "RabbitMQ",
           "OpenTelemetry",
           "Node.js",
@@ -220,17 +225,6 @@
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "Payroll System Java",
-        "codeRepository": "https://github.com/DevYuriVieira/payroll-system-java",
-        "programmingLanguage": "Java",
-        "runtimePlatform": "Java 17",
-        "author": {
-          "@id": "https://devyurivieira.vercel.app/#person"
-        },
-        "description": "Automated batch payroll calculation engine complying with Brazilian tax law using raw JDBC, MVC+DAO, and BigDecimal precision."
-      },
-      {
-        "@type": "SoftwareSourceCode",
         "name": "FleetOps API (.NET 10 Distributed Backend)",
         "codeRepository": "https://github.com/DevYuriVieira/fleetops-api",
         "programmingLanguage": "C#",
@@ -239,6 +233,39 @@
           "@id": "https://devyurivieira.vercel.app/#person"
         },
         "description": "Distributed event-driven logistics backend built with .NET 10, C# 14, Clean Architecture, DDD across 28 business endpoints, Transactional Outbox, RabbitMQ, PostgreSQL 18, Keycloak OIDC, and 300 automated xUnit tests."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "GateSight (.NET 10 Offline-First Edge ANPR Engine)",
+        "codeRepository": "https://github.com/DevYuriVieira/GateSight",
+        "programmingLanguage": "C#",
+        "runtimePlatform": ".NET 10",
+        "author": {
+          "@id": "https://devyurivieira.vercel.app/#person"
+        },
+        "description": "Offline-first Edge ANPR/LPR vehicle gate control engine built with .NET 10, C# 14, ONNX Runtime 1.22, zero-allocation Span<T>/ArrayPool hot path (22.05 ns | 0 B plate normalization, 1.135 ms P95), SQLite WAL Transactional Outbox, SSE live stream, and 180 automated tests."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "ParkMesh (.NET 10 Smart Parking & Distributed Lease Engine)",
+        "codeRepository": "https://github.com/DevYuriVieira/parkmesh",
+        "programmingLanguage": "C#",
+        "runtimePlatform": ".NET 10",
+        "author": {
+          "@id": "https://devyurivieira.vercel.app/#person"
+        },
+        "description": "Multi-tenant smart parking routing and atomic lease coordination engine built with .NET 10, C# 14, 3-floor A* pathfinding, Redis 7.4 Lua scripts with monotonic fencing tokens, MQTT sensor debounce, SignalR live deltas, PostgreSQL 17 Row-Level Security, 6,847.9 req/s throughput, and 106 automated tests."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Skybook Full-Stack 3D Aviation & Booking Platform",
+        "codeRepository": "https://github.com/DevYuriVieira/skybook-backend",
+        "programmingLanguage": ["Java", "TypeScript"],
+        "runtimePlatform": "Java 21 (Virtual Threads) / Spring Boot 4.1 & React 19 / Three.js",
+        "author": {
+          "@id": "https://devyurivieira.vercel.app/#person"
+        },
+        "description": "Bilingual (EN / PT-BR) Full-Stack aviation discovery and booking platform combining procedural 3D widebody cabins (Airbus A380-800 & Boeing 777-300ER) in React 19 + Three.js/R3F with a 13-module Hexagonal Java 21 + Spring Boot 4.1 engine featuring Redis 7 Lua seat locks, 3-phase Payment Saga, CloudEvents v1.0 Outbox, AES-256-GCM PII encryption, 95.53% JaCoCo coverage, 92% PITest mutation score, and 258+ automated tests."
       },
       {
         "@type": "SoftwareSourceCode",
@@ -264,6 +291,17 @@
       },
       {
         "@type": "SoftwareSourceCode",
+        "name": "Payroll System Java",
+        "codeRepository": "https://github.com/DevYuriVieira/payroll-system-java",
+        "programmingLanguage": "Java",
+        "runtimePlatform": "Java 17",
+        "author": {
+          "@id": "https://devyurivieira.vercel.app/#person"
+        },
+        "description": "Automated batch payroll calculation engine complying with Brazilian tax law using raw JDBC, MVC+DAO, and BigDecimal precision."
+      },
+      {
+        "@type": "SoftwareSourceCode",
         "name": "Aurora Growth Platform",
         "codeRepository": "https://github.com/DevYuriVieira/aurora-growth-platform",
         "programmingLanguage": "TypeScript",
@@ -282,7 +320,7 @@
         "author": {
           "@id": "https://devyurivieira.vercel.app/#person"
         },
-        "description": "Production portfolio engineered with Angular 22 Signals, WebGL/Three.js GPU shaders, and 160+ automated Vitest unit tests plus Playwright E2E and Axe-core WCAG audits."
+        "description": "Production portfolio engineered with Angular 22 Signals, WebGL/Three.js GPU shaders, and 225+ automated tests across Vitest unit suites, Playwright E2E + Axe-core WCAG audits, and Cypress specs."
       }
     ]
   }

@@ -153,9 +153,23 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
 
+      const fullstackFilter = page.locator('#projects .projects__filter-btn').nth(1);
+      await fullstackFilter.click();
+      await expect(page.locator('#projects .projects__card')).toHaveCount(4);
+
       const backendFilter = page.locator('#projects .projects__filter-btn').nth(2);
       await backendFilter.click();
-      await expect(page.locator('#projects .projects__card')).toHaveCount(4);
+      await expect(page.locator('#projects .projects__card')).toHaveCount(6);
+
+      await page.goto('/projects/skybook?lang=en');
+      const skyModal = page.locator('app-case-study-modal .case-modal');
+      await expect(skyModal).toBeVisible({ timeout: 10000 });
+      await expect(skyModal.locator('.case-modal__title')).toContainText('Skybook');
+
+      await page.goto('/projects/gatesight?lang=en');
+      const gateModal = page.locator('app-case-study-modal .case-modal');
+      await expect(gateModal).toBeVisible({ timeout: 10000 });
+      await expect(gateModal.locator('.case-modal__title')).toContainText('GateSight');
 
       await page.goto('/projects/fleetops-api?lang=en');
       const modal = page.locator('app-case-study-modal .case-modal');
