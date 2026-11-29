@@ -4,6 +4,12 @@ import { DEFAULT_LANG, SUPPORTED_LANGS, SupportedLang } from './i18n.model';
 
 const STORAGE_KEY = 'portfolio-lang';
 
+const SKIP_LINK_I18N: Record<SupportedLang, string> = {
+  'pt-BR': 'Pular para o conteúdo principal',
+  en: 'Skip to main content',
+  es: 'Saltar al contenido principal',
+};
+
 @Injectable({
   providedIn: 'root',
 })
@@ -20,8 +26,8 @@ export class I18nService {
     this.currentLang.set(lang);
 
     if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem(STORAGE_KEY, lang);
-      document.documentElement.lang = lang;
+      this.safeSetStorage(lang);
+      this.syncDocumentLang(lang);
     }
   }
 
@@ -41,24 +47,53 @@ export class I18nService {
 
     const fromQuery = this.resolveLangFromUrl();
     if (fromQuery) {
-      localStorage.setItem(STORAGE_KEY, fromQuery);
-      document.documentElement.lang = fromQuery;
+      this.safeSetStorage(fromQuery);
+      this.syncDocumentLang(fromQuery);
       return fromQuery;
     }
 
-    const stored = localStorage.getItem(STORAGE_KEY) as SupportedLang | null;
+    const stored = this.safeGetStorage();
     if (stored && SUPPORTED_LANGS.includes(stored)) {
-      document.documentElement.lang = stored;
+      this.syncDocumentLang(stored);
       return stored;
     }
 
     const fromBrowser = this.resolveLangFromBrowser();
     if (fromBrowser) {
-      document.documentElement.lang = fromBrowser;
+      this.syncDocumentLang(fromBrowser);
       return fromBrowser;
     }
 
+    this.syncDocumentLang(DEFAULT_LANG);
     return DEFAULT_LANG;
+  }
+
+  private safeGetStorage(): SupportedLang | null {
+    try {
+      if (typeof localStorage === 'undefined') return null;
+      return localStorage.getItem(STORAGE_KEY) as SupportedLang | null;
+    } catch {
+      return null;
+    }
+  }
+
+  private safeSetStorage(lang: SupportedLang): void {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(STORAGE_KEY, lang);
+      }
+    } catch {}
+  }
+
+  private syncDocumentLang(lang: SupportedLang): void {
+    try {
+      if (typeof document === 'undefined') return;
+      document.documentElement.lang = lang;
+      const skipLink = document.querySelector<HTMLAnchorElement>('a.skip-link');
+      if (skipLink) {
+        skipLink.textContent = SKIP_LINK_I18N[lang] ?? SKIP_LINK_I18N['pt-BR'];
+      }
+    } catch {}
   }
 
   private resolveLangFromUrl(): SupportedLang | null {

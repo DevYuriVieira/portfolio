@@ -57,4 +57,19 @@ describe('I18nService', () => {
     service.toggleLang();
     expect(service.currentLang()).toBe('pt-BR');
   });
+
+  it('should gracefully survive blocked localStorage without throwing', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('Storage disabled', 'SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage disabled', 'SecurityError');
+    });
+
+    TestBed.configureTestingModule({ providers: [I18nService] });
+    const service = TestBed.inject(I18nService);
+
+    expect(() => service.setLang('en')).not.toThrow();
+    expect(service.currentLang()).toBe('en');
+  });
 });
