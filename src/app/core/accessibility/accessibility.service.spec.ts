@@ -102,4 +102,35 @@ describe('AccessibilityService', () => {
     expect(service.protanopia()).toBe(false);
     expect(service.hasActiveSettings()).toBe(false);
   });
+
+  it('should apply Bionic Reading only to text nodes without corrupting child HTML tags and restore original Text nodes', async () => {
+    const p = document.createElement('p');
+    const link = document.createElement('a');
+    link.setAttribute('href', 'https://example.com');
+    link.className = 'test-link';
+    link.textContent = 'Architecture';
+    const tailText = document.createTextNode(' decisions');
+    p.appendChild(link);
+    p.appendChild(tailText);
+    document.body.appendChild(p);
+
+    try {
+      service.toggleBionicReading();
+      TestBed.flushEffects();
+      await Promise.resolve();
+
+      expect(p.querySelector('a.test-link')?.getAttribute('href')).toBe('https://example.com');
+      expect(p.querySelectorAll('.a11y-bionic-strong').length).toBeGreaterThanOrEqual(2);
+      expect(p.textContent).toBe('Architecture decisions');
+
+      tailText.nodeValue = ' decisiones';
+      service.toggleBionicReading();
+      TestBed.flushEffects();
+
+      expect(p.querySelectorAll('.a11y-bionic-wrap').length).toBe(0);
+      expect(p.textContent).toBe('Architecture decisiones');
+    } finally {
+      p.remove();
+    }
+  });
 });

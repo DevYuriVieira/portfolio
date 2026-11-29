@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/fontsource/fonts/opendyslexic@latest/latin-700-normal.woff2') format('woff2');
+}
+
 html[data-a11y-font='large'] {
   font-size: 115% !important;
 }
@@ -8,6 +24,23 @@ html[data-a11y-font='x-large'] {
 
 html.a11y-dyslexic-font {
   font-family: 'OpenDyslexic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+
+  body,
+  p,
+  span,
+  a,
+  li,
+  button,
+  input,
+  textarea,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'OpenDyslexic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
 
   * {
     letter-spacing: 0.04em;
@@ -94,12 +127,15 @@ html[data-a11y-contrast='high'] {
   }
 }
 
+// Visual filters are composed via CSS custom properties on the document root (html)
+// so multiple toggles (e.g., Low Saturation + Deuteranopia) combine cleanly without
+// overwriting one another, while preserving viewport-relative position: fixed per W3C Filter Effects §2.
 html.a11y-monochrome {
-  filter: grayscale(100%) !important;
+  --a11y-f-mono: grayscale(100%);
 }
 
 html.a11y-invert-colors {
-  filter: invert(100%) hue-rotate(180deg) !important;
+  --a11y-f-invert: invert(100%) hue-rotate(180deg);
   background-color: #ffffff !important;
 
   img,
@@ -112,7 +148,27 @@ html.a11y-invert-colors {
 }
 
 html.a11y-low-saturation {
-  filter: saturate(35%) brightness(92%) !important;
+  --a11y-f-sat: saturate(35%) brightness(92%);
+}
+
+html.a11y-protanopia {
+  --a11y-f-cb: url('#a11y-protanopia');
+}
+
+html.a11y-deuteranopia {
+  --a11y-f-cb: url('#a11y-deuteranopia');
+}
+
+html.a11y-tritanopia {
+  --a11y-f-cb: url('#a11y-tritanopia');
+}
+
+html:is(.a11y-monochrome, .a11y-invert-colors, .a11y-low-saturation) {
+  filter: var(--a11y-f-mono, grayscale(0%)) var(--a11y-f-invert, invert(0%)) var(--a11y-f-sat, saturate(100%)) !important;
+}
+
+html:is(.a11y-protanopia, .a11y-deuteranopia, .a11y-tritanopia) {
+  filter: var(--a11y-f-mono, grayscale(0%)) var(--a11y-f-invert, invert(0%)) var(--a11y-f-sat, saturate(100%)) var(--a11y-f-cb) !important;
 }
 
 html.a11y-hide-media {
@@ -125,18 +181,6 @@ html.a11y-hide-media {
     filter: grayscale(100%) !important;
     pointer-events: none !important;
   }
-}
-
-html.a11y-protanopia {
-  filter: url('#a11y-protanopia') !important;
-}
-
-html.a11y-deuteranopia {
-  filter: url('#a11y-deuteranopia') !important;
-}
-
-html.a11y-tritanopia {
-  filter: url('#a11y-tritanopia') !important;
 }
 
 html.a11y-highlight-links {

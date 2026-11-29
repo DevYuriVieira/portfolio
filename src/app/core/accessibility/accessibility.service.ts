@@ -53,6 +53,9 @@ export class AccessibilityService {
   readonly vlibrasLoading = this.vlibras.isLoading;
 
   private ttsClickListener: ((e: MouseEvent) => void) | null = null;
+  private bionicBindings: Array<{ wrap: HTMLSpanElement; textNode: Text }> = [];
+  private bionicObserver: MutationObserver | null = null;
+  private isMutatingBionic = false;
 
   readonly hasActiveSettings = computed(() => {
     return (
@@ -107,6 +110,8 @@ export class AccessibilityService {
       const headings = this.highlightHeadings();
       const pause = this.pauseAnimations();
       const cursor = this.largeCursor();
+      const activeLang = this.i18n.currentLang();
+      void activeLang;
 
       if (root.getAttribute('data-a11y-font') !== font) {
         root.setAttribute('data-a11y-font', font);
@@ -135,7 +140,13 @@ export class AccessibilityService {
       root.classList.toggle('a11y-pause-animations', pause);
       root.classList.toggle('a11y-large-cursor', cursor);
 
-      this.applyBionicReading(bionic);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent('portfolio:a11y-motion', { detail: { paused: pause } })
+        );
+      }
+
+      this.syncBionicReading(bionic);
       this.syncScreenReader(this.screenReader());
 
       this.persistState();
@@ -143,6 +154,7 @@ export class AccessibilityService {
 
     this.destroyRef.onDestroy(() => {
       this.teardownScreenReader();
+      this.teardownBionicReading();
     });
   }
 
@@ -284,32 +296,144 @@ export class AccessibilityService {
     this.vlibras.deactivate();
 
     if (isPlatformBrowser(this.platformId)) {
-      localStorage.removeItem(STORAGE_KEY);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
     }
   }
 
-  private applyBionicReading(enable: boolean): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    const selectors = 'p, li, .hero__desc, .about__text, .experience__description';
-    const elements = document.querySelectorAll<HTMLElement>(selectors);
+  private syncBionicReading(enable: boolean): void {
+    if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
 
-    if (enable) {
-      elements.forEach((el) => {
-        if (el.dataset['originalBionic']) return;
-        el.dataset['originalBionic'] = el.innerHTML;
-        el.innerHTML = el.innerHTML.replace(/\b([a-zA-ZÀ-ÿ]{2,})\b/g, (match) => {
-          const mid = Math.ceil(match.length * 0.45);
-          return `<strong class="a11y-bionic-strong">${match.slice(0, mid)}</strong>${match.slice(mid)}`;
-        });
-      });
-    } else {
-      elements.forEach((el) => {
-        if (el.dataset['originalBionic']) {
-          el.innerHTML = el.dataset['originalBionic'];
-          delete el.dataset['originalBionic'];
-        }
-      });
+    if (!enable) {
+      this.teardownBionicReading();
+      return;
     }
+
+    this.restoreBionicTextNodes();
+    queueMicrotask(() => {
+      if (!this.bionicReading()) return;
+      this.applyBionicToTree(document.body);
+      this.ensureBionicObserver();
+    });
+  }
+
+  private ensureBionicObserver(): void {
+    if (this.bionicObserver || typeof MutationObserver === 'undefined' || !document.body) {
+      return;
+    }
+
+    this.bionicObserver = new MutationObserver((mutations) => {
+      if (this.isMutatingBionic || !this.bionicReading()) return;
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            const el = node as HTMLElement;
+            if (!el.classList.contains('a11y-bionic-wrap')) {
+              this.applyBionicToTree(el);
+            }
+          }
+        });
+      }
+    });
+
+    this.bionicObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  private applyBionicToTree(root: HTMLElement | null): void {
+    if (!root || typeof document === 'undefined' || typeof NodeFilter === 'undefined') return;
+
+    const selectors = 'p, li, .hero__desc, .about__text, .experience__description';
+    const containers = root.matches?.(selectors)
+      ? [root, ...Array.from(root.querySelectorAll<HTMLElement>(selectors))]
+      : Array.from(root.querySelectorAll<HTMLElement>(selectors));
+
+    this.isMutatingBionic = true;
+    try {
+      for (const container of containers) {
+        if (
+          container.closest(
+            '.a11y-panel, .a11y-trigger-wrapper, code, pre, script, style, svg, #vlibras-access-wrapper, #vlibras-app-root'
+          )
+        ) {
+          continue;
+        }
+
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+        const textNodes: Text[] = [];
+        let current = walker.nextNode();
+        while (current) {
+          const textNode = current as Text;
+          const parentEl = textNode.parentElement;
+          if (
+            parentEl &&
+            !parentEl.closest('.a11y-bionic-wrap, code, pre, script, style, svg') &&
+            /[a-zA-ZÀ-ÿ]{2,}/.test(textNode.nodeValue ?? '')
+          ) {
+            textNodes.push(textNode);
+          }
+          current = walker.nextNode();
+        }
+
+        for (const textNode of textNodes) {
+          const raw = textNode.nodeValue ?? '';
+          const wrap = document.createElement('span');
+          wrap.className = 'a11y-bionic-wrap';
+
+          const wordRegex = /[a-zA-ZÀ-ÿ]{2,}/g;
+          let lastIndex = 0;
+          let match: RegExpExecArray | null;
+
+          while ((match = wordRegex.exec(raw)) !== null) {
+            if (match.index > lastIndex) {
+              wrap.appendChild(document.createTextNode(raw.slice(lastIndex, match.index)));
+            }
+            const word = match[0];
+            const mid = Math.ceil(word.length * 0.45);
+            const strong = document.createElement('strong');
+            strong.className = 'a11y-bionic-strong';
+            strong.textContent = word.slice(0, mid);
+            wrap.appendChild(strong);
+            if (mid < word.length) {
+              wrap.appendChild(document.createTextNode(word.slice(mid)));
+            }
+            lastIndex = wordRegex.lastIndex;
+          }
+
+          if (lastIndex < raw.length) {
+            wrap.appendChild(document.createTextNode(raw.slice(lastIndex)));
+          }
+
+          if (textNode.parentNode) {
+            textNode.parentNode.replaceChild(wrap, textNode);
+            this.bionicBindings.push({ wrap, textNode });
+          }
+        }
+      }
+    } finally {
+      this.isMutatingBionic = false;
+    }
+  }
+
+  private restoreBionicTextNodes(): void {
+    if (this.bionicBindings.length === 0) return;
+    this.isMutatingBionic = true;
+    try {
+      for (const { wrap, textNode } of this.bionicBindings) {
+        if (wrap.parentNode) {
+          wrap.parentNode.replaceChild(textNode, wrap);
+        }
+      }
+      this.bionicBindings = [];
+    } finally {
+      this.isMutatingBionic = false;
+    }
+  }
+
+  private teardownBionicReading(): void {
+    this.bionicObserver?.disconnect();
+    this.bionicObserver = null;
+    this.restoreBionicTextNodes();
   }
 
   private syncScreenReader(enable: boolean): void {
@@ -397,7 +521,9 @@ export class AccessibilityService {
       vlibrasActive: this.vlibrasActive(),
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
   }
 
   private restoreSavedState(): void {
