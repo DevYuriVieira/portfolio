@@ -10,7 +10,8 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { I18nService, SupportedLang, TelemetryService } from '@core';
+import { I18nService, SupportedLang, TelemetryService, copyTextToClipboard } from '@core';
+import { ModalA11yDirective } from '@shared';
 
 export type CommandIcon =
   | 'section'
@@ -93,6 +94,7 @@ const LABELS_I18N: Record<SupportedLang, PaletteLabels> = {
 @Component({
   selector: 'app-command-palette',
   standalone: true,
+  imports: [ModalA11yDirective],
   templateUrl: './command-palette.html',
   styleUrl: './command-palette.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -128,7 +130,7 @@ export class CommandPalette {
         icon: 'section',
         label: t('Projects & Case Studies', 'Projetos & Casos de Estudo', 'Proyectos & Casos de Estudio'),
         hint: '#projects',
-        keywords: 'projects projetos case studies zeiss fleetops farmflow',
+        keywords: 'projects projetos case studies zeiss fleetops farmflow gatesight parkmesh skybook',
         run: () => this.scrollTo('projects'),
       },
       {
@@ -211,6 +213,33 @@ export class CommandPalette {
         hint: '100/100 Lighthouse · 32 kB',
         keywords: 'work fitness lighthouse freelance typescript vite wcag',
         run: () => this.openCaseStudy('work-fitness'),
+      },
+      {
+        id: 'case-gatesight',
+        group: 'cases',
+        icon: 'case',
+        label: 'GateSight — Edge ANPR Engine',
+        hint: '.NET 10 · ONNX · 180 tests',
+        keywords: 'gatesight dotnet c# onnx anpr lpr edge sqlite wal Mercosul',
+        run: () => this.openCaseStudy('gatesight'),
+      },
+      {
+        id: 'case-parkmesh',
+        group: 'cases',
+        icon: 'case',
+        label: 'ParkMesh — Smart Parking Engine',
+        hint: '.NET 10 · Redis A* · 106 tests',
+        keywords: 'parkmesh dotnet c# redis lua astar parking mqtt signalr postgresql rls',
+        run: () => this.openCaseStudy('parkmesh'),
+      },
+      {
+        id: 'case-skybook',
+        group: 'cases',
+        icon: 'case',
+        label: 'Skybook — 3D Aviation & Booking Platform',
+        hint: 'React 19 3D · Java 21 · 258+ tests',
+        keywords: 'skybook fullstack react threejs r3f java 21 spring boot redis lua aviation a380',
+        run: () => this.openCaseStudy('skybook'),
       },
       {
         id: 'action-cv-fs',
@@ -345,6 +374,7 @@ export class CommandPalette {
 
     if (event.key === 'Escape') {
       event.preventDefault();
+      event.stopImmediatePropagation();
       this.close();
       return;
     }
@@ -444,13 +474,21 @@ export class CommandPalette {
   private openCaseStudy(projectId: string): void {
     this.close();
     if (!isPlatformBrowser(this.platformId)) return;
+    window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections'));
+
+    const dispatchOpen = () => {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.dispatchEvent(
+        new CustomEvent('portfolio:open-case', { detail: { projectId } })
+      );
+    };
+
     const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el && el.classList.contains('home__section-placeholder')) {
+      setTimeout(dispatchOpen, 80);
+    } else {
+      dispatchOpen();
     }
-    window.dispatchEvent(
-      new CustomEvent('portfolio:open-case', { detail: { projectId } })
-    );
   }
 
   private openCv(track: 'fullstack' | 'backend' | 'frontend', url: string): void {
@@ -459,11 +497,9 @@ export class CommandPalette {
   }
 
   private async copyEmail(): Promise<void> {
-    if (isPlatformBrowser(this.platformId) && navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText('yurivieirateixeira98@gmail.com');
-      } catch {}
-    }
+    if (!isPlatformBrowser(this.platformId)) return;
+    const ok = await copyTextToClipboard('yurivieirateixeira98@gmail.com');
+    if (!ok) return;
     this.notice.set(this.labels().copiedNotice);
     setTimeout(() => {
       this.notice.set(null);

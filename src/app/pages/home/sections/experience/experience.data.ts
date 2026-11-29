@@ -23,7 +23,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Engenharia de Software Freelance & Sistemas Distribuídos',
         subtitle: 'Sistemas Comerciais Sob Demanda & Arquiteturas Distribuídas',
         description:
-          'Atuação como engenheiro freelancer no desenvolvimento da plataforma comercial Work-Fitness, aplicando Clean Architecture, esteiras CI/CD automatizadas, nota 100/100 no Lighthouse e captação de leads. Em paralelo, concepção e desenvolvimento de projetos autorais de alta complexidade como FarmFlow e FleetOps, explorando mensageria com RabbitMQ, mobile Offline-First e microsserviços distribuídos em Java 21 e .NET 10.',
+          'Atuação como engenheiro freelancer no desenvolvimento da plataforma comercial Work-Fitness, aplicando Clean Architecture, esteiras CI/CD automatizadas, nota 100/100 no Lighthouse e captação de leads. Em paralelo, concepção e desenvolvimento de sistemas autorais de alta complexidade como Skybook, FarmFlow, FleetOps, GateSight e ParkMesh, explorando cabines 3D procedurais em React 19/Three.js, mensageria com RabbitMQ/MQTT, inferência ONNX Edge Offline-First, coordenação distribuída com Redis Lua e motores transacionais em Java 21 e .NET 10.',
         tag: 'FREELANCE & ENGENHARIA AUTORAL',
         highlighted: true,
       },
@@ -126,24 +126,24 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         },
         {
           id: 'csharp-dotnet',
-          tech: 'Ecossistema .NET 10 & Mensageria',
+          tech: 'Ecossistema .NET 10, Edge AI & Mensageria',
           category: 'Backend Enterprise',
           description:
-            'Aprofundamento em arquiteturas orientadas a eventos com C# 14, ASP.NET Core, EF Core, Transactional Outbox, RabbitMQ e OpenTelemetry.',
+            'Arquiteturas de baixa latência e orientadas a eventos com C# 14, ASP.NET Core, ONNX Runtime, Transactional Outbox, RabbitMQ, MQTT, SignalR e OpenTelemetry.',
         },
         {
           id: 'nosql-databases',
-          tech: 'NoSQL & Cache (MongoDB / Redis)',
+          tech: 'Coordenação & Persistência (Redis Lua / PostgreSQL RLS / SQLite WAL)',
           category: 'Persistência & Alta Vazão',
           description:
-            'Modelagem de documentos com MongoDB e estratégias de cache em memória com Redis para otimização de consultas e redução de latência.',
+            'Leases distribuídos com fencing tokens em Redis 7.4 (Lua), isolamento multi-tenant via PostgreSQL Row-Level Security e persistência ACID local em SQLite WAL.',
         },
         {
           id: 'automated-testing',
           tech: 'Engenharia de Qualidade & Carga (Playwright / Vitest / xUnit / k6)',
           category: 'Qualidade & CI/CD',
           description:
-            'Suítes completas de testes unitários, integração, regressão visual, acessibilidade e testes de carga (k6) integrados em esteiras CI/CD.',
+            'Suítes completas de testes unitários, integração com Testcontainers, regressão visual, acessibilidade e testes de carga (k6 / BenchmarkDotNet) em CI/CD.',
         },
       ],
     },
@@ -163,7 +163,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Freelance Software Engineering & Distributed Systems',
         subtitle: 'On-Demand Commercial Systems & Distributed Architectures',
         description:
-          'Freelance engineering delivery of the Work-Fitness commercial platform, implementing Clean Architecture, automated CI/CD pipelines, a perfect 100/100 Google Lighthouse audit, and lead conversion. In parallel, architecting complex authorial engineering systems including FarmFlow and FleetOps, focusing on event-driven messaging with RabbitMQ, Offline-First mobile sync, and distributed microservices across Java 21 and .NET 10.',
+          'Freelance engineering delivery of the Work-Fitness commercial platform, implementing Clean Architecture, automated CI/CD pipelines, a perfect 100/100 Google Lighthouse audit, and lead conversion. In parallel, architecting complex authorial engineering systems including Skybook, FarmFlow, FleetOps, GateSight, and ParkMesh, focusing on procedural 3D React 19/Three.js interfaces, RabbitMQ/MQTT messaging, Offline-First ONNX Edge AI, Redis Lua distributed coordination, and high-throughput engines in Java 21 and .NET 10.',
         tag: 'FREELANCE & AUTHORIAL ENGINEERING',
         highlighted: true,
       },
@@ -266,24 +266,24 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         },
         {
           id: 'csharp-dotnet',
-          tech: '.NET 10 Ecosystem & Messaging',
+          tech: '.NET 10 Ecosystem, Edge AI & Messaging',
           category: 'Enterprise Backend',
           description:
-            'Advancing event-driven architectures with C# 14, ASP.NET Core, EF Core, Transactional Outbox, RabbitMQ, and OpenTelemetry.',
+            'Low-latency and event-driven architectures with C# 14, ASP.NET Core, ONNX Runtime, Transactional Outbox, RabbitMQ, MQTT, SignalR, and OpenTelemetry.',
         },
         {
           id: 'nosql-databases',
-          tech: 'NoSQL & Caching (MongoDB / Redis)',
+          tech: 'Coordination & Persistence (Redis Lua / PostgreSQL RLS / SQLite WAL)',
           category: 'Persistence & High Throughput',
           description:
-            'Document modeling with MongoDB and in-memory caching strategies with Redis for query optimization and low-latency data access.',
+            'Distributed leases with monotonic fencing tokens in Redis 7.4 (Lua), multi-tenant isolation via PostgreSQL Row-Level Security, and local ACID SQLite WAL.',
         },
         {
           id: 'automated-testing',
           tech: 'Quality & Load Engineering (Playwright / Vitest / xUnit / k6)',
           category: 'Quality & CI/CD',
           description:
-            'End-to-end unit, integration, visual regression, accessibility, and k6 load-testing suites embedded in continuous delivery pipelines.',
+            'End-to-end unit, Testcontainers integration, visual regression, accessibility, and k6 / BenchmarkDotNet suites embedded in CI/CD pipelines.',
         },
       ],
     },
@@ -303,7 +303,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Ingeniería de Software Freelance & Sistemas Distribuidos',
         subtitle: 'Sistemas Comerciales a Medida & Arquitecturas Distribuidas',
         description:
-          'Actuación como ingeniero freelance en el desarrollo de la plataforma comercial Work-Fitness, aplicando Clean Architecture, pipelines CI/CD automatizados, nota 100/100 en Lighthouse y captación de leads. En paralelo, concepción y diseño de proyectos autorales de alta complejidad como FarmFlow y FleetOps, explorando mensajería con RabbitMQ, móvil Offline-First y microservicios distribuidos en Java 21 y .NET 10.',
+          'Actuación como ingeniero freelance en el desarrollo de la plataforma comercial Work-Fitness, aplicando Clean Architecture, pipelines CI/CD automatizados, nota 100/100 en Lighthouse y captación de leads. En paralelo, concepción y diseño de sistemas autorales de alta complejidad como Skybook, FarmFlow, FleetOps, GateSight y ParkMesh, explorando interfaces 3D procedimentales en React 19/Three.js, mensajería con RabbitMQ/MQTT, inferencia ONNX Edge Offline-First, coordinación distribuida con Redis Lua y motores transaccionales en Java 21 y .NET 10.',
         tag: 'FREELANCE & INGENIERÍA AUTORAL',
         highlighted: true,
       },
@@ -406,24 +406,24 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         },
         {
           id: 'csharp-dotnet',
-          tech: 'Ecosistema .NET 10 & Mensajería',
+          tech: 'Ecosistema .NET 10, Edge AI & Mensajería',
           category: 'Backend Enterprise',
           description:
-            'Evolución en arquitecturas orientadas a eventos con C# 14, ASP.NET Core, EF Core, Transactional Outbox, RabbitMQ y OpenTelemetry.',
+            'Arquitecturas de baja latencia y orientadas a eventos con C# 14, ASP.NET Core, ONNX Runtime, Transactional Outbox, RabbitMQ, MQTT, SignalR y OpenTelemetry.',
         },
         {
           id: 'nosql-databases',
-          tech: 'NoSQL & Caching (MongoDB / Redis)',
+          tech: 'Coordinación & Persistencia (Redis Lua / PostgreSQL RLS / SQLite WAL)',
           category: 'Persistencia & Alto Rendimiento',
           description:
-            'Modelado de documentos con MongoDB y estrategias de caché en memoria con Redis para optimización de consultas y acceso de baja latencia.',
+            'Leases distribuidos con fencing tokens en Redis 7.4 (Lua), aislamiento multi-tenant vía PostgreSQL Row-Level Security y persistencia ACID local en SQLite WAL.',
         },
         {
           id: 'automated-testing',
           tech: 'Ingeniería de Calidad & Carga (Playwright / Vitest / xUnit / k6)',
           category: 'Calidad & CI/CD',
           description:
-            'Suites completas de pruebas unitarias, integración, regresión visual, accesibilidad y carga (k6) integradas en pipelines CI/CD.',
+            'Suites completas de pruebas unitarias, integración con Testcontainers, regresión visual, accesibilidad y carga (k6 / BenchmarkDotNet) en CI/CD.',
         },
       ],
     },

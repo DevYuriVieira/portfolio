@@ -49,4 +49,16 @@ describe('CommandPalette', () => {
     expect(i18n.currentLang()).toBe('en');
     expect(component.isOpen()).toBe(false);
   });
+
+  it('should expose GateSight, ParkMesh, and Skybook case studies in command search', () => {
+    component.open();
+    component.query.set('onnx');
+    expect(component.filteredItems().some((m) => m.id === 'case-gatesight')).toBe(true);
+
+    component.query.set('parkmesh');
+    expect(component.filteredItems().some((m) => m.id === 'case-parkmesh')).toBe(true);
+
+    component.query.set('skybook');
+    expect(component.filteredItems().some((m) => m.id === 'case-skybook')).toBe(true);
+  });
 });

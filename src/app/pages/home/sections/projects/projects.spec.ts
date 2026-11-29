@@ -52,6 +52,25 @@ describe('ProjectsSection', () => {
     expect(component.projects()[1].title).toBe('FleetOps API');
     expect(component.projects()[2].id).toBe('farmflow');
     expect(component.projects()[3].id).toBe('work-fitness');
+    expect(component.projects()[4].id).toBe('gatesight');
+    expect(component.projects()[5].id).toBe('parkmesh');
+    expect(component.projects()[6].id).toBe('skybook');
+  });
+
+  it('should update canonical link and document title when opening and closing a case study', () => {
+    const gateSight = component.projects().find((p) => p.id === 'gatesight')!;
+    expect(gateSight).toBeTruthy();
+
+    component.openCaseStudyModal(gateSight);
+    expect(document.title).toContain('GateSight');
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://devyurivieira.vercel.app/projects/gatesight'
+    );
+
+    component.closeCaseStudyModal();
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://devyurivieira.vercel.app/'
+    );
   });
 
   it('should filter projects by engineering track', () => {

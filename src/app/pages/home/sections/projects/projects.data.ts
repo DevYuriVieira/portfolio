@@ -121,6 +121,176 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
       },
     },
     {
+      id: 'gatesight',
+      title: 'GateSight — Edge ANPR Engine',
+      category: 'Edge AI & Sistemas (.NET 10)',
+      featured: true,
+      contextTag: 'Edge AI Offline-First (.NET 10)',
+      collaboration: 'Projeto autoral de engenharia de borda',
+      description:
+        'Motor Offline-First de reconhecimento veicular (ANPR/LPR) e controle de cancelas na borda em .NET 10 (C# 14), combinando ONNX Runtime embarcado, hot path de zero alocação (22.05 ns | 0 B), consenso temporal multi-frame, SQLite WAL ACID com Transactional Outbox e 180 testes automatizados.',
+      context:
+        'Engenharia de sistemas de baixa latência voltada para portarias físicas e cancelas industriais que não podem depender de nuvem ou sofrer pausas de Garbage Collector sob rajadas contínuas de câmeras IP.',
+      problem:
+        'Controladores de cancela não toleram round-trips em nuvem, quedas de link WAN ou picos de latência causados por alocações no Large Object Heap (> 50 ms) ao validar placas Mercosul e Antigas em múltiplos frames ruidosos.',
+      solution:
+        'Arquitetura Single-Node Edge Clean Architecture em .NET 10 (C# 14) com OnnxSessionPool embarcado (ref-counting atômico + warmup), buffers em ArrayPool<T>, NMS in-place via Span<Detection> (0 B), normalização ReadOnlySpan<char> Mercosul/Antiga, cache L1 lock-free em FrozenDictionary, votação temporal de 450 ms com anti-passback de 15 s, SQLite WAL ACID com Transactional Outbox, sincronização idempotente opcional com o ParkMesh e console 2D em HTML5 Canvas via SSE.',
+      development:
+        'Desenvolvimento em C# 14 e ASP.NET Core 10 Minimal APIs com foco em simetria de memória (zero LOH), testes de caos e concorrência, benchmarks com BenchmarkDotNet, observabilidade OpenTelemetry/Prometheus/Grafana e 180 testes automatizados.',
+      architectureDecisions: [
+        'Inferência embarcada com Microsoft.ML.OnnxRuntime 1.22 (OnnxSessionPool com ref-counting atômico e hot-swap) pareada a DeterministicAnprEngine zero-setup',
+        'Hot path sem GC usando ArrayPool<byte>/ArrayPool<float>, NMS in-place em Span<Detection> (0 B) e normalização ReadOnlySpan<char> Mercosul/Antiga (22.05 ns | 0 B)',
+        'Cache L1 lock-free de políticas de acesso com FrozenDictionary<string, PlatePolicy> atualizado atomicamente via Volatile.Read e Interlocked.Exchange',
+        'Consenso multi-frame em janela deslizante de 450 ms com voto ponderado por confiança, fast-track em 2 frames (>= 0.97), anti-passback de 15 s e lock array de 64 faixas',
+        'Persistência ACID em SQLite WAL (synchronous=NORMAL + guarda .db.lock) gravando gate_passages e outbox_events na mesma transação com leases de 30 s e zero churn offline',
+        'Integração downstream ParkMeshAllocationSyncTarget (POST /api/parking/allocations com Idempotency-Key) e streaming SSE autenticado por header (/api/gate/stream)',
+        'Fronteira Minimal API endurecida com RFC 9457 Problem Details (400/401/404/413/429/503), OpenTelemetry + Prometheus/Grafana e testes de carga k6',
+      ],
+      highlights: [
+        '180 testes automatizados (140 unitários + 40 integração, caos e NFR; 98,0% de cobertura em Storage e 94,0% em Domain)',
+        'Latência fim a fim P95 de 1,135 ms (orçamento de borda < 50 ms) e 22,05 ns | 0 B em normalização + lookup L1 (BenchmarkDotNet)',
+        'Reconhecimento e saneamento posicional OCR de placas Mercosul (LLLNLNN) e Antigas (LLLNNNN) com no máximo 2 correções',
+        'Operação 100% Offline-First com SQLite WAL ACID, Transactional Outbox e zero perda de passagens em quedas de WAN',
+        'Console operacional zero-build em HTML5 Canvas 2D alimentado por Server-Sent Events (SSE) autenticados',
+        'Integração nativa e idempotente com o motor ParkMesh para reserva imediata de vagas na abertura da cancela',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'ONNX Runtime 1.22',
+        'SQLite WAL',
+        'Span<T> & ArrayPool',
+        'FrozenDictionary',
+        'Server-Sent Events',
+        'OpenTelemetry',
+        'xUnit (180 Testes)',
+      ],
+      summaryProblem: 'Dependência de nuvem, pausas de GC no LOH e leituras OCR ruidosas em cancelas físicas de baixa latência (< 50 ms)',
+      summarySolution: 'Motor Edge ANPR Offline-First em .NET 10 com ONNX Runtime, hot path Span<T> zero-alloc, consenso de 450 ms e SQLite WAL',
+      summaryArch: 'OnnxSessionPool, Span<Detection> NMS (0 B), FrozenDictionary L1, SQLite WAL + Outbox ACID, SSE e OpenTelemetry',
+      summaryResults: '180 testes automatizados, 1,135 ms P95 fim a fim, 22,05 ns | 0 B no BenchmarkDotNet e zero perda offline',
+      results:
+        '180 testes automatizados aprovados (98,0% cobertura Storage / 94,0% Domain); latência P95 fim a fim de 1,135 ms (44x abaixo do orçamento de 50 ms); 22,05 ns com 0 bytes alocados em normalização + lookup L1; e resiliência total sob desconexão WAN.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/GateSight',
+      },
+    },
+    {
+      id: 'parkmesh',
+      title: 'ParkMesh — Smart Parking Engine',
+      category: 'Sistemas Distribuídos (.NET 10)',
+      featured: true,
+      contextTag: 'Coordenação Distribuída & IoT (.NET 10)',
+      collaboration: 'Projeto autoral de sistemas distribuídos',
+      description:
+        'Motor multi-tenant de roteamento espacial A*, coordenação atômica de leases com fencing tokens no Redis 7.4 (Lua), telemetria IoT MQTT e PostgreSQL 17 Row-Level Security em .NET 10 (C# 14), sustentando 6.847,9 req/s (P95 5,33 ms) com 106 testes automatizados.',
+      context:
+        'Arquitetura de coordenação distribuída e gêmeo digital para edifícios-garagem inteligentes com múltiplos pavimentos, projetada para impedir dupla alocação sob chegadas simultâneas e isolar múltiplos operadores (tenants).',
+      problem:
+        'Garagens multi-andar de alto fluxo sofrem com reservas duplicadas (split-brain) em cancelas paralelas, flapping de sensores ultrassônicos, vazamento de dados entre tenants e rotas bloqueadas quando motoristas invadem fisicamente vagas reservadas.',
+      solution:
+        'Monólito modular em .NET 10 (C# 14) combinando grafo espacial direcionado de 3 andares (120 vagas F0/F1/F2 para Standard/EV/SUV/Pcd/Moto) com AStarPathfinder indexado, scripts Lua atômicos no Redis 7.4 com TTL e fencing tokens monotônicos, ingestão MQTT com debounce anti-flapping, auto-reroteamento em intrusão física, SignalR em tempo real, PostgreSQL 17 FORCE ROW LEVEL SECURITY e simulador 2D CAD/BMS em Canvas.',
+      development:
+        'Implementação ponta a ponta em C# 14 cobrindo motor de grafos A*, scripts Lua no Redis 7.4, worker MQTTnet/Mosquitto, canal assíncrono de auditoria em lote (NpgsqlBatch), simulador visual 2D e suíte de 106 testes (incluindo Testcontainers reais).',
+      architectureDecisions: [
+        'Grafo espacial direcionado e ponderado de 3 pavimentos (120 vagas) resolvido por AStarPathfinder single-pass com ArrayPool<T> e penalidade dinâmica de congestionamento',
+        'Scripts Lua atômicos no Redis 7.4 (AcquireBayLease / ReleaseBayLease) com SET ... PX (TTL 90 s) e fencing tokens monotônicos (INCR) eliminando dupla alocação',
+        'Idempotência determinística de sessão (Idempotency-Key), replanejamento multi-round sob contenção e auto-cura por intrusão física (IntrusionRerouted)',
+        'Isolamento multi-tenant em profundidade: TenantRuntime (~97,5 KiB/tenant), prefixos Redis, grupos SignalR tenant:{id} e PostgreSQL 17 FORCE ROW LEVEL SECURITY',
+        'TelemetryWorker MQTT (MQTTnet / Mosquitto 2.0) com SensorReadingFilter de debounce suprimindo ruído/flapping de sensores ultrassônicos',
+        'Auditoria assíncrona não-bloqueante via Channel<T> limitado (AuditChannelSink) persistindo lotes NpgsqlBatch fora do caminho crítico de alocação',
+        'Observabilidade OpenTelemetry + Prometheus/Grafana, contratos RFC 9457 e gêmeo digital 2D CAD/BMS zero-build em HTML5 Canvas',
+      ],
+      highlights: [
+        '106 testes automatizados (72 unitários + 26 integração + 8 suítes Testcontainers com Redis 7.4 e PostgreSQL 17 RLS reais)',
+        'Throughput sustentado de 6.847,9 req/s com latência P95 de 5,33 ms e zero conflitos ou duplas alocações sob carga concorrente',
+        'Coordenação distribuída com fencing tokens monotônicos no Redis 7.4 + auto-reroteamento automático em intrusão física de vaga',
+        'Isolamento estrito entre tenants garantido no banco via PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
+        'Footprint enxuto de ~97,5 KiB por tenant em memória e zero dependência de frameworks pesados no simulador 2D Canvas',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'Redis 7.4 (Lua)',
+        'PostgreSQL 17 (RLS)',
+        'A* Pathfinding',
+        'MQTT (Mosquitto)',
+        'SignalR',
+        'OpenTelemetry',
+        'xUnit (106 Testes)',
+      ],
+      summaryProblem: 'Dupla reserva de vagas sob concorrência, ruído de sensores ultrassônicos IoT, intrusão física e isolamento multi-tenant',
+      summarySolution: 'Motor .NET 10 com roteamento A* em 3 andares, leases atômicos Redis 7.4 Lua com fencing tokens, MQTT, SignalR e PG17 RLS',
+      summaryArch: 'AStarPathfinder (ArrayPool), Redis Lua + Fencing Tokens, MQTT debounce, NpgsqlBatch Channel e PostgreSQL 17 FORCE RLS',
+      summaryResults: '6.847,9 req/s (P95 5,33 ms, 0 conflitos), ~97,5 KiB/tenant e 106 testes automatizados com Testcontainers',
+      results:
+        '6.847,9 req/s sustentados (P95 = 5,33 ms) com zero duplas reservas; footprint de memória de ~97,5 KiB por tenant; isolamento multi-tenant provado em PostgreSQL 17 RLS e Redis 7.4 via 106 testes automatizados.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/parkmesh',
+      },
+    },
+    {
+      id: 'skybook',
+      title: 'Skybook — 3D Aviation & Booking Platform',
+      category: 'Plataforma Full-Stack (React 19 3D & Java 21)',
+      featured: true,
+      contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
+      collaboration: 'Projeto autoral Full-Stack (Frontend 3D + Backend Hexagonal)',
+      description:
+        'Plataforma Full-Stack bilíngue (EN / PT-BR) de descoberta editorial em 20 hubs globais, inspeção interativa 3D/2D de cabines widebody (Airbus A380-800 & Boeing 777-300ER) em React 19 + Three.js/R3F e motor transacional em Java 21 Virtual Threads + Spring Boot 4.1 com locks atômicos Redis 7 Lua, Saga de pagamento em 3 fases, AES-256-GCM e 258+ testes automatizados.',
+      context:
+        'Ecossistema Full-Stack composto por SPA em React 19 (TypeScript Strict 0 any) e monólito modular Hexagonal em Java 21 + Spring Boot 4.1 (13 módulos validados por 14 regras ArchUnit), unificando engenharia gráfica procedural 3D e consistência distribuída para reservas aéreas.',
+      problem:
+        'Portais aéreos sofrem com dupla reserva sob contenção simultânea de assentos (deadlocks em pares cruzados), manipulação de tarifas/câmbio no cliente, conexões JDBC retidas durante chamadas a gateways de pagamento, exposição de documentos (PII) e telas 3D pesadas ou inacessíveis por teclado.',
+      solution:
+        'Frontend em React 19, Vite 6, TanStack Query 5, Zustand 5 e Three.js/React Three Fiber gerando fuselagens procedurais A380/B777 (chunk inicial de 84,83 KB gzip) com fallback 2D WCAG 2.1 AA por teclado e sincronia SSE; acoplado a backend Java 21 (Virtual Threads + ZGC) com locks Redis 7 Lua ordenados + PostgreSQL 16 FOR UPDATE, Saga de pagamento em 3 fases fora de transação JDBC, Transactional Outbox com CloudEvents v1.0, criptografia PII AES-256-GCM e cartões SKYBOOK-V2 assinados via HMAC-SHA256.',
+      development:
+        'Desenvolvimento ponta a ponta dos dois repositórios: geometria procedural em BufferGeometry, paridade i18n recursiva EN/PT-BR, gate arquitetural automatizado (check:arch), 13 módulos hexagonais com Flyway V1–V5, propagação W3C traceparent e qualidade verificada com JaCoCo (95,53%) e PITest (92%).',
+      architectureDecisions: [
+        'Monólito modular Clean + Hexagonal em Java 21 (Virtual Threads + ZGC) e Spring Boot 4.1 com 13 módulos governados em build por 14 regras ArchUnit',
+        'Controle de concorrência livre de deadlocks: ordenação lexicográfica de assentos + locks atômicos Redis 7 Lua (TTL 600 s e rollback compensatório) + PostgreSQL 16 FOR UPDATE e @Version',
+        'Saga de pagamento idempotente em 3 fases (PaymentTransactionCoordinator) mantendo I/O externo fora de transações JDBC e gravando reserva, assentos, cartões SKYBOOK-V2 e Outbox em 1 commit ACID',
+        'Segurança de dados sensíveis: criptografia PII em repouso com AES-256-GCM (PiiCryptoConverter), assinatura HMAC-SHA256 em tempo constante para QR Codes SKYBOOK-V2 e Anti-IDOR 404 cloaking',
+        'Transactional Outbox (LIMIT ... FOR UPDATE SKIP LOCKED) publicando contratos CNCF CloudEvents v1.0 validados por JSON Schema v7 e malha SSE multi-réplica via Redis Pub/Sub (afterCommit)',
+        'Motor 3D procedural em Three.js + React Three Fiber (A380-800 e B777-300ER + Window View em 3 baias) com chunk lazy, WebGLErrorBoundary e mapa 2D acessível por teclado (WCAG 2.1 AA)',
+        'Gate estático automatizado no frontend (check:arch): 0 ocorrências de any, 100% dos arquivos < 500 linhas, bundle principal <= 120 KB gzip e correlação ponta a ponta via W3C traceparent',
+      ],
+      highlights: [
+        '258+ testes automatizados combinados: 184 JUnit/Surefire + 14 regras ArchUnit no backend e 74 testes Vitest (33 suítes) + E2E Playwright em 5 viewports (incluindo dobráveis, 0px overflow)',
+        'Qualidade de código verificada por mutação: 95,53% de cobertura JaCoCo e 92% de mutantes mortos no PITest em 15 classes críticas de domínio/transação',
+        'Cabines 3D procedurais (A380-800 de 66 assentos e B777-300ER de 76 assentos) sem downloads .glb pesados, mantendo entry chunk em 84,83 KB gzip',
+        'Precificação multi-moeda autoritativa no servidor (USD, BRL, EUR, GBP com RoundingMode.HALF_EVEN) + exportação de cartão de embarque em .ics (RFC 5545) e PDF sob demanda (jsPDF)',
+        'Motor bilíngue (EN / PT-BR) com 100% de paridade recursiva de chaves e placeholders verificada automaticamente em CI nos 20 hubs editoriais',
+        'Modo de demonstração interativo resiliente no frontend quando o backend está offline + containerização Nginx 1.27 hardened e Docker Compose fullstack/observability',
+      ],
+      technologies: [
+        'React 19',
+        'TypeScript Strict',
+        'Three.js / R3F',
+        'Java 21 (VThreads)',
+        'Spring Boot 4.1',
+        'PostgreSQL 16',
+        'Redis 7 (Lua & SSE)',
+        'i18n (EN / PT-BR)',
+        'TanStack Query & Zustand',
+        'ArchUnit & PITest (92%)',
+        'Vitest & Playwright',
+      ],
+      summaryProblem: 'Dupla reserva de assentos sob alta concorrência, conexões JDBC presas em gateways, exposição PII e cabines 3D pesadas ou inacessíveis',
+      summarySolution: 'Plataforma Full-Stack bilíngue (EN/PT-BR) com cabines 3D em React 19 + R3F (2D WCAG AA) e motor Java 21 + Spring Boot 4.1 com Redis Lua e Saga ACID',
+      summaryArch: '13 módulos Hexagonais (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, Outbox CloudEvents v1.0, AES-256-GCM, SSE e Three.js procedural',
+      summaryResults: '258+ testes automatizados, 95,53% JaCoCo, 92% PITest mutation score, 84,83 KB gzip inicial e 0px overflow em 5 viewports',
+      results:
+        '258+ testes automatizados aprovados (184 Surefire + 74 Vitest + Playwright em 5 viewports); 95,53% de cobertura JaCoCo e 92% de mutation score no PITest; bundle inicial enxuto de 84,83 KB gzip com 0 uso de any; e zero double-booking sob estresse concorrente com Virtual Threads.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/skybook-frontend',
+        githubLabel: 'GitHub (Frontend)',
+        backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+      },
+    },
+    {
       id: 'spring-boot-ecommerce-api',
       title: 'Spring Boot E-Commerce API',
       category: 'Backend Java',
@@ -1041,6 +1211,176 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
       },
     },
     {
+      id: 'gatesight',
+      title: 'GateSight — Edge ANPR Engine',
+      category: 'Edge AI & Systems (.NET 10)',
+      featured: true,
+      contextTag: 'Offline-First Edge AI (.NET 10)',
+      collaboration: 'Authorial edge systems engineering project',
+      description:
+        'Offline-first Edge ANPR/LPR vehicle gate control engine built in .NET 10 (C# 14), combining embedded ONNX Runtime inference, a zero-allocation hot path (22.05 ns | 0 B), multi-frame temporal consensus, ACID SQLite WAL with Transactional Outbox, and 180 automated tests.',
+      context:
+        'Low-latency edge systems engineering designed for physical vehicle access gates that cannot depend on cloud round-trips or tolerate Garbage Collector stalls under continuous IP camera bursts.',
+      problem:
+        'Physical gate controllers cannot tolerate WAN outages, cloud round-trips, or Large Object Heap GC latency spikes (> 50 ms) while recognizing Mercosul and Legacy license plates across noisy multi-frame bursts.',
+      solution:
+        'Single-Node Edge Clean Architecture in .NET 10 (C# 14) featuring embedded OnnxSessionPool (atomic ref-counting + warmup), ArrayPool<T> buffers, in-place Span<Detection> NMS (0 B), ReadOnlySpan<char> Mercosul/Legacy normalization, lock-free FrozenDictionary L1 policy cache, 450 ms sliding-window consensus with 15 s anti-passback, ACID SQLite WAL + Transactional Outbox, optional idempotent ParkMesh bay sync, and a 2D HTML5 Canvas operator console over SSE.',
+      development:
+        'Engineered in C# 14 and ASP.NET Core 10 Minimal APIs with strict memory symmetry (zero LOH), fault/chaos testing, BenchmarkDotNet micro-benchmarks, OpenTelemetry/Prometheus/Grafana observability, and 180 automated tests.',
+      architectureDecisions: [
+        'Embedded Microsoft.ML.OnnxRuntime 1.22 inference (OnnxSessionPool with atomic ref-counting and hot-swap) paired with zero-setup DeterministicAnprEngine',
+        'Zero-GC hot path using ArrayPool<byte>/ArrayPool<float>, in-place Span<Detection> NMS (0 B), and ReadOnlySpan<char> Mercosul/Legacy normalization (22.05 ns | 0 B)',
+        'Lock-free L1 authorization policy cache via FrozenDictionary<string, PlatePolicy> swapped atomically with Volatile.Read and Interlocked.Exchange',
+        '450 ms sliding-window multi-frame consensus with confidence-weighted voting, 2-frame (>= 0.97) fast-track, 15 s anti-passback, and 64-stripe lock array',
+        'Single-process disk SQLite WAL (synchronous=NORMAL + .db.lock guard) committing gate_passages and outbox_events in one ACID transaction with 30 s claim leases',
+        'Downstream ParkMeshAllocationSyncTarget integration (POST /api/parking/allocations with Idempotency-Key) and header-authenticated fetch SSE (/api/gate/stream)',
+        'Hardened Minimal API edge boundary with RFC 9457 Problem Details (400/401/404/413/429/503), OpenTelemetry + Prometheus/Grafana, and k6 load suite',
+      ],
+      highlights: [
+        '180 automated tests (140 unit + 40 integration, chaos, and NFR; 98.0% Storage & 94.0% Domain line coverage)',
+        '1.135 ms P95 end-to-end decision latency (< 50 ms edge budget) and 22.05 ns | 0 B plate normalization + L1 lookup (BenchmarkDotNet)',
+        'Positional OCR syntax healing for Brazilian Mercosul (LLLNLNN) and Legacy (LLLNNNN) plates with at most 2 bounded corrections',
+        '100% Offline-First operation with ACID SQLite WAL, Transactional Outbox, and zero passage loss across WAN outages',
+        'Zero-build HTML5 Canvas 2D operator console powered by authenticated Server-Sent Events (SSE)',
+        'Native idempotent integration with ParkMesh for instant bay allocation upon barrier opening',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'ONNX Runtime 1.22',
+        'SQLite WAL',
+        'Span<T> & ArrayPool',
+        'FrozenDictionary',
+        'Server-Sent Events',
+        'OpenTelemetry',
+        'xUnit (180 Tests)',
+      ],
+      summaryProblem: 'Cloud latency, LOH GC stalls, and noisy multi-frame OCR reads on physical vehicle gates (< 50 ms budget)',
+      summarySolution: 'Offline-first .NET 10 Edge ANPR engine with ONNX Runtime, zero-alloc Span<T> hot path, 450 ms consensus, and SQLite WAL',
+      summaryArch: 'OnnxSessionPool, Span<Detection> NMS (0 B), FrozenDictionary L1, SQLite WAL + ACID Outbox, SSE, and OpenTelemetry',
+      summaryResults: '180 automated tests, 1.135 ms P95 end-to-end latency, 22.05 ns | 0 B in BenchmarkDotNet, and zero offline loss',
+      results:
+        '180 passing automated tests (98.0% Storage / 94.0% Domain coverage); 1.135 ms P95 end-to-end latency (44x faster than the 50 ms edge budget); 22.05 ns with 0 B allocated on plate normalization + L1 lookup; and full WAN-outage resilience.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/GateSight',
+      },
+    },
+    {
+      id: 'parkmesh',
+      title: 'ParkMesh — Smart Parking Engine',
+      category: 'Distributed Systems (.NET 10)',
+      featured: true,
+      contextTag: 'Distributed Coordination & IoT (.NET 10)',
+      collaboration: 'Authorial distributed systems project',
+      description:
+        'Multi-tenant 3-floor A* spatial routing, atomic Redis 7.4 Lua lease coordination with monotonic fencing tokens, MQTT IoT telemetry, and PostgreSQL 17 Row-Level Security engine in .NET 10 (C# 14), sustaining 6,847.9 req/s (P95 5.33 ms) with 106 automated tests.',
+      context:
+        'Distributed coordination engine and digital twin designed for high-turnover multi-story smart garages to eliminate split-brain bay double-booking under simultaneous gate arrivals while enforcing strict multi-tenant isolation.',
+      problem:
+        'High-concurrency multi-deck garages suffer from double-booked bays across parallel entry gates, ultrasonic sensor bounce/flapping, cross-tenant data exposure, and stranded vehicles when drivers physically intrude into leased bays.',
+      solution:
+        'Modular monolith in .NET 10 (C# 14) combining a 3-floor weighted directed spatial graph (120 bays across F0/F1/F2 for Standard/EV/SUV/Pcd/Moto) with indexed AStarPathfinder, atomic Redis 7.4 Lua scripts with TTL and monotonic fencing tokens, MQTT anti-flapping debounce, self-healing intrusion rerouting, real-time SignalR deltas, PostgreSQL 17 FORCE ROW LEVEL SECURITY, and a 2D CAD/BMS Canvas simulator.',
+      development:
+        'End-to-end C# 14 implementation spanning the A* spatial graph solver, Redis 7.4 Lua lease scripts, MQTTnet/Mosquitto worker, non-blocking batched PostgreSQL audit sink (NpgsqlBatch), 2D digital twin UI, and 106 automated tests (including real Testcontainers).',
+      architectureDecisions: [
+        'Weighted 3-floor directed spatial graph (120 bays) solved via single-pass indexed AStarPathfinder backed by ArrayPool<T> and live lane-congestion penalties',
+        'Atomic Redis 7.4 Lua scripts (AcquireBayLease / ReleaseBayLease) enforcing SET ... PX (90 s TTL) and monotonic fencing tokens (INCR) to prevent double-allocations',
+        'Deterministic session idempotency (Idempotency-Key), multi-round contention replanning, and automated self-healing rerouting (IntrusionRerouted) on physical intrusion',
+        'Defense-in-depth multi-tenant isolation: TenantRuntime (~97.5 KiB/tenant), Redis key namespaces, SignalR tenant:{id} groups, and PostgreSQL 17 FORCE ROW LEVEL SECURITY',
+        'MQTT TelemetryWorker (MQTTnet / Mosquitto 2.0) with SensorReadingFilter debounce window suppressing ultrasonic hardware flapping',
+        'Non-blocking bounded Channel<T> audit pipeline (AuditChannelSink) flushing batched NpgsqlBatch writes off the critical allocation hot path',
+        'End-to-end OpenTelemetry + Prometheus/Grafana observability, RFC 9457 contracts, and zero-build 2D CAD/BMS HTML5 Canvas digital twin',
+      ],
+      highlights: [
+        '106 automated tests (72 unit + 26 integration + 8 real Testcontainers suites with Redis 7.4 and PostgreSQL 17 RLS)',
+        'Sustained 6,847.9 req/s allocation throughput at 5.33 ms P95 latency with zero conflicts or double-bookings under concurrent load',
+        'Distributed lease coordination with monotonic fencing tokens in Redis 7.4 + automatic self-healing rerouting on physical bay intrusion',
+        'Database-enforced tenant isolation via PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
+        'Compact ~97.5 KiB memory footprint per tenant runtime and zero-framework 2D Canvas digital twin',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'Redis 7.4 (Lua)',
+        'PostgreSQL 17 (RLS)',
+        'A* Pathfinding',
+        'MQTT (Mosquitto)',
+        'SignalR',
+        'OpenTelemetry',
+        'xUnit (106 Tests)',
+      ],
+      summaryProblem: 'Split-brain double bay booking, ultrasonic IoT sensor flapping, physical bay intrusion, and multi-tenant isolation',
+      summarySolution: '.NET 10 engine with 3-floor A* routing, atomic Redis 7.4 Lua leases with fencing tokens, MQTT, SignalR, and PG17 RLS',
+      summaryArch: 'AStarPathfinder (ArrayPool), Redis Lua + Fencing Tokens, MQTT debounce, NpgsqlBatch Channel, and PostgreSQL 17 FORCE RLS',
+      summaryResults: '6,847.9 req/s (5.33 ms P95, 0 conflicts), ~97.5 KiB/tenant, and 106 automated tests with Testcontainers',
+      results:
+        'Sustained 6,847.9 req/s throughput (P95 = 5.33 ms) with zero double-bookings; ~97.5 KiB memory footprint per tenant; and strict multi-tenant isolation proven across PostgreSQL 17 RLS and Redis 7.4 by 106 automated tests.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/parkmesh',
+      },
+    },
+    {
+      id: 'skybook',
+      title: 'Skybook — 3D Aviation & Booking Platform',
+      category: 'Full-Stack Platform (React 19 3D & Java 21)',
+      featured: true,
+      contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
+      collaboration: 'Authorial Full-Stack project (3D Frontend + Hexagonal Backend)',
+      description:
+        'Bilingual (EN / PT-BR) Full-Stack global destination discovery, procedural 3D/2D widebody cabin explorer (Airbus A380-800 & Boeing 777-300ER) in React 19 + Three.js/R3F, and transactional booking engine in Java 21 Virtual Threads + Spring Boot 4.1 featuring Redis 7 Lua seat locks, a 3-phase Payment Saga, AES-256-GCM PII encryption, and 258+ automated tests.',
+      context:
+        'End-to-end Full-Stack ecosystem pairing a strict TypeScript React 19 SPA (0 explicit any) with a 13-module Clean/Hexagonal Java 21 + Spring Boot 4.1 Modular Monolith (enforced by 14 ArchUnit rules), bridging procedural WebGL engineering and distributed transactional consistency.',
+      problem:
+        'Airline booking platforms face double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, HikariCP pool starvation during external payment calls, plaintext PII exposure, and bloated or keyboard-inaccessible 3D seat maps.',
+      solution:
+        'React 19, Vite 6, TanStack Query 5, Zustand 5, and Three.js/React Three Fiber frontend synthesizing procedural A380/B777 cutaways (84.83 KB gzip entry chunk) with WCAG 2.1 AA keyboard 2D fallback and live SSE seat sync; backed by Java 21 (Virtual Threads + ZGC) with sorted Redis 7 Lua locks + PostgreSQL 16 FOR UPDATE, a 3-phase Payment Saga outside JDBC transactions, Transactional Outbox with CloudEvents v1.0, AES-256-GCM PII encryption, and HMAC-SHA256 SKYBOOK-V2 boarding passes.',
+      development:
+        'Engineered across two dedicated repositories: procedural BufferGeometry synthesis, 100% recursive EN/PT-BR i18n parity, CI budget gate (check:arch), 13 hexagonal domain modules with Flyway V1–V5, W3C traceparent correlation, 95.53% JaCoCo coverage, and 92% PITest mutation score.',
+      architectureDecisions: [
+        'Clean + Hexagonal Modular Monolith in Java 21 (Virtual Threads + ZGC) and Spring Boot 4.1 across 13 bounded modules enforced at build time by 14 ArchUnit rules',
+        'Deadlock-free dual-layer seat concurrency: lexicographically sorted Redis 7 Lua locks (600 s TTL + compensating rollback) + PostgreSQL 16 FOR UPDATE and @Version',
+        'Idempotent 3-phase Payment Saga (PaymentTransactionCoordinator) isolating external gateway I/O outside JDBC transactions and committing booking, seats, SKYBOOK-V2 passes, and Outbox atomically',
+        'Defense-in-depth security: AES-256-GCM PII encryption at rest (PiiCryptoConverter), constant-time HMAC-SHA256 SKYBOOK-V2 QR verification, and Anti-IDOR 404 cloaking',
+        'Transactional Outbox (LIMIT ... FOR UPDATE SKIP LOCKED) emitting JSON Schema v7-validated CNCF CloudEvents v1.0 and multi-replica Redis Pub/Sub SSE cabin sync (afterCommit)',
+        'Procedural Three.js + React Three Fiber 3D engine (A380-800 & B777-300ER + 3-bay Window View) with lazy chunking, WebGLErrorBoundary, and keyboard-operable WCAG 2.1 AA 2D deck',
+        'Automated frontend architecture gate (check:arch): 0 explicit any escapes, 100% of files < 500 lines, <= 120 KB gzip entry bundle, and W3C traceparent propagation',
+      ],
+      highlights: [
+        '258+ combined automated tests: 184 JUnit/Surefire + 14 ArchUnit rules on the backend and 74 Vitest specs (33 suites) + 5-viewport Playwright E2E (including foldables, 0px overflow)',
+        'Mutation-verified backend quality: 95.53% JaCoCo instruction coverage and 92% PITest mutation score across 15 critical domain and transaction classes',
+        'Procedural 3D widebody cabins (66-seat A380-800 & 76-seat B777-300ER) with zero heavy .glb downloads, keeping the main entry chunk at 84.83 KB gzip',
+        'Server-authoritative multi-currency pricing (USD, BRL, EUR, GBP with RoundingMode.HALF_EVEN) + .ics calendar (RFC 5545) and on-demand lazy jsPDF boarding pass export',
+        'Bilingual EN / PT-BR i18n engine enforcing 100% recursive key and placeholder parity across all 20 global editorial hubs in CI',
+        'Resilient interactive offline demo funnel when the API is unreachable + hardened Nginx 1.27 edge container and Docker Compose fullstack/observability profiles',
+      ],
+      technologies: [
+        'React 19',
+        'TypeScript Strict',
+        'Three.js / R3F',
+        'Java 21 (VThreads)',
+        'Spring Boot 4.1',
+        'PostgreSQL 16',
+        'Redis 7 (Lua & SSE)',
+        'i18n (EN / PT-BR)',
+        'TanStack Query & Zustand',
+        'ArchUnit & PITest (92%)',
+        'Vitest & Playwright',
+      ],
+      summaryProblem: 'Concurrent seat double-booking, JDBC pool starvation during payments, PII exposure, and heavy or inaccessible 3D cabin maps',
+      summarySolution: 'Bilingual (EN/PT-BR) Full-Stack platform with procedural 3D React 19 + R3F cabins (WCAG AA 2D) and Java 21 + Spring Boot 4.1 Redis Lua & ACID Saga',
+      summaryArch: '13 Hexagonal modules (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, CloudEvents v1.0 Outbox, AES-256-GCM, SSE, and procedural Three.js',
+      summaryResults: '258+ automated tests, 95.53% JaCoCo, 92% PITest mutation score, 84.83 KB gzip entry chunk, and 0px overflow across 5 viewports',
+      results:
+        '258+ passing automated tests (184 Surefire + 74 Vitest + 5-viewport Playwright E2E); 95.53% JaCoCo coverage and 92% PITest mutation score; lean 84.83 KB gzip entry bundle with 0 explicit any; and zero double-bookings under Virtual Threads contention.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/skybook-frontend',
+        githubLabel: 'GitHub (Frontend)',
+        backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+      },
+    },
+    {
       id: 'spring-boot-ecommerce-api',
       title: 'Spring Boot E-Commerce API',
       category: 'Backend Java',
@@ -1958,6 +2298,176 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
         '300 pruebas automatizadas aprobadas (0 fallas); rendimiento sostenido de 278 RPS en escrituras ACID de dominio en PostgreSQL; recuperación en < 15ms bajo picos de tráfico; cero pérdida de eventos bajo caída de RabbitMQ y revisión arquitectural verificada.',
       links: {
         github: 'https://github.com/DevYuriVieira/fleetops-api',
+      },
+    },
+    {
+      id: 'gatesight',
+      title: 'GateSight — Edge ANPR Engine',
+      category: 'Edge AI & Sistemas (.NET 10)',
+      featured: true,
+      contextTag: 'Edge AI Offline-First (.NET 10)',
+      collaboration: 'Proyecto autoral de ingeniería de borde',
+      description:
+        'Motor Offline-First de reconocimiento vehicular (ANPR/LPR) y control de barreras en el borde en .NET 10 (C# 14), combinando inferencia ONNX Runtime embebida, hot path de cero asignación (22,05 ns | 0 B), consenso temporal multi-frame, SQLite WAL ACID con Transactional Outbox y 180 pruebas automatizadas.',
+      context:
+        'Ingeniería de sistemas de baja latencia diseñada para controles físicos de acceso vehicular que no pueden depender de la nube ni tolerar pausas de Garbage Collector ante ráfagas continuas de cámaras IP.',
+      problem:
+        'Los controladores físicos de barrera no toleran caídas de WAN, viajes de red a la nube ni picos de latencia por asignaciones en el Large Object Heap (> 50 ms) al validar matrículas Mercosur y Antiguas en ráfagas ruidosas.',
+      solution:
+        'Single-Node Edge Clean Architecture en .NET 10 (C# 14) con OnnxSessionPool embebido (ref-counting atómico + warmup), buffers ArrayPool<T>, NMS in-place en Span<Detection> (0 B), normalización ReadOnlySpan<char> Mercosur/Antigua, caché L1 lock-free en FrozenDictionary, consenso de 450 ms con anti-passback de 15 s, SQLite WAL ACID + Transactional Outbox, sincronización idempotente opcional con ParkMesh y consola 2D en HTML5 Canvas vía SSE.',
+      development:
+        'Desarrollado en C# 14 y ASP.NET Core 10 Minimal APIs con simetría estricta de memoria (cero LOH), pruebas de caos y concurrencia, micro-benchmarks en BenchmarkDotNet, observabilidad OpenTelemetry/Prometheus/Grafana y 180 pruebas automatizadas.',
+      architectureDecisions: [
+        'Inferencia embebida con Microsoft.ML.OnnxRuntime 1.22 (OnnxSessionPool con ref-counting atómico y hot-swap) junto a DeterministicAnprEngine sin configuración externa',
+        'Hot path sin GC mediante ArrayPool<byte>/ArrayPool<float>, NMS in-place en Span<Detection> (0 B) y normalización ReadOnlySpan<char> Mercosur/Antigua (22,05 ns | 0 B)',
+        'Caché L1 lock-free de políticas de acceso con FrozenDictionary<string, PlatePolicy> intercambiado atómicamente vía Volatile.Read e Interlocked.Exchange',
+        'Consenso multi-frame en ventana deslizante de 450 ms con voto ponderado, fast-track de 2 frames (>= 0,97), anti-passback de 15 s y arreglo de 64 locks',
+        'Persistencia ACID en SQLite WAL (synchronous=NORMAL + guardia .db.lock) confirmando gate_passages y outbox_events en una sola transacción con leases de 30 s',
+        'Integración downstream ParkMeshAllocationSyncTarget (POST /api/parking/allocations con Idempotency-Key) y streaming SSE autenticado por cabecera (/api/gate/stream)',
+        'Frontera Minimal API endurecida con RFC 9457 Problem Details (400/401/404/413/429/503), OpenTelemetry + Prometheus/Grafana y pruebas de carga k6',
+      ],
+      highlights: [
+        '180 pruebas automatizadas (140 unitarias + 40 integración, caos y NFR; 98,0% de cobertura en Storage y 94,0% en Domain)',
+        'Latencia P95 extremo a extremo de 1,135 ms (presupuesto de borde < 50 ms) y 22,05 ns | 0 B en normalización + lookup L1 (BenchmarkDotNet)',
+        'Corrección posicional OCR acotada para matrículas Mercosur (LLLNLNN) y Antiguas (LLLNNNN) con máximo 2 correcciones',
+        'Operación 100% Offline-First con SQLite WAL ACID, Transactional Outbox y cero pérdida de eventos ante cortes WAN',
+        'Consola operativa zero-build en HTML5 Canvas 2D alimentada por Server-Sent Events (SSE) autenticados',
+        'Integración nativa e idempotente con ParkMesh para asignación inmediata de plaza al abrir la barrera',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'ONNX Runtime 1.22',
+        'SQLite WAL',
+        'Span<T> & ArrayPool',
+        'FrozenDictionary',
+        'Server-Sent Events',
+        'OpenTelemetry',
+        'xUnit (180 Pruebas)',
+      ],
+      summaryProblem: 'Latencia de nube, pausas de GC en LOH y lecturas OCR ruidosas en barreras vehiculares físicas (< 50 ms)',
+      summarySolution: 'Motor Edge ANPR Offline-First en .NET 10 con ONNX Runtime, hot path Span<T> cero asignaciones, consenso de 450 ms y SQLite WAL',
+      summaryArch: 'OnnxSessionPool, Span<Detection> NMS (0 B), FrozenDictionary L1, SQLite WAL + Outbox ACID, SSE y OpenTelemetry',
+      summaryResults: '180 pruebas automatizadas, 1,135 ms P95 extremo a extremo, 22,05 ns | 0 B en BenchmarkDotNet y cero pérdida offline',
+      results:
+        '180 pruebas automatizadas aprobadas (98,0% cobertura Storage / 94,0% Domain); latencia P95 de 1,135 ms (44 veces por debajo del presupuesto de 50 ms); 22,05 ns con 0 B asignados en normalización + lookup L1; y resiliencia total ante cortes WAN.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/GateSight',
+      },
+    },
+    {
+      id: 'parkmesh',
+      title: 'ParkMesh — Smart Parking Engine',
+      category: 'Sistemas Distribuidos (.NET 10)',
+      featured: true,
+      contextTag: 'Coordinación Distribuida & IoT (.NET 10)',
+      collaboration: 'Proyecto autoral de sistemas distribuidos',
+      description:
+        'Motor multi-tenant de enrutamiento espacial A* en 3 niveles, coordinación atómica de leases con fencing tokens en Redis 7.4 (Lua), telemetría IoT MQTT y PostgreSQL 17 Row-Level Security en .NET 10 (C# 14), alcanzando 6.847,9 req/s (P95 5,33 ms) con 106 pruebas automatizadas.',
+      context:
+        'Motor de coordinación distribuida y gemelo digital diseñado para estacionamientos inteligentes de múltiples plantas, evitando reservas duplicadas bajo llegadas simultáneas y garantizando aislamiento estricto entre operadores (tenants).',
+      problem:
+        'Los estacionamientos multinivel de alta concurrencia sufren reservas duplicadas (split-brain) en barreras paralelas, rebote/flapping de sensores ultrasónicos, fugas de datos entre tenants y rutas bloqueadas cuando un conductor invade físicamente una plaza reservada.',
+      solution:
+        'Monolito modular en .NET 10 (C# 14) combinando un grafo espacial dirigido de 3 plantas (120 plazas F0/F1/F2 para Standard/EV/SUV/Pcd/Moto) con AStarPathfinder indexado, scripts Lua atómicos en Redis 7.4 con TTL y fencing tokens monotónicos, ingesta MQTT con debounce anti-flapping, auto-reenrutamiento ante intrusión física, deltas en vivo por SignalR, PostgreSQL 17 FORCE ROW LEVEL SECURITY y simulador 2D CAD/BMS en Canvas.',
+      development:
+        'Implementación integral en C# 14 abarcando el motor A*, scripts Lua en Redis 7.4, worker MQTTnet/Mosquitto, canal asíncrono de auditoría por lotes (NpgsqlBatch), gemelo digital 2D y 106 pruebas automatizadas (incluyendo Testcontainers reales).',
+      architectureDecisions: [
+        'Grafo espacial dirigido y ponderado de 3 plantas (120 plazas) resuelto mediante AStarPathfinder single-pass con ArrayPool<T> y penalización dinámica por congestión',
+        'Scripts Lua atómicos en Redis 7.4 (AcquireBayLease / ReleaseBayLease) con SET ... PX (TTL 90 s) y fencing tokens monotónicos (INCR) eliminando dobles reservas',
+        'Idempotencia determinística de sesión (Idempotency-Key), replanificación multi-ronda bajo contención y auto-recuperación ante intrusión física (IntrusionRerouted)',
+        'Aislamiento multi-tenant en profundidad: TenantRuntime (~97,5 KiB/tenant), prefijos Redis, grupos SignalR tenant:{id} y PostgreSQL 17 FORCE ROW LEVEL SECURITY',
+        'TelemetryWorker MQTT (MQTTnet / Mosquitto 2.0) con SensorReadingFilter de debounce suprimiendo el flapping de sensores ultrasónicos',
+        'Canal acotado no bloqueante Channel<T> (AuditChannelSink) escribiendo lotes NpgsqlBatch fuera de la ruta crítica de asignación',
+        'Observabilidad OpenTelemetry + Prometheus/Grafana, contratos RFC 9457 y gemelo digital 2D CAD/BMS zero-build en HTML5 Canvas',
+      ],
+      highlights: [
+        '106 pruebas automatizadas (72 unitarias + 26 integración + 8 suites Testcontainers reales con Redis 7.4 y PostgreSQL 17 RLS)',
+        'Rendimiento sostenido de 6.847,9 req/s con latencia P95 de 5,33 ms y cero conflictos o dobles reservas bajo carga concurrente',
+        'Coordinación distribuida con fencing tokens monotónicos en Redis 7.4 + auto-reenrutamiento automático ante intrusión física',
+        'Aislamiento multi-tenant impuesto en base de datos mediante PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
+        'Huella de memoria compacta de ~97,5 KiB por tenant y gemelo digital 2D en Canvas sin dependencias pesadas',
+      ],
+      technologies: [
+        'C# 14',
+        '.NET 10',
+        'ASP.NET Core 10',
+        'Redis 7.4 (Lua)',
+        'PostgreSQL 17 (RLS)',
+        'A* Pathfinding',
+        'MQTT (Mosquitto)',
+        'SignalR',
+        'OpenTelemetry',
+        'xUnit (106 Pruebas)',
+      ],
+      summaryProblem: 'Doble reserva de plazas bajo concurrencia, flapping de sensores ultrasónicos IoT, intrusión física y aislamiento multi-tenant',
+      summarySolution: 'Motor .NET 10 con enrutamiento A* en 3 plantas, leases atómicos Redis 7.4 Lua con fencing tokens, MQTT, SignalR y PG17 RLS',
+      summaryArch: 'AStarPathfinder (ArrayPool), Redis Lua + Fencing Tokens, MQTT debounce, NpgsqlBatch Channel y PostgreSQL 17 FORCE RLS',
+      summaryResults: '6.847,9 req/s (P95 5,33 ms, 0 conflictos), ~97,5 KiB/tenant y 106 pruebas automatizadas con Testcontainers',
+      results:
+        '6.847,9 req/s sostenidos (P95 = 5,33 ms) con cero dobles reservas; huella de memoria de ~97,5 KiB por tenant; y aislamiento multi-tenant demostrado en PostgreSQL 17 RLS y Redis 7.4 mediante 106 pruebas automatizadas.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/parkmesh',
+      },
+    },
+    {
+      id: 'skybook',
+      title: 'Skybook — 3D Aviation & Booking Platform',
+      category: 'Plataforma Full-Stack (React 19 3D & Java 21)',
+      featured: true,
+      contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
+      collaboration: 'Proyecto autoral Full-Stack (Frontend 3D + Backend Hexagonal)',
+      description:
+        'Plataforma Full-Stack bilingüe (EN / PT-BR) de descubrimiento editorial en 20 hubs globales, explorador interactivo 3D/2D de cabinas widebody (Airbus A380-800 & Boeing 777-300ER) en React 19 + Three.js/R3F y motor transaccional en Java 21 Virtual Threads + Spring Boot 4.1 con bloqueos atómicos Redis 7 Lua, Saga de pago en 3 fases, cifrado AES-256-GCM y 258+ pruebas automatizadas.',
+      context:
+        'Ecosistema Full-Stack integral que combina una SPA en React 19 (TypeScript Strict 0 any) con un monolito modular Clean/Hexagonal en Java 21 + Spring Boot 4.1 (13 módulos verificados por 14 reglas ArchUnit), uniendo gráficos 3D procedimentales y consistencia transaccional distribuida.',
+      problem:
+        'Las plataformas aéreas enfrentan dobles reservas y deadlocks bajo contención simultánea de asientos, manipulación de tarifas/divisas en el cliente, agotamiento del pool JDBC durante llamadas de pago, exposición de documentos PII y mapas 3D pesados o inaccesibles por teclado.',
+      solution:
+        'Frontend en React 19, Vite 6, TanStack Query 5, Zustand 5 y Three.js/React Three Fiber sintetizando cabinas procedimentales A380/B777 (chunk inicial de 84,83 KB gzip) con mapa 2D accesible WCAG 2.1 AA y sincronización SSE en vivo; respaldado por Java 21 (Virtual Threads + ZGC) con bloqueos Redis 7 Lua ordenados + PostgreSQL 16 FOR UPDATE, Saga de pago en 3 fases fuera de transacciones JDBC, Transactional Outbox con CloudEvents v1.0, cifrado PII AES-256-GCM y tarjetas SKYBOOK-V2 firmadas con HMAC-SHA256.',
+      development:
+        'Ingeniería de extremo a extremo en dos repositorios: síntesis procedimental BufferGeometry, paridad i18n recursiva EN/PT-BR, compuerta arquitectónica (check:arch), 13 módulos hexagonales con Flyway V1–V5, correlación W3C traceparent, 95,53% de cobertura JaCoCo y 92% de puntuación de mutación PITest.',
+      architectureDecisions: [
+        'Monolito modular Clean + Hexagonal en Java 21 (Virtual Threads + ZGC) y Spring Boot 4.1 en 13 módulos gobernados en compilación por 14 reglas ArchUnit',
+        'Concurrencia de asientos sin deadlocks: bloqueos atómicos Redis 7 Lua ordenados lexicográficamente (TTL 600 s y rollback compensatorio) + PostgreSQL 16 FOR UPDATE y @Version',
+        'Saga de pago idempotente en 3 fases (PaymentTransactionCoordinator) aislando I/O externo fuera de transacciones JDBC y confirmando reserva, asientos, pases SKYBOOK-V2 y Outbox en 1 commit ACID',
+        'Seguridad en profundidad: cifrado PII en reposo con AES-256-GCM (PiiCryptoConverter), verificación HMAC-SHA256 en tiempo constante para QR SKYBOOK-V2 y Anti-IDOR 404 cloaking',
+        'Transactional Outbox (LIMIT ... FOR UPDATE SKIP LOCKED) emitiendo contratos CNCF CloudEvents v1.0 validados con JSON Schema v7 y malla SSE multi-réplica vía Redis Pub/Sub (afterCommit)',
+        'Motor 3D procedimental en Three.js + React Three Fiber (A380-800 y B777-300ER + Window View de 3 bahías) con carga diferida, WebGLErrorBoundary y mapa 2D operable por teclado (WCAG 2.1 AA)',
+        'Compuerta estática automatizada en el frontend (check:arch): 0 escapes any, 100% de archivos < 500 líneas, bundle inicial <= 120 KB gzip y propagación W3C traceparent',
+      ],
+      highlights: [
+        '258+ pruebas automatizadas combinadas: 184 JUnit/Surefire + 14 reglas ArchUnit en el backend y 74 pruebas Vitest (33 suites) + Playwright E2E en 5 viewports (incluidos plegables, 0px overflow)',
+        'Calidad verificada por mutación: 95,53% de cobertura de instrucciones JaCoCo y 92% de mutantes eliminados en PITest sobre 15 clases críticas',
+        'Cabinas widebody 3D procedimentales (A380-800 de 66 asientos y B777-300ER de 76 asientos) sin archivos .glb pesados, manteniendo el chunk inicial en 84,83 KB gzip',
+        'Precios multidivisa autoritativos en servidor (USD, BRL, EUR, GBP con RoundingMode.HALF_EVEN) + exportación de tarjeta de embarque en .ics (RFC 5545) y PDF bajo demanda (jsPDF)',
+        'Motor bilingüe (EN / PT-BR) con 100% de paridad recursiva de claves y marcadores verificada automáticamente en CI para los 20 hubs editoriales',
+        'Embudo interactivo de demostración offline resiliente cuando la API no está disponible + contenedor Nginx 1.27 endurecido y Docker Compose fullstack/observability',
+      ],
+      technologies: [
+        'React 19',
+        'TypeScript Strict',
+        'Three.js / R3F',
+        'Java 21 (VThreads)',
+        'Spring Boot 4.1',
+        'PostgreSQL 16',
+        'Redis 7 (Lua & SSE)',
+        'i18n (EN / PT-BR)',
+        'TanStack Query & Zustand',
+        'ArchUnit & PITest (92%)',
+        'Vitest & Playwright',
+      ],
+      summaryProblem: 'Doble reserva de asientos concurrente, agotamiento JDBC durante pagos, exposición PII y mapas de cabina 3D pesados o inaccesibles',
+      summarySolution: 'Plataforma Full-Stack bilingüe (EN/PT-BR) con cabinas 3D en React 19 + R3F (2D WCAG AA) y motor Java 21 + Spring Boot 4.1 con Redis Lua y Saga ACID',
+      summaryArch: '13 módulos Hexagonales (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, Outbox CloudEvents v1.0, AES-256-GCM, SSE y Three.js procedimental',
+      summaryResults: '258+ pruebas automatizadas, 95,53% JaCoCo, 92% PITest mutation score, 84,83 KB gzip inicial y 0px overflow en 5 viewports',
+      results:
+        '258+ pruebas automatizadas aprobadas (184 Surefire + 74 Vitest + Playwright E2E en 5 viewports); 95,53% de cobertura JaCoCo y 92% de mutation score en PITest; bundle inicial ligero de 84,83 KB gzip con 0 any; y cero dobles reservas bajo contención con Virtual Threads.',
+      links: {
+        github: 'https://github.com/DevYuriVieira/skybook-frontend',
+        githubLabel: 'GitHub (Frontend)',
+        backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
       },
     },
     {

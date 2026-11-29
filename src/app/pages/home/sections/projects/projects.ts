@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { I18nService } from '@core';
+import { I18nService, SeoService } from '@core';
 import { Button, Container, Heading, Link, Section, Text } from '@ui';
 import { ArchitectureModal } from './components/architecture-modal/architecture-modal';
 import { FleetOpsModal } from './components/fleetops-modal/fleetops-modal';
@@ -26,6 +26,9 @@ const PRIORITY_PROJECT_ORDER: readonly string[] = [
   'fleetops-api',
   'farmflow',
   'work-fitness',
+  'gatesight',
+  'parkmesh',
+  'skybook',
   'aurora-growth-platform',
   'payroll-system-java',
   'django-ecommerce',
@@ -45,6 +48,9 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
   'fleetops-api': 'backend',
   farmflow: 'fullstack',
   'work-fitness': 'frontend',
+  gatesight: 'backend',
+  parkmesh: 'backend',
+  skybook: 'fullstack',
   'aurora-growth-platform': 'frontend',
   'payroll-system-java': 'backend',
   'django-ecommerce': 'fullstack',
@@ -79,6 +85,7 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
 })
 export class ProjectsSection implements OnInit {
   private readonly i18n = inject(I18nService);
+  private readonly seoService = inject(SeoService);
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -158,7 +165,7 @@ export class ProjectsSection implements OnInit {
         `Ver todos los proyectos (${total}) del portafolio`,
       );
     } else {
-      expandText = t('Collapse projects', 'Recolher projetos', 'Contraer projetos');
+      expandText = t('Collapse projects', 'Recolher projetos', 'Contraer proyectos');
       expandLabel = t('Collapse projects list', 'Recolher projetos do portfólio', 'Contraer proyectos del portafolio');
     }
 
@@ -215,7 +222,7 @@ export class ProjectsSection implements OnInit {
         'Dossier & Arquitectura - FarmFlow Ecosystem',
       ),
       techAriaLabel: t('Technologies used in the project', 'Tecnologias utilizadas no projeto', 'Tecnologías utilizadas en el proyecto'),
-      collapseLabel: t('Collapse projects list', 'Recolher projetos do portfólio', 'Contraer projetos del portafolio'),
+      collapseLabel: t('Collapse projects list', 'Recolher projetos do portfólio', 'Contraer proyectos del portafolio'),
       expandLabel: (_count?: number) => expandLabel,
       collapseText: t('Collapse projects', 'Recolher projetos', 'Contraer proyectos'),
       expandText: (_count?: number) => expandText,
@@ -234,6 +241,7 @@ export class ProjectsSection implements OnInit {
       const match = this.allRawProjects().find((p) => p.id === projectIdFromRoute);
       if (match) {
         this.selectedCaseStudyProject.set(match);
+        this.applyProjectSeo(match);
       }
     }
   }
@@ -259,11 +267,13 @@ export class ProjectsSection implements OnInit {
   openCaseStudyModal(project: Project): void {
     this.selectedCaseStudyProject.set(project);
     this.syncProjectUrl(project.id);
+    this.applyProjectSeo(project);
   }
 
   closeCaseStudyModal(): void {
     this.selectedCaseStudyProject.set(null);
     this.syncProjectUrl(null);
+    this.seoService.updateSeo();
   }
 
   openArchitectureModal(): void {
@@ -274,6 +284,7 @@ export class ProjectsSection implements OnInit {
   closeArchitectureModal(): void {
     this.architectureModalOpen.set(false);
     this.syncProjectUrl(null);
+    this.seoService.updateSeo();
   }
 
   openFleetOpsModal(): void {
@@ -284,6 +295,7 @@ export class ProjectsSection implements OnInit {
   closeFleetOpsModal(): void {
     this.fleetOpsModalOpen.set(false);
     this.syncProjectUrl(null);
+    this.seoService.updateSeo();
   }
 
   openFarmFlowModal(): void {
@@ -294,6 +306,7 @@ export class ProjectsSection implements OnInit {
   closeFarmFlowModal(): void {
     this.farmFlowModalOpen.set(false);
     this.syncProjectUrl(null);
+    this.seoService.updateSeo();
   }
 
   toggleShowAll(): void {
@@ -311,6 +324,14 @@ export class ProjectsSection implements OnInit {
       }
       this.displayLimit.set(5);
     }
+  }
+
+  private applyProjectSeo(project: Project): void {
+    this.seoService.updateSeo({
+      title: `${project.title} | Yuri Vieira`,
+      description: project.description,
+      url: `https://devyurivieira.vercel.app/projects/${encodeURIComponent(project.id)}`,
+    });
   }
 
   private readProjectParamFromWindow(): string | null {
