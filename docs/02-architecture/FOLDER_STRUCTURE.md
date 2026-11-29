@@ -94,15 +94,21 @@ Each page represents a user-facing section.
 
 Examples:
 
+```text
 pages/
-|
-├── home/
-├── projects/
-├── about/
-└── contact/
+└── home/
+    ├── home.ts
+    └── sections/
+        ├── hero/
+        ├── projects/
+        ├── experience/
+        ├── about/
+        ├── skills/
+        ├── ai-experience/
+        └── contact/
+```
 
-
-Pages compose UI components but should avoid implementing reusable elements.
+Pages compose UI components and domain sections while keeping reusable primitives in `ui/` and `shared/`.
 
 ---
 
@@ -164,11 +170,18 @@ Examples:
 
 Structure:
 
+```text
 assets/
+├── fonts/                     # Self-hosted Geist WOFF2 weights
+└── cv-yuri-vieira-*.pdf       # 6 role-tailored PT-BR & EN PDF resumes
 
-├── fonts/
-├── images/
-└── i18n/
+public/
+├── favicon.svg / favicon.ico
+├── manifest.webmanifest
+├── og-image.png
+├── robots.txt / sitemap.xml
+└── llms.txt / llms-full.txt
+```
 
 
 ---
