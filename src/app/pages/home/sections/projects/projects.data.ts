@@ -122,15 +122,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'gatesight',
-      title: 'GateSight — Edge ANPR Engine',
+      title: 'GateSight',
       category: 'Edge AI & Sistemas (.NET 10)',
       featured: true,
       contextTag: 'Edge AI Offline-First (.NET 10)',
       collaboration: 'Projeto autoral de engenharia de borda',
       description:
-        'Motor Offline-First de reconhecimento veicular (ANPR/LPR) e controle de cancelas na borda em .NET 10 (C# 14), combinando ONNX Runtime embarcado, hot path de zero alocação (22.05 ns | 0 B), consenso temporal multi-frame, SQLite WAL ACID com Transactional Outbox e 180 testes automatizados.',
+        'Sistema Offline-First em .NET 10 (C# 14) para leitura automática de placas (ANPR/LPR) e controle de cancelas na borda. Roda inferência ONNX Runtime local sem depender da nuvem, entrega P95 de 1,135 ms com hot path de zero alocação (22,05 ns | 0 B), grava passagens em SQLite WAL e conta com 180 testes automatizados.',
       context:
-        'Engenharia de sistemas de baixa latência voltada para portarias físicas e cancelas industriais que não podem depender de nuvem ou sofrer pausas de Garbage Collector sob rajadas contínuas de câmeras IP.',
+        'Desenvolvido para portarias físicas e cancelas que não podem parar quando a internet cai nem sofrer engasgos de memória sob fluxo contínuo de câmeras IP.',
       problem:
         'Controladores de cancela não toleram round-trips em nuvem, quedas de link WAN ou picos de latência causados por alocações no Large Object Heap (> 50 ms) ao validar placas Mercosul e Antigas em múltiplos frames ruidosos.',
       solution:
@@ -178,15 +178,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'parkmesh',
-      title: 'ParkMesh — Smart Parking Engine',
+      title: 'ParkMesh',
       category: 'Sistemas Distribuídos (.NET 10)',
       featured: true,
       contextTag: 'Coordenação Distribuída & IoT (.NET 10)',
       collaboration: 'Projeto autoral de sistemas distribuídos',
       description:
-        'Motor multi-tenant de roteamento espacial A*, coordenação atômica de leases com fencing tokens no Redis 7.4 (Lua), telemetria IoT MQTT e PostgreSQL 17 Row-Level Security em .NET 10 (C# 14), sustentando 6.847,9 req/s (P95 5,33 ms) com 106 testes automatizados.',
+        'Sistema multi-tenant em .NET 10 (C# 14) para roteamento em estacionamentos (A* em 3 andares), reserva atômica de vagas com Redis 7.4 Lua e fencing tokens, telemetria IoT via MQTT e isolamento por tenant com PostgreSQL 17 RLS. Sustenta 6.847,9 req/s (P95 de 5,33 ms) com 106 testes automatizados.',
       context:
-        'Arquitetura de coordenação distribuída e gêmeo digital para edifícios-garagem inteligentes com múltiplos pavimentos, projetada para impedir dupla alocação sob chegadas simultâneas e isolar múltiplos operadores (tenants).',
+        'Criado para gerenciar edifícios-garagem de alta rotatividade com múltiplos operadores no mesmo ambiente, evitando reservas duplicadas mesmo quando vários carros chegam ao mesmo tempo.',
       problem:
         'Garagens multi-andar de alto fluxo sofrem com reservas duplicadas (split-brain) em cancelas paralelas, flapping de sensores ultrassônicos, vazamento de dados entre tenants e rotas bloqueadas quando motoristas invadem fisicamente vagas reservadas.',
       solution:
@@ -233,15 +233,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'skybook',
-      title: 'Skybook — 3D Aviation & Booking Platform',
+      title: 'Skybook',
       category: 'Plataforma Full-Stack (React 19 3D & Java 21)',
       featured: true,
       contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
       collaboration: 'Projeto autoral Full-Stack (Frontend 3D + Backend Hexagonal)',
       description:
-        'Plataforma Full-Stack bilíngue (EN / PT-BR) de descoberta editorial em 20 hubs globais, inspeção interativa 3D/2D de cabines widebody (Airbus A380-800 & Boeing 777-300ER) em React 19 + Three.js/R3F e motor transacional em Java 21 Virtual Threads + Spring Boot 4.1 com locks atômicos Redis 7 Lua, Saga de pagamento em 3 fases, AES-256-GCM e 258+ testes automatizados.',
+        'Plataforma Full-Stack bilíngue (EN / PT-BR) para busca e reserva de voos com cabines 3D interativas do Airbus A380-800 e Boeing 777-300ER em React 19 + Three.js e backend em Java 21 (Virtual Threads + Spring Boot 4.1) com locks Redis 7 Lua, Saga de pagamento em 3 fases, AES-256-GCM e 258+ testes automatizados.',
       context:
-        'Ecossistema Full-Stack composto por SPA em React 19 (TypeScript Strict 0 any) e monólito modular Hexagonal em Java 21 + Spring Boot 4.1 (13 módulos validados por 14 regras ArchUnit), unificando engenharia gráfica procedural 3D e consistência distribuída para reservas aéreas.',
+        'Projeto completo que une um frontend em React 19 e Three.js (TypeScript estrito sem uso de any) a um backend modular em Java 21 com arquitetura Hexagonal em 13 módulos validados pelo ArchUnit.',
       problem:
         'Portais aéreos sofrem com dupla reserva sob contenção simultânea de assentos (deadlocks em pares cruzados), manipulação de tarifas/câmbio no cliente, conexões JDBC retidas durante chamadas a gateways de pagamento, exposição de documentos (PII) e telas 3D pesadas ou inacessíveis por teclado.',
       solution:
@@ -1212,15 +1212,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'gatesight',
-      title: 'GateSight — Edge ANPR Engine',
+      title: 'GateSight',
       category: 'Edge AI & Systems (.NET 10)',
       featured: true,
       contextTag: 'Offline-First Edge AI (.NET 10)',
       collaboration: 'Authorial edge systems engineering project',
       description:
-        'Offline-first Edge ANPR/LPR vehicle gate control engine built in .NET 10 (C# 14), combining embedded ONNX Runtime inference, a zero-allocation hot path (22.05 ns | 0 B), multi-frame temporal consensus, ACID SQLite WAL with Transactional Outbox, and 180 automated tests.',
+        'Offline-first ANPR/LPR license plate recognition and vehicle gate control system built in .NET 10 (C# 14). Runs local ONNX Runtime inference without cloud dependencies, reaches 1.135 ms P95 latency on a zero-allocation hot path (22.05 ns | 0 B), persists passages in SQLite WAL, and includes 180 automated tests.',
       context:
-        'Low-latency edge systems engineering designed for physical vehicle access gates that cannot depend on cloud round-trips or tolerate Garbage Collector stalls under continuous IP camera bursts.',
+        'Built for physical vehicle gates that cannot go down when the internet drops or stall due to garbage collection under continuous IP camera traffic.',
       problem:
         'Physical gate controllers cannot tolerate WAN outages, cloud round-trips, or Large Object Heap GC latency spikes (> 50 ms) while recognizing Mercosul and Legacy license plates across noisy multi-frame bursts.',
       solution:
@@ -1268,15 +1268,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'parkmesh',
-      title: 'ParkMesh — Smart Parking Engine',
+      title: 'ParkMesh',
       category: 'Distributed Systems (.NET 10)',
       featured: true,
       contextTag: 'Distributed Coordination & IoT (.NET 10)',
       collaboration: 'Authorial distributed systems project',
       description:
-        'Multi-tenant 3-floor A* spatial routing, atomic Redis 7.4 Lua lease coordination with monotonic fencing tokens, MQTT IoT telemetry, and PostgreSQL 17 Row-Level Security engine in .NET 10 (C# 14), sustaining 6,847.9 req/s (P95 5.33 ms) with 106 automated tests.',
+        'Multi-tenant smart parking backend in .NET 10 (C# 14) with 3-floor A* pathfinding, atomic bay leases using Redis 7.4 Lua scripts and fencing tokens, MQTT sensor telemetry, and PostgreSQL 17 Row-Level Security. Sustains 6,847.9 req/s (5.33 ms P95) backed by 106 automated tests.',
       context:
-        'Distributed coordination engine and digital twin designed for high-turnover multi-story smart garages to eliminate split-brain bay double-booking under simultaneous gate arrivals while enforcing strict multi-tenant isolation.',
+        'Designed for busy multi-story garages with multiple tenants sharing infrastructure, preventing double-booked bays under concurrent arrivals.',
       problem:
         'High-concurrency multi-deck garages suffer from double-booked bays across parallel entry gates, ultrasonic sensor bounce/flapping, cross-tenant data exposure, and stranded vehicles when drivers physically intrude into leased bays.',
       solution:
@@ -1323,15 +1323,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'skybook',
-      title: 'Skybook — 3D Aviation & Booking Platform',
+      title: 'Skybook',
       category: 'Full-Stack Platform (React 19 3D & Java 21)',
       featured: true,
       contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
       collaboration: 'Authorial Full-Stack project (3D Frontend + Hexagonal Backend)',
       description:
-        'Bilingual (EN / PT-BR) Full-Stack global destination discovery, procedural 3D/2D widebody cabin explorer (Airbus A380-800 & Boeing 777-300ER) in React 19 + Three.js/R3F, and transactional booking engine in Java 21 Virtual Threads + Spring Boot 4.1 featuring Redis 7 Lua seat locks, a 3-phase Payment Saga, AES-256-GCM PII encryption, and 258+ automated tests.',
+        'Bilingual (EN / PT-BR) Full-Stack flight discovery and booking platform featuring interactive 3D cabins for the Airbus A380-800 and Boeing 777-300ER in React 19 + Three.js, paired with a Java 21 (Virtual Threads + Spring Boot 4.1) backend using Redis 7 Lua locks, a 3-phase Payment Saga, AES-256-GCM encryption, and 258+ automated tests.',
       context:
-        'End-to-end Full-Stack ecosystem pairing a strict TypeScript React 19 SPA (0 explicit any) with a 13-module Clean/Hexagonal Java 21 + Spring Boot 4.1 Modular Monolith (enforced by 14 ArchUnit rules), bridging procedural WebGL engineering and distributed transactional consistency.',
+        'Full-Stack project pairing a strict TypeScript React 19 SPA (0 explicit any) with a 13-module Clean/Hexagonal Java 21 backend validated at build time by ArchUnit.',
       problem:
         'Airline booking platforms face double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, HikariCP pool starvation during external payment calls, plaintext PII exposure, and bloated or keyboard-inaccessible 3D seat maps.',
       solution:
@@ -1913,7 +1913,7 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
       context:
         'Authorial project engineered to demonstrate deep mastery of core software engineering fundamentals and browser-native APIs (DOM, History API, Intersection Observer, LocalStorage), proving that a scalable, modular, and high-performance SPA can be built without the bloat of external frameworks like React or Vue.',
       problem:
-        'Engineer a rich multi-section immersive experience (movies, books, fantastic beasts, series tracker, spell grimoire), interactive Sorting Hat ceremony with typewriter effect and UI interaction lock, foldable Marauders Map with trigonometric footstep paths, and dynamic Lumos/Nox house theming—while maintaining 60 FPS and zero external dependencies.',
+        'Engineer a rich multi-section immersive experience (movies, books, fantastic beasts, series tracker, spell grimoire), interactive Sorting Hat ceremony with typewriter effect and UI interaction lock, foldable Marauders Map with trigonometric footstep paths, and dynamic Lumos/Nox house theming, while maintaining 60 FPS and zero external dependencies.',
       solution:
         'Clean modular architecture separated into components/, pages/, data/, and utils/; custom client-side SPA router (router.js) driving seamless History API navigation; dynamic DOM rendering engine via ES6 Modules; Intersection Observer for lazy-loaded visual animations; CSS custom properties (:root) for house-based dynamic theming; fluid clamp() typography; and state persistence via LocalStorage.',
       development:
@@ -2302,15 +2302,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'gatesight',
-      title: 'GateSight — Edge ANPR Engine',
+      title: 'GateSight',
       category: 'Edge AI & Sistemas (.NET 10)',
       featured: true,
       contextTag: 'Edge AI Offline-First (.NET 10)',
       collaboration: 'Proyecto autoral de ingeniería de borde',
       description:
-        'Motor Offline-First de reconocimiento vehicular (ANPR/LPR) y control de barreras en el borde en .NET 10 (C# 14), combinando inferencia ONNX Runtime embebida, hot path de cero asignación (22,05 ns | 0 B), consenso temporal multi-frame, SQLite WAL ACID con Transactional Outbox y 180 pruebas automatizadas.',
+        'Sistema Offline-First en .NET 10 (C# 14) para reconocimiento automático de matrículas (ANPR/LPR) y control de barreras en el borde. Ejecuta inferencia ONNX Runtime local sin depender de la nube, logra 1,135 ms de latencia P95 con hot path de cero asignación (22,05 ns | 0 B), persiste eventos en SQLite WAL y cuenta con 180 pruebas automatizadas.',
       context:
-        'Ingeniería de sistemas de baja latencia diseñada para controles físicos de acceso vehicular que no pueden depender de la nube ni tolerar pausas de Garbage Collector ante ráfagas continuas de cámaras IP.',
+        'Desarrollado para accesos vehiculares físicos que no pueden detenerse ante caídas de internet ni sufrir pausas de recolección de basura bajo ráfagas de cámaras IP.',
       problem:
         'Los controladores físicos de barrera no toleran caídas de WAN, viajes de red a la nube ni picos de latencia por asignaciones en el Large Object Heap (> 50 ms) al validar matrículas Mercosur y Antiguas en ráfagas ruidosas.',
       solution:
@@ -2358,15 +2358,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'parkmesh',
-      title: 'ParkMesh — Smart Parking Engine',
+      title: 'ParkMesh',
       category: 'Sistemas Distribuidos (.NET 10)',
       featured: true,
       contextTag: 'Coordinación Distribuida & IoT (.NET 10)',
       collaboration: 'Proyecto autoral de sistemas distribuidos',
       description:
-        'Motor multi-tenant de enrutamiento espacial A* en 3 niveles, coordinación atómica de leases con fencing tokens en Redis 7.4 (Lua), telemetría IoT MQTT y PostgreSQL 17 Row-Level Security en .NET 10 (C# 14), alcanzando 6.847,9 req/s (P95 5,33 ms) con 106 pruebas automatizadas.',
+        'Sistema multi-tenant en .NET 10 (C# 14) para enrutamiento A* en 3 plantas, reserva atómica de plazas con Redis 7.4 Lua y fencing tokens, telemetría IoT vía MQTT y aislamiento con PostgreSQL 17 RLS. Sostiene 6.847,9 req/s (P95 de 5,33 ms) con 106 pruebas automatizadas.',
       context:
-        'Motor de coordinación distribuida y gemelo digital diseñado para estacionamientos inteligentes de múltiples plantas, evitando reservas duplicadas bajo llegadas simultáneas y garantizando aislamiento estricto entre operadores (tenants).',
+        'Pensado para estacionamientos de múltiples pisos con alta rotación y varios operadores en la misma infraestructura, evitando reservas duplicadas bajo llegadas simultáneas.',
       problem:
         'Los estacionamientos multinivel de alta concurrencia sufren reservas duplicadas (split-brain) en barreras paralelas, rebote/flapping de sensores ultrasónicos, fugas de datos entre tenants y rutas bloqueadas cuando un conductor invade físicamente una plaza reservada.',
       solution:
@@ -2413,15 +2413,15 @@ const PROJECTS_I18N: Record<SupportedLang, readonly Project[]> = {
     },
     {
       id: 'skybook',
-      title: 'Skybook — 3D Aviation & Booking Platform',
+      title: 'Skybook',
       category: 'Plataforma Full-Stack (React 19 3D & Java 21)',
       featured: true,
       contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
       collaboration: 'Proyecto autoral Full-Stack (Frontend 3D + Backend Hexagonal)',
       description:
-        'Plataforma Full-Stack bilingüe (EN / PT-BR) de descubrimiento editorial en 20 hubs globales, explorador interactivo 3D/2D de cabinas widebody (Airbus A380-800 & Boeing 777-300ER) en React 19 + Three.js/R3F y motor transaccional en Java 21 Virtual Threads + Spring Boot 4.1 con bloqueos atómicos Redis 7 Lua, Saga de pago en 3 fases, cifrado AES-256-GCM y 258+ pruebas automatizadas.',
+        'Plataforma Full-Stack bilingüe (EN / PT-BR) de búsqueda y reserva de vuelos con cabinas 3D interactivas del Airbus A380-800 y Boeing 777-300ER en React 19 + Three.js y backend en Java 21 (Virtual Threads + Spring Boot 4.1) con bloqueos Redis 7 Lua, Saga de pago en 3 fases, cifrado AES-256-GCM y 258+ pruebas automatizadas.',
       context:
-        'Ecosistema Full-Stack integral que combina una SPA en React 19 (TypeScript Strict 0 any) con un monolito modular Clean/Hexagonal en Java 21 + Spring Boot 4.1 (13 módulos verificados por 14 reglas ArchUnit), uniendo gráficos 3D procedimentales y consistencia transaccional distribuida.',
+        'Proyecto completo que integra un frontend en React 19 y Three.js (TypeScript estricto sin any) con un backend modular en Java 21 con arquitectura Hexagonal en 13 módulos validados por ArchUnit.',
       problem:
         'Las plataformas aéreas enfrentan dobles reservas y deadlocks bajo contención simultánea de asientos, manipulación de tarifas/divisas en el cliente, agotamiento del pool JDBC durante llamadas de pago, exposición de documentos PII y mapas 3D pesados o inaccesibles por teclado.',
       solution:
