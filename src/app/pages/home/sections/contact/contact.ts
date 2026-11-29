@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { I18nService, TelemetryService } from '@core';
+import { I18nService, TelemetryService, copyTextToClipboard } from '@core';
 import { RevealDirective } from '@shared';
 import { Button, Container, Heading, Section, Text } from '@ui';
 import { getContactData } from './contact.data';
@@ -31,19 +31,10 @@ export class ContactSection {
     this.telemetry.trackWhatsAppClick('contact', this.i18n.currentLang());
   }
 
-  copyEmail(): void {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(this.data().info.email)
-        .then(() => {
-          this.copied.set(true);
-          setTimeout(() => this.copied.set(false), 2500);
-        })
-        .catch(() => {
-          this.copied.set(true);
-          setTimeout(() => this.copied.set(false), 2500);
-        });
-    } else {
-      this.copied.set(true);
+  async copyEmail(): Promise<void> {
+    const ok = await copyTextToClipboard(this.data().info.email);
+    this.copied.set(ok);
+    if (ok) {
       setTimeout(() => this.copied.set(false), 2500);
     }
   }
