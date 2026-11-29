@@ -183,6 +183,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   private intersectionObserver: IntersectionObserver | null = null;
   private startTime = 0;
   private isVisible = true;
+  private isMotionPaused = false;
 
   private mouse = { x: 0, y: 0 };
   private mouseVec2 = new Vector2();
@@ -240,12 +241,16 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
 
     this.updateLocalizedHints();
+    if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return;
 
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       return;
     }
 
     const reducedMotion = this.prefersReducedMotion();
+    this.isMotionPaused =
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('a11y-pause-animations');
 
     this.zone.runOutsideAngular(() => {
       try {
@@ -850,7 +855,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
-    if (!this.isVisible) return;
+    if (!this.isVisible || this.isMotionPaused) return;
     if (!this.scene || !this.camera || !this.renderer || !this.mainGroup) return;
 
     this.camera.position.z += (this.targetZoomZ - this.camera.position.z) * 0.14;
@@ -1133,6 +1138,11 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     this.intersectionObserver.observe(canvas);
   }
 
+  private readonly onA11yMotion = (e: Event): void => {
+    const detail = (e as CustomEvent<{ paused?: boolean }>).detail;
+    this.isMotionPaused = Boolean(detail?.paused);
+  };
+
   private setupPointerEvents(): void {
     const canvas = this.canvasRef.nativeElement;
     canvas.addEventListener('pointerdown', this.onPointerDown, { passive: true });
@@ -1140,6 +1150,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     canvas.addEventListener('pointerup', this.onPointerUp, { passive: true });
     canvas.addEventListener('pointercancel', this.onPointerUp, { passive: true });
     canvas.addEventListener('wheel', this.onWheel, { passive: false });
+    window.addEventListener('portfolio:a11y-motion', this.onA11yMotion);
   }
 
   private removePointerEvents(): void {
@@ -1149,5 +1160,6 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     canvas?.removeEventListener('pointerup', this.onPointerUp);
     canvas?.removeEventListener('pointercancel', this.onPointerUp);
     canvas?.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('portfolio:a11y-motion', this.onA11yMotion);
   }
 }

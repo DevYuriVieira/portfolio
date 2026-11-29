@@ -54,6 +54,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   private ctx: CanvasRenderingContext2D | null = null;
   private animationId: number | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private isMotionPaused = false;
 
   private particles: Particle[] = [];
   private count = 83;
@@ -72,7 +73,12 @@ export class InteractiveParticles implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+    if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return;
     if (this.prefersReducedMotion()) return;
+
+    this.isMotionPaused =
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('a11y-pause-animations');
 
     this.zone.runOutsideAngular(() => {
       this.initCanvas();
@@ -142,7 +148,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
-    if (!this.ctx) return;
+    if (!this.ctx || this.isMotionPaused) return;
 
     const width = this.width;
     const height = this.height;
@@ -259,11 +265,17 @@ export class InteractiveParticles implements OnInit, OnDestroy {
     this.createParticles();
   };
 
+  private readonly onA11yMotion = (e: Event): void => {
+    const detail = (e as CustomEvent<{ paused?: boolean }>).detail;
+    this.isMotionPaused = Boolean(detail?.paused);
+  };
+
   private setupEvents(): void {
     window.addEventListener('pointermove', this.onPointerMove, { passive: true });
     window.addEventListener('pointerdown', this.onPointerDown, { passive: true });
     window.addEventListener('pointerup', this.onPointerUp, { passive: true });
     window.addEventListener('resize', this.onResize, { passive: true });
+    window.addEventListener('portfolio:a11y-motion', this.onA11yMotion);
   }
 
   private removeEvents(): void {
@@ -271,6 +283,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
     window.removeEventListener('pointerdown', this.onPointerDown);
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('portfolio:a11y-motion', this.onA11yMotion);
   }
 
   private prefersReducedMotion(): boolean {

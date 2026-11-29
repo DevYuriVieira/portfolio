@@ -62,7 +62,10 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   private camera: PerspectiveCamera | null = null;
   private animationId: number | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private intersectionObserver: IntersectionObserver | null = null;
   private startTime = 0;
+  private isVisible = true;
+  private isMotionPaused = false;
 
   private particleGeo: BufferGeometry | null = null;
   private particleMat: PointsMaterial | null = null;
@@ -82,16 +85,24 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   private rotationTarget = { x: 0, y: 0 };
   private rotationCurrent = { x: 0, y: 0 };
 
+  private readonly raycaster = new Raycaster();
+  private readonly scratchParticleVec = new Vector3();
+  private readonly scratchClosestVec = new Vector3();
+
   private disposables: (BufferGeometry | Material | Texture)[] = [];
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+    if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return;
 
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       return;
     }
 
     const reducedMotion = this.prefersReducedMotion();
+    this.isMotionPaused =
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('a11y-pause-animations');
 
     this.zone.runOutsideAngular(() => {
       try {
@@ -101,15 +112,16 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
         this.generateWordTargets();
         this.createParticleLattice();
         this.setupResizeObserver();
+        this.setupVisibilityObserver();
 
         if (reducedMotion) {
           this.renderFrame();
         } else {
           this.setupPointerEvents();
+          this.renderFrame();
           this.animate();
         }
-      } catch {
-      }
+      } catch {}
     });
   }
 
@@ -118,6 +130,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
       cancelAnimationFrame(this.animationId);
     }
     this.resizeObserver?.disconnect();
+    this.intersectionObserver?.disconnect();
     this.removePointerEvents();
 
     this.disposables.forEach((d) => d.dispose());
@@ -306,6 +319,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   private animate(): void {
     this.animationId = requestAnimationFrame(() => this.animate());
 
+    if (!this.isVisible || this.isMotionPaused) return;
     if (!this.scene || !this.camera || !this.renderer || !this.particles) return;
 
     const elapsed = (performance.now() - this.startTime) / 1000;
@@ -335,13 +349,17 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   }
 
   private updateParticlePhysics(elapsed: number, isWordActive: boolean): void {
-    if (!this.basePositions || !this.currentPositions || !this.velocities || !this.particleGeo) return;
+    if (!this.basePositions || !this.currentPositions || !this.velocities || !this.particleGeo || !this.particles) return;
 
     const posAttr = this.particleGeo.attributes['position'] as BufferAttribute;
-    const raycaster = new Raycaster();
-    raycaster.setFromCamera(this.pointerPos, this.camera!);
+    const pointerActive = this.pointerPos.x < 10 && this.pointerPos.y < 10;
+    if (pointerActive) {
+      this.raycaster.setFromCamera(this.pointerPos, this.camera!);
+      this.particles.updateMatrixWorld();
+    }
 
-    const ray = raycaster.ray;
+    const ray = this.raycaster.ray;
+    const matrixWorld = this.particles.matrixWorld;
     const damp = 0.92;
     const spring = 0.04;
 
@@ -375,20 +393,23 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
         targetZ = wz + Math.sin(elapsed * 2 + i) * 0.02;
       }
 
-      let cx = this.currentPositions[idx];
-      let cy = this.currentPositions[idx + 1];
-      let cz = this.currentPositions[idx + 2];
+      const cx = this.currentPositions[idx];
+      const cy = this.currentPositions[idx + 1];
+      const cz = this.currentPositions[idx + 2];
 
-      const particleVec = new Vector3(cx, cy, cz).applyMatrix4(this.particles!.matrixWorld);
-      const distToRay = ray.distanceToPoint(particleVec);
+      if (pointerActive) {
+        this.scratchParticleVec.set(cx, cy, cz).applyMatrix4(matrixWorld);
+        const distToRay = ray.distanceToPoint(this.scratchParticleVec);
 
-      if (distToRay < 2.0) {
-        const force = (1 - distToRay / 2.0) * (this.isDragging ? 0.35 : 0.15);
-        const dir = particleVec.clone().sub(ray.closestPointToPoint(particleVec, new Vector3())).normalize();
+        if (distToRay < 2.0) {
+          const force = (1 - distToRay / 2.0) * (this.isDragging ? 0.35 : 0.15);
+          ray.closestPointToPoint(this.scratchParticleVec, this.scratchClosestVec);
+          const dir = this.scratchParticleVec.sub(this.scratchClosestVec).normalize();
 
-        this.velocities[idx] += dir.x * force + this.pointerVel.x * force * 0.1;
-        this.velocities[idx + 1] += dir.y * force + this.pointerVel.y * force * 0.1;
-        this.velocities[idx + 2] += dir.z * force;
+          this.velocities[idx] += dir.x * force + this.pointerVel.x * force * 0.1;
+          this.velocities[idx + 1] += dir.y * force + this.pointerVel.y * force * 0.1;
+          this.velocities[idx + 2] += dir.z * force;
+        }
       }
 
       const fx = (targetX - cx) * spring;
@@ -443,6 +464,11 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     this.pointerPos.set(9999, 9999);
   };
 
+  private readonly onA11yMotion = (e: Event): void => {
+    const detail = (e as CustomEvent<{ paused?: boolean }>).detail;
+    this.isMotionPaused = Boolean(detail?.paused);
+  };
+
   private updatePointerCoords(e: PointerEvent): void {
     const canvas = this.canvasRef.nativeElement;
     const rect = canvas.getBoundingClientRect();
@@ -456,6 +482,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
     canvas.addEventListener('pointerleave', this.onPointerLeave);
+    window.addEventListener('portfolio:a11y-motion', this.onA11yMotion);
   }
 
   private removePointerEvents(): void {
@@ -466,9 +493,20 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     }
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('portfolio:a11y-motion', this.onA11yMotion);
+  }
+
+  private setupVisibilityObserver(): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const canvas = this.canvasRef.nativeElement;
+    this.intersectionObserver = new IntersectionObserver(([entry]) => {
+      this.isVisible = entry.isIntersecting;
+    });
+    this.intersectionObserver.observe(canvas);
   }
 
   private setupResizeObserver(): void {
+    if (typeof ResizeObserver === 'undefined') return;
     const canvas = this.canvasRef.nativeElement;
     this.resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
