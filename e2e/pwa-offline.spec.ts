@@ -2,13 +2,19 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Non-Functional & Resilience Testing: PWA & Offline Experience', () => {
 
-  test('should provide valid PWA manifest and theme metadata', async ({ page }) => {
+  test('should provide valid PWA manifest, icons, and theme metadata', async ({ page, request }) => {
     await page.goto('/');
 
     const manifestLink = page.locator('link[rel="manifest"]');
-    if (await manifestLink.count() > 0) {
-      await expect(manifestLink).toHaveAttribute('href', /manifest/i);
-    }
+    await expect(manifestLink).toHaveAttribute('href', /manifest\.webmanifest/i);
+
+    const manifestRes = await request.get('/manifest.webmanifest');
+    expect(manifestRes.ok()).toBe(true);
+    const manifestJson = await manifestRes.json();
+    expect(manifestJson.name).toContain('Yuri Vieira');
+    expect(manifestJson.display).toBe('standalone');
+    expect(Array.isArray(manifestJson.icons)).toBe(true);
+    expect(manifestJson.icons.length).toBeGreaterThanOrEqual(2);
 
     const themeColor = page.locator('meta[name="theme-color"]');
     await expect(themeColor).toBeAttached();
