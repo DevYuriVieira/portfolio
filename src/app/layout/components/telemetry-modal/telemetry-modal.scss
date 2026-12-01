@@ -479,6 +479,18 @@
   font-size: 0.6875rem;
   font-weight: 700;
   color: #34d399;
+
+  &--good {
+    color: #fbbf24;
+  }
+
+  &--degraded {
+    color: #f87171;
+  }
+
+  &--pending {
+    color: #94a3b8;
+  }
 }
 
 .telemetry-micro-action-btn {

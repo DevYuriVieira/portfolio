@@ -134,7 +134,7 @@
             <div class="telemetry-quick-grid">
               <div class="telemetry-quick-card">
                 <span class="telemetry-quick-label">LCP (Render)</span>
-                <span class="telemetry-quick-val">{{ telemetry.lcp() !== null ? telemetry.lcp() + 'ms' : '—' }}</span>
+                <span class="telemetry-quick-val">{{ telemetry.lcp() !== null ? telemetry.lcp() + 'ms' : '...' }}</span>
                 <span class="telemetry-quick-target">&lt; 2500ms target</span>
               </div>
               <div class="telemetry-quick-card">
@@ -183,11 +183,11 @@
               <div class="telemetry-vital-top">
                 <span class="telemetry-vital-code">{{ labels().vitals.lcp.code }}</span>
                 <span class="telemetry-vital-badge telemetry-vital-badge--{{ lcpStatus() }}">
-                  {{ lcpStatus() === 'optimal' ? labels().vitals.goodLabel : (lcpStatus() | uppercase) }}
+                  {{ vitalStatusLabel(lcpStatus()) }}
                 </span>
               </div>
               <div class="telemetry-vital-value">
-                {{ telemetry.lcp() !== null ? telemetry.lcp() + ' ' + labels().vitals.lcp.unit : '—' }}
+                {{ telemetry.lcp() !== null ? telemetry.lcp() + ' ' + labels().vitals.lcp.unit : '...' }}
               </div>
               <div class="telemetry-vital-name">{{ labels().vitals.lcp.name }}</div>
               <div class="telemetry-vital-target">{{ labels().vitals.lcp.target }}</div>
@@ -201,7 +201,7 @@
               <div class="telemetry-vital-top">
                 <span class="telemetry-vital-code">{{ labels().vitals.cls.code }}</span>
                 <span class="telemetry-vital-badge telemetry-vital-badge--{{ clsStatus() }}">
-                  {{ clsStatus() === 'optimal' ? labels().vitals.goodLabel : (clsStatus() | uppercase) }}
+                  {{ vitalStatusLabel(clsStatus()) }}
                 </span>
               </div>
               <div class="telemetry-vital-value">
@@ -219,11 +219,11 @@
               <div class="telemetry-vital-top">
                 <span class="telemetry-vital-code">{{ labels().vitals.inp.code }}</span>
                 <span class="telemetry-vital-badge telemetry-vital-badge--{{ inpStatus() }}">
-                  {{ inpStatus() === 'optimal' ? labels().vitals.goodLabel : (inpStatus() | uppercase) }}
+                  {{ vitalStatusLabel(inpStatus()) }}
                 </span>
               </div>
               <div class="telemetry-vital-value">
-                {{ telemetry.inp() !== null ? telemetry.inp() + ' ' + labels().vitals.inp.unit : '—' }}
+                {{ telemetry.inp() !== null ? telemetry.inp() + ' ' + labels().vitals.inp.unit : '...' }}
               </div>
               <div class="telemetry-vital-name">{{ labels().vitals.inp.name }}</div>
               <div class="telemetry-vital-target">{{ labels().vitals.inp.target }}</div>
@@ -237,11 +237,11 @@
               <div class="telemetry-vital-top">
                 <span class="telemetry-vital-code">{{ labels().vitals.ttfb.code }}</span>
                 <span class="telemetry-vital-badge telemetry-vital-badge--{{ ttfbStatus() }}">
-                  {{ ttfbStatus() === 'optimal' ? labels().vitals.goodLabel : (ttfbStatus() | uppercase) }}
+                  {{ vitalStatusLabel(ttfbStatus()) }}
                 </span>
               </div>
               <div class="telemetry-vital-value">
-                {{ telemetry.ttfb() !== null ? telemetry.ttfb() + ' ' + labels().vitals.ttfb.unit : '—' }}
+                {{ telemetry.ttfb() !== null ? telemetry.ttfb() + ' ' + labels().vitals.ttfb.unit : '...' }}
               </div>
               <div class="telemetry-vital-name">{{ labels().vitals.ttfb.name }}</div>
               <div class="telemetry-vital-target">{{ labels().vitals.ttfb.target }}</div>
@@ -278,7 +278,7 @@
               <div class="telemetry-vital-top">
                 <span class="telemetry-vital-code">{{ labels().vitals.longTasks.code }}</span>
                 <span class="telemetry-vital-badge telemetry-vital-badge--{{ longTasksStatus() }}">
-                  {{ longTasksStatus() === 'optimal' ? labels().vitals.goodLabel : (longTasksStatus() | uppercase) }}
+                  {{ vitalStatusLabel(longTasksStatus()) }}
                 </span>
               </div>
               <div class="telemetry-vital-value">

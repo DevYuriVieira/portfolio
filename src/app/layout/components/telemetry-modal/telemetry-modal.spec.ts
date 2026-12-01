@@ -70,5 +70,24 @@ describe('TelemetryModal', () => {
     expect(exportSpy).toHaveBeenCalled();
     expect(component.copied()).toBe(true);
   });
+
+  it('should report pending status when LCP/INP/TTFB are not yet measured and update healthScore dynamically', () => {
+    telemetry.lcp.set(null);
+    telemetry.inp.set(null);
+    telemetry.ttfb.set(null);
+    telemetry.cls.set(0);
+    telemetry.longTasks.set(0);
+
+    expect(component.lcpStatus()).toBe('pending');
+    expect(component.inpStatus()).toBe('pending');
+    expect(component.ttfbStatus()).toBe('pending');
+    expect(component.healthScore()).toBe(100);
+
+    telemetry.lcp.set(3000);
+    telemetry.inp.set(250);
+    expect(component.lcpStatus()).toBe('good');
+    expect(component.inpStatus()).toBe('good');
+    expect(component.healthScore()).toBe(70);
+  });
 });
 

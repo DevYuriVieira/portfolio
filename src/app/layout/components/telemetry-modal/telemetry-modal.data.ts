@@ -44,6 +44,7 @@ export interface TelemetryModalLabels {
     readonly goodLabel: string;
     readonly needsImprovementLabel: string;
     readonly poorLabel: string;
+    readonly pendingLabel: string;
     readonly resampleMemoryBtn: string;
   };
   readonly events: {
@@ -149,13 +150,14 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       longTasks: {
         code: 'TASKS',
         name: 'Tarefas Longas (>50ms)',
-        description: 'Contador de bloqueios da thread principal. Zero tarefas garante 60 a 120 FPS fluidos.',
+        description: 'Contador de bloqueios da thread principal acima de 50ms que afetam a fluidez de interação.',
         target: '0 bloqueios',
         unit: '',
       },
       goodLabel: 'Ótimo',
       needsImprovementLabel: 'Ajustável',
       poorLabel: 'Degradado',
+      pendingLabel: 'Aguardando',
       resampleMemoryBtn: 'Re-amostrar Memória',
     },
     events: {
@@ -261,13 +263,14 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       longTasks: {
         code: 'TASKS',
         name: 'Long Tasks (>50ms)',
-        description: 'Count of main-thread execution stalls. Zero tasks ensures continuous 60-120 FPS fluidity.',
+        description: 'Count of main-thread execution stalls over 50ms that impact frame pacing and responsiveness.',
         target: '0 stalls',
         unit: '',
       },
       goodLabel: 'Optimal',
       needsImprovementLabel: 'Needs Work',
       poorLabel: 'Degraded',
+      pendingLabel: 'Pending',
       resampleMemoryBtn: 'Resample Memory',
     },
     events: {
@@ -373,13 +376,14 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       longTasks: {
         code: 'TASKS',
         name: 'Tareas Largas (>50ms)',
-        description: 'Bloqueos de la hebra principal. Cero tareas asegura 60-120 FPS sin caídas.',
+        description: 'Bloqueos del hilo principal superiores a 50ms que afectan la fluidez de interacción.',
         target: '0 bloqueos',
         unit: '',
       },
       goodLabel: 'Óptimo',
       needsImprovementLabel: 'Ajustable',
       poorLabel: 'Degradado',
+      pendingLabel: 'Pendiente',
       resampleMemoryBtn: 'Re-muestrear Memoria',
     },
     events: {
