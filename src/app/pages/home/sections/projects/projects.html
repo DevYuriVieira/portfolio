@@ -432,16 +432,22 @@
     </div>
   </app-container>
 
-  @if (architectureModalOpen()) {
-  <app-architecture-modal (close)="closeArchitectureModal()" />
+  @defer (when architectureModalOpen()) {
+    @if (architectureModalOpen()) {
+    <app-architecture-modal (close)="closeArchitectureModal()" />
+    }
   }
 
-  @if (fleetOpsModalOpen()) {
-  <app-fleetops-modal (close)="closeFleetOpsModal()" />
+  @defer (when fleetOpsModalOpen()) {
+    @if (fleetOpsModalOpen()) {
+    <app-fleetops-modal (close)="closeFleetOpsModal()" />
+    }
   }
 
-  @if (farmFlowModalOpen()) {
-  <app-farmflow-modal (close)="closeFarmFlowModal()" />
+  @defer (when farmFlowModalOpen()) {
+    @if (farmFlowModalOpen()) {
+    <app-farmflow-modal (close)="closeFarmFlowModal()" />
+    }
   }
 
   @if (selectedCaseStudyProject(); as activeProject) {

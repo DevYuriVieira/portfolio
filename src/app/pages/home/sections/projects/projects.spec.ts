@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { PROJECTS_DATA } from './projects.data';
@@ -11,6 +11,7 @@ describe('ProjectsSection', () => {
   beforeEach(async () => {
     localStorage.setItem('portfolio-lang', 'pt-BR');
     await TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Playthrough,
       imports: [ProjectsSection],
       providers: [provideRouter([])],
     }).compileComponents();
@@ -142,7 +143,7 @@ describe('ProjectsSection', () => {
     expect(scrolled).toBe(true);
   });
 
-  it('should toggle architecture modal for confidential project', () => {
+  it('should toggle architecture modal for confidential project', async () => {
     expect(component.architectureModalOpen()).toBe(false);
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -150,6 +151,8 @@ describe('ProjectsSection', () => {
     expect(archBtn).toBeTruthy();
 
     archBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(component.architectureModalOpen()).toBe(true);
 
@@ -161,7 +164,7 @@ describe('ProjectsSection', () => {
     expect(component.architectureModalOpen()).toBe(false);
   });
 
-  it('should toggle FleetOps modal for fleetops-api project', () => {
+  it('should toggle FleetOps modal for fleetops-api project', async () => {
     expect(component.fleetOpsModalOpen()).toBe(false);
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -169,6 +172,8 @@ describe('ProjectsSection', () => {
     expect(fleetOpsBtn).toBeTruthy();
 
     fleetOpsBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(component.fleetOpsModalOpen()).toBe(true);
 
@@ -180,7 +185,7 @@ describe('ProjectsSection', () => {
     expect(component.fleetOpsModalOpen()).toBe(false);
   });
 
-  it('should toggle FarmFlow modal for farmflow project', () => {
+  it('should toggle FarmFlow modal for farmflow project', async () => {
     expect(component.farmFlowModalOpen()).toBe(false);
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -188,6 +193,8 @@ describe('ProjectsSection', () => {
     expect(farmFlowBtn).toBeTruthy();
 
     farmFlowBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(component.farmFlowModalOpen()).toBe(true);
 
