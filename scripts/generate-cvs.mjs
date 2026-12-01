@@ -9,7 +9,7 @@ const ASSETS_DIR = path.resolve(process.cwd(), 'src/assets');
 const EXACT_ORIGINAL_STYLES = `
   @page {
     size: A4;
-    margin: 21px 0 21px 0;
+    margin: 20px 0 18px 0;
   }
   @page :first {
     margin-top: 0;
@@ -25,8 +25,8 @@ const EXACT_ORIGINAL_STYLES = `
     font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
     color: #222222;
     background: #ffffff;
-    font-size: 9pt;
-    line-height: 1.3;
+    font-size: 8.85pt;
+    line-height: 1.28;
   }
   a {
     color: inherit;
@@ -35,30 +35,30 @@ const EXACT_ORIGINAL_STYLES = `
   .header {
     background-color: #163050;
     color: #ffffff;
-    padding: 19px 36px 15px 36px;
+    padding: 18px 36px 14px 36px;
     border-bottom: 3.5px solid #2b6cb0;
     margin-bottom: 9px;
   }
   .header__name {
-    font-size: 21.5pt;
+    font-size: 21pt;
     font-weight: 700;
     color: #ffffff;
     margin-bottom: 3px;
     letter-spacing: -0.2px;
   }
   .header__subtitle {
-    font-size: 10.5pt;
+    font-size: 10.2pt;
     color: #bfd4ea;
     font-weight: 400;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
   }
   .header__contact {
-    font-size: 8.6pt;
+    font-size: 8.5pt;
     color: #d1e2f3;
     margin-bottom: 2px;
   }
   .header__links {
-    font-size: 8.6pt;
+    font-size: 8.5pt;
     color: #9ec5eb;
   }
   .header__sep {
@@ -69,16 +69,16 @@ const EXACT_ORIGINAL_STYLES = `
     padding: 0 36px;
   }
   .section {
-    margin-bottom: 6.5px;
+    margin-bottom: 6px;
   }
   .section-title {
-    font-size: 9.4pt;
+    font-size: 9.2pt;
     font-weight: 700;
     text-transform: uppercase;
     color: #16697a;
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 2px;
-    margin-bottom: 4.5px;
+    margin-bottom: 4px;
     letter-spacing: 0.3px;
     break-after: avoid;
     page-break-after: avoid;
@@ -88,9 +88,9 @@ const EXACT_ORIGINAL_STYLES = `
     page-break-before: always;
   }
   .summary {
-    font-size: 8.9pt;
+    font-size: 8.75pt;
     color: #222222;
-    line-height: 1.31;
+    line-height: 1.3;
   }
   /* Destaques / Key Achievements (Linear ATS-safe Block Layout) */
   .ach-box {
@@ -99,10 +99,10 @@ const EXACT_ORIGINAL_STYLES = `
     border-bottom: 1px solid #e2e8f0;
   }
   .ach-item {
-    padding: 4px 9px;
+    padding: 3.8px 9px;
     border-bottom: 1px solid #e2e8f0;
-    font-size: 8.75pt;
-    line-height: 1.28;
+    font-size: 8.55pt;
+    line-height: 1.26;
     color: #222222;
   }
   .ach-item:last-child {
@@ -117,9 +117,9 @@ const EXACT_ORIGINAL_STYLES = `
     display: block;
   }
   .sk-row {
-    padding: 1.1px 0;
-    font-size: 8.75pt;
-    line-height: 1.28;
+    padding: 1px 0;
+    font-size: 8.55pt;
+    line-height: 1.26;
     color: #222222;
   }
   .sk-label {
@@ -128,13 +128,13 @@ const EXACT_ORIGINAL_STYLES = `
   }
   /* Experience & Projects (Linear Single-Column ATS Flow) */
   .entry {
-    margin-bottom: 4.5px;
+    margin-bottom: 4px;
   }
   .entry:last-child {
     margin-bottom: 0;
   }
   .entry-title {
-    font-size: 9.05pt;
+    font-size: 8.9pt;
     font-weight: 700;
     color: #111827;
     break-after: avoid;
@@ -145,75 +145,76 @@ const EXACT_ORIGINAL_STYLES = `
     font-weight: 700;
   }
   .entry-meta {
-    font-size: 8.3pt;
+    font-size: 8.1pt;
     color: #555555;
     font-style: italic;
-    margin-bottom: 1.5px;
+    margin-bottom: 1.2px;
     break-after: avoid;
     page-break-after: avoid;
   }
   .bullets {
     list-style-type: disc;
-    padding-left: 16px;
+    padding-left: 15px;
     margin: 0;
   }
   .bullets li {
     margin-bottom: 1px;
-    font-size: 8.7pt;
-    line-height: 1.27;
+    font-size: 8.45pt;
+    line-height: 1.24;
     color: #222222;
   }
   /* Education */
   .edu-item {
-    margin-bottom: 2.2px;
+    margin-bottom: 2px;
     page-break-inside: avoid;
   }
   .edu-title {
-    font-size: 8.85pt;
+    font-size: 8.65pt;
     font-weight: 700;
     color: #111827;
   }
   .edu-meta {
-    font-size: 8.3pt;
+    font-size: 8.1pt;
     color: #555555;
   }
   /* Certifications */
   .cert-list {
     list-style-type: disc;
-    padding-left: 16px;
+    padding-left: 15px;
     margin: 0;
   }
   .cert-list li {
-    font-size: 8.65pt;
-    margin-bottom: 1px;
+    font-size: 8.4pt;
+    line-height: 1.23;
+    margin-bottom: 0.8px;
     color: #222222;
   }
   .languages {
-    font-size: 8.85pt;
+    font-size: 8.6pt;
     color: #222222;
     padding-top: 1px;
   }
 `;
 
 // ============================================================================
-// 1. FRONTEND CV — PORTUGUESE
+// 1. FRONTEND CV - PORTUGUESE
 // ============================================================================
 const FRONTEND_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Desenvolvedor Front-End</title>
+  <title>Yuri Vieira Teixeira - Engenheiro de Software Front-End</title>
   <style>${EXACT_ORIGINAL_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Desenvolvedor Front-End &amp; Mobile | TypeScript | React | Angular | React Native</div>
+    <div class="header__subtitle">Engenheiro de Software Front-End &amp; Mobile | TypeScript | React | Angular | React Native</div>
     <div class="header__contact">
-      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -221,7 +222,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software com foco em <strong>TypeScript</strong>, <strong>React</strong>, <strong>Angular</strong> e <strong>React Native (Expo)</strong>, além de vivência prática com integração de <strong>APIs RESTful</strong>, <strong>Java (Spring Boot)</strong>, <strong>C#/.NET</strong> e <strong>PostgreSQL</strong>. Atuação no desenvolvimento de aplicações web e mobile responsivas, arquiteturas offline-first, fluxos de autenticação segura (OAuth 2.0/OIDC, JWT, Keycloak), acessibilidade web (WCAG 2.1 AA/AAA) e suítes de testes automatizados (Vitest, Jest, Playwright e Cypress). Mais de 910 horas de formação prática em desenvolvimento de software pelo Serratec e pela UECE. Pós-graduado em Engenharia de Software. Inglês B2+ (Intermediário Superior / Avançado). Disponível para oportunidades remotas no Brasil e no exterior.
+        Engenheiro de Software Front-End e Mobile com foco em <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> e <strong>React Native (Expo)</strong>, com vivência prática na integração de <strong>APIs RESTful</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> e <strong>C#/.NET</strong>. Experiência em plataformas comerciais em produção, arquiteturas offline-first, interfaces 3D com Three.js/WebGL, acessibilidade WCAG 2.1 AA, performance web e testes automatizados (Vitest, Jest, Playwright e Axe-Core). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+ (Avançado). Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -229,13 +230,13 @@ const FRONTEND_PT = `<!DOCTYPE html>
       <h2 class="section-title">DESTAQUES</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS — Plataforma de Recomendação com IA:</span> MVP corporativo construído em equipe de 11 desenvolvedores para a ZEISS, desenvolvendo a interface em React e TypeScript para validação clínica assistida via OCR, recomendação de lentes via IA (n8n/RAG) e dashboards analíticos em tempo real.
+          <span class="ach-label">ZEISS (MVP Corporativo):</span> Interface em React 19 e TypeScript desenvolvida em squad de 11 devs para revisão clínica assistida de receitas via OCR/RAG (n8n), recomendação de lentes e dashboards ApexCharts com RBAC JWT.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Work-Fitness (Cliente Real) &amp; Portfólio Interativo:</span> Plataforma comercial entregue para cliente real (qualificação de leads via WhatsApp, 217 testes automatizados) e portfólio interativo autoral (Angular Signals, WebGL/Three.js, 213 testes automatizados), ambos com nota 100/100 nas quatro categorias do Google Lighthouse (auditoria desktop).
+          <span class="ach-label">Work-Fitness (Freelance em Produção):</span> Plataforma comercial entregue e mantida em produção para cliente real (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) com Clean Architecture, bundle de 32 kB, nota 100/100 no Lighthouse e 217 testes automatizados.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow Mobile (React Native Offline-First):</span> Aplicativo de precisão agrícola em React Native (Expo) com fila transacional FIFO offline-first, caderno regulatório MAPA com assinatura digital em canvas e hash criptográfico SHA-256, login biométrico OIDC e 138 testes em 26 suítes Jest.
+          <span class="ach-label">Skybook 3D, FarmFlow Mobile &amp; Portfólio Angular 22:</span> Cabines 3D em React 19/Three.js com fallback 2D acessível e SSE; app React Native offline-first com assinatura SHA-256 (138 testes Jest); e SPA Angular 22 zoneless com telemetria RUM nativa.
         </div>
       </div>
     </section>
@@ -244,11 +245,11 @@ const FRONTEND_PT = `<!DOCTYPE html>
       <h2 class="section-title">HABILIDADES TÉCNICAS</h2>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Linguagens:</span> TypeScript | JavaScript (ES6+) | HTML5 | CSS3 / SCSS | SQL</div>
-        <div class="sk-row"><span class="sk-label">Frontend Web:</span> React | Angular (Signals, Standalone, OnPush, PWA) | Three.js / WebGL | Framer Motion | Styled Components | Vite</div>
-        <div class="sk-row"><span class="sk-label">Mobile &amp; UI/UX:</span> React Native (Expo, Offline-First) | React Navigation | React Hook Form | Zod | Acessibilidade (WCAG 2.1 AA/AAA &amp; VLibras)</div>
-        <div class="sk-row"><span class="sk-label">Testes &amp; Qualidade:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | Google Lighthouse</div>
-        <div class="sk-row"><span class="sk-label">Integração &amp; Backend:</span> APIs RESTful | OAuth 2.0 / OIDC (Keycloak) &amp; JWT | Java (Spring Boot) | C# (.NET) | PostgreSQL</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Clean Architecture | Metodologias Ágeis / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Frontend Web:</span> React 19 | Angular 22 (Signals, Zoneless, Standalone, OnPush, PWA) | TanStack Query | Zustand | Three.js / React Three Fiber | Framer Motion | Styled Components | CSS Modules | Vite</div>
+        <div class="sk-row"><span class="sk-label">Mobile &amp; Acessibilidade:</span> React Native (Expo, Offline-First) | React Navigation | React Hook Form | Zod | WCAG 2.1 AA/AAA | VLibras</div>
+        <div class="sk-row"><span class="sk-label">Testes &amp; Performance:</span> Vitest | Jest | Playwright (E2E) | Axe-Core | Core Web Vitals (RUM) | Google Lighthouse</div>
+        <div class="sk-row"><span class="sk-label">APIs &amp; Integração:</span> RESTful APIs | Server-Sent Events (SSE) | SignalR | OAuth 2.0 / OIDC (Keycloak) &amp; JWT | Java (Spring Boot) | C# (.NET) | PostgreSQL</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Clean Architecture | Scrum</div>
       </div>
     </section>
 
@@ -256,20 +257,20 @@ const FRONTEND_PT = `<!DOCTYPE html>
       <h2 class="section-title">EXPERIÊNCIA PROFISSIONAL</h2>
 
       <div class="entry">
-        <div class="entry-title">Desenvolvedor Full-Stack</div>
-        <div class="entry-meta">Projetos Independentes / Freelance | 2026 - Atual | Remoto</div>
+        <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - Plataforma Work-Fitness</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li>Desenvolvimento e manutenção contínua de plataforma comercial em produção (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), com responsabilidade ponta a ponta pelo levantamento de requisitos com o cliente, definição arquitetural (Clean Architecture), implementação em <strong>TypeScript</strong> e implantação em <strong>Docker e Nginx</strong>.</li>
-          <li>Implementação de funil de qualificação e aquisição de leads integrado ao WhatsApp com rastreamento de campanhas UTM, telemetria analítica (GA4, GTM e Meta Pixel), conformidade de acessibilidade (WCAG 2.1 AA e VLibras) e manutenção da esteira de qualidade automatizada.</li>
+          <li>Desenvolvimento ponta a ponta e manutenção em produção da plataforma comercial <strong>Work-Fitness</strong>, conduzindo levantamento com o cliente, definição em Clean Architecture, implementação em <strong>TypeScript/Vite</strong> e deploy em <strong>Docker + Nginx</strong>.</li>
+          <li>Construção do funil de captação de leads via WhatsApp com rastreamento UTM, telemetria (GA4, GTM, Meta Pixel), conformidade <strong>WCAG 2.1 AA + VLibras</strong> e esteira de <strong>217 testes automatizados</strong> (Vitest e Playwright).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Instrutor de Programação — SENAI / FAETEC</div>
+        <div class="entry-title">Instrutor de Programação Back-End - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Lecionei turma de 10 alunos cobrindo lógica de programação com <strong>JavaScript</strong>, integração com bancos de dados relacionais (DBeaver e PostgreSQL), POO em Java e construção de APIs RESTful com <strong>Spring Boot</strong>, culminando em um projeto integrado.</li>
-          <li>Elaborei todo o material didático (apostilas de exercícios, resumos, tutoriais e materiais de apoio) a partir da ementa da instituição, prestando suporte individualizado aos alunos.</li>
+          <li>Lecionei turma de 10 alunos cobrindo lógica com <strong>JavaScript</strong>, bancos relacionais (PostgreSQL e DBeaver), POO em Java e construção de <strong>APIs RESTful com Spring Boot</strong> até a entrega de um projeto integrador.</li>
+          <li>Elaborei apostilas de exercícios, tutoriais e revisões técnicas alinhadas à ementa oficial, com mentoria individualizada aos alunos.</li>
         </ul>
       </div>
 
@@ -277,8 +278,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Desenvolvedor Front-End &amp; Full-Stack (Residência de Software)</div>
         <div class="entry-meta">Serratec - Residência TIC/Software | Fev 2026 - Jul 2026 | Petrópolis, RJ | 790 h</div>
         <ul class="bullets">
-          <li>Concluí residência imersiva de 790 horas com forte atuação em <strong>Frontend Web (React, TypeScript, HTML5/CSS3)</strong> e <strong>Mobile (React Native com Expo)</strong> integrados a APIs RESTful (Spring Boot), culminando em um MVP corporativo entregue sob contrato em parceria com a <strong>ZEISS</strong>.</li>
-          <li>Desenvolvi interfaces responsivas, componentizadas e acessíveis ao final de cada módulo, aplicando validação de esquemas (Zod), gerenciamento de estado, consumo assíncrono de APIs e revisão de código (Code Review) em equipe sob Metodologias Ágeis (Scrum e Git).</li>
+          <li>Residência prática de 790 h em <strong>React, TypeScript, React Native (Expo)</strong> e integração com APIs Spring Boot, culminando no MVP corporativo entregue sob contrato em parceria com a <strong>ZEISS</strong>.</li>
+          <li>Entrega de interfaces responsivas e acessíveis ao fim de cada trilha com validação Zod, gerenciamento de estado, Git Flow e code reviews em Scrum.</li>
         </ul>
       </div>
 
@@ -286,8 +287,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Agente de Operações Logísticas</div>
         <div class="entry-meta">Fri On Line | Fev 2025 - Mai 2025 | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Gerenciei agenda operacional de técnicos de campo, acompanhando SLAs e garantindo o cumprimento dos cronogramas de atendimento.</li>
-          <li>Realizei suporte operacional Nível 1, atuando na resolução de conflitos de agenda e comunicação direta com clientes corporativos.</li>
+          <li>Coordenação de agendas de técnicos de campo com controle de SLAs, resolução de conflitos operacionais e atendimento Nível 1 a clientes corporativos.</li>
         </ul>
       </div>
     </section>
@@ -297,47 +297,54 @@ const FRONTEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - Plataforma de Recomendação com IA</div>
-        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | React | TypeScript | Vite | Styled Components | React Router | ApexCharts | Java | Spring Boot | OCR &amp; RAG (n8n) - Projeto Final Serratec · MVP Corporativo (Contrato)</div>
+        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | React 19 | TypeScript | Styled Components | ApexCharts | Java | Spring Boot | n8n (OCR/RAG) - MVP Corporativo (Contrato)</div>
         <ul class="bullets">
-          <li>Vendedores de ótica liam receitas e escolhiam lentes manualmente, gerando recomendações inconsistentes. Foi construída uma plataforma web com <strong>front-end em React, TypeScript e Styled Components</strong> (integrado a back-end Spring Boot e pipeline de IA n8n/RAG) que exibe validação clínica assistida (Human-in-the-Loop) com pontuação de confiança dos campos extraídos via OCR e cruza as métricas ópticas com os hábitos do paciente para recomendar a lente ZEISS ideal.</li>
-          <li>Desenvolvimento de <strong>dashboards analíticos interativos com ApexCharts</strong> exibindo conversão, evolução temporal e rankings para gerentes das lojas e equipe corporativa da ZEISS. Controle de rotas na UI baseado em autenticação JWT em três níveis (admin ZEISS, gerente e funcionário), máquina de estados de atendimento (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) e CRUD completo para lojas, produtos e funcionários.</li>
+          <li>Interface web em <strong>React 19, TypeScript e Styled Components</strong> integrada ao pipeline de OCR/RAG (n8n) com modal de validação clínica assistida (Human-in-the-Loop) e indicador de confiança por campo para recomendação de lentes ZEISS.</li>
+          <li>Dashboards analíticos interativos em <strong>ApexCharts</strong> (conversão, tendências e ranking), proteção de rotas por RBAC JWT em 3 níveis e gestão completa de ciclo de atendimento (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Aplicativo Mobile Offline-First - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
-        <div class="entry-meta">Pessoal | 2026 | React Native | Expo | TypeScript | Arquitetura Offline-First | Keycloak OIDC | Jest | API Java / Spring Boot</div>
+        <div class="entry-title">Work-Fitness - Plataforma Comercial em Produção - <a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a></div>
+        <div class="entry-meta">Freelance (Cliente Real em Produção) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx</div>
         <ul class="bullets">
-          <li>Aplicativo para operadores de campo que trabalham sem conectividade: <strong>fila FIFO transacional</strong> persistida localmente em AsyncStorage com reconciliação determinística ao reconectar, garantindo zero perda de apontamentos de pulverização.</li>
-          <li>Caderno de defensivos exigido pelo MAPA com <strong>assinatura digital desenhada em canvas e hash criptográfico SHA-256</strong>, login biométrico com Keycloak OIDC, integrado a uma API distribuída em Java / Spring Boot que atingiu <strong>~845 req/s em HTTP in-memory e ~293 req/s em escrita transacional</strong> sem nenhuma resposta HTTP 5xx em testes de carga k6 (ambiente de benchmark controlado).</li>
-          <li>Coberto por <strong>138 testes automatizados em 26 suítes Jest</strong> no cliente mobile, compondo uma suíte de 583 testes entre aplicativo e backend (445 no backend e 138 no mobile).</li>
+          <li>Motor de avaliação corporal (IMC OMS, gordura corporal Deurenberg e TMB Mifflin-St Jeor) isolado em <strong>Clean Architecture sem acoplamento ao DOM</strong>, com bundle de 32 kB e <strong>100/100 nas 4 categorias do Lighthouse</strong>.</li>
+          <li>Acessibilidade nativa (WCAG 2.1 AA, VLibras sem layout shift, leitura biônica e filtros de daltonismo) validada por <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright em 26 viewports) e servida via Docker multi-stage com Nginx.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Work-Fitness - Plataforma Comercial - <a href="https://viniciusantos.vercel.app/">viniciusantos.vercel.app</a></div>
-        <div class="entry-meta">Freelance (Cliente Real) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx | Em produção</div>
+        <div class="entry-title">Skybook - Exploração 3D de Cabines &amp; Reserva Aérea - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Pessoal (Full-Stack) | 2026 | React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
-          <li>Motor de avaliação corporal (cálculos de IMC da OMS, percentual de gordura por Deurenberg e taxa metabólica basal por Mifflin-St Jeor) isolado em um <strong>núcleo de Clean Architecture desacoplado do DOM</strong>, com bundle enxuto de 32 kB e nota <strong>100/100 nas quatro categorias do Google Lighthouse (auditoria desktop)</strong>.</li>
-          <li>Engenharia de acessibilidade (WCAG 2.1 AA, widget VLibras sem deslocamento de layout (layout shift), leitura com formatação biônica e filtros para daltonismo), validada por <strong>217 testes automatizados (170 unitários Vitest e 47 especificações E2E Playwright em 26 viewports)</strong>, servida em contêiner Docker multi-stage com Nginx.</li>
+          <li>SPA bilíngue (EN/PT-BR) em <strong>React 19 e TypeScript Strict</strong> com cabines 3D procedurais (A380-800 e B777-300ER) em Three.js/R3F, mapa 2D acessível por teclado (WCAG 2.1 AA) e sincronização de assentos em tempo real via SSE.</li>
+          <li>Chunk principal enxuto de <strong>84,8 kB gzip</strong> com code-splitting dos modelos 3D, estado servidor/cliente via TanStack Query e Zustand, e suíte de <strong>74 testes Vitest</strong> + Playwright E2E em 5 viewports.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Portfólio Pessoal - <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a> · <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a></div>
-        <div class="entry-meta">Pessoal | 2026 | Angular | TypeScript | Three.js / WebGL | SCSS | Vitest | Playwright | Cypress | PWA | Em produção</div>
+        <div class="entry-title">FarmFlow Mobile - Aplicativo Agro Offline-First - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
+        <div class="entry-meta">Pessoal | 2026 | React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | API Spring Boot</div>
         <ul class="bullets">
-          <li>Desenvolvido com componentes standalone do <strong>Angular</strong>, <strong>Signals nativos (<code>signal/computed</code>)</strong> e detecção de mudanças <code>OnPush</code> em toda a aplicação, incluindo sistema de partículas <strong>WebGL/Three.js</strong> acelerado por GPU com interatividade por mouse e toque, configurado como PWA offline-ready com service worker.</li>
-          <li>Coberto por <strong>213 testes automatizados</strong> em três camadas (158 unitários Vitest, 38 E2E Playwright com auditoria WCAG 2.1 AA/AAA via Axe-Core e 17 E2E Cypress), suporte trilíngue i18n (PT/EN/ES) e nota 100/100 nas quatro categorias do Google Lighthouse (auditoria desktop).</li>
+          <li>Aplicativo para campo sem internet com <strong>fila transacional FIFO em AsyncStorage</strong> e reconciliação determinística ao reconectar, integrado ao caderno MAPA com <strong>assinatura em canvas e hash SHA-256</strong>.</li>
+          <li>Autenticação biométrica via Keycloak OIDC e <strong>138 testes automatizados em 26 suítes Jest</strong>, compondo 583 testes ponta a ponta com o backend Java/Spring Boot.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">github.com/DevYuriVieira/playstation-evolution-timeline</a></div>
-        <div class="entry-meta">Pessoal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer | Em produção</div>
+        <div class="entry-title">Portfólio de Engenharia Interativo - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> · <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
+        <div class="entry-meta">Pessoal | 2026 | Angular 22 (Zoneless) | Signals | Three.js / WebGL | SCSS | Vitest | Playwright | Axe-Core | PWA</div>
         <ul class="bullets">
-          <li>Aplicação web interativa em produção (<a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a>) que apresenta 30 anos de evolução de hardware dos consoles PlayStation (do PS1 ao PS5 Pro), construída em <strong>React, TypeScript e CSS Modules</strong> com orquestração de scroll via <strong>Intersection Observer API</strong> (<code>rootMargin: "-50%"</code>), eliminando listeners bloqueantes na thread principal.</li>
-          <li>Implementa contadores numéricos animados sob demanda (<code>StatsAnimated</code>), transições declarativas a <strong>60 FPS estáveis com Framer Motion</strong> sem deslocamento de layout (layout shift), navegação lateral adaptativa (<code>SideTimeline</code>) e deploy contínuo (CI/CD) via GitHub e Vercel.</li>
+          <li>SPA em <strong>Angular 22 nativamente zoneless</strong> com Signals, <code>OnPush</code>, lazy-loading via <code>@defer</code>, canvas WebGL/Three.js com zero alocação por frame no raycasting, telemetria RUM nativa (<code>PerformanceObserver</code>) e PWA offline-ready.</li>
+          <li>Validado por <strong>178 testes unitários/propriedade no Vitest</strong> e suítes Playwright E2E com auditoria WCAG 2.1 AA (Axe-Core), segurança, performance e internacionalização trilíngue (PT/EN/ES).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> · <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
+        <div class="entry-meta">Pessoal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
+        <ul class="bullets">
+          <li>Linha do tempo interativa em <strong>React, TypeScript e CSS Modules</strong> orquestrada via <strong>Intersection Observer API</strong> sem listeners bloqueantes de scroll, com transições fluidas a 60 FPS no Framer Motion e deploy contínuo na Vercel.</li>
         </ul>
       </div>
     </section>
@@ -345,38 +352,31 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">FORMAÇÃO ACADÊMICA</h2>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Fev 2026 - Jul 2026</div>
+        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Fev 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC 12 (120 h)</div>
-        <div class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</div>
+        <div class="edu-title">Residência em TIC 12 (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Pós-Graduação Lato Sensu - Engenharia de Software</div>
-        <div class="edu-meta">Universidade Estácio | 2024 - 2025</div>
+        <div class="edu-title">Pós-Graduação em Engenharia de Software - <span class="edu-meta">Universidade Estácio | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bacharelado - Engenharia de Produção</div>
-        <div class="edu-meta">Universidade Estácio | 2017 - 2022</div>
+        <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICAÇÕES &amp; FORMAÇÃO COMPLEMENTAR</h2>
       <ul class="cert-list">
-        <li><strong>Desenvolvimento Front-End com Inteligência Artificial (80 h)</strong> - Senac</li>
-        <li><strong>Bootcamp Philips Full-Stack Developer (TypeScript, Angular, Java) (132 h)</strong> - DIO</li>
-        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>Formação em Língua Inglesa (Programa Completo)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Desenvolvimento Front-End com Inteligência Artificial (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO</li>
+        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> B2+ (Intermediário Superior / Avançado) &nbsp;|&nbsp; <strong>Espanhol</strong> B2+ (Intermediário Superior / Avançado)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
       </div>
     </section>
   </div>
@@ -384,7 +384,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
 </html>`;
 
 // ============================================================================
-// 2. FRONTEND CV — ENGLISH
+// 2. FRONTEND CV - ENGLISH
 // ============================================================================
 const FRONTEND_EN = `<!DOCTYPE html>
 <html lang="en">
@@ -398,10 +398,10 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <div class="header__name">Yuri Vieira Teixeira</div>
     <div class="header__subtitle">Front-End &amp; Mobile Software Engineer | TypeScript | React | Angular | React Native</div>
     <div class="header__contact">
-      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -409,7 +409,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Front-End and Mobile Software Engineer specializing in <strong>TypeScript</strong>, <strong>React</strong>, <strong>Angular</strong> and <strong>React Native (Expo)</strong>, with practical background in <strong>RESTful APIs</strong>, <strong>Java (Spring Boot)</strong>, <strong>C#/.NET</strong> and <strong>PostgreSQL</strong>. Hands-on experience developing responsive web and mobile applications, offline-first architectures, secure authentication flows (OAuth 2.0/OIDC, JWT, Keycloak), web accessibility (WCAG 2.1 AA/AAA) and automated test suites (Vitest, Jest, Playwright and Cypress). Completed over 910 hours of intensive software development training through Serratec and UECE. Postgraduate degree in Software Engineering. Upper-Intermediate / Advanced English (B2+). Open to remote opportunities in Brazil and internationally.
+        Front-End and Mobile Software Engineer specializing in <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> and <strong>React Native (Expo)</strong>, with practical background integrating <strong>RESTful APIs</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> and <strong>C#/.NET</strong>. Experienced in shipping commercial production web apps, offline-first mobile architectures, interactive Three.js/WebGL views, WCAG 2.1 AA accessibility and automated test suites (Vitest, Jest, Playwright, Axe-Core). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -417,13 +417,13 @@ const FRONTEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">KEY ACHIEVEMENTS</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS AI Recommendation Platform:</span> Corporate MVP built with an 11-developer team for ZEISS, developing the React and TypeScript frontend for assisted OCR prescription validation, AI-driven lens recommendations (n8n/RAG) and real-time analytics dashboards.
+          <span class="ach-label">ZEISS (Corporate MVP):</span> Built the React 19 and TypeScript frontend in an 11-developer squad for assisted OCR/RAG prescription validation (n8n), automated lens recommendations and ApexCharts analytics backed by JWT RBAC.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Work-Fitness (Client Platform) &amp; Interactive Portfolio:</span> Commercial platform delivered for a real client (WhatsApp lead triage, 217 automated tests) and personal interactive portfolio (Angular Signals, WebGL/Three.js, 213 automated tests), both scoring 100/100 across all four Google Lighthouse categories (desktop audit).
+          <span class="ach-label">Work-Fitness (Production Freelance):</span> Delivered and maintain a live commercial platform for a real client (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) with Clean Architecture, 32 kB bundle, 100/100 Lighthouse scores and 217 automated tests.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow Mobile (Offline-First React Native):</span> Precision agri-tech mobile application in React Native (Expo) with an offline-first FIFO mutation queue, MAPA spray records with canvas SHA-256 cryptographic signatures, OIDC biometric login and 138 tests across 26 Jest suites.
+          <span class="ach-label">Skybook 3D, FarmFlow Mobile &amp; Angular 22 Portfolio:</span> React 19/Three.js procedural 3D cabins with accessible 2D fallback and SSE; offline-first React Native app with SHA-256 signatures (138 Jest tests); and zoneless Angular 22 Signals SPA with native RUM telemetry.
         </div>
       </div>
     </section>
@@ -432,11 +432,11 @@ const FRONTEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">TECHNICAL SKILLS</h2>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Languages:</span> TypeScript | JavaScript (ES6+) | HTML5 | CSS3 / SCSS | SQL</div>
-        <div class="sk-row"><span class="sk-label">Frontend Web:</span> React | Angular (Signals, Standalone, OnPush, PWA) | Three.js / WebGL | Framer Motion | Styled Components | Vite</div>
-        <div class="sk-row"><span class="sk-label">Mobile &amp; UI/UX:</span> React Native (Expo, Offline-First) | React Navigation | React Hook Form | Zod | Accessibility (WCAG 2.1 AA/AAA &amp; VLibras)</div>
-        <div class="sk-row"><span class="sk-label">Testing &amp; Quality:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | Google Lighthouse</div>
-        <div class="sk-row"><span class="sk-label">API &amp; Backend Integration:</span> RESTful APIs | OAuth 2.0 / OIDC (Keycloak) &amp; JWT | Java (Spring Boot) | C# (.NET) | PostgreSQL</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Clean Architecture | Agile / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Frontend Web:</span> React 19 | Angular 22 (Signals, Zoneless, Standalone, OnPush, PWA) | TanStack Query | Zustand | Three.js / React Three Fiber | Framer Motion | Styled Components | CSS Modules | Vite</div>
+        <div class="sk-row"><span class="sk-label">Mobile &amp; Accessibility:</span> React Native (Expo, Offline-First) | React Navigation | React Hook Form | Zod | WCAG 2.1 AA/AAA | VLibras</div>
+        <div class="sk-row"><span class="sk-label">Testing &amp; Performance:</span> Vitest | Jest | Playwright (E2E) | Axe-Core | Core Web Vitals (RUM) | Google Lighthouse</div>
+        <div class="sk-row"><span class="sk-label">APIs &amp; Integration:</span> RESTful APIs | Server-Sent Events (SSE) | SignalR | OAuth 2.0 / OIDC (Keycloak) &amp; JWT | Java (Spring Boot) | C# (.NET) | PostgreSQL</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Clean Architecture | Scrum</div>
       </div>
     </section>
 
@@ -444,29 +444,29 @@ const FRONTEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
 
       <div class="entry">
-        <div class="entry-title">Full-Stack Developer</div>
-        <div class="entry-meta">Independent Projects / Freelance | 2026 - Present | Remote</div>
+        <div class="entry-title">Full-Stack Software Engineer (Freelance) - Work-Fitness Platform</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li>End-to-end development and ongoing maintenance of a commercial platform deployed in production (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), owning client requirements gathering, Clean Architecture design, <strong>TypeScript</strong> implementation and containerized deployment with <strong>Docker and Nginx</strong>.</li>
-          <li>Implemented a UTM-tracked WhatsApp lead qualification funnel, analytics telemetry (GA4, GTM and Meta Pixel), web accessibility compliance (WCAG 2.1 AA and VLibras) and continuous automated quality verification.</li>
+          <li>End-to-end engineering and ongoing production maintenance of the commercial <strong>Work-Fitness</strong> platform, owning client requirements, Clean Architecture design, <strong>TypeScript/Vite</strong> implementation and <strong>Docker + Nginx</strong> deployment.</li>
+          <li>Built a UTM-tracked WhatsApp lead qualification funnel, analytics telemetry (GA4, GTM, Meta Pixel), <strong>WCAG 2.1 AA + VLibras</strong> accessibility and a <strong>217-test automated quality gate</strong> (Vitest and Playwright).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Programming Instructor</div>
+        <div class="entry-title">Back-End Programming Instructor - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Taught a class of 10 students covering programming logic with <strong>JavaScript</strong>, relational databases with DBeaver and PostgreSQL, OOP in Java and <strong>RESTful APIs with Spring Boot</strong>, culminating in an integrated project.</li>
-          <li>Created all teaching materials (exercise guides, summaries, tutorials and support resources) from the institution's syllabus, providing individualized one-on-one support for students.</li>
+          <li>Taught a 10-student cohort covering programming logic with <strong>JavaScript</strong>, relational databases (PostgreSQL and DBeaver), Java OOP and <strong>RESTful APIs with Spring Boot</strong>, leading up to an integrated capstone project.</li>
+          <li>Authored exercise workbooks, guides and technical code reviews aligned with the official syllabus, providing individualized mentoring.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-title">Front-End &amp; Full-Stack Developer (Software Residency)</div>
-        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petrópolis, Brazil | 790 h</div>
+        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petropolis, Brazil | 790 h</div>
         <ul class="bullets">
-          <li>Completed a 790-hour intensive software residency with strong focus on <strong>Web Frontend (React, TypeScript, HTML5/CSS3)</strong> and <strong>Mobile (React Native with Expo)</strong> integrated with Spring Boot RESTful APIs, culminating in a corporate MVP delivered under contract in partnership with <strong>ZEISS</strong>.</li>
-          <li>Delivered practical applications at the end of each track, building responsive interfaces, schema-validated forms (Zod), state management flows and asynchronous API integrations in an Agile team (Scrum, Git and code reviews).</li>
+          <li>Completed a 790-hour intensive residency in <strong>React, TypeScript, React Native (Expo)</strong> and Spring Boot REST APIs, culminating in a corporate MVP delivered under contract in partnership with <strong>ZEISS</strong>.</li>
+          <li>Delivered responsive, accessible interfaces at the end of each track using Zod validation, state management, Git Flow and Scrum code reviews.</li>
         </ul>
       </div>
 
@@ -474,8 +474,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Logistics Operations Agent</div>
         <div class="entry-meta">Fri On Line | Feb 2025 - May 2025 | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Managed operational schedules for field technicians, monitoring SLA compliance and ensuring on-time service delivery across regional routes.</li>
-          <li>Provided Tier-1 operational support, resolving scheduling conflicts and handling direct communication with commercial clients.</li>
+          <li>Coordinated field technician schedules with SLA tracking, operational conflict resolution and Tier-1 support for commercial clients.</li>
         </ul>
       </div>
     </section>
@@ -485,47 +484,54 @@ const FRONTEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - AI Recommendation Platform</div>
-        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | React | TypeScript | Vite | Styled Components | React Router | ApexCharts | Java | Spring Boot | OCR &amp; RAG (n8n) - Serratec Final Project · Corporate MVP (Contract)</div>
+        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | React 19 | TypeScript | Styled Components | ApexCharts | Java | Spring Boot | n8n (OCR/RAG) - Corporate MVP (Contract)</div>
         <ul class="bullets">
-          <li>Optical shop sellers were reading prescriptions and choosing lenses manually, making recommendations inconsistent. The team built a web platform with a <strong>React, TypeScript and Styled Components front end</strong> (connected to a Java/Spring Boot back end and an n8n/RAG AI pipeline) featuring an assisted Human-in-the-Loop validation modal with field-level OCR confidence scores and matching optical parameters with patient lifestyle habits to recommend the ideal ZEISS lens.</li>
-          <li>Built <strong>interactive analytics dashboards with ApexCharts</strong> for store managers and ZEISS corporate teams (best-selling and most recommended lenses, temporal trends, conversion rates and seller rankings). Role-based UI route protection backed by a three-tier JWT hierarchy (ZEISS admin, store manager, employee), consultation lifecycle state machine (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) and full CRUD views for stores, products and employees.</li>
+          <li>Web interface in <strong>React 19, TypeScript and Styled Components</strong> connected to an n8n OCR/RAG pipeline with a Human-in-the-Loop validation modal showing field-level confidence scores for ZEISS lens recommendations.</li>
+          <li>Interactive analytics dashboards in <strong>ApexCharts</strong> (conversion rates, trends and seller rankings), three-tier JWT RBAC route protection and full consultation lifecycle management (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Offline-First Mobile App - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
-        <div class="entry-meta">Personal | 2026 | React Native | Expo | TypeScript | Offline-First Architecture | Keycloak OIDC | Jest | Java / Spring Boot API</div>
+        <div class="entry-title">Work-Fitness - Commercial Platform in Production - <a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a></div>
+        <div class="entry-meta">Freelance (Real Client in Production) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx</div>
         <ul class="bullets">
-          <li>Mobile application for field operators working without connectivity: a <strong>transactional FIFO mutation queue</strong> persisted locally in AsyncStorage with deterministic reconciliation on reconnect, ensuring zero lost spray records.</li>
-          <li>MAPA-mandated spray records with a <strong>canvas-drawn digital signature and SHA-256 cryptographic hash</strong> and biometric login with Keycloak OIDC, integrated with a Java / Spring Boot backend reaching <strong>~845 req/s in-memory HTTP and ~293 req/s in transactional writes</strong> with zero HTTP 5xx responses in k6 load tests (controlled benchmark environment).</li>
-          <li>Covered by <strong>138 automated tests across 26 Jest suites</strong> on the mobile client, within a 583-test suite spanning mobile and backend (445 backend and 138 mobile).</li>
+          <li>Body assessment engine (WHO BMI, Deurenberg body fat and Mifflin-St Jeor BMR) isolated in a <strong>DOM-free Clean Architecture core</strong>, achieving a 32 kB bundle and <strong>100/100 across all 4 Lighthouse categories</strong>.</li>
+          <li>Built-in accessibility (WCAG 2.1 AA, zero-shift VLibras, bionic reading and color-vision filters) verified by <strong>217 automated tests</strong> (170 Vitest and 47 Playwright across 26 viewports) deployed in multi-stage Docker + Nginx.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Work-Fitness - Commercial Platform - <a href="https://viniciusantos.vercel.app/">viniciusantos.vercel.app</a></div>
-        <div class="entry-meta">Freelance (Real Client) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx | Deployed in production</div>
+        <div class="entry-title">Skybook - 3D Cabin Exploration &amp; Airline Booking - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Personal (Full-Stack) | 2026 | React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
-          <li>Engineered a body assessment engine (WHO BMI, Deurenberg body fat percentage and Mifflin-St Jeor BMR calculations) isolated in a <strong>DOM-free Clean Architecture core</strong>, achieving a 32 kB bundle and a <strong>100/100 score across all four Google Lighthouse categories (desktop audit)</strong>.</li>
-          <li>Treated accessibility as a core engineering requirement (WCAG 2.1 AA, VLibras widget with zero layout shift, bionic reading formatting and colorblind filters), verified by <strong>217 automated tests (170 Vitest unit tests and 47 Playwright E2E specs across 26 viewports)</strong>, deployed in a multi-stage Docker container with Nginx.</li>
+          <li>Bilingual (EN/PT-BR) <strong>React 19 and Strict TypeScript</strong> SPA featuring procedural 3D A380-800 and B777-300ER cabins in Three.js/R3F, a WCAG 2.1 AA keyboard 2D fallback map and real-time seat updates via SSE.</li>
+          <li>Lean <strong>84.8 kB gzip</strong> entry bundle with lazy-loaded 3D chunks, TanStack Query + Zustand state management, and <strong>74 Vitest unit tests</strong> plus 5-viewport Playwright E2E coverage.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Personal Portfolio - <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a> · <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a></div>
-        <div class="entry-meta">Personal | 2026 | Angular | TypeScript | Three.js / WebGL | SCSS | Vitest | Playwright | Cypress | PWA | Deployed in production</div>
+        <div class="entry-title">FarmFlow Mobile - Offline-First Agri-Tech App - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
+        <div class="entry-meta">Personal | 2026 | React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | Spring Boot API</div>
         <ul class="bullets">
-          <li>Built with <strong>Angular</strong> standalone components, <strong>native Signals (<code>signal/computed</code>)</strong> and <code>OnPush</code> change detection throughout, including a GPU-accelerated <strong>Three.js/WebGL</strong> particle system with mouse and touch interactivity, configured as an offline-ready PWA with a service worker.</li>
-          <li>Covered by <strong>213 automated tests</strong> across three layers (158 Vitest unit tests, 38 Playwright E2E specs with WCAG 2.1 AA/AAA accessibility audits via Axe-Core and 17 Cypress E2E specs), trilingual i18n (PT/EN/ES) and a 100/100 score across all four Google Lighthouse categories (desktop audit).</li>
+          <li>Field operations app built for zero-connectivity areas with a <strong>transactional FIFO mutation queue in AsyncStorage</strong>, deterministic sync on reconnect and MAPA compliance records with <strong>canvas SHA-256 signatures</strong>.</li>
+          <li>Biometric Keycloak OIDC login and <strong>138 automated tests across 26 Jest suites</strong>, part of a 583-test full-stack suite paired with a Java/Spring Boot backend.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">github.com/DevYuriVieira/playstation-evolution-timeline</a></div>
-        <div class="entry-meta">Personal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer | Deployed in production</div>
+        <div class="entry-title">Interactive Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> · <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
+        <div class="entry-meta">Personal | 2026 | Angular 22 (Zoneless) | Signals | Three.js / WebGL | SCSS | Vitest | Playwright | Axe-Core | PWA</div>
         <ul class="bullets">
-          <li>Web application deployed in production (<a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a>) showcasing 30 years of PlayStation console hardware evolution (PS1 to PS5 Pro), engineered with modular <strong>React, TypeScript and CSS Modules</strong> components and viewport-centered scroll orchestration via the <strong>Intersection Observer API</strong> (<code>rootMargin: "-50%"</code>), eliminating main-thread scroll listeners.</li>
-          <li>Implements visibility-triggered numeric counters (<code>StatsAnimated</code>) and hardware-accelerated <strong>60 FPS animations using Framer Motion</strong> without layout thrashing, an adaptive <code>SideTimeline</code> navigation bar and automated CI/CD via GitHub and Vercel.</li>
+          <li>Natively <strong>zoneless Angular 22</strong> SPA built with Signals, <code>OnPush</code>, <code>@defer</code> code-splitting, zero-allocation per-frame WebGL/Three.js raycasting, native RUM telemetry (<code>PerformanceObserver</code>) and offline-ready PWA.</li>
+          <li>Backed by <strong>178 Vitest unit/property tests</strong> plus Playwright E2E suites covering Axe-Core WCAG 2.1 AA audits, security, performance and trilingual i18n (PT/EN/ES).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> · <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
+        <div class="entry-meta">Personal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
+        <ul class="bullets">
+          <li>Interactive hardware timeline in <strong>React, TypeScript and CSS Modules</strong> driven by the <strong>Intersection Observer API</strong> with zero blocking scroll listeners, 60 FPS Framer Motion transitions and Vercel CI/CD.</li>
         </ul>
       </div>
     </section>
@@ -533,38 +539,31 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">EDUCATION</h2>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Feb 2026 - Jul 2026</div>
+        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Feb 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC 12 (120 h)</div>
-        <div class="edu-meta">State University of Ceará (UECE) | Oct 2025 - Dec 2025</div>
+        <div class="edu-title">Technology Residency - TIC 12 (120 h) - <span class="edu-meta">State University of Ceara (UECE) | Oct 2025 - Dec 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Postgraduate Degree in Software Engineering</div>
-        <div class="edu-meta">Estácio University | 2024 - 2025</div>
+        <div class="edu-title">Postgraduate Degree in Software Engineering - <span class="edu-meta">Estacio University | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bachelor's Degree in Industrial Engineering</div>
-        <div class="edu-meta">Estácio University | 2017 - 2022</div>
+        <div class="edu-title">Bachelor's Degree in Industrial Engineering - <span class="edu-meta">Estacio University | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
-        <li><strong>Front-End Development with Artificial Intelligence (80 h)</strong> - Senac</li>
-        <li><strong>Philips Full-Stack Developer Bootcamp (TypeScript, Angular, Java) (132 h)</strong> - DIO</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>English Language Programme (Completed)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Front-End Development with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate / Advanced (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate / Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
       </div>
     </section>
   </div>
@@ -572,7 +571,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
 </html>`;
 
 // ============================================================================
-// 3. BACKEND CV — PORTUGUESE
+// 3. BACKEND CV - PORTUGUESE
 // ============================================================================
 const BACKEND_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -584,12 +583,12 @@ const BACKEND_PT = `<!DOCTYPE html>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Engenheiro de Software Back-End | Java (Spring Boot) | C# / .NET | PostgreSQL</div>
+    <div class="header__subtitle">Engenheiro de Software Back-End | Java (Spring Boot) | C# / .NET | PostgreSQL &amp; Redis</div>
     <div class="header__contact">
-      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -597,7 +596,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Back-End com foco em <strong>Java (Spring Boot)</strong> e <strong>C#/.NET (ASP.NET Core)</strong>, além de vivência prática com <strong>Python (Django)</strong>, <strong>TypeScript</strong>, <strong>APIs RESTful</strong>, <strong>RabbitMQ</strong> e <strong>PostgreSQL</strong>. Atuação no desenvolvimento de sistemas distribuídos, arquiteturas orientadas a eventos, segurança de APIs (OAuth 2.0/OIDC, JWT, Keycloak, Spring Security), padrões de mensageria transacional e suítes de testes automatizados (JUnit, xUnit e k6). Mais de 910 horas de formação prática em desenvolvimento de software pelo Serratec e pela UECE. Pós-graduado em Engenharia de Software. Inglês B2+ (Intermediário Superior / Avançado). Disponível para oportunidades remotas no Brasil e no exterior.
+        Engenheiro de Software Back-End com foco em <strong>Java 17/21 (Spring Boot)</strong> e <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> e <strong>TypeScript</strong>. Experiência em sistemas distribuídos, Clean e Hexagonal Architecture, Transactional Outbox, concorrência transacional, segurança de APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) e testes automatizados (JUnit 5, xUnit, Testcontainers, PITest e k6). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+/C1. Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -605,13 +604,13 @@ const BACKEND_PT = `<!DOCTYPE html>
       <h2 class="section-title">DESTAQUES</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS — Plataforma de Recomendação com IA:</span> MVP corporativo construído em equipe de 11 desenvolvedores para a ZEISS, integrando APIs REST em Java e Spring Boot, WebFlux, PostgreSQL, controle de acesso JWT em três níveis e pipeline de OCR + IA (n8n/RAG).
+          <span class="ach-label">ZEISS (MVP Corporativo):</span> API REST em Java, Spring Boot e PostgreSQL desenvolvida em squad de 11 devs para a ZEISS, integrando WebFlux a pipeline de OCR/RAG (n8n), RBAC JWT em 3 níveis e auditoria de acessos.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FleetOps API (.NET &amp; RabbitMQ):</span> Arquitetura distribuída em C# e .NET com Clean Architecture, DDD, Transactional Outbox, RabbitMQ, Keycloak OIDC, PostgreSQL, 300 testes automatizados em xUnit e 278 requisições por segundo (req/s) sustentadas sob escritas ACID no k6 (ambiente de benchmark controlado).
+          <span class="ach-label">Java 21 &amp; Spring Boot 4 (Skybook &amp; FarmFlow):</span> Monólito Hexagonal com 14 regras ArchUnit, Redis 7 Lua, Saga de Pagamento em 3 fases e 92% de mutação no PITest (Skybook), além de motor Virtual Threads com PostgreSQL 17 RLS e 445 testes (FarmFlow).
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow Backend (Java &amp; Virtual Threads):</span> Motor distribuído em Java e Spring Boot atingindo ~845 req/s in-memory e ~293 req/s em escrita transacional em benchmark k6 controlado sem nenhuma resposta HTTP 5xx, Transactional Outbox sobre RabbitMQ, PostgreSQL particionado com Row-Level Security fail-closed e 445 testes automatizados.
+          <span class="ach-label">C# 14 &amp; .NET 10 (FleetOps, ParkMesh &amp; GateSight):</span> Motores distribuídos e de baixa latência com RabbitMQ Outbox (300 testes), leases Redis 7.4 Lua a 6.847 req/s com Testcontainers e inferência ONNX Edge zero-allocation (22,05 ns | 0 B).
         </div>
       </div>
     </section>
@@ -619,12 +618,12 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">HABILIDADES TÉCNICAS</h2>
       <div class="skills-list">
-        <div class="sk-row"><span class="sk-label">Linguagens:</span> Java | C# | SQL | Python | TypeScript</div>
-        <div class="sk-row"><span class="sk-label">Frameworks Backend:</span> Spring Boot | Spring Security | ASP.NET Core (.NET) | Django | JPA / Hibernate | Entity Framework Core | JDBC</div>
-        <div class="sk-row"><span class="sk-label">Mensageria &amp; Segurança:</span> RabbitMQ | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) | JWT &amp; RBAC</div>
-        <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL | MySQL | Modelagem Relacional (3FN) | Particionamento &amp; Indexação | Transações ACID</div>
-        <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit | xUnit | k6 (Testes de Carga) | OpenTelemetry &amp; Jaeger | Vitest | Playwright</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | CI/CD (GitHub Actions) | Git | Linux / Nginx | Swagger / OpenAPI | Clean Architecture | DDD | SOLID | Metodologias Ágeis / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Linguagens:</span> Java (17/21) | C# (.NET 10) | SQL | Python | TypeScript</div>
+        <div class="sk-row"><span class="sk-label">Frameworks Backend:</span> Spring Boot | Spring Security | Spring WebFlux | ASP.NET Core | JPA / Hibernate | Entity Framework Core | Django</div>
+        <div class="sk-row"><span class="sk-label">Mensageria &amp; Coordenação:</span> RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL (RLS, Particionamento, SKIP LOCKED, xmin) | SQLite (WAL) | MySQL | Modelagem 3FN | Transações ACID</div>
+        <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | BenchmarkDotNet | OpenTelemetry &amp; Jaeger</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
       </div>
     </section>
 
@@ -632,28 +631,28 @@ const BACKEND_PT = `<!DOCTYPE html>
       <h2 class="section-title">EXPERIÊNCIA PROFISSIONAL</h2>
 
       <div class="entry">
-        <div class="entry-title">Desenvolvedor Full-Stack</div>
-        <div class="entry-meta">Projetos Independentes / Freelance | 2026 - Atual | Remoto</div>
+        <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - Plataforma Work-Fitness</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li>Desenvolvimento e manutenção contínua de plataforma comercial em produção (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), com responsabilidade pela arquitetura (Clean Architecture), regras de negócio em <strong>TypeScript</strong>, suíte de <strong>217 testes automatizados</strong> e implantação em contêiner <strong>Docker com Nginx</strong>.</li>
+          <li>Desenvolvimento e manutenção em produção da plataforma comercial <strong>Work-Fitness</strong>, estruturando regras de domínio em Clean Architecture (<strong>TypeScript</strong>), deploy em contêiner <strong>Docker multi-stage + Nginx</strong>, CI/CD e <strong>217 testes automatizados</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Instrutor de Programação Back-End (Java)</div>
+        <div class="entry-title">Instrutor de Programação Back-End (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Lecionei turma de 10 alunos em Programação Back-End cobrindo lógica de programação, banco de dados relacional com <strong>DBeaver e PostgreSQL</strong>, <strong>POO em Java</strong> e desenvolvimento de <strong>APIs RESTful com Spring Boot</strong>, culminando em um projeto integrado.</li>
-          <li>Elaborei todo o material didático (apostilas de exercícios, resumos, tutoriais e materiais de apoio) a partir da ementa da instituição, prestando suporte individualizado aos alunos.</li>
+          <li>Lecionei turma de 10 alunos em Programação Back-End cobrindo lógica, modelagem relacional com <strong>PostgreSQL e DBeaver</strong>, <strong>POO em Java</strong> e construção de <strong>APIs RESTful com Spring Boot</strong>.</li>
+          <li>Elaborei todo o material didático (apostilas, exercícios e revisões técnicas) alinhado à ementa oficial, com mentoria individualizada.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Desenvolvedor Full-Stack / Back-End (Residência de Software)</div>
+        <div class="entry-title">Desenvolvedor Back-End &amp; Full-Stack (Residência de Software)</div>
         <div class="entry-meta">Serratec - Residência TIC/Software | Fev 2026 - Jul 2026 | Petrópolis, RJ | 790 h</div>
         <ul class="bullets">
-          <li>Concluí formação intensiva de 790 horas com forte foco em <strong>Banco de Dados PostgreSQL</strong>, <strong>POO em Java</strong> e <strong>APIs RESTful com Spring Boot e Spring Security</strong>, culminando em um MVP corporativo entregue sob contrato em parceria com a <strong>ZEISS</strong>.</li>
-          <li>Projetei e implementei arquiteturas em camadas (Controller, Service, Repository, DAO, DTOs), modelagem relacional 3FN, autenticação JWT/RBAC e integrações de serviços em equipe sob Metodologias Ágeis (Scrum, Git e Revisão de código / Code Review).</li>
+          <li>Residência intensiva de 790 h com foco em <strong>PostgreSQL</strong>, <strong>POO em Java</strong> e <strong>APIs RESTful com Spring Boot e Spring Security</strong>, culminando no MVP corporativo entregue sob contrato para a <strong>ZEISS</strong>.</li>
+          <li>Implementação de arquiteturas em camadas, modelagem relacional 3FN, DTOs, autenticação JWT/RBAC e integrações de serviços sob Scrum e code reviews.</li>
         </ul>
       </div>
 
@@ -661,7 +660,7 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Agente de Operações Logísticas</div>
         <div class="entry-meta">Fri On Line | Fev 2025 - Mai 2025 | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Gerenciei agenda operacional de técnicos de campo, acompanhando SLAs e garantindo o cumprimento dos cronogramas de atendimento e suporte operacional Nível 1.</li>
+          <li>Gestão de agendas de técnicos de campo, controle de SLAs e suporte operacional Nível 1 para clientes corporativos.</li>
         </ul>
       </div>
     </section>
@@ -671,48 +670,55 @@ const BACKEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - Plataforma de Recomendação com IA</div>
-        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | Java | Spring Boot | Spring WebFlux | PostgreSQL | JWT (RBAC) | n8n (OCR &amp; RAG) | OpenAPI - Projeto Final Serratec · MVP Corporativo (Contrato)</div>
+        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | Java 17 | Spring Boot 4.1 | Spring WebFlux | PostgreSQL 18 | JWT (RBAC) | n8n (OCR/RAG) - MVP Corporativo (Contrato)</div>
         <ul class="bullets">
-          <li>API REST corporativa em <strong>Java, Spring Boot e PostgreSQL</strong> com streaming não-bloqueante via <strong>Spring WebFlux <code>WebClient</code></strong> para pipeline de OCR e IA (n8n/RAG), cálculo de pontuação de confiança da receita extraída e recomendação automatizada de lentes ZEISS.</li>
-          <li>Autenticação stateless JWT com RBAC em três níveis (admin ZEISS, gerente e funcionário), auditoria de sessões por IP, máquina de estados comercial (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) e CRUD completo documentado com Swagger / OpenAPI.</li>
+          <li>API REST corporativa em <strong>Java, Spring Boot e PostgreSQL</strong> com streaming não-bloqueante via <strong>Spring WebFlux <code>WebClient</code></strong> para pipeline OCR/RAG (n8n), cálculo de confiança da prescrição e motor de recomendação de lentes ZEISS.</li>
+          <li>Autenticação stateless JWT com RBAC em 3 níveis (admin ZEISS, gerente e vendedor), auditoria de sessões por IP, máquina de estados comercial (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) e contratos OpenAPI/Swagger.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FleetOps API (C# / .NET) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
-        <div class="entry-meta">Pessoal | 2026 | C# | .NET | ASP.NET Core | PostgreSQL | Entity Framework Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
+        <div class="entry-title">GateSight - Motor Edge ANPR/LPR Offline-First - <a href="https://github.com/DevYuriVieira/GateSight">github.com/DevYuriVieira/GateSight</a></div>
+        <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | ONNX Runtime | SQLite WAL | FrozenDictionary | Span&lt;T&gt; | SSE | BenchmarkDotNet | xUnit</div>
         <ul class="bullets">
-          <li>Motor back-end distribuído e orientado a eventos em <strong>C# e .NET</strong> para gestão de frotas e logística (28 endpoints REST de negócio em 5 contextos delimitados DDD: Veículos, Motoristas, Entregas, Rotas e Manutenção) com Clean Architecture, operando como Resource Server OAuth 2.0 / OIDC com <strong>Keycloak (RS256/JWKS)</strong> e RBAC para quatro papéis.</li>
-          <li>Implementa <strong>Transactional Outbox</strong> integrado ao DbContext eliminando dual-write hazard, concorrência otimista via <code>xmin</code> do PostgreSQL, polling concorrente via <code>FOR UPDATE SKIP LOCKED</code>, mensageria com <strong>RabbitMQ</strong> (Publisher Confirms, filas TTL de retry e Dead-Letter Queue), consumidor idempotente por <code>MessageId</code> e tracing distribuído com OpenTelemetry e Jaeger.</li>
-          <li>Suíte de <strong>300 testes automatizados</strong> (166 unitários e 134 de integração e injeção de falhas) em xUnit com 100% de aprovação e throughput validado de <strong>278 req/s sustentados sob cargas de escrita ACID</strong> em testes k6 (ambiente de benchmark controlado).</li>
+          <li>Motor de controle de acesso veicular offline-first em <strong>C# 14 e .NET 10</strong> com <strong>ONNX Runtime</strong> embarcado, hot-path sem alocação (<code>Span&lt;Detection&gt;</code> NMS e normalização de placas Mercosul/Antiga a <strong>22,05 ns | 0 B</strong> no BenchmarkDotNet) e P95 de 1,135 ms.</li>
+          <li>Cache L1 lock-free via <code>FrozenDictionary</code>, consenso multi-frame em janela de 450 ms, <strong>SQLite WAL + Transactional Outbox</strong> com sincronização idempotente para o ParkMesh e <strong>180 testes automatizados</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Plataforma Agro Distribuída (Java) - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
-        <div class="entry-meta">Pessoal | 2026 | Java | Spring Boot | Virtual Threads | PostgreSQL | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
+        <div class="entry-title">Skybook - Motor de Reservas Aéreas &amp; Pagamentos - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Pessoal | 2026 | Java 21 (Virtual Threads) | Spring Boot 4.1 | Hexagonal (ArchUnit) | Redis 7 Lua | PostgreSQL 16 | PITest | JaCoCo</div>
         <ul class="bullets">
-          <li>Motor distribuído em <strong>Java com Virtual Threads e Spring Boot</strong> atingindo <strong>~845 req/s em HTTP in-memory, 780,5 req/s em Rate Limiting e ~293 req/s em escrita transacional</strong> no k6 (ambiente de benchmark controlado) sem nenhuma resposta HTTP 5xx, para telemetria IoT de pivôs/silos e conformidade MAPA.</li>
-          <li>Garantia de consistência sem dual-write: <strong>Transactional Outbox</strong> sobre RabbitMQ (CloudEvents, Publisher Confirms, DLQ), polling concorrente com <code>FOR UPDATE SKIP LOCKED</code>, sagas coreografadas com locks consultivos (<code>pg_try_advisory_xact_lock</code>) e tracing distribuído ponta a ponta com OpenTelemetry.</li>
-          <li>Engenharia de dados e segurança: <strong>PostgreSQL</strong> com particionamento temporal declarativo, índices BRIN e <strong>Row-Level Security (RLS) em modo fail-closed</strong>; Keycloak OIDC com proteção contra enumeração IDOR (404) e <strong>445 testes automatizados no backend</strong> (583 na plataforma completa) sob 100 Virtual Threads.</li>
+          <li>Monólito modular de 13 módulos Hexagonais validados por <strong>14 regras ArchUnit</strong>, locks ordenados em <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> contra double-booking e <strong>Saga de Pagamento em 3 fases</strong> mantendo I/O fora de transações JDBC.</li>
+          <li>Transactional Outbox CloudEvents v1.0, criptografia PII <strong>AES-256-GCM</strong>, embarque assinado HMAC-SHA256, cobertura de <strong>95,5% JaCoCo</strong> e <strong>92% de mutação no PITest</strong> (258+ testes).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Spring Boot E-Commerce API - <a href="https://github.com/DevYuriVieira/ecommerce-serratec-api">github.com/DevYuriVieira/ecommerce-serratec-api</a></div>
-        <div class="entry-meta">Colaborativo (5 devs - Residência Serratec) | 2026 | Java | Spring Boot | Spring Security | PostgreSQL | JPA/Hibernate | Swagger/OpenAPI</div>
+        <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
+        <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>API RESTful desenvolvida em equipe em <strong>Java e Spring Boot</strong> estruturada em camadas desacopladas (Controller, Service, Repository, DTOs), gerenciando ciclo de pedidos com relacionamento N:N, totalização dinâmica de itens e controle concorrente de estoque.</li>
-          <li>Segurança na cadeia de filtros do <strong>Spring Security (JWT / RBAC)</strong>, integração com ViaCEP para autopreenchimento de endereços, disparo de e-mails transacionais via JavaMail, tratamento global com <code>@ControllerAdvice</code> e documentação via Swagger UI / OpenAPI.</li>
+          <li>Motor distribuído de frotas (28 endpoints em 5 contextos DDD) com Clean Architecture, <strong>Transactional Outbox</strong> sobre <strong>RabbitMQ</strong> (Publisher Confirms, filas TTL de retry, DLQ), consumidor idempotente e Keycloak OIDC (RS256/JWKS).</li>
+          <li>Concorrência otimista via <code>xmin</code>, polling paralelo com <code>FOR UPDATE SKIP LOCKED</code>, tracing W3C no Jaeger, <strong>300 testes xUnit</strong> e <strong>278 req/s sustentados em escritas ACID</strong> no k6.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Sistema de Folha de Pagamento &amp; Clínica Odontológica (DCMS) - <a href="https://github.com/DevYuriVieira/payroll-system-java"> Folha (Java/JDBC)</a> · <a href="https://github.com/DevYuriVieira/dentacare-management-system">DCMS (PostgreSQL)</a></div>
-        <div class="entry-meta">Colaborativo (Residência Serratec) | 2026 | Java | JDBC | PostgreSQL | Modelagem 3FN | Arquitetura MVC &amp; DAO | BigDecimal</div>
+        <div class="entry-title">ParkMesh - Roteamento &amp; Coordenação Distribuída - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
+        <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | A* | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li><strong>Folha de Pagamento:</strong> Processamento em lote via CSV e cálculo progressivo de INSS e IRRF com precisão monetária exata (<code>BigDecimal HALF_UP</code>), persistência em <strong>JDBC puro no PostgreSQL</strong> (arquitetura MVC + DAO e padrão Singleton) e exceções customizadas de domínio.</li>
-          <li><strong>DCMS:</strong> Banco relacional transacional em <strong>PostgreSQL normalizado até a 3ª Forma Normal (3FN)</strong> com constraints DDL estritas, integridade referencial, indexação B-Tree e queries analíticas de faturamento.</li>
+          <li>Engine multi-tenant com grafo espacial A* (120 vagas em 3 pisos), <strong>leases atômicos em Redis 7.4 Lua com fencing tokens</strong>, debounce MQTT de sensores ultrassônicos e isolamento por <strong>PostgreSQL 17 <code>FORCE ROW LEVEL SECURITY</code></strong>.</li>
+          <li>Validado por <strong>106 testes (incluindo Testcontainers Redis + PostgreSQL)</strong> e benchmark de carga sustentando <strong>6.847 req/s (P95 de 5,33 ms)</strong> sem conflitos de alocação.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">FarmFlow - Plataforma Agro Distribuída - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
+        <div class="entry-meta">Pessoal | 2026 | Java 21 | Spring Boot 4 | Virtual Threads | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
+        <ul class="bullets">
+          <li>Backend em <strong>Java 21 Virtual Threads e Spring Boot 4</strong> atingindo <strong>~845 req/s in-memory e ~293 req/s em escrita ACID</strong> no k6 (zero HTTP 5xx), com Transactional Outbox sobre RabbitMQ e <code>FOR UPDATE SKIP LOCKED</code>.</li>
+          <li>PostgreSQL 17 com particionamento temporal, índices BRIN, <strong>RLS fail-closed</strong>, proteção anti-IDOR e <strong>445 testes automatizados</strong> no backend (583 na plataforma completa).</li>
         </ul>
       </div>
     </section>
@@ -720,39 +726,31 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">FORMAÇÃO ACADÊMICA</h2>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Fev 2026 - Jul 2026</div>
+        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Fev 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC 12 (120 h)</div>
-        <div class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</div>
+        <div class="edu-title">Residência em TIC 12 (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Pós-Graduação Lato Sensu - Engenharia de Software</div>
-        <div class="edu-meta">Universidade Estácio | 2024 - 2025</div>
+        <div class="edu-title">Pós-Graduação em Engenharia de Software - <span class="edu-meta">Universidade Estácio | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bacharelado - Engenharia de Produção</div>
-        <div class="edu-meta">Universidade Estácio | 2017 - 2022</div>
+        <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICAÇÕES &amp; FORMAÇÃO COMPLEMENTAR</h2>
       <ul class="cert-list">
-        <li><strong>Programação em Python (Django) (168 h)</strong> - Senac</li>
-        <li><strong>Bootcamp Philips Full-Stack Developer (Java, Spring Boot, SQL) (132 h)</strong> - DIO</li>
-        <li><strong>Banco de Dados SQL - Intermediário e Avançado</strong> - Instituto Matera</li>
-        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>Formação em Língua Inglesa (Programa Completo)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Programação em Python / Django (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Intermediário/Avançado</strong> - Matera</li>
+        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> B2+ (Intermediário Superior / Avançado) &nbsp;|&nbsp; <strong>Espanhol</strong> B2+ (Intermediário Superior / Avançado)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
       </div>
     </section>
   </div>
@@ -760,7 +758,7 @@ const BACKEND_PT = `<!DOCTYPE html>
 </html>`;
 
 // ============================================================================
-// 4. BACKEND CV — ENGLISH
+// 4. BACKEND CV - ENGLISH
 // ============================================================================
 const BACKEND_EN = `<!DOCTYPE html>
 <html lang="en">
@@ -772,12 +770,12 @@ const BACKEND_EN = `<!DOCTYPE html>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Back-End Software Engineer | Java (Spring Boot) | C# / .NET | PostgreSQL</div>
+    <div class="header__subtitle">Back-End Software Engineer | Java (Spring Boot) | C# / .NET | PostgreSQL &amp; Redis</div>
     <div class="header__contact">
-      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -785,7 +783,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Back-End Software Engineer specializing in <strong>Java (Spring Boot)</strong> and <strong>C#/.NET (ASP.NET Core)</strong>, with practical background in <strong>Python (Django)</strong>, <strong>TypeScript</strong>, <strong>RESTful APIs</strong>, <strong>RabbitMQ</strong> and <strong>PostgreSQL</strong>. Hands-on experience developing distributed systems, event-driven architectures, secure APIs (OAuth 2.0/OIDC, JWT, Keycloak, Spring Security), transactional messaging patterns and automated test suites (JUnit, xUnit and k6). Completed over 910 hours of intensive software development training through Serratec and UECE. Postgraduate degree in Software Engineering. Upper-Intermediate / Advanced English (B2+). Open to remote opportunities in Brazil and internationally.
+        Back-End Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong> and <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> and <strong>TypeScript</strong>. Experienced in distributed systems, Clean and Hexagonal Architecture, Transactional Outbox, database concurrency, API security (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) and automated testing (JUnit 5, xUnit, Testcontainers, PITest, k6). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -793,13 +791,13 @@ const BACKEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">KEY ACHIEVEMENTS</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS AI Recommendation Platform:</span> Corporate MVP built with an 11-developer team for ZEISS, integrating Java and Spring Boot REST APIs, WebFlux, PostgreSQL, three-tier JWT role-based access control and an OCR + AI pipeline (n8n/RAG).
+          <span class="ach-label">ZEISS (Corporate MVP):</span> Enterprise Java, Spring Boot and PostgreSQL REST API built in an 11-developer squad for ZEISS, streaming prescriptions via WebFlux to an OCR/RAG (n8n) pipeline with three-tier JWT RBAC and session auditing.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FleetOps API (.NET &amp; RabbitMQ):</span> Distributed architecture in C# and .NET with Clean Architecture, DDD, Transactional Outbox, RabbitMQ, Keycloak OIDC, PostgreSQL, 300 automated xUnit tests and 278 sustained requests per second (req/s) under ACID write workloads in k6 (controlled benchmark).
+          <span class="ach-label">Java 21 &amp; Spring Boot 4 (Skybook &amp; FarmFlow):</span> Hexagonal modular monolith with 14 ArchUnit rules, Redis 7 Lua, 3-phase Payment Saga and 92% PITest mutation score (Skybook), plus Virtual Threads engine with PostgreSQL 17 RLS and 445 tests (FarmFlow).
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow Backend (Java &amp; Virtual Threads):</span> Distributed engine in Java and Spring Boot reaching ~845 req/s in-memory and ~293 req/s in transactional writes in controlled k6 benchmarks with zero HTTP 5xx responses, Transactional Outbox over RabbitMQ, time-series partitioned PostgreSQL with fail-closed Row-Level Security and 445 automated tests.
+          <span class="ach-label">C# 14 &amp; .NET 10 (FleetOps, ParkMesh &amp; GateSight):</span> Distributed and low-latency engines featuring RabbitMQ Outbox (300 tests), Redis 7.4 Lua leases at 6,847 req/s with Testcontainers and zero-allocation ONNX Edge inference (22.05 ns | 0 B).
         </div>
       </div>
     </section>
@@ -807,12 +805,12 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">TECHNICAL SKILLS</h2>
       <div class="skills-list">
-        <div class="sk-row"><span class="sk-label">Languages:</span> Java | C# | SQL | Python | TypeScript</div>
-        <div class="sk-row"><span class="sk-label">Backend Frameworks:</span> Spring Boot | Spring Security | ASP.NET Core (.NET) | Django | JPA / Hibernate | Entity Framework Core | JDBC</div>
-        <div class="sk-row"><span class="sk-label">Messaging &amp; Security:</span> RabbitMQ | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) | JWT &amp; RBAC</div>
-        <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL | MySQL | Relational Modeling (3NF) | Partitioning &amp; Indexing | ACID Transactions</div>
-        <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit | xUnit | k6 (Load Testing) | OpenTelemetry &amp; Jaeger | Vitest | Playwright</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | CI/CD (GitHub Actions) | Git | Linux / Nginx | Swagger / OpenAPI | Clean Architecture | DDD | SOLID | Agile / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Languages:</span> Java (17/21) | C# (.NET 10) | SQL | Python | TypeScript</div>
+        <div class="sk-row"><span class="sk-label">Backend Frameworks:</span> Spring Boot | Spring Security | Spring WebFlux | ASP.NET Core | JPA / Hibernate | Entity Framework Core | Django</div>
+        <div class="sk-row"><span class="sk-label">Messaging &amp; Coordination:</span> RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL (RLS, Partitioning, SKIP LOCKED, xmin) | SQLite (WAL) | MySQL | 3NF Modeling | ACID Transactions</div>
+        <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | BenchmarkDotNet | OpenTelemetry &amp; Jaeger</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
       </div>
     </section>
 
@@ -820,28 +818,28 @@ const BACKEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
 
       <div class="entry">
-        <div class="entry-title">Full-Stack Developer</div>
-        <div class="entry-meta">Independent Projects / Freelance | 2026 - Present | Remote</div>
+        <div class="entry-title">Full-Stack Software Engineer (Freelance) - Work-Fitness Platform</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li>End-to-end development and maintenance of a commercial platform deployed in production (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), responsible for Clean Architecture, domain logic in <strong>TypeScript</strong>, <strong>217 automated tests</strong> and multi-stage <strong>Docker and Nginx</strong> deployment.</li>
+          <li>Built and maintain the live commercial <strong>Work-Fitness</strong> platform in production, designing Clean Architecture domain rules (<strong>TypeScript</strong>), multi-stage <strong>Docker + Nginx</strong> deployment, CI/CD and <strong>217 automated tests</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Back-End Programming Instructor (Java)</div>
+        <div class="entry-title">Back-End Programming Instructor (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Taught a class of 10 students in Back-End Programming covering programming logic, relational databases with <strong>DBeaver and PostgreSQL</strong>, <strong>OOP in Java</strong> and <strong>RESTful APIs with Spring Boot</strong>, culminating in an integrated project.</li>
-          <li>Created all teaching materials (exercise guides, summaries, tutorials and support resources) from the institution's syllabus, providing individualized one-on-one support for students.</li>
+          <li>Taught a 10-student Back-End Programming cohort covering programming logic, relational modeling with <strong>PostgreSQL and DBeaver</strong>, <strong>Java OOP</strong> and <strong>RESTful APIs with Spring Boot</strong>.</li>
+          <li>Authored all teaching materials (workbooks, exercises and technical code reviews) from the official syllabus with one-on-one mentoring.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Full-Stack / Back-End Developer (Software Residency)</div>
-        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petrópolis, Brazil | 790 h</div>
+        <div class="entry-title">Back-End &amp; Full-Stack Developer (Software Residency)</div>
+        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petropolis, Brazil | 790 h</div>
         <ul class="bullets">
-          <li>Completed a 790-hour intensive software residency with strong focus on <strong>PostgreSQL Databases</strong>, <strong>OOP in Java</strong> and <strong>RESTful APIs with Spring Boot and Spring Security</strong>, culminating in a corporate MVP delivered under contract in partnership with <strong>ZEISS</strong>.</li>
-          <li>Designed and implemented layered backend architectures (Controller, Service, Repository, DAO, DTOs), 3NF relational schemas, JWT/RBAC authentication and API integrations in an Agile team (Scrum, Git and code reviews).</li>
+          <li>Completed a 790-hour intensive residency focused on <strong>PostgreSQL</strong>, <strong>Java OOP</strong> and <strong>RESTful APIs with Spring Boot and Spring Security</strong>, culminating in a corporate MVP delivered under contract for <strong>ZEISS</strong>.</li>
+          <li>Designed layered backend architectures, 3NF relational schemas, DTOs, JWT/RBAC authentication and service integrations in Scrum teams with code reviews.</li>
         </ul>
       </div>
 
@@ -849,7 +847,7 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Logistics Operations Agent</div>
         <div class="entry-meta">Fri On Line | Feb 2025 - May 2025 | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Managed operational schedules for field technicians, monitoring SLA compliance, resolving scheduling conflicts and providing Tier-1 operational support for commercial clients.</li>
+          <li>Managed field technician schedules, SLA monitoring and Tier-1 operational support for commercial clients.</li>
         </ul>
       </div>
     </section>
@@ -859,48 +857,55 @@ const BACKEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - AI Recommendation Platform</div>
-        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | Java | Spring Boot | Spring WebFlux | PostgreSQL | JWT (RBAC) | n8n (OCR &amp; RAG) | OpenAPI - Serratec Final Project · Corporate MVP (Contract)</div>
+        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | Java 17 | Spring Boot 4.1 | Spring WebFlux | PostgreSQL 18 | JWT (RBAC) | n8n (OCR/RAG) - Corporate MVP (Contract)</div>
         <ul class="bullets">
-          <li>Enterprise REST API in <strong>Java, Spring Boot and PostgreSQL</strong> featuring non-blocking prescription streaming via <strong>Spring WebFlux <code>WebClient</code></strong> to an OCR and AI pipeline (n8n/RAG), extraction confidence scoring and automated ZEISS lens recommendation.</li>
-          <li>Stateless JWT authentication with three-tier RBAC (ZEISS admin, store manager, employee), session IP auditing, commercial sales state machine (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) and full CRUD documented via Swagger / OpenAPI.</li>
+          <li>Enterprise REST API in <strong>Java, Spring Boot and PostgreSQL</strong> using non-blocking <strong>Spring WebFlux <code>WebClient</code></strong> streaming to an OCR/RAG pipeline (n8n), extraction confidence scoring and automated ZEISS lens recommendations.</li>
+          <li>Stateless JWT authentication with three-tier RBAC (ZEISS admin, store manager, employee), IP session auditing, commercial state machine (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>) and OpenAPI/Swagger contracts.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FleetOps API (C# / .NET) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
-        <div class="entry-meta">Personal | 2026 | C# | .NET | ASP.NET Core | PostgreSQL | Entity Framework Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
+        <div class="entry-title">GateSight - Offline-First Edge ANPR/LPR Engine - <a href="https://github.com/DevYuriVieira/GateSight">github.com/DevYuriVieira/GateSight</a></div>
+        <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | ONNX Runtime | SQLite WAL | FrozenDictionary | Span&lt;T&gt; | SSE | BenchmarkDotNet | xUnit</div>
         <ul class="bullets">
-          <li>Distributed, event-driven fleet and logistics REST API engine in <strong>C# and .NET</strong> (28 business endpoints across 5 DDD Bounded Contexts: Vehicles, Drivers, Deliveries, Routes and Maintenance) with Clean Architecture, operating as an OAuth 2.0 / OIDC Resource Server with <strong>Keycloak (RS256/JWKS)</strong> and RBAC across four roles.</li>
-          <li>Implements <strong>Transactional Outbox</strong> integrated into DbContext eliminating dual-write hazards, optimistic concurrency via PostgreSQL <code>xmin</code>, concurrent polling via <code>FOR UPDATE SKIP LOCKED</code>, <strong>RabbitMQ</strong> messaging (Publisher Confirms, TTL retry queues and Dead-Letter Queue), idempotent consumer by <code>MessageId</code> and distributed tracing with OpenTelemetry and Jaeger.</li>
-          <li>Suite of <strong>300 automated tests</strong> (166 unit and 134 integration, concurrency and fault-injection) in xUnit with 100% pass rate and validated throughput of <strong>278 sustained req/s under ACID write workloads</strong> in k6 load tests (controlled benchmark environment).</li>
+          <li>Offline-first vehicle gate control engine in <strong>C# 14 and .NET 10</strong> with embedded <strong>ONNX Runtime</strong>, zero-allocation hot path (<code>Span&lt;Detection&gt;</code> NMS and Mercosul/Legacy plate normalization at <strong>22.05 ns | 0 B</strong> in BenchmarkDotNet) and 1.135 ms P95.</li>
+          <li>Lock-free L1 policy cache via <code>FrozenDictionary</code>, 450 ms multi-frame consensus, <strong>SQLite WAL + Transactional Outbox</strong> with idempotent ParkMesh sync and <strong>180 automated tests</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Distributed Agri-Tech Platform (Java) - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
-        <div class="entry-meta">Personal | 2026 | Java | Spring Boot | Virtual Threads | PostgreSQL | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
+        <div class="entry-title">Skybook - Airline Reservation &amp; Payment Engine - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Personal | 2026 | Java 21 (Virtual Threads) | Spring Boot 4.1 | Hexagonal (ArchUnit) | Redis 7 Lua | PostgreSQL 16 | PITest | JaCoCo</div>
         <ul class="bullets">
-          <li>Distributed platform engineered for critical agro-industrial operations: <strong>Java with Virtual Threads and Spring Boot</strong> backend reaching <strong>~845 req/s in-memory HTTP, 780.5 req/s Rate Limiting and ~293 req/s in transactional writes</strong> in k6 load tests (controlled benchmark) with zero HTTP 5xx responses, for IoT telemetry and MAPA compliance.</li>
-          <li>Consistency without dual-writes: <strong>Transactional Outbox</strong> over RabbitMQ (CloudEvents, Publisher Confirms, DLQ), concurrent polling via <code>FOR UPDATE SKIP LOCKED</code>, choreographed sagas with advisory locks (<code>pg_try_advisory_xact_lock</code>) and end-to-end distributed tracing with OpenTelemetry.</li>
-          <li>Data and security architecture: <strong>PostgreSQL</strong> with declarative time-series partitioning, BRIN indexes and <strong>fail-closed Row-Level Security</strong>; Keycloak OIDC with IDOR enumeration protection (404 instead of 403) and <strong>445 automated backend tests</strong> (583 across the full platform) executing under 100 Virtual Threads.</li>
+          <li>13-module Hexagonal modular monolith enforced by <strong>14 ArchUnit rules</strong>, sorted <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> seat locks preventing double-booking, and a <strong>3-phase Payment Saga</strong> keeping gateway I/O outside JDBC transactions.</li>
+          <li>CloudEvents v1.0 Transactional Outbox, <strong>AES-256-GCM</strong> PII encryption at rest, HMAC-SHA256 boarding passes, <strong>95.5% JaCoCo coverage</strong> and <strong>92% PITest mutation score</strong> (258+ tests).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Spring Boot E-Commerce API - <a href="https://github.com/DevYuriVieira/ecommerce-serratec-api">github.com/DevYuriVieira/ecommerce-serratec-api</a></div>
-        <div class="entry-meta">Collaborative (5 devs - Serratec Residency) | 2026 | Java | Spring Boot | Spring Security | PostgreSQL | JPA/Hibernate | Swagger/OpenAPI</div>
+        <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
+        <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>Team-developed RESTful API in <strong>Java and Spring Boot</strong> structured in decoupled layers (Controller, Service, Repository, DTOs), managing order lifecycles with N:N mappings, dynamic item totalization and concurrent inventory control.</li>
-          <li>Security via <strong>Spring Security filter chain (stateless JWT / RBAC)</strong>, external ViaCEP API integration for automatic address resolution, transactional email notifications with JavaMail, global exception handling (<code>@ControllerAdvice</code>) and OpenAPI / Swagger UI contracts.</li>
+          <li>Event-driven fleet engine (28 endpoints across 5 DDD contexts) with Clean Architecture, <strong>Transactional Outbox</strong> on <strong>RabbitMQ</strong> (Publisher Confirms, TTL retry queues, DLQ), idempotent consumer and Keycloak OIDC (RS256/JWKS).</li>
+          <li>Optimistic concurrency via PostgreSQL <code>xmin</code>, concurrent polling via <code>FOR UPDATE SKIP LOCKED</code>, W3C tracing in Jaeger, <strong>300 xUnit tests</strong> and <strong>278 sustained ACID write req/s</strong> in k6.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Payroll System &amp; Dental Clinic Management (DCMS) - <a href="https://github.com/DevYuriVieira/payroll-system-java">Payroll (Java/JDBC)</a> · <a href="https://github.com/DevYuriVieira/dentacare-management-system">DCMS (PostgreSQL)</a></div>
-        <div class="entry-meta">Collaborative (Serratec Residency) | 2026 | Java | JDBC | PostgreSQL | 3NF Modeling | MVC &amp; DAO Architecture | BigDecimal</div>
+        <div class="entry-title">ParkMesh - Distributed Routing &amp; Lease Engine - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
+        <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | A* | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li><strong>Payroll System:</strong> Batch CSV processing and progressive INSS and IRRF tax calculations with exact monetary precision (<code>BigDecimal HALF_UP</code>), persisting through <strong>raw JDBC on PostgreSQL</strong> in a layered MVC + DAO architecture with custom domain exceptions.</li>
-          <li><strong>DCMS:</strong> Transactional relational database in <strong>PostgreSQL strictly normalized up to 3rd Normal Form (3NF)</strong> with DDL constraints, referential integrity, B-Tree indexes and analytical SQL queries for operational and revenue reporting.</li>
+          <li>Multi-tenant engine combining 3-floor A* pathfinding (120 bays), <strong>atomic Redis 7.4 Lua leases with fencing tokens</strong>, MQTT ultrasonic sensor debounce and <strong>PostgreSQL 17 <code>FORCE ROW LEVEL SECURITY</code></strong>.</li>
+          <li>Verified by <strong>106 automated tests (including Redis + PostgreSQL Testcontainers)</strong> and k6 load testing at <strong>6,847 req/s (P95 5.33 ms)</strong> with zero double-allocation conflicts.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">FarmFlow - Distributed Agri-Tech Platform - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
+        <div class="entry-meta">Personal | 2026 | Java 21 | Spring Boot 4 | Virtual Threads | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
+        <ul class="bullets">
+          <li><strong>Java 21 Virtual Threads and Spring Boot 4</strong> backend achieving <strong>~845 req/s in-memory and ~293 req/s ACID writes</strong> in k6 (zero HTTP 5xx), built with Transactional Outbox on RabbitMQ and <code>FOR UPDATE SKIP LOCKED</code>.</li>
+          <li>PostgreSQL 17 time-series partitioning, BRIN indexes, <strong>fail-closed RLS</strong>, anti-IDOR protection and <strong>445 automated backend tests</strong> (583 across the full platform).</li>
         </ul>
       </div>
     </section>
@@ -908,39 +913,31 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">EDUCATION</h2>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Feb 2026 - Jul 2026</div>
+        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Feb 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC 12 (120 h)</div>
-        <div class="edu-meta">State University of Ceará (UECE) | Oct 2025 - Dec 2025</div>
+        <div class="edu-title">Technology Residency - TIC 12 (120 h) - <span class="edu-meta">State University of Ceara (UECE) | Oct 2025 - Dec 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Postgraduate Degree in Software Engineering</div>
-        <div class="edu-meta">Estácio University | 2024 - 2025</div>
+        <div class="edu-title">Postgraduate Degree in Software Engineering - <span class="edu-meta">Estacio University | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bachelor's Degree in Industrial Engineering</div>
-        <div class="edu-meta">Estácio University | 2017 - 2022</div>
+        <div class="edu-title">Bachelor's Degree in Industrial Engineering - <span class="edu-meta">Estacio University | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
-        <li><strong>Programming in Python (Django) (168 h)</strong> - Senac</li>
-        <li><strong>Philips Full-Stack Developer Bootcamp (Java, Spring Boot, SQL) (132 h)</strong> - DIO</li>
-        <li><strong>SQL Database - Intermediate and Advanced</strong> - Instituto Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>English Language Programme (Completed)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django Programming (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Intermediate/Advanced</strong> - Matera</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate / Advanced (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate / Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
       </div>
     </section>
   </div>
@@ -948,7 +945,7 @@ const BACKEND_EN = `<!DOCTYPE html>
 </html>`;
 
 // ============================================================================
-// 5. FULL-STACK CV — PORTUGUESE
+// 5. FULL-STACK CV - PORTUGUESE
 // ============================================================================
 const FULLSTACK_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -962,10 +959,10 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <div class="header__name">Yuri Vieira Teixeira</div>
     <div class="header__subtitle">Engenheiro de Software Full-Stack | Java (Spring Boot) | C# / .NET | TypeScript (React &amp; Angular)</div>
     <div class="header__contact">
-      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -973,7 +970,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Full-Stack com foco em <strong>Java (Spring Boot)</strong>, <strong>C#/.NET (ASP.NET Core)</strong> e <strong>TypeScript (React, Angular e React Native)</strong>, além de vivência prática com <strong>Python (Django)</strong>, <strong>APIs RESTful</strong>, <strong>RabbitMQ</strong> e <strong>PostgreSQL</strong>. Atuação no desenvolvimento de aplicações web e mobile, sistemas distribuídos, APIs seguras, arquiteturas orientadas a eventos e testes automatizados, com aplicação de OAuth 2.0/OIDC, JWT, Keycloak, padrões de mensageria transacional e integrações com IA. Mais de 910 horas de formação prática em desenvolvimento de software pelo Serratec e pela UECE. Pós-graduado em Engenharia de Software. Inglês B2+ (Intermediário Superior / Avançado). Disponível para oportunidades remotas no Brasil e no exterior.
+        Engenheiro de Software Full-Stack com foco em <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> e <strong>TypeScript (React 19, Angular 22 e React Native)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> e <strong>Python (Django)</strong>. Experiência na entrega de plataformas comerciais em produção, sistemas distribuídos orientados a eventos, APIs seguras (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), acessibilidade WCAG 2.1 AA e testes automatizados (JUnit 5, xUnit, Testcontainers, Vitest e Playwright). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+/C1. Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -981,13 +978,13 @@ const FULLSTACK_PT = `<!DOCTYPE html>
       <h2 class="section-title">DESTAQUES</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS — Plataforma de Recomendação com IA:</span> MVP corporativo full-stack construído em equipe de 11 desenvolvedores para a ZEISS (React, TypeScript e Java/Spring Boot), substituindo a leitura manual de receitas por OCR + IA (n8n/RAG) e dashboards analíticos em tempo real.
+          <span class="ach-label">ZEISS (MVP Corporativo Full-Stack):</span> Plataforma web construída em squad de 11 devs para a ZEISS (React 19, TypeScript, Java/Spring Boot e PostgreSQL), automatizando leitura de receitas via OCR/RAG (n8n) e dashboards ApexCharts.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow &amp; FleetOps (Sistemas Distribuídos):</span> Arquiteturas orientadas a eventos com Transactional Outbox, RabbitMQ, Keycloak OIDC e PostgreSQL: FarmFlow (Java Virtual Threads + React Native Offline-First, ~845 req/s in-memory e ~293 req/s transacionais em benchmark controlado, 583 testes) e FleetOps (C#/.NET, 278 req/s sustentados sob escritas ACID em benchmark controlado, 300 testes).
+          <span class="ach-label">Work-Fitness (Freelance em Produção) &amp; Portfólio Angular 22:</span> Plataforma comercial ativa para cliente real (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>, 217 testes) e portfólio em Angular 22 zoneless com WebGL e RUM nativo, ambos 100/100 no Lighthouse.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Work-Fitness (Cliente Real) &amp; Portfólio Interativo:</span> Plataforma comercial entregue para cliente real (qualificação de leads via WhatsApp, 217 testes automatizados) e portfólio interativo autoral (Angular Signals, WebGL/Three.js, 213 testes automatizados), ambos com nota 100/100 nas quatro categorias do Google Lighthouse (auditoria desktop).
+          <span class="ach-label">Sistemas Full-Stack &amp; Distribuídos (Java 21 &amp; .NET 10):</span> Skybook (React 19 3D + Spring Boot 4 Hexagonal, 92% PITest), FarmFlow (React Native Offline-First + Java 21, 583 testes), FleetOps e ParkMesh (.NET 10, Redis Lua, 6.847 req/s).
         </div>
       </div>
     </section>
@@ -995,12 +992,12 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">HABILIDADES TÉCNICAS</h2>
       <div class="skills-list">
-        <div class="sk-row"><span class="sk-label">Linguagens:</span> Java | C# | TypeScript | JavaScript (ES6+) | Python | SQL</div>
-        <div class="sk-row"><span class="sk-label">Frontend &amp; Mobile:</span> React | Angular (Signals, Standalone, OnPush, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 / SCSS | WCAG 2.1 AA/AAA</div>
-        <div class="sk-row"><span class="sk-label">Backend &amp; Mensageria:</span> Spring Boot | Spring Security | ASP.NET Core (.NET) | Django | RabbitMQ | JPA / Hibernate | Entity Framework Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
-        <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL | MySQL | Modelagem Relacional (3FN) | Particionamento &amp; Indexação | Transações ACID</div>
-        <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit | xUnit | Vitest | Jest | Playwright (E2E) | Cypress | k6 (Testes de Carga) | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Swagger / OpenAPI | Clean Architecture | DDD | SOLID | Metodologias Ágeis / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Linguagens:</span> Java (17/21) | C# (.NET 10) | TypeScript | JavaScript (ES6+) | Python | SQL</div>
+        <div class="sk-row"><span class="sk-label">Frontend &amp; Mobile:</span> React 19 | Angular 22 (Signals, Zoneless, OnPush, PWA) | React Native (Expo) | TanStack Query | Zustand | Three.js / WebGL | SCSS | WCAG 2.1 AA</div>
+        <div class="sk-row"><span class="sk-label">Backend &amp; Mensageria:</span> Spring Boot | Spring Security | ASP.NET Core | Django | RabbitMQ | Redis 7 (Lua) | SignalR / SSE | JPA / EF Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL (RLS, Particionamento, SKIP LOCKED) | SQLite (WAL) | MySQL | Modelagem 3FN | Transações ACID</div>
+        <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit 5 | xUnit | Testcontainers | PITest | Vitest | Jest | Playwright (E2E) | k6 | OpenTelemetry &amp; Jaeger</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
       </div>
     </section>
 
@@ -1008,20 +1005,20 @@ const FULLSTACK_PT = `<!DOCTYPE html>
       <h2 class="section-title">EXPERIÊNCIA PROFISSIONAL</h2>
 
       <div class="entry">
-        <div class="entry-title">Desenvolvedor Full-Stack</div>
-        <div class="entry-meta">Projetos Independentes / Freelance | 2026 - Atual | Remoto</div>
+        <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - Plataforma Work-Fitness</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li>Desenvolvimento e manutenção contínua de plataforma comercial em produção (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), com responsabilidade ponta a ponta pelo levantamento de requisitos com o cliente, definição arquitetural (Clean Architecture), implementação em <strong>TypeScript</strong> e implantação em <strong>Docker e Nginx</strong>.</li>
-          <li>Implementação de funil de qualificação e aquisição de leads integrado ao WhatsApp com rastreamento de campanhas UTM, telemetria analítica (GA4, GTM e Meta Pixel), conformidade de acessibilidade (WCAG 2.1 AA e VLibras) e manutenção da esteira de qualidade automatizada.</li>
+          <li>Desenvolvimento ponta a ponta e manutenção em produção da plataforma comercial <strong>Work-Fitness</strong>, conduzindo requisitos com o cliente, Clean Architecture em <strong>TypeScript</strong> e deploy em <strong>Docker + Nginx</strong>.</li>
+          <li>Implementação de funil de qualificação de leads via WhatsApp com rastreamento UTM, telemetria (GA4, GTM, Meta Pixel), conformidade <strong>WCAG 2.1 AA + VLibras</strong> e suíte de <strong>217 testes automatizados</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Instrutor de Programação Back-End (Java)</div>
+        <div class="entry-title">Instrutor de Programação Back-End (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Lecionei turma de 10 alunos em Programação Back-End cobrindo lógica de programação (JavaScript), banco de dados relacional com DBeaver e PostgreSQL, <strong>POO em Java</strong> e <strong>APIs RESTful com Spring Boot</strong>, culminando em um projeto integrado.</li>
-          <li>Elaborei todo o material didático (apostilas de exercícios, resumos, tutoriais e materiais de apoio) a partir da ementa da instituição, prestando suporte individualizado aos alunos.</li>
+          <li>Lecionei turma de 10 alunos em lógica (JavaScript), bancos relacionais com PostgreSQL/DBeaver, <strong>POO em Java</strong> e <strong>APIs RESTful com Spring Boot</strong> até a entrega de um projeto integrador.</li>
+          <li>Elaborei todo o material didático (apostilas, exercícios e revisões técnicas) alinhado à ementa oficial, com mentoria individualizada.</li>
         </ul>
       </div>
 
@@ -1029,8 +1026,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Desenvolvedor Full-Stack (Residência de Software)</div>
         <div class="entry-meta">Serratec - Residência TIC/Software | Fev 2026 - Jul 2026 | Petrópolis, RJ | 790 h</div>
         <ul class="bullets">
-          <li>Concluí residência intensiva em trilhas progressivas: lógica, banco de dados PostgreSQL, <strong>POO em Java</strong>, frontend, <strong>APIs RESTful com Spring Boot</strong>, <strong>React e React Native</strong>, culminando em um projeto final full-stack entregue como MVP corporativo sob contrato em parceria com a <strong>ZEISS</strong>.</li>
-          <li>Desenvolvi projetos práticos em equipe sob Metodologias Ágeis (Scrum, Git e Revisão de código / Code Review) ao final de cada módulo, da modelagem relacional 3FN a interfaces responsivas e integrações via API, aplicando POO, SOLID e boas práticas de engenharia.</li>
+          <li>Residência prática de 790 h cobrindo PostgreSQL, <strong>POO em Java</strong>, <strong>Spring Boot</strong>, <strong>React e React Native</strong>, culminando no MVP corporativo full-stack entregue sob contrato para a <strong>ZEISS</strong>.</li>
+          <li>Entregas em equipe sob Scrum, Git Flow e code reviews, da modelagem relacional 3FN a interfaces responsivas e integrações REST.</li>
         </ul>
       </div>
 
@@ -1038,8 +1035,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Agente de Operações Logísticas</div>
         <div class="entry-meta">Fri On Line | Fev 2025 - Mai 2025 | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li>Gerenciei agenda operacional de técnicos de campo, acompanhando SLAs e garantindo o cumprimento dos cronogramas de atendimento.</li>
-          <li>Realizei suporte operacional Nível 1, atuando na resolução de conflitos de agenda e comunicação direta com clientes corporativos.</li>
+          <li>Coordenação de agendas de técnicos de campo, acompanhamento de SLAs e suporte operacional Nível 1 a clientes corporativos.</li>
         </ul>
       </div>
     </section>
@@ -1049,47 +1045,54 @@ const FULLSTACK_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - Plataforma de Recomendação com IA</div>
-        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | React | TypeScript | Styled Components | ApexCharts | Java | Spring Boot | PostgreSQL | JWT | n8n (OCR &amp; RAG) - Projeto Final Serratec · MVP Corporativo (Contrato)</div>
+        <div class="entry-meta">Colaborativo (11 devs, 1 PO, 1 SM) | 2026 | React 19 | TypeScript | ApexCharts | Java 17 | Spring Boot 4.1 | PostgreSQL 18 | JWT | n8n (OCR/RAG) - MVP Corporativo (Contrato)</div>
         <ul class="bullets">
-          <li>Vendedores de ótica liam receitas e escolhiam lentes manualmente, gerando recomendações inconsistentes. Foi construída uma plataforma web full-stack (<strong>front-end em React, TypeScript e Styled Components; back-end em Java, Spring Boot e PostgreSQL</strong>) que transmite receitas via streaming WebFlux para um pipeline de OCR e IA (n8n/RAG), exibe validação assistida com pontuação de confiança e cruza dioptrias e estilo de vida para sugerir a lente ZEISS adequada.</li>
-          <li>Painel gerencial interativo com <strong>ApexCharts</strong> acompanhando conversão, evolução temporal e rankings para gerentes das lojas e equipe corporativa da ZEISS. Autenticação stateless JWT com RBAC em três níveis (admin ZEISS, gerente e funcionário), máquina de estados comercial (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>), auditoria de acessos por IP e CRUD completo de lojas, produtos e funcionários.</li>
+          <li>Plataforma full-stack (<strong>React 19 + TypeScript; Java + Spring Boot 4.1 + PostgreSQL 18</strong>) que transmite receitas via WebFlux para pipeline OCR/RAG (n8n) com revisão assistida Human-in-the-Loop e recomendação de lentes ZEISS.</li>
+          <li>Dashboards gerenciais em <strong>ApexCharts</strong>, autenticação JWT com RBAC em 3 níveis (admin ZEISS, gerente e vendedor), máquina de estados comercial e auditoria de acessos por IP.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FleetOps API (C# / .NET) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
-        <div class="entry-meta">Pessoal | 2026 | C# | .NET | ASP.NET Core | PostgreSQL | Entity Framework Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
+        <div class="entry-title">Work-Fitness - Plataforma Comercial em Produção - <a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a></div>
+        <div class="entry-meta">Freelance (Cliente Real em Produção) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx</div>
         <ul class="bullets">
-          <li>Motor back-end distribuído e orientado a eventos em <strong>C# e .NET</strong> para gestão de frotas e logística (28 endpoints de negócio em 5 contextos delimitados DDD) com Clean Architecture, operando como Resource Server OAuth 2.0 / OIDC com <strong>Keycloak (RS256/JWKS)</strong> e RBAC para quatro papéis.</li>
-          <li>Implementa <strong>Transactional Outbox</strong> com publicação em <strong>RabbitMQ</strong> (Publisher Confirms, filas de retry com TTL e Dead-Letter Queue), consumidor idempotente por <code>MessageId</code>, concorrência otimista com <code>xmin</code> do PostgreSQL, polling concorrente via <code>FOR UPDATE SKIP LOCKED</code>, tracing distribuído no Jaeger, <strong>300 testes automatizados</strong> em xUnit e <strong>278 req/s sustentados sob cargas de escrita ACID</strong> em testes k6 (ambiente de benchmark controlado).</li>
+          <li>Motor de avaliação corporal (IMC OMS, Deurenberg e Mifflin-St Jeor) isolado em <strong>Clean Architecture sem DOM</strong>, com bundle de 32 kB e <strong>100/100 nas 4 categorias do Google Lighthouse</strong>.</li>
+          <li>Acessibilidade WCAG 2.1 AA + VLibras validada por <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright em 26 viewports), servida em contêiner Docker multi-stage com Nginx.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Mobile Offline-First + Backend Distribuído - <a href="https://github.com/DevYuriVieira/farmflow-mobile">GitHub (Mobile)</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">GitHub (Backend)</a></div>
-        <div class="entry-meta">Pessoal | 2026 | React Native | Expo | Java | Spring Boot | Virtual Threads | PostgreSQL | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
+        <div class="entry-title">Skybook - Plataforma Full-Stack 3D &amp; Reservas Aéreas - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Pessoal | 2026 | React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li>Plataforma ponta a ponta para operações agrícolas sem conectividade: aplicativo em <strong>React Native com fila FIFO offline-first</strong> e reconciliação determinística ao reconectar, caderno de defensivos do MAPA com <strong>assinatura digital em canvas e hash criptográfico SHA-256</strong>, e telemetria IoT de pivôs e silos.</li>
-          <li>Backend em <strong>Java com Virtual Threads e Spring Boot</strong> atingindo <strong>~845 req/s in-memory e ~293 req/s transacionais</strong> em testes k6 (ambiente controlado) sem respostas HTTP 5xx, com <strong>Transactional Outbox</strong> sobre RabbitMQ (CloudEvents, DLQ), <code>FOR UPDATE SKIP LOCKED</code>, PostgreSQL particionado com <strong>Row-Level Security fail-closed</strong> e tracing OpenTelemetry.</li>
-          <li>Qualidade verificável nos dois lados: <strong>583 testes automatizados</strong> (445 no backend e 138 no mobile em 26 suítes Jest), autenticação Keycloak OIDC com biometria no aplicativo e proteção contra enumeração IDOR na API.</li>
+          <li>SPA bilíngue (EN/PT-BR) em <strong>React 19 e Three.js/R3F</strong> (cabines 3D A380/B777, mapa 2D acessível WCAG 2.1 AA, SSE tempo real, 84,8 kB gzip) integrada a backend <strong>Java 21 + Spring Boot 4.1</strong> de 13 módulos Hexagonais (14 regras ArchUnit).</li>
+          <li>Locks de assento em <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong>, Saga de Pagamento em 3 fases, Outbox CloudEvents, criptografia PII AES-256-GCM, 95,5% JaCoCo e <strong>92% PITest</strong> (258+ testes).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Work-Fitness - Plataforma Comercial - <a href="https://viniciusantos.vercel.app/">viniciusantos.vercel.app</a></div>
-        <div class="entry-meta">Freelance (Cliente Real) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx | Em produção</div>
+        <div class="entry-title">FarmFlow - Mobile Offline-First &amp; Backend Distribuído - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
+        <div class="entry-meta">Pessoal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
-          <li>Motor de avaliação corporal (cálculos de IMC da OMS, percentual de gordura por Deurenberg e taxa metabólica basal por Mifflin-St Jeor) isolado em um <strong>núcleo de Clean Architecture sem DOM</strong>, com bundle de 32 kB e nota <strong>100/100 nas quatro categorias do Google Lighthouse (auditoria desktop)</strong>.</li>
-          <li>Engenharia de acessibilidade (WCAG 2.1 AA, widget VLibras sem deslocamento de layout (layout shift), leitura com formatação biônica e filtros para daltonismo), validada por <strong>217 testes automatizados (170 unitários Vitest e 47 especificações E2E Playwright em 26 viewports)</strong>, servida em contêiner Docker multi-stage com Nginx.</li>
+          <li>App <strong>React Native offline-first</strong> com fila FIFO transacional e caderno MAPA assinado em canvas com hash <strong>SHA-256</strong>, integrado a backend <strong>Java 21 Virtual Threads</strong> (~845 req/s in-memory e ~293 req/s ACID no k6, zero 5xx).</li>
+          <li>Transactional Outbox sobre RabbitMQ, PostgreSQL 17 particionado com <strong>RLS fail-closed</strong>, Keycloak OIDC com biometria e <strong>583 testes automatizados</strong> (445 backend e 138 mobile).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Portfólio Pessoal - <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a> · <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a></div>
-        <div class="entry-meta">Pessoal | 2026 | Angular | TypeScript | Three.js / WebGL | SCSS | Vitest | Playwright | Cypress | PWA | Em produção</div>
+        <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
+        <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>Desenvolvido com componentes standalone do <strong>Angular</strong>, Signals nativos (<code>signal/computed</code>) e <code>OnPush</code> em todos os componentes, incluindo sistema de partículas <strong>WebGL/Three.js</strong> acelerado por GPU com interatividade por mouse e toque, configurado como PWA com service worker.</li>
-          <li>Coberto por <strong>213 testes automatizados</strong> em três camadas (158 unitários Vitest, 38 E2E Playwright com auditoria WCAG 2.1 AA/AAA via Axe-Core e 17 E2E Cypress), suporte trilíngue i18n (PT/EN/ES) e nota 100/100 nas quatro categorias do Google Lighthouse (auditoria desktop).</li>
+          <li>Motor distribuído de frotas (28 endpoints em 5 contextos DDD) com Clean Architecture, <strong>Transactional Outbox</strong> no RabbitMQ (Publisher Confirms, TTL retry, DLQ), consumidor idempotente e Keycloak OIDC RS256.</li>
+          <li>Concorrência via <code>xmin</code> e <code>FOR UPDATE SKIP LOCKED</code>, tracing no Jaeger, <strong>300 testes xUnit</strong> e <strong>278 req/s em escritas ACID</strong> no k6.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">ParkMesh - Smart Parking &amp; Gêmeo Digital 2D - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
+        <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | Canvas 2D | Testcontainers</div>
+        <ul class="bullets">
+          <li>Plataforma multi-tenant com roteamento espacial A* (120 vagas em 3 pisos), <strong>leases Redis 7.4 Lua com fencing tokens</strong>, debounce MQTT, SignalR e simulador Canvas 2D CAD/BMS sob <strong>PostgreSQL 17 RLS</strong> (6.847 req/s e 106 testes com Testcontainers).</li>
         </ul>
       </div>
     </section>
@@ -1097,40 +1100,31 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">FORMAÇÃO ACADÊMICA</h2>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Fev 2026 - Jul 2026</div>
+        <div class="edu-title">Residência em TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Fev 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC 12 (120 h)</div>
-        <div class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</div>
+        <div class="edu-title">Residência em TIC 12 (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Pós-Graduação Lato Sensu - Engenharia de Software</div>
-        <div class="edu-meta">Universidade Estácio | 2024 - 2025</div>
+        <div class="edu-title">Pós-Graduação em Engenharia de Software - <span class="edu-meta">Universidade Estácio | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bacharelado - Engenharia de Produção</div>
-        <div class="edu-meta">Universidade Estácio | 2017 - 2022</div>
+        <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICAÇÕES &amp; FORMAÇÃO COMPLEMENTAR</h2>
       <ul class="cert-list">
-        <li><strong>Programação em Python (Django) (168 h)</strong> - Senac</li>
-        <li><strong>Desenvolvimento Front-End com Inteligência Artificial (80 h)</strong> - Senac</li>
-        <li><strong>Bootcamp Philips Full-Stack Developer (Java, Spring Boot, Angular) (132 h)</strong> - DIO</li>
-        <li><strong>Banco de Dados SQL - Intermediário e Avançado</strong> - Instituto Matera</li>
-        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>Formação em Língua Inglesa (Programa Completo)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End com IA (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera</li>
+        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> B2+ (Intermediário Superior / Avançado) &nbsp;|&nbsp; <strong>Espanhol</strong> B2+ (Intermediário Superior / Avançado)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
       </div>
     </section>
   </div>
@@ -1138,7 +1132,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
 </html>`;
 
 // ============================================================================
-// 6. FULL-STACK CV — ENGLISH
+// 6. FULL-STACK CV - ENGLISH
 // ============================================================================
 const FULLSTACK_EN = `<!DOCTYPE html>
 <html lang="en">
@@ -1152,10 +1146,10 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <div class="header__name">Yuri Vieira Teixeira</div>
     <div class="header__subtitle">Full-Stack Software Engineer | Java (Spring Boot) | C# / .NET | TypeScript (React &amp; Angular)</div>
     <div class="header__contact">
-      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> yurivieirateixeira98@gmail.com
+      Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
     <div class="header__links">
-      linkedin.com/in/yuri-vieira-teixeira <span class="header__sep">|</span> github.com/DevYuriVieira <span class="header__sep">|</span> devyurivieira.vercel.app
+      <a href="https://linkedin.com/in/yuri-vieira-teixeira">linkedin.com/in/yuri-vieira-teixeira</a> <span class="header__sep">|</span> <a href="https://github.com/DevYuriVieira">github.com/DevYuriVieira</a> <span class="header__sep">|</span> <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a>
     </div>
   </header>
 
@@ -1163,7 +1157,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Full-Stack Software Engineer specializing in <strong>Java (Spring Boot)</strong>, <strong>C#/.NET (ASP.NET Core)</strong> and <strong>TypeScript (React, Angular and React Native)</strong>, with practical background in <strong>Python (Django)</strong>, <strong>RESTful APIs</strong>, <strong>RabbitMQ</strong> and <strong>PostgreSQL</strong>. Hands-on experience developing web and mobile applications, distributed systems, secure APIs, event-driven architectures and automated test suites, applying OAuth 2.0/OIDC, JWT, Keycloak, transactional messaging patterns and AI integrations. Completed over 910 hours of intensive software development training through Serratec and UECE. Postgraduate degree in Software Engineering. Upper-Intermediate / Advanced English (B2+). Open to remote opportunities in Brazil and internationally.
+        Full-Stack Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> and <strong>TypeScript (React 19, Angular 22, React Native)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> and <strong>Python (Django)</strong>. Experienced in delivering live commercial web platforms, event-driven distributed systems, secure APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), WCAG 2.1 AA accessibility and automated testing (JUnit 5, xUnit, Testcontainers, Vitest, Playwright). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -1171,13 +1165,13 @@ const FULLSTACK_EN = `<!DOCTYPE html>
       <h2 class="section-title">KEY ACHIEVEMENTS</h2>
       <div class="ach-box">
         <div class="ach-item">
-          <span class="ach-label">ZEISS AI Recommendation Platform:</span> Corporate full-stack MVP built with an 11-developer team for ZEISS (React, TypeScript and Java/Spring Boot), replacing manual prescription reading with OCR + AI (n8n/RAG) and real-time analytics dashboards.
+          <span class="ach-label">ZEISS (Corporate Full-Stack MVP):</span> Web platform built in an 11-developer squad for ZEISS (React 19, TypeScript, Java/Spring Boot and PostgreSQL), automating prescription parsing via OCR/RAG (n8n) and ApexCharts analytics.
         </div>
         <div class="ach-item">
-          <span class="ach-label">FarmFlow &amp; FleetOps (Distributed Systems):</span> Event-driven architectures with Transactional Outbox, RabbitMQ, Keycloak OIDC and PostgreSQL: FarmFlow (Java Virtual Threads + Offline-First React Native, ~845 req/s in-memory and ~293 req/s transactional in controlled benchmarks, 583 automated tests) and FleetOps (C#/.NET, 278 sustained req/s under ACID write workloads in controlled benchmarks, 300 automated tests).
+          <span class="ach-label">Work-Fitness (Production Freelance) &amp; Angular 22 Portfolio:</span> Live commercial platform for a real client (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>, 217 tests) and zoneless Angular 22 portfolio with WebGL and native RUM, both scoring 100/100 on Lighthouse.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Work-Fitness (Client Platform) &amp; Interactive Portfolio:</span> Commercial platform delivered for a real client (WhatsApp lead triage, 217 automated tests) and personal interactive portfolio (Angular Signals, WebGL/Three.js, 213 automated tests), both scoring 100/100 across all four Google Lighthouse categories (desktop audit).
+          <span class="ach-label">Full-Stack &amp; Distributed Systems (Java 21 &amp; .NET 10):</span> Skybook (React 19 3D + Spring Boot 4 Hexagonal, 92% PITest), FarmFlow (Offline-First React Native + Java 21, 583 tests), FleetOps and ParkMesh (.NET 10, Redis Lua, 6,847 req/s).
         </div>
       </div>
     </section>
@@ -1185,12 +1179,12 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">TECHNICAL SKILLS</h2>
       <div class="skills-list">
-        <div class="sk-row"><span class="sk-label">Languages:</span> Java | C# | TypeScript | JavaScript (ES6+) | Python | SQL</div>
-        <div class="sk-row"><span class="sk-label">Frontend &amp; Mobile:</span> React | Angular (Signals, Standalone, OnPush, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 / SCSS | WCAG 2.1 AA/AAA</div>
-        <div class="sk-row"><span class="sk-label">Backend &amp; Messaging:</span> Spring Boot | Spring Security | ASP.NET Core (.NET) | Django | RabbitMQ | JPA / Hibernate | Entity Framework Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
-        <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL | MySQL | Relational Modeling (3NF) | Partitioning &amp; Indexing | ACID Transactions</div>
-        <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit | xUnit | Vitest | Jest | Playwright (E2E) | Cypress | k6 (Load Testing) | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | Git | Swagger / OpenAPI | Clean Architecture | DDD | SOLID | Agile / Scrum</div>
+        <div class="sk-row"><span class="sk-label">Languages:</span> Java (17/21) | C# (.NET 10) | TypeScript | JavaScript (ES6+) | Python | SQL</div>
+        <div class="sk-row"><span class="sk-label">Frontend &amp; Mobile:</span> React 19 | Angular 22 (Signals, Zoneless, OnPush, PWA) | React Native (Expo) | TanStack Query | Zustand | Three.js / WebGL | SCSS | WCAG 2.1 AA</div>
+        <div class="sk-row"><span class="sk-label">Backend &amp; Messaging:</span> Spring Boot | Spring Security | ASP.NET Core | Django | RabbitMQ | Redis 7 (Lua) | SignalR / SSE | JPA / EF Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL (RLS, Partitioning, SKIP LOCKED) | SQLite (WAL) | MySQL | 3NF Modeling | ACID Transactions</div>
+        <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit 5 | xUnit | Testcontainers | PITest | Vitest | Jest | Playwright (E2E) | k6 | OpenTelemetry &amp; Jaeger</div>
+        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
       </div>
     </section>
 
@@ -1198,29 +1192,29 @@ const FULLSTACK_EN = `<!DOCTYPE html>
       <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
 
       <div class="entry">
-        <div class="entry-title">Full-Stack Developer</div>
-        <div class="entry-meta">Independent Projects / Freelance | 2026 - Present | Remote</div>
+        <div class="entry-title">Full-Stack Software Engineer (Freelance) - Work-Fitness Platform</div>
+        <div class="entry-meta">Work-Fitness (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li>End-to-end development and ongoing maintenance of a commercial platform deployed in production (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>), owning client requirements gathering, Clean Architecture design, <strong>TypeScript</strong> implementation and containerized deployment with <strong>Docker and Nginx</strong>.</li>
-          <li>Implemented a UTM-tracked WhatsApp lead qualification funnel, analytics telemetry (GA4, GTM and Meta Pixel), web accessibility compliance (WCAG 2.1 AA and VLibras) and continuous automated quality verification.</li>
+          <li>End-to-end engineering and ongoing production maintenance of the commercial <strong>Work-Fitness</strong> platform, owning client requirements, Clean Architecture in <strong>TypeScript</strong> and <strong>Docker + Nginx</strong> deployment.</li>
+          <li>Implemented a UTM-tracked WhatsApp lead qualification funnel, analytics telemetry (GA4, GTM, Meta Pixel), <strong>WCAG 2.1 AA + VLibras</strong> accessibility and a <strong>217-test automated suite</strong>.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Back-End Programming Instructor (Java)</div>
+        <div class="entry-title">Back-End Programming Instructor (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Taught a class of 10 students in Back-End Programming covering programming logic (JavaScript), relational databases with DBeaver and PostgreSQL, <strong>OOP in Java</strong> and <strong>RESTful APIs with Spring Boot</strong>, culminating in an integrated project.</li>
-          <li>Created all teaching materials (exercise guides, summaries, tutorials and support resources) from the institution's syllabus, providing individualized one-on-one support for students.</li>
+          <li>Taught a 10-student cohort covering programming logic (JavaScript), relational databases with PostgreSQL/DBeaver, <strong>Java OOP</strong> and <strong>RESTful APIs with Spring Boot</strong> through an integrated capstone project.</li>
+          <li>Authored all teaching materials (workbooks, exercises and technical code reviews) from the official syllabus with individualized mentoring.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-title">Full-Stack Developer (Software Residency)</div>
-        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petrópolis, Brazil | 790 h</div>
+        <div class="entry-meta">Serratec - TIC/Software Residency | Feb 2026 - Jul 2026 | Petropolis, Brazil | 790 h</div>
         <ul class="bullets">
-          <li>Completed a 790-hour intensive software residency across progressive tracks: logic, PostgreSQL databases, <strong>OOP in Java</strong>, frontend, <strong>RESTful APIs with Spring Boot</strong>, <strong>React and React Native</strong>, culminating in a full-stack final project delivered as a corporate MVP under contract in partnership with <strong>ZEISS</strong>.</li>
-          <li>Delivered practical projects in an Agile team (Scrum, Git and code reviews) at the end of each subject, from 3NF data modeling to responsive interfaces and API integrations, applying OOP, SOLID and clean-code standards across all deliverables.</li>
+          <li>Completed a 790-hour intensive residency covering PostgreSQL, <strong>Java OOP</strong>, <strong>Spring Boot</strong>, <strong>React and React Native</strong>, culminating in a full-stack corporate MVP delivered under contract for <strong>ZEISS</strong>.</li>
+          <li>Delivered team projects under Scrum, Git Flow and code reviews, from 3NF relational modeling to responsive UIs and REST integrations.</li>
         </ul>
       </div>
 
@@ -1228,8 +1222,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Logistics Operations Agent</div>
         <div class="entry-meta">Fri On Line | Feb 2025 - May 2025 | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li>Managed operational schedules for field technicians, monitoring SLA compliance and ensuring on-time service delivery across regional routes.</li>
-          <li>Provided Tier-1 operational support, resolving scheduling conflicts and handling direct communication with commercial clients.</li>
+          <li>Coordinated field technician schedules, monitored SLAs and provided Tier-1 operational support for commercial clients.</li>
         </ul>
       </div>
     </section>
@@ -1239,47 +1232,54 @@ const FULLSTACK_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">ZEISS - AI Recommendation Platform</div>
-        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | React | TypeScript | Styled Components | ApexCharts | Java | Spring Boot | PostgreSQL | JWT | n8n (OCR &amp; RAG) - Serratec Final Project · Corporate MVP (Contract)</div>
+        <div class="entry-meta">Collaborative (11 devs, 1 PO, 1 SM) | 2026 | React 19 | TypeScript | ApexCharts | Java 17 | Spring Boot 4.1 | PostgreSQL 18 | JWT | n8n (OCR/RAG) - Corporate MVP (Contract)</div>
         <ul class="bullets">
-          <li>Optical shop sellers were reading prescriptions and choosing lenses by hand, making recommendations inconsistent. The team built a full-stack web platform (<strong>React, TypeScript and Styled Components front end; Java, Spring Boot and PostgreSQL back end</strong>) that streams prescriptions via WebFlux to an OCR and AI pipeline (n8n/RAG), provides assisted Human-in-the-Loop validation with confidence scores and cross-references diopters and lifestyle habits to suggest the right ZEISS lens.</li>
-          <li>Interactive analytics dashboards built with <strong>ApexCharts</strong> track conversion rates, temporal trends and seller rankings for store managers and ZEISS corporate teams. Stateless JWT authentication backs a three-tier RBAC hierarchy (ZEISS admin, store manager, employee), a sales lifecycle state machine (<code>RECOMMENDED</code>, <code>SOLD</code>, <code>CANCELLED</code>), IP session auditing and full CRUD for stores, products and employees.</li>
+          <li>Full-stack platform (<strong>React 19 + TypeScript; Java + Spring Boot 4.1 + PostgreSQL 18</strong>) streaming prescriptions via WebFlux to an n8n OCR/RAG pipeline with Human-in-the-Loop validation and ZEISS lens recommendations.</li>
+          <li>Interactive <strong>ApexCharts</strong> analytics dashboards, stateless JWT authentication with three-tier RBAC (ZEISS admin, store manager, employee), sales state machine and IP session auditing.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FleetOps API (C# / .NET) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
-        <div class="entry-meta">Personal | 2026 | C# | .NET | ASP.NET Core | PostgreSQL | Entity Framework Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
+        <div class="entry-title">Work-Fitness - Commercial Platform in Production - <a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a></div>
+        <div class="entry-meta">Freelance (Real Client in Production) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx</div>
         <ul class="bullets">
-          <li>Distributed, event-driven fleet and logistics REST API engine in <strong>C# and .NET</strong> (28 business endpoints across 5 DDD Bounded Contexts) with Clean Architecture, operating as an OAuth 2.0 / OIDC Resource Server with <strong>Keycloak (RS256/JWKS)</strong> and RBAC across four roles.</li>
-          <li>Implements the <strong>Transactional Outbox pattern</strong> with <strong>RabbitMQ</strong> publishing (Publisher Confirms, TTL retry queues and a Dead-Letter Queue), an idempotent consumer keyed by <code>MessageId</code>, optimistic concurrency with PostgreSQL <code>xmin</code>, concurrent polling via <code>FOR UPDATE SKIP LOCKED</code>, distributed tracing in Jaeger, <strong>300 automated xUnit tests</strong> and <strong>278 sustained req/s under ACID write workloads</strong> in k6 load tests (controlled benchmark environment).</li>
+          <li>Body assessment engine (WHO BMI, Deurenberg and Mifflin-St Jeor BMR) isolated in a <strong>DOM-free Clean Architecture core</strong>, achieving a 32 kB bundle and <strong>100/100 across all 4 Google Lighthouse categories</strong>.</li>
+          <li>WCAG 2.1 AA + VLibras accessibility verified by <strong>217 automated tests</strong> (170 Vitest and 47 Playwright across 26 viewports), served via multi-stage Docker container with Nginx.</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Offline-First Mobile + Distributed Backend - <a href="https://github.com/DevYuriVieira/farmflow-mobile">GitHub (Mobile)</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">GitHub (Backend)</a></div>
-        <div class="entry-meta">Personal | 2026 | React Native | Expo | Java | Spring Boot | Virtual Threads | PostgreSQL | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
+        <div class="entry-title">Skybook - 3D Aviation &amp; Booking Platform - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
+        <div class="entry-meta">Personal | 2026 | React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li>End-to-end agri-tech platform for field operations without connectivity: a <strong>React Native app with an offline-first FIFO mutation queue</strong> and deterministic reconciliation on reconnect, MAPA spray records with a <strong>canvas digital signature and SHA-256 cryptographic hash</strong>, and IoT telemetry for irrigation pivots and silos.</li>
-          <li>A <strong>Java Virtual Threads and Spring Boot</strong> backend reaching <strong>~845 req/s in-memory and ~293 req/s in transactional writes</strong> in k6 load tests (controlled benchmark) with zero HTTP 5xx responses, built on the <strong>Transactional Outbox</strong> pattern with RabbitMQ (CloudEvents, DLQ), <code>FOR UPDATE SKIP LOCKED</code>, PostgreSQL with time-series partitioning and <strong>fail-closed Row-Level Security</strong>, and distributed tracing with OpenTelemetry.</li>
-          <li>Verifiable quality across both sides: <strong>583 automated tests</strong> (445 backend and 138 mobile across 26 Jest suites), Keycloak OIDC authentication with biometrics in the mobile app and IDOR enumeration protection in the API.</li>
+          <li>Bilingual (EN/PT-BR) <strong>React 19 and Three.js/R3F</strong> SPA (procedural A380/B777 3D cabins, WCAG 2.1 AA 2D fallback, real-time SSE, 84.8 kB gzip) paired with a 13-module Hexagonal <strong>Java 21 + Spring Boot 4.1</strong> backend (14 ArchUnit rules).</li>
+          <li><strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> seat locks, 3-phase Payment Saga, CloudEvents Outbox, AES-256-GCM PII encryption, 95.5% JaCoCo coverage and <strong>92% PITest mutation score</strong> (258+ tests).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Work-Fitness - Commercial Platform - <a href="https://viniciusantos.vercel.app/">viniciusantos.vercel.app</a></div>
-        <div class="entry-meta">Freelance (Real Client) | 2026 | TypeScript | Vite | Clean Architecture | Vitest | Playwright | WCAG 2.1 AA | VLibras | Docker | Nginx | Deployed in production</div>
+        <div class="entry-title">FarmFlow - Offline-First Mobile &amp; Distributed Backend - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
+        <div class="entry-meta">Personal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
-          <li>Engineered a body assessment engine (WHO BMI, Deurenberg body fat percentage and Mifflin-St Jeor BMR calculations) isolated in a <strong>DOM-free Clean Architecture core</strong>, achieving a 32 kB bundle and a <strong>100/100 score across all four Google Lighthouse categories (desktop audit)</strong>.</li>
-          <li>Treated accessibility as a core engineering requirement (WCAG 2.1 AA, VLibras widget with zero layout shift, bionic reading formatting and colorblind filters), verified by <strong>217 automated tests (170 Vitest unit tests and 47 Playwright E2E specs across 26 viewports)</strong>, deployed in a multi-stage Docker container served by Nginx.</li>
+          <li><strong>Offline-first React Native</strong> app with a FIFO mutation queue and canvas <strong>SHA-256</strong> MAPA signatures integrated with a <strong>Java 21 Virtual Threads</strong> backend (~845 req/s in-memory and ~293 req/s ACID writes in k6, zero 5xx).</li>
+          <li>Transactional Outbox over RabbitMQ, partitioned PostgreSQL 17 with <strong>fail-closed RLS</strong>, biometric Keycloak OIDC and <strong>583 automated tests</strong> (445 backend and 138 mobile).</li>
         </ul>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Personal Portfolio - <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a> · <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a></div>
-        <div class="entry-meta">Personal | 2026 | Angular | TypeScript | Three.js / WebGL | SCSS | Vitest | Playwright | Cypress | PWA | Deployed in production</div>
+        <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
+        <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>Built with <strong>Angular</strong> standalone components, native Signals (<code>signal/computed</code>) and <code>OnPush</code> change detection throughout, including a GPU-accelerated <strong>Three.js/WebGL</strong> particle system with mouse and touch interactivity, configured as an offline-ready PWA with a service worker.</li>
-          <li>Covered by <strong>213 automated tests</strong> across three layers (158 Vitest unit tests, 38 Playwright E2E specs with WCAG 2.1 AA/AAA accessibility audits via Axe-Core and 17 Cypress E2E specs), trilingual i18n (PT/EN/ES) and a 100/100 score across all four Google Lighthouse categories (desktop audit).</li>
+          <li>Event-driven fleet engine (28 endpoints across 5 DDD contexts) with Clean Architecture, <strong>Transactional Outbox</strong> on RabbitMQ (Publisher Confirms, TTL retry, DLQ), idempotent consumer and Keycloak OIDC RS256.</li>
+          <li>Optimistic concurrency via <code>xmin</code> and <code>FOR UPDATE SKIP LOCKED</code>, Jaeger tracing, <strong>300 xUnit tests</strong> and <strong>278 sustained ACID write req/s</strong> in k6.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">ParkMesh - Smart Parking &amp; 2D Digital Twin - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
+        <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | Canvas 2D | Testcontainers</div>
+        <ul class="bullets">
+          <li>Multi-tenant platform combining 3-floor A* routing (120 bays), <strong>Redis 7.4 Lua leases with fencing tokens</strong>, MQTT debounce, SignalR and a 2D CAD/BMS Canvas simulator under <strong>PostgreSQL 17 RLS</strong> (6,847 req/s and 106 Testcontainers/xUnit tests).</li>
         </ul>
       </div>
     </section>
@@ -1287,40 +1287,31 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">EDUCATION</h2>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h)</div>
-        <div class="edu-meta">Serratec | Feb 2026 - Jul 2026</div>
+        <div class="edu-title">Technology Residency - TIC/Software Full-Stack (790 h) - <span class="edu-meta">Serratec | Feb 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Technology Residency - TIC 12 (120 h)</div>
-        <div class="edu-meta">State University of Ceará (UECE) | Oct 2025 - Dec 2025</div>
+        <div class="edu-title">Technology Residency - TIC 12 (120 h) - <span class="edu-meta">State University of Ceara (UECE) | Oct 2025 - Dec 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Postgraduate Degree in Software Engineering</div>
-        <div class="edu-meta">Estácio University | 2024 - 2025</div>
+        <div class="edu-title">Postgraduate Degree in Software Engineering - <span class="edu-meta">Estacio University | 2024 - 2025</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Bachelor's Degree in Industrial Engineering</div>
-        <div class="edu-meta">Estácio University | 2017 - 2022</div>
+        <div class="edu-title">Bachelor's Degree in Industrial Engineering - <span class="edu-meta">Estacio University | 2017 - 2022</span></div>
       </div>
     </section>
 
     <section class="section">
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
-        <li><strong>Programming in Python (Django) (168 h)</strong> - Senac</li>
-        <li><strong>Front-End Development with Artificial Intelligence (80 h)</strong> - Senac</li>
-        <li><strong>Philips Full-Stack Developer Bootcamp (Java, Spring Boot, Angular) (132 h)</strong> - DIO</li>
-        <li><strong>SQL Database - Intermediate and Advanced</strong> - Instituto Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto de Pesquisas Eldorado</li>
-        <li><strong>English Language Programme (Completed)</strong> - Wizard by Pearson</li>
-        <li><strong>White Belt - Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate / Advanced (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate / Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
       </div>
     </section>
   </div>
