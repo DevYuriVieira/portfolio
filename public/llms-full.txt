@@ -70,7 +70,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Introduced pre-recommendation Human-in-the-Loop clinical validation interfaces (`DinamicModal` + `ConfidenceAssessmentService`).
 - **Technologies**: React 19, TypeScript, Styled Components, ApexCharts, Java 17, Spring Boot 4.1, PostgreSQL 18, JWT, OCR, n8n, RAG, REST APIs.
 
-### 3.2. FleetOps API — Distributed Fleet & Logistics Backend Engine (.NET 10)
+### 3.2. FleetOps API - Distributed Fleet & Logistics Backend Engine (.NET 10)
 - **Repository**: https://github.com/DevYuriVieira/fleetops-api
 - **Domain**: High-Throughput Distributed Logistics Engine & Transactional Outbox Architecture.
 - **Problem**: Eliminating dual-write hazards between relational state persistence and asynchronous broker message delivery, coordinating concurrent distributed workers without table lock contention, and preventing poison-message broker head-of-line blocking.
@@ -84,7 +84,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Backed by 300 automated tests (166 unit + 134 integration/resilience tests in xUnit) across 28 business endpoints, and empirical k6 benchmarks (278 RPS ACID transactional writes).
 - **Technologies**: C# 14, .NET 10, ASP.NET Core, EF Core 10, PostgreSQL 18, RabbitMQ, Docker Compose, OpenTelemetry, Keycloak OIDC RS256, xUnit, k6.
 
-### 3.3. GateSight — Offline-First Edge ANPR/LPR Gate Control Engine (.NET 10)
+### 3.3. GateSight - Offline-First Edge ANPR/LPR Gate Control Engine (.NET 10)
 - **Repository**: https://github.com/DevYuriVieira/GateSight
 - **Domain**: Edge Computer Vision Inference, Low-GC Systems Engineering & Offline-First Gate Automation.
 - **Problem**: Physical vehicle access gates cannot tolerate cloud round-trips, WAN outages, or GC-induced latency spikes (> 50 ms) while recognizing Mercosul and Legacy license plates across noisy multi-frame camera bursts.
@@ -97,7 +97,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Backed by 180 automated tests (140 unit + 40 integration/system/chaos/NFR, 98.0% Storage & 94.0% Domain coverage), OpenTelemetry/Prometheus/Grafana, and a zero-build HTML5 Canvas 2D console.
 - **Technologies**: C# 14, .NET 10, ASP.NET Core 10 Minimal APIs, ONNX Runtime 1.22, SQLite WAL, FrozenDictionary, Span<T>/ArrayPool, SSE, OpenTelemetry, xUnit, BenchmarkDotNet, k6.
 
-### 3.4. ParkMesh — Smart Parking Routing & Distributed Lease Engine (.NET 10)
+### 3.4. ParkMesh - Smart Parking Routing & Distributed Lease Engine (.NET 10)
 - **Repository**: https://github.com/DevYuriVieira/parkmesh
 - **Domain**: Spatial Graph Routing, Distributed Lease Coordination, Multi-Tenant RLS & IoT Sensor Telemetry.
 - **Problem**: Multi-story smart garages face split-brain double-allocations under concurrent gate arrivals, ultrasonic sensor bounce/flapping, cross-tenant data exposure, and stranded vehicles when drivers physically intrude into leased bays.
@@ -110,7 +110,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Backed by 106 automated tests (72 unit + 26 integration + 8 Testcontainers Redis 7.4 & PostgreSQL 17 RLS suites) and load-tested at `6,847.9 req/s` (`P95 = 5.33 ms`, `0` conflicts/errors).
 - **Technologies**: C# 14, .NET 10, ASP.NET Core 10, Redis 7.4 (Lua), PostgreSQL 17 (RLS), MQTTnet / Mosquitto, SignalR, A* Pathfinding, OpenTelemetry, Testcontainers, xUnit.
 
-### 3.5. Skybook — Full-Stack 3D Aviation Discovery & Transactional Booking Platform
+### 3.5. Skybook - Full-Stack 3D Aviation Discovery & Transactional Booking Platform
 - **Repositories**: https://github.com/DevYuriVieira/skybook-frontend (Frontend) | https://github.com/DevYuriVieira/skybook-backend (Backend)
 - **Domain**: Procedural 3D Widebody Cabin Exploration, Distributed Seat Inventory Locking & Event-Driven Payment Saga.
 - **Problem**: Airline reservation systems suffer from double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, JDBC pool exhaustion during external payment gateway calls, plaintext passenger PII exposure, and bloated or keyboard-inaccessible 3D cabin views.
@@ -122,7 +122,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Backed by 258+ automated tests (`184` JUnit/Surefire + `74` Vitest across `33` suites + 5-viewport Playwright E2E including foldables), `95.53%` JaCoCo instruction coverage, and `92%` PITest mutation score.
 - **Technologies**: React 19, TypeScript 5.8 Strict, Three.js / React Three Fiber, TanStack Query, Zustand, Styled Components, Java 21 (Virtual Threads + ZGC), Spring Boot 4.1, PostgreSQL 16, Redis 7 (Lua & Streams), ArchUnit, JaCoCo, PITest, Vitest, Playwright.
 
-### 3.6. FarmFlow — Precision Agriculture Platform & Offline-First Engine
+### 3.6. FarmFlow - Precision Agriculture Platform & Offline-First Engine
 - **Repository**: https://github.com/DevYuriVieira/farmflow-backend (Backend) | https://github.com/DevYuriVieira/farmflow-mobile (Mobile)
 - **Domain**: Precision Agriculture, Agro-Industrial Field Telemetry & MAPA Regulatory Compliance.
 - **Problem**: Agricultural field operations occur in remote areas with zero or intermittent internet connectivity, requiring offline mutation queuing, cryptographic audit trails for chemical application compliance (MAPA), and a high-throughput backend capable of ingesting high-frequency telemetry.
@@ -134,7 +134,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Technologies**: Java 21, Spring Boot 4, PostgreSQL 17, RabbitMQ, Docker Compose, React Native, Expo SDK 54, TypeScript, Jest, k6.
 
 ### 3.7. Work-Fitness Commercial Platform
-- **Repository**: https://github.com/DevYuriVieira/Work-Fitness
+- **Live Platform**: https://viniciusantos.vercel.app/
 - **Domain**: Production Commercial Platform & Biomechanical Assessment Engine.
 - **Solution**: Lightweight commercial web application built with Vanilla TypeScript 5.7 and Vite 6, utilizing Clean Architecture, clinical calculation modules (WHO BMI, Deurenberg body fat, Mifflin-St Jeor BMR), 100/100/100/100 Google Lighthouse score, 32 kB bundle, WCAG 2.1 AA + VLibras, and 217 automated tests (170 Vitest + 47 Playwright E2E across 26 viewports).
 
@@ -142,12 +142,12 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Repository**: https://github.com/DevYuriVieira/payroll-system-java
 - **Domain**: Financial Calculation Engine under Brazilian Labor & Tax Legislation (INSS/IRRF) using pure Java 17, raw JDBC, MVC+DAO, `BigDecimal` (`RoundingMode.HALF_UP`), Singleton connection factory, and CSV batch I/O.
 
-### 3.9. Aurora — Personal Growth Platform
+### 3.9. Aurora - Personal Growth Platform
 - **Repository**: https://github.com/DevYuriVieira/aurora-growth-platform
 - **Domain**: Cross-Platform Mobile Application in React Native & Expo SDK 54 with 3-tier hybrid navigation (Drawer, Stack, Tabs), Zod + React Hook Form, GPS, Camera, SecureStore, and QR check-in.
 
 ### 3.10. Django Full-Stack E-Commerce Platform
-- **Repository**: https://github.com/DevYuriVieira/liquor-store-django
+- **Repository**: https://github.com/DevYuriVieira/django-fullstack-ecommerce
 - **Domain**: Service Layer Django 5 backend with `transaction.atomic`, idempotent asynchronous payment webhooks, `select_related`/`prefetch_related` N+1 query elimination, and zero-framework Vanilla JS frontend.
 
 ### 3.11. High-Performance Personal Portfolio
@@ -169,22 +169,22 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 ## 4. Formal Education & Certifications
 
 ### Academic Degrees
-- **Postgraduate Degree in Software Engineering** (2024 – 2025) — *Universidade Estácio de Sá*
-- **Bachelor of Science in Industrial / Production Engineering** (2017 – 2022) — *Universidade Estácio de Sá*
+- **Postgraduate Degree in Software Engineering** (2024 - 2025) - *Universidade Estácio de Sá*
+- **Bachelor of Science in Industrial / Production Engineering** (2017 - 2022) - *Universidade Estácio de Sá*
 
 ### Specialized Intensive Residencies
-- **Serratec Full-Stack Software Residency** (790 hours | Feb 2026 – Jul 2026) — *Parque Tecnológico da Região Serrana*
-- **ICT Residency 12** (120 hours | Oct 2025 – Dec 2025) — *Universidade Estadual do Ceará (UECE)*
+- **Serratec Full-Stack Software Residency** (790 hours | Feb 2026 - Jul 2026) - *Parque Tecnológico da Região Serrana*
+- **ICT Residency 12** (120 hours | Oct 2025 - Dec 2025) - *Universidade Estadual do Ceará (UECE)*
 
 ### Professional Certifications
-- **Software Testing & Quality Assurance (24h)** — Instituto de Pesquisas Eldorado
-- **Lean Six Sigma White Belt** — Frons
-- **Front-End Web Development with Artificial Intelligence** — Senac RJ
-- **Python Programming** — Senac RJ
-- **Philips Full-Stack Developer Bootcamp** — Digital Innovation One (DIO)
-- **English C1/C2 Advanced Programme Completed** — Wizard by Pearson
-- **SQL Database: Intermediate & Advanced** — Instituto Matera
-- **Git & GitHub Version Control** — DIO
+- **Software Testing & Quality Assurance (24h)** - Instituto de Pesquisas Eldorado
+- **Lean Six Sigma White Belt** - Frons
+- **Front-End Web Development with Artificial Intelligence** - Senac RJ
+- **Python Programming** - Senac RJ
+- **Philips Full-Stack Developer Bootcamp** - Digital Innovation One (DIO)
+- **English C1/C2 Advanced Programme Completed** - Wizard by Pearson
+- **SQL Database: Intermediate & Advanced** - Instituto Matera
+- **Git & GitHub Version Control** - DIO
 
 ---
 

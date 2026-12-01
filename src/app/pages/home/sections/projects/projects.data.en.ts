@@ -1,0 +1,1092 @@
+import { Project } from './project.model';
+
+export const PROJECTS_EN: readonly Project[] = [
+  {
+    id: 'zeiss-recommendation-assistant',
+    title: 'ZEISS Recommendation Assistant',
+    category: 'Professional Project (Confidential)',
+    featured: true,
+    contextTag: 'Corporate Project (NDA)',
+    collaboration: 'Collaborative project (11 developers + PO + Scrum Master)',
+    client: 'Carl Zeiss Vision',
+    confidential: true,
+    description:
+      'Corporate web platform and REST API MVP developed in institutional partnership with Carl Zeiss Vision to digitize optical prescriptions via OCR/RAG (n8n), execute an intelligent lens recommendation engine, and track sales conversion across accredited optical store branches.',
+    context:
+      'Corporate MVP engineered by an agile 11-developer squad during the Serratec 2026.1 Residency in direct collaboration with Carl Zeiss Vision. Contributed across the full stack: Spring Boot 4 REST API, reactive n8n webhook integration, optical recommendation algorithm, and React frontend interface.',
+    problem:
+      'Error-prone manual entry of complex optical prescriptions (spherical, cylindrical, axis, addition for both eyes), lens recommendations reliant on individual seller expertise, slow customer turnaround times, and lack of store-level conversion analytics.',
+    solution:
+      'Enterprise full-stack architecture comprising a reactive frontend in React 19, TypeScript, and Styled Components with ApexCharts, and a robust backend in Spring Boot 4.1 and PostgreSQL 18. Integrates an n8n OCR & RAG pipeline with Human-in-the-Loop review modal (DinamicModal), multi-parametric diopter and lifestyle recommendation engine, sales lifecycle state machine (RECOMMENDED, SOLD, CANCELLED), 3-tier RBAC security, and interactive analytics dashboards.',
+    development:
+      'Agile full-stack squad delivery (11 software engineers, PO, Scrum Master): engineering the React 19 interface with Styled Components and ApexCharts visualizations, building JWT-secured REST controllers, non-blocking multipart file streaming via Spring WebFlux WebClient to n8n webhook, implementing ConfidenceAssessmentService, and PostgreSQL 18 relational modeling.',
+    architectureDecisions: [
+      'Stateless JWT authentication (jjwt 0.11.5) with BCrypt password hashing and strict 3-tier Role-Based Access Control: RETAILER/EMPLOYEE, MANAGER, and ADMINISTRATOR',
+      'Non-blocking reactive integration using Spring WebFlux WebClient for streaming prescription files (images/PDF up to 10MB) to the n8n webhook',
+      'Intelligent OCR & RAG pipeline in n8n paired with ConfidenceAssessmentService and Human-in-the-Loop review modal (DinamicModal)',
+      'Algorithmic recommendation engine matching physical manufacturing limits against lifestyle profiles (screen time, sports, driving, first-time progressive)',
+      'Transactional consultation state machine (RECOMMENDED, SOLD, CANCELLED) with scope-based visibility filtering per store branch',
+      'Interactive analytics dashboards with ApexCharts displaying sales conversion rates, temporal trends, and top-selling product rankings',
+      'Active corporate access auditing (Login entity) tracking client IP addresses and login/logout timestamps',
+    ],
+    highlights: [
+      'Corporate partnership with Carl Zeiss Vision (Serratec Residency 2026.1)',
+      'Full-Stack Architecture: React 19, Styled Components, Spring Boot 4, and PostgreSQL 18',
+      'Intelligent prescription extraction via OCR & RAG n8n pipeline',
+      'Human-in-the-Loop assisted review modal with field-level confidence indicators',
+      'Multi-parametric Zeiss lens recommendation engine based on lifestyle habits',
+      '3-tier Role-Based Access Control (RBAC): Retailer, Manager, Administrator',
+      'Executive analytics dashboards with interactive ApexCharts visualizations',
+      'Interactive API documentation via Swagger UI / OpenAPI 3.0',
+    ],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Styled Components',
+      'ApexCharts',
+      'Java 17',
+      'Spring Boot 4.1',
+      'Spring Security',
+      'PostgreSQL 18',
+      'Spring WebFlux',
+      'n8n (OCR & RAG)',
+      'JWT (JJWT)',
+      'OpenAPI 3 / Swagger',
+    ],
+    summaryProblem: 'Manual optical prescription entry, non-standardized lens recommendations, and lack of store-level conversion metrics',
+    summarySolution: 'Full-Stack platform (React 19, Spring Boot 4.1) with n8n OCR/RAG pipeline, Zeiss lens recommendation engine, and sales tracking',
+    summaryArch: 'React 19 + ApexCharts, Spring Boot 4.1, PostgreSQL 18, reactive WebClient for n8n, 3-tier JWT RBAC, and OpenAPI 3',
+    summaryResults: 'Confidence-scored prescription extraction, lifestyle-driven recommendation engine, and RECOMMENDED/SOLD/CANCELLED lifecycle',
+    results:
+      'Standardization of technical lens recommendations across ZEISS Vision Center stores and accredited partner optical clinics; replacement of manual prescription typing with automated OCR/RAG; real-time business intelligence on sales conversion and regional lens demand; and enterprise-grade security with RBAC and session audit logs.',
+    links: {},
+  },
+  {
+    id: 'fleetops-api',
+    title: 'FleetOps API',
+    category: 'Distributed Backend (.NET 10)',
+    featured: true,
+    contextTag: 'Architectural Study & Reference',
+    collaboration: 'Authorial technical reference project',
+    description:
+      'Distributed, event-driven fleet operations REST API backend engine built with .NET 10 (C# 14) demonstrating Clean Architecture, Transactional Outbox, RabbitMQ, PostgreSQL 18, and Keycloak OIDC with 300 automated tests.',
+    context:
+      'Architectural reference study designed to solve core distributed systems challenges: dual-write hazard elimination, at-least-once delivery with idempotent consumers, and defensive concurrency control.',
+    problem:
+      'Preventing state drift between relational persistence and message brokers (dual-write hazard), avoiding duplicate side-effects from transient network retries, and eliminating lock contention across concurrent workers.',
+    solution:
+      'Event-driven architecture with Transactional Outbox and FOR UPDATE SKIP LOCKED on PostgreSQL 18, RabbitMQ with Publisher Confirms (DLX/TTL/DLQ topology), optimistic concurrency via xmin, end-to-end W3C distributed tracing with OpenTelemetry/Jaeger, and OIDC auth via Keycloak (RS256/JWKS).',
+    development:
+      'Built with Clean Architecture and DDD across 5 Bounded Contexts (Vehicles, Drivers, Deliveries, Routes, Maintenance), resilient worker pipeline with RabbitMQ.Client 7.2.2, and 300 automated tests.',
+    architectureDecisions: [
+      'Transactional Outbox Pattern integrated into DbContext.SaveChangesAsync eliminating dual-write hazard',
+      'Multi-worker concurrency via PostgreSQL FOR UPDATE SKIP LOCKED without lock waiting',
+      'Physical optimistic concurrency control via PostgreSQL system column xmin (MVCC)',
+      'Idempotent consumer deduplication via MessageId PK with Bounded At-Least-Once semantics',
+      'Resilient RabbitMQ messaging topology with staged TTL Retry Queues (10s, 30s, 90s) and DLQ',
+      'End-to-end W3C traceparent propagation (HTTP → Outbox → RabbitMQ → Consumer) to Jaeger',
+      'OAuth 2.0 / OIDC Resource Server with Keycloak, asymmetric RS256 validation, and dynamic JWKS discovery',
+      'In-memory Fixed Window Rate Limiting (RFC 9457 / HTTP 429) and bounded telemetry cardinality',
+    ],
+    highlights: [
+      '300 automated tests (166 unit + 134 integration, outbox concurrency, and fault injection)',
+      'Clean Architecture + DDD with strict layer isolation across 5 Bounded Contexts',
+      'PostgreSQL 18 with partial unique indexes and strict referential integrity',
+      'RabbitMQ 3.x with Async API and Publisher Confirms enabled',
+      'OpenTelemetry .NET + Jaeger UI with causal latency waterfall visualization',
+      'Empirical domain transactional capacity of 278 RPS under ACID writes (k6 P2)',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core',
+      'PostgreSQL 18',
+      'EF Core 10',
+      'RabbitMQ',
+      'Docker Compose',
+      'OpenTelemetry',
+      'Keycloak OIDC',
+      'xUnit (300 Tests)',
+    ],
+    summaryProblem: 'Dual-write hazard between database and broker, duplicate event processing, and worker lock contention',
+    summarySolution: 'Distributed .NET 10 (C# 14) engine with Transactional Outbox, RabbitMQ, PostgreSQL 18, and Keycloak OIDC',
+    summaryArch: 'Clean Architecture + DDD, FOR UPDATE SKIP LOCKED, xmin optimistic concurrency, DLX/TTL/DLQ, and OpenTelemetry W3C',
+    summaryResults: '300 passing automated tests (0 failures), 278 RPS under ACID writes in k6, and zero event loss under faults',
+    results:
+      '300 passing automated tests (0 failures); sustained 278 RPS throughput under domain ACID writes in PostgreSQL; recovery in < 15ms after traffic spikes; zero event loss during RabbitMQ outages, and verified quality gate.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/fleetops-api',
+    },
+  },
+  {
+    id: 'gatesight',
+    title: 'GateSight',
+    category: 'Edge AI & Systems (.NET 10)',
+    featured: true,
+    contextTag: 'Offline-First Edge AI (.NET 10)',
+    collaboration: 'Authorial edge systems engineering project',
+    description:
+      'Offline-first ANPR/LPR license plate recognition and vehicle gate control system built in .NET 10 (C# 14). Runs local ONNX Runtime inference without cloud dependencies, reaches 1.135 ms P95 latency on a zero-allocation hot path (22.05 ns | 0 B), persists passages in SQLite WAL, and includes 180 automated tests.',
+    context:
+      'Built for physical vehicle gates that cannot go down when the internet drops or stall due to garbage collection under continuous IP camera traffic.',
+    problem:
+      'Physical gate controllers cannot tolerate WAN outages, cloud round-trips, or Large Object Heap GC latency spikes (> 50 ms) while recognizing Mercosul and Legacy license plates across noisy multi-frame bursts.',
+    solution:
+      'Single-Node Edge Clean Architecture in .NET 10 (C# 14) featuring embedded OnnxSessionPool (atomic ref-counting + warmup), ArrayPool<T> buffers, in-place Span<Detection> NMS (0 B), ReadOnlySpan<char> Mercosul/Legacy normalization, lock-free FrozenDictionary L1 policy cache, 450 ms sliding-window consensus with 15 s anti-passback, ACID SQLite WAL + Transactional Outbox, optional idempotent ParkMesh bay sync, and a 2D HTML5 Canvas operator console over SSE.',
+    development:
+      'Engineered in C# 14 and ASP.NET Core 10 Minimal APIs with strict memory symmetry (zero LOH), fault/chaos testing, BenchmarkDotNet micro-benchmarks, OpenTelemetry/Prometheus/Grafana observability, and 180 automated tests.',
+    architectureDecisions: [
+      'Embedded Microsoft.ML.OnnxRuntime 1.22 inference (OnnxSessionPool with atomic ref-counting and hot-swap) paired with zero-setup DeterministicAnprEngine',
+      'Zero-GC hot path using ArrayPool<byte>/ArrayPool<float>, in-place Span<Detection> NMS (0 B), and ReadOnlySpan<char> Mercosul/Legacy normalization (22.05 ns | 0 B)',
+      'Lock-free L1 authorization policy cache via FrozenDictionary<string, PlatePolicy> swapped atomically with Volatile.Read and Interlocked.Exchange',
+      '450 ms sliding-window multi-frame consensus with confidence-weighted voting, 2-frame (>= 0.97) fast-track, 15 s anti-passback, and 64-stripe lock array',
+      'Single-process disk SQLite WAL (synchronous=NORMAL + .db.lock guard) committing gate_passages and outbox_events in one ACID transaction with 30 s claim leases',
+      'Downstream ParkMeshAllocationSyncTarget integration (POST /api/parking/allocations with Idempotency-Key) and header-authenticated fetch SSE (/api/gate/stream)',
+      'Hardened Minimal API edge boundary with RFC 9457 Problem Details (400/401/404/413/429/503), OpenTelemetry + Prometheus/Grafana, and k6 load suite',
+    ],
+    highlights: [
+      '180 automated tests (140 unit + 40 integration, chaos, and NFR; 98.0% Storage & 94.0% Domain line coverage)',
+      '1.135 ms P95 end-to-end decision latency (< 50 ms edge budget) and 22.05 ns | 0 B plate normalization + L1 lookup (BenchmarkDotNet)',
+      'Positional OCR syntax healing for Brazilian Mercosul (LLLNLNN) and Legacy (LLLNNNN) plates with at most 2 bounded corrections',
+      '100% Offline-First operation with ACID SQLite WAL, Transactional Outbox, and zero passage loss across WAN outages',
+      'Zero-build HTML5 Canvas 2D operator console powered by authenticated Server-Sent Events (SSE)',
+      'Native idempotent integration with ParkMesh for instant bay allocation upon barrier opening',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core 10',
+      'ONNX Runtime 1.22',
+      'SQLite WAL',
+      'Span<T> & ArrayPool',
+      'FrozenDictionary',
+      'Server-Sent Events',
+      'OpenTelemetry',
+      'xUnit (180 Tests)',
+    ],
+    summaryProblem: 'Cloud latency, LOH GC stalls, and noisy multi-frame OCR reads on physical vehicle gates (< 50 ms budget)',
+    summarySolution: 'Offline-first .NET 10 Edge ANPR engine with ONNX Runtime, zero-alloc Span<T> hot path, 450 ms consensus, and SQLite WAL',
+    summaryArch: 'OnnxSessionPool, Span<Detection> NMS (0 B), FrozenDictionary L1, SQLite WAL + ACID Outbox, SSE, and OpenTelemetry',
+    summaryResults: '180 automated tests, 1.135 ms P95 end-to-end latency, 22.05 ns | 0 B in BenchmarkDotNet, and zero offline loss',
+    results:
+      '180 passing automated tests (98.0% Storage / 94.0% Domain coverage); 1.135 ms P95 end-to-end latency (44x faster than the 50 ms edge budget); 22.05 ns with 0 B allocated on plate normalization + L1 lookup; and full WAN-outage resilience.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/GateSight',
+    },
+  },
+  {
+    id: 'parkmesh',
+    title: 'ParkMesh',
+    category: 'Distributed Systems (.NET 10)',
+    featured: true,
+    contextTag: 'Distributed Coordination & IoT (.NET 10)',
+    collaboration: 'Authorial distributed systems project',
+    description:
+      'Multi-tenant smart parking backend in .NET 10 (C# 14) with 3-floor A* pathfinding, atomic bay leases using Redis 7.4 Lua scripts and fencing tokens, MQTT sensor telemetry, and PostgreSQL 17 Row-Level Security. Sustains 6,847.9 req/s (5.33 ms P95) backed by 106 automated tests.',
+    context:
+      'Designed for busy multi-story garages with multiple tenants sharing infrastructure, preventing double-booked bays under concurrent arrivals.',
+    problem:
+      'High-concurrency multi-deck garages suffer from double-booked bays across parallel entry gates, ultrasonic sensor bounce/flapping, cross-tenant data exposure, and stranded vehicles when drivers physically intrude into leased bays.',
+    solution:
+      'Modular monolith in .NET 10 (C# 14) combining a 3-floor weighted directed spatial graph (120 bays across F0/F1/F2 for Standard/EV/SUV/Pcd/Moto) with indexed AStarPathfinder, atomic Redis 7.4 Lua scripts with TTL and monotonic fencing tokens, MQTT anti-flapping debounce, self-healing intrusion rerouting, real-time SignalR deltas, PostgreSQL 17 FORCE ROW LEVEL SECURITY, and a 2D CAD/BMS Canvas simulator.',
+    development:
+      'End-to-end C# 14 implementation spanning the A* spatial graph solver, Redis 7.4 Lua lease scripts, MQTTnet/Mosquitto worker, non-blocking batched PostgreSQL audit sink (NpgsqlBatch), 2D digital twin UI, and 106 automated tests (including real Testcontainers).',
+    architectureDecisions: [
+      'Weighted 3-floor directed spatial graph (120 bays) solved via single-pass indexed AStarPathfinder backed by ArrayPool<T> and live lane-congestion penalties',
+      'Atomic Redis 7.4 Lua scripts (AcquireBayLease / ReleaseBayLease) enforcing SET ... PX (90 s TTL) and monotonic fencing tokens (INCR) to prevent double-allocations',
+      'Deterministic session idempotency (Idempotency-Key), multi-round contention replanning, and automated self-healing rerouting (IntrusionRerouted) on physical intrusion',
+      'Defense-in-depth multi-tenant isolation: TenantRuntime (~97.5 KiB/tenant), Redis key namespaces, SignalR tenant:{id} groups, and PostgreSQL 17 FORCE ROW LEVEL SECURITY',
+      'MQTT TelemetryWorker (MQTTnet / Mosquitto 2.0) with SensorReadingFilter debounce window suppressing ultrasonic hardware flapping',
+      'Non-blocking bounded Channel<T> audit pipeline (AuditChannelSink) flushing batched NpgsqlBatch writes off the critical allocation hot path',
+      'End-to-end OpenTelemetry + Prometheus/Grafana observability, RFC 9457 contracts, and zero-build 2D CAD/BMS HTML5 Canvas digital twin',
+    ],
+    highlights: [
+      '106 automated tests (72 unit + 26 integration + 8 real Testcontainers suites with Redis 7.4 and PostgreSQL 17 RLS)',
+      'Sustained 6,847.9 req/s allocation throughput at 5.33 ms P95 latency with zero conflicts or double-bookings under concurrent load',
+      'Distributed lease coordination with monotonic fencing tokens in Redis 7.4 + automatic self-healing rerouting on physical bay intrusion',
+      'Database-enforced tenant isolation via PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
+      'Compact ~97.5 KiB memory footprint per tenant runtime and zero-framework 2D Canvas digital twin',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core 10',
+      'Redis 7.4 (Lua)',
+      'PostgreSQL 17 (RLS)',
+      'A* Pathfinding',
+      'MQTT (Mosquitto)',
+      'SignalR',
+      'OpenTelemetry',
+      'xUnit (106 Tests)',
+    ],
+    summaryProblem: 'Split-brain double bay booking, ultrasonic IoT sensor flapping, physical bay intrusion, and multi-tenant isolation',
+    summarySolution: '.NET 10 engine with 3-floor A* routing, atomic Redis 7.4 Lua leases with fencing tokens, MQTT, SignalR, and PG17 RLS',
+    summaryArch: 'AStarPathfinder (ArrayPool), Redis Lua + Fencing Tokens, MQTT debounce, NpgsqlBatch Channel, and PostgreSQL 17 FORCE RLS',
+    summaryResults: '6,847.9 req/s (5.33 ms P95, 0 conflicts), ~97.5 KiB/tenant, and 106 automated tests with Testcontainers',
+    results:
+      'Sustained 6,847.9 req/s throughput (P95 = 5.33 ms) with zero double-bookings; ~97.5 KiB memory footprint per tenant; and strict multi-tenant isolation proven across PostgreSQL 17 RLS and Redis 7.4 by 106 automated tests.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/parkmesh',
+    },
+  },
+  {
+    id: 'skybook',
+    title: 'Skybook',
+    category: 'Full-Stack Platform (React 19 3D & Java 21)',
+    featured: true,
+    contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
+    collaboration: 'Authorial Full-Stack project (3D Frontend + Hexagonal Backend)',
+    description:
+      'Bilingual (EN / PT-BR) Full-Stack flight discovery and booking platform featuring interactive 3D cabins for the Airbus A380-800 and Boeing 777-300ER in React 19 + Three.js, paired with a Java 21 (Virtual Threads + Spring Boot 4.1) backend using Redis 7 Lua locks, a 3-phase Payment Saga, AES-256-GCM encryption, and 258+ automated tests.',
+    context:
+      'Full-Stack project pairing a strict TypeScript React 19 SPA (0 explicit any) with a 13-module Clean/Hexagonal Java 21 backend validated at build time by ArchUnit.',
+    problem:
+      'Airline booking platforms face double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, HikariCP pool starvation during external payment calls, plaintext PII exposure, and bloated or keyboard-inaccessible 3D seat maps.',
+    solution:
+      'React 19, Vite 6, TanStack Query 5, Zustand 5, and Three.js/React Three Fiber frontend synthesizing procedural A380/B777 cutaways (84.83 KB gzip entry chunk) with WCAG 2.1 AA keyboard 2D fallback and live SSE seat sync; backed by Java 21 (Virtual Threads + ZGC) with sorted Redis 7 Lua locks + PostgreSQL 16 FOR UPDATE, a 3-phase Payment Saga outside JDBC transactions, Transactional Outbox with CloudEvents v1.0, AES-256-GCM PII encryption, and HMAC-SHA256 SKYBOOK-V2 boarding passes.',
+    development:
+      'Engineered across two dedicated repositories: procedural BufferGeometry synthesis, 100% recursive EN/PT-BR i18n parity, CI budget gate (check:arch), 13 hexagonal domain modules with Flyway V1–V5, W3C traceparent correlation, 95.53% JaCoCo coverage, and 92% PITest mutation score.',
+    architectureDecisions: [
+      'Clean + Hexagonal Modular Monolith in Java 21 (Virtual Threads + ZGC) and Spring Boot 4.1 across 13 bounded modules enforced at build time by 14 ArchUnit rules',
+      'Deadlock-free dual-layer seat concurrency: lexicographically sorted Redis 7 Lua locks (600 s TTL + compensating rollback) + PostgreSQL 16 FOR UPDATE and @Version',
+      'Idempotent 3-phase Payment Saga (PaymentTransactionCoordinator) isolating external gateway I/O outside JDBC transactions and committing booking, seats, SKYBOOK-V2 passes, and Outbox atomically',
+      'Defense-in-depth security: AES-256-GCM PII encryption at rest (PiiCryptoConverter), constant-time HMAC-SHA256 SKYBOOK-V2 QR verification, and Anti-IDOR 404 cloaking',
+      'Transactional Outbox (LIMIT ... FOR UPDATE SKIP LOCKED) emitting JSON Schema v7-validated CNCF CloudEvents v1.0 and multi-replica Redis Pub/Sub SSE cabin sync (afterCommit)',
+      'Procedural Three.js + React Three Fiber 3D engine (A380-800 & B777-300ER + 3-bay Window View) with lazy chunking, WebGLErrorBoundary, and keyboard-operable WCAG 2.1 AA 2D deck',
+      'Automated frontend architecture gate (check:arch): 0 explicit any escapes, 100% of files < 500 lines, <= 120 KB gzip entry bundle, and W3C traceparent propagation',
+    ],
+    highlights: [
+      '258+ combined automated tests: 184 JUnit/Surefire + 14 ArchUnit rules on the backend and 74 Vitest specs (33 suites) + 5-viewport Playwright E2E (including foldables, 0px overflow)',
+      'Mutation-verified backend quality: 95.53% JaCoCo instruction coverage and 92% PITest mutation score across 15 critical domain and transaction classes',
+      'Procedural 3D widebody cabins (66-seat A380-800 & 76-seat B777-300ER) with zero heavy .glb downloads, keeping the main entry chunk at 84.83 KB gzip',
+      'Server-authoritative multi-currency pricing (USD, BRL, EUR, GBP with RoundingMode.HALF_EVEN) + .ics calendar (RFC 5545) and on-demand lazy jsPDF boarding pass export',
+      'Bilingual EN / PT-BR i18n engine enforcing 100% recursive key and placeholder parity across all 20 global editorial hubs in CI',
+      'Resilient interactive offline demo funnel when the API is unreachable + hardened Nginx 1.27 edge container and Docker Compose fullstack/observability profiles',
+    ],
+    technologies: [
+      'React 19',
+      'TypeScript Strict',
+      'Three.js / R3F',
+      'Java 21 (VThreads)',
+      'Spring Boot 4.1',
+      'PostgreSQL 16',
+      'Redis 7 (Lua & SSE)',
+      'i18n (EN / PT-BR)',
+      'TanStack Query & Zustand',
+      'ArchUnit & PITest (92%)',
+      'Vitest & Playwright',
+    ],
+    summaryProblem: 'Concurrent seat double-booking, JDBC pool starvation during payments, PII exposure, and heavy or inaccessible 3D cabin maps',
+    summarySolution: 'Bilingual (EN/PT-BR) Full-Stack platform with procedural 3D React 19 + R3F cabins (WCAG AA 2D) and Java 21 + Spring Boot 4.1 Redis Lua & ACID Saga',
+    summaryArch: '13 Hexagonal modules (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, CloudEvents v1.0 Outbox, AES-256-GCM, SSE, and procedural Three.js',
+    summaryResults: '258+ automated tests, 95.53% JaCoCo, 92% PITest mutation score, 84.83 KB gzip entry chunk, and 0px overflow across 5 viewports',
+    results:
+      '258+ passing automated tests (184 Surefire + 74 Vitest + 5-viewport Playwright E2E); 95.53% JaCoCo coverage and 92% PITest mutation score; lean 84.83 KB gzip entry bundle with 0 explicit any; and zero double-bookings under Virtual Threads contention.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/skybook-frontend',
+      githubLabel: 'GitHub (Frontend)',
+      backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+    },
+  },
+  {
+    id: 'spring-boot-ecommerce-api',
+    title: 'Spring Boot E-Commerce API',
+    category: 'Backend Java',
+    featured: true,
+    contextTag: 'Backend Java / REST API',
+    collaboration: 'Collaborative project (5 developers - Serratec Residency)',
+    description:
+      'E-commerce RESTful API built in a team using Java 17, Spring Boot 3, and PostgreSQL, featuring automated transactional emails, ViaCEP logistics integration, N:N order total calculation, and interactive OpenAPI 3 documentation.',
+    context:
+      'Final evaluation project for the Restful API Development course at Serratec ICT Residency 2026.1 (Class 36 Nova Friburgo), developed in a 5-developer team (Emanuel Valinhos, Nícolas Oliveira, Nívea D\'Avila, Victor Lima, Yuri Vieira).',
+    problem:
+      'Build a robust e-commerce backend with strict entity validation, required product-category association, N:N relationship between products and orders with dynamic total computation, external postal service consumption, and automated email alerts.',
+    solution:
+      'Layered architecture (Controller, Service, Repository, Entity, DTO) in Spring Boot with Spring Data JPA/Hibernate, PostgreSQL, security with Spring Security, transactional emails with JavaMail, ViaCEP REST integration, global @ControllerAdvice exception handling, and Swagger UI.',
+    development:
+      'Collaborative development covering N:N entity modeling (Product-Order), external ViaCEP REST API consumption for automatic address lookup, email notification services with JavaMail, defensive Bean Validation (@NotNull, @Size), and interactive API documentation with Springdoc OpenAPI.',
+    architectureDecisions: [
+      'Decoupled layered architecture (Controller, Service, Repository, Entity) ensuring high cohesion and business logic isolation',
+      'Object-relational N:N (Many-to-Many) mapping between Orders and Products with transactional PostgreSQL persistence via Spring Data JPA',
+      'External ViaCEP REST API integration for automated zip code lookup and address population during customer registration',
+      'Automated transactional email dispatch via Spring Boot Starter Mail (JavaMail) on customer creation and updates',
+      'Centralized global exception handling via @ControllerAdvice with semantic domain exceptions',
+      'Defensive input validation with Bean Validation and order lifecycle state tracking managed via Enums',
+      'Live interactive endpoint documentation via Springdoc OpenAPI UI (Swagger v2.8.16)',
+    ],
+    highlights: [
+      'RESTful API in Java 17 & Spring Boot 3 with PostgreSQL',
+      'N:N Orders-Products relationship with automated price total calculation',
+      'External ViaCEP REST API integration for address lookup',
+      'Transactional customer emails via Spring Mail (JavaMail)',
+      'Global exception handling with @ControllerAdvice',
+      'Strict input validation with Bean Validation & Enums',
+      'Interactive API documentation with Swagger UI / OpenAPI 3',
+      'Collaborative 5-developer team project (Serratec Residency 2026.1)',
+    ],
+    technologies: [
+      'Java 17',
+      'Spring Boot 3',
+      'Spring Data JPA',
+      'Spring Security',
+      'PostgreSQL',
+      'Bean Validation',
+      'JavaMail',
+      'ViaCEP API',
+      'Swagger/OpenAPI',
+      'Maven',
+      'Lombok',
+    ],
+    summaryProblem: 'E-commerce management with entity validation, ViaCEP integration, and automated emails',
+    summarySolution: 'RESTful API in Java 17 and Spring Boot with JPA/Hibernate, Spring Security, and JavaMail',
+    summaryArch: 'Decoupled layers, N:N product-order model, global @ControllerAdvice, and Swagger OpenAPI 3',
+    summaryResults: 'Automated postal lookup via ViaCEP, order total calculation, and transactional emails',
+    results:
+      'Consistent order processing with dynamic item total calculation and Enum status lifecycle; automated address lookup via ViaCEP integration; automated customer notification emails; full interactive OpenAPI 3 documentation coverage via Swagger UI.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/Spring-Boot-ECommerce-API',
+    },
+  },
+
+  {
+    id: 'work-fitness',
+    title: 'Work-Fitness | Commercial Platform & Consulting',
+    category: 'Commercial Platform (Freelance)',
+    featured: true,
+    contextTag: 'Production Commercial Project',
+    collaboration: 'Bespoke freelance client project',
+    client: 'Vinicius Santos (Personal Trainer)',
+    description:
+      'Commercial web platform and biomechanical assessment engine built for personal trainer Vinicius Santos (Arena Sports Complex, Nova Friburgo - RJ), combining clinical body composition formulas (WHO BMI, Deurenberg 1991 body fat, Mifflin-St Jeor BMR), Clean Architecture, full WCAG 2.1 AA accessibility with VLibras, a perfect 100/100 Lighthouse audit, and structured UTM-preserved WhatsApp lead generation.',
+    context:
+      'Commercial solution engineered as a freelance software engineer for personal trainer Vinicius Santos (physical education graduate from UCB in 2008 with 15+ years of continuous coaching at Arena Sports Complex in Nova Friburgo - RJ), replacing manual spreadsheets with an automated qualification pipeline and instant body diagnostics.',
+    problem:
+      'Sluggish mobile browsing from heavy SPA bundles causing bounce before call-to-action clicks; unqualified inquiries on WhatsApp lacking joint injury history or training background; and severe accessibility gaps across fitness websites violating inclusion laws.',
+    solution:
+      'High-performance TypeScript 5.7 and Vite 6 web application built with Clean Architecture, strictly decoupling the mathematical calculation core (src/core/ - zero DOM) from UI modules (src/modules/). Biomechanical engine with clinical equations (WHO, Deurenberg, Mifflin-St Jeor), synchronized 3-channel telemetry (GA4, GTM, Meta Pixel), pre-formatted WhatsApp drafts retaining UTM tags, WCAG 2.1 AA assistive suite with VLibras, offline PWA caching, and a test pipeline with 170 Vitest unit tests and 47 Playwright E2E specs across 26 viewports.',
+    development:
+      'Full-cycle freelance software engineering: Clean Architecture design with a decoupled pure domain core, implementation of anthropometric algorithms in pure TypeScript, token-driven modular CSS architecture, WCAG 2.1 AA assistive suite (Live Announcer, Bionic Reading, SVG colorblind filters, and VLibras Shadow DOM fix), 26-viewport responsive validation, and an automated testing pipeline featuring 170 Vitest tests and 47 Playwright specs.',
+    architectureDecisions: [
+      'Strict Clean Architecture isolating scientific formulas (src/core/ - zero DOM, zero browser globals), enabling microsecond unit testing (ADR-002)',
+      'Vanilla TypeScript 5.7 and Vite 6 over SPA frameworks, completely eliminating hydration tax with an ultralight 32.46 kB JS bundle (11.34 kB gzipped) (ADR-001)',
+      'Token-driven modular CSS architecture in src/styles/ with canonical deterministic cascade in main.css and zero CSS-in-JS runtime (ADR-003)',
+      'Biomechanical engine grounded in Deurenberg (1991) body fat formulas adjusted for age/sex, Mifflin-St Jeor BMR, and WHO BMI categories (ADR-004)',
+      'Synchronous multi-channel conversion telemetry (GA4, GTM, Meta Pixel) with automated WhatsApp drafts and strict UTM preservation (ADR-005)',
+      'Universal WCAG 2.1 AA / Senac-grade assistive suite featuring Bionic Reading, SVG colorblind filters, focal reading guide, Live Announcer, and VLibras (ADR-006)',
+      'Rigorous responsive matrix verified across 26 device viewports (from 280px narrow foldables to 5120px 32:9 ultrawides) with zero overflow (ADR-007)',
+      'Floating conversion pill with synchronized FAB fade-out via body.has-sticky-bar eliminating screen crowding and misclicks (ADR-012)',
+      'Quad-layer test pipeline: 170 Vitest unit tests (20 suites in < 5s), 47 Playwright E2E specs across 26 viewports, Cypress, and k6 stress tests (ADR-009)',
+      'Immutable multi-stage Docker containerization (Node 22 Alpine builder + Nginx 1.27 Alpine runtime) with gzip and security headers (ADR-011)',
+    ],
+    highlights: [
+      'Perfect 100/100 across all 4 Google Lighthouse production audits (Performance, A11y, Best Practices, SEO)',
+      '170 Vitest unit tests (20 suites) + 47 Playwright E2E specs across 26 viewports with 100% pass rate',
+      'Ultra-lightweight minified bundle of just 32.46 kB JS (11.34 kB gzipped) and zero hydration overhead',
+      'Elite Core Web Vitals: LCP < 0.8s, CLS = 0.00, and INP < 16ms (P98)',
+      'Biomechanical assessment engine with clinical formulas (WHO BMI, Deurenberg body fat, Mifflin-St Jeor BMR)',
+      'Universal WCAG 2.1 AA accessibility & zero-layout-shift VLibras integration',
+      'Synchronized 3-channel conversion tracking (GA4, GTM, Meta Pixel) with UTM retention in WhatsApp',
+      'PWA Offline readiness with native Service Worker caching and network state toast alerts',
+      'Docker Compose containerization with multi-stage Nginx Alpine image on port 5500',
+    ],
+    technologies: [
+      'TypeScript',
+      'Vite',
+      'Clean Architecture',
+      'Vitest (170 Tests)',
+      'Playwright',
+      'Docker',
+      'Nginx Alpine',
+      'PWA Offline',
+      'Google Analytics 4',
+      'Meta Pixel',
+    ],
+    summaryProblem: 'Scattered WhatsApp leads, lack of preliminary joint screening, and sluggish mobile SPA builders',
+    summarySolution: 'Vanilla TypeScript 5.7 and Vite 6 with Clean Architecture isolating biomechanical formulas from UI',
+    summaryArch: 'Pure math core (WHO/Deurenberg/Mifflin), token-driven modular CSS, and WCAG 2.1 AA with VLibras',
+    summaryResults: '100/100 Lighthouse, 170 Vitest unit tests, 47 Playwright specs across 26 viewports, and 32 kB bundle',
+    results:
+      'Production commercial platform scoring a perfect 100/100 across all Google Lighthouse categories (LCP < 0.8s, CLS = 0.00, INP < 16ms, and 32 kB minified bundle); substantial surge in qualified leads delivered directly to trainer Vinicius Santos\'s WhatsApp with joint history and physical background; 170 automated tests guaranteeing zero regressions.',
+    links: {
+      demo: 'https://viniciusantos.vercel.app/',
+      demoLabel: 'Live in Production',
+    },
+  },
+  {
+    id: 'farmflow',
+    title: 'FarmFlow | Precision Agriculture & Mobile Engine',
+    category: 'Full-Stack Agro-Industrial (Mobile & API)',
+    featured: true,
+    contextTag: 'Offline-First Mobile & Distributed API',
+    collaboration: 'Authorial distributed systems project',
+    description:
+      'Precision agriculture platform and critical field operations combining an offline-first mobile application in React Native (Expo SDK 54, React 19) and a high-concurrency distributed backend engine in Java 21 LTS (Spring Boot 4.1.1, Virtual Threads, RabbitMQ, partitioned PostgreSQL 17) for remote field operations, MAPA spray regulatory compliance with SHA-256 digital signatures, and IoT pivot/silo telemetry.',
+    context:
+      'Engineered to overcome connectivity constraints in remote agricultural operations, enabling farm operators and agronomists to perform spray logging, regulatory dossier compliance, and IoT sensor monitoring without internet access.',
+    problem:
+      'Connectivity dead-zones in remote agricultural areas causing data loss, chemical inventory mismatches, heavy MAPA regulatory fines due to unsigned spray logs, and lack of real-time asset telemetry.',
+    solution:
+      'End-to-end integrated architecture: Offline-First mobile frontend with transactional FIFO mutation queue and asynchronous reconciliation; distributed Java 21 backend with Virtual Threads, Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED over RabbitMQ, PostgreSQL 17 with declarative range time-series partitioning and fail-closed RLS, backed by 583 automated tests (445 on backend + 138 on mobile across 26 Jest suites).',
+    architectureDecisions: [
+      'Offline-First mobile architecture with transactional FIFO mutation queue in AsyncStorage guaranteeing deterministic replay upon reconnection',
+      'MAPA regulatory compliance module with technical dossier generation and SHA-256 hashed canvas digital signatures',
+      'Java 21 LTS backend with Virtual Threads and Spring Boot 4.1.1 reaching ~845 req/s in-memory and ~293 req/s in transactional writes in k6 load tests',
+      'Transactional Outbox Pattern with RabbitMQ (CloudEvents v1.0, DLX, TTL, Dead Letter Queue) and FOR UPDATE SKIP LOCKED',
+      'PostgreSQL 17 with Declarative Range Partitioning, BRIN indexes, and Fail-Closed Row Level Security (RLS)',
+      'Distributed choreographed sagas with advisory locks (pg_try_advisory_xact_lock) and W3C traceparent OpenTelemetry tracing',
+      'Keycloak 26.1 OIDC authentication with IDOR protection (HTTP 404 instead of 403) and mobile biometrics',
+      'Comprehensive 583 automated test suite (445 backend tests under 100 Virtual Threads and 138 mobile tests across 26 Jest suites)',
+    ],
+    highlights: [
+      '583 automated tests (445 Java Backend tests + 138 Mobile tests)',
+      'Offline-First mobile client in React Native (Expo 54, React 19) with FIFO sync',
+      'Java 21 LTS backend with Virtual Threads (~845 req/s in-memory and ~293 req/s transactional in k6)',
+      'Transactional Outbox with RabbitMQ and CloudEvents v1.0',
+      'PostgreSQL 17 with time-series partitioning and Row Level Security (RLS)',
+      'MAPA regulatory spray dossier with SHA-256 digital signatures',
+      'IoT telemetry for central irrigation pivots and grain silos',
+      'End-to-end W3C distributed tracing with OpenTelemetry',
+    ],
+    technologies: [
+      'React Native',
+      'Expo SDK 54',
+      'Java 21 LTS',
+      'Spring Boot 4',
+      'Virtual Threads',
+      'PostgreSQL 17',
+      'RabbitMQ',
+      'Offline-First',
+      'IoT Telemetry',
+      'Docker Compose',
+      'Keycloak OIDC',
+      'OpenTelemetry',
+    ],
+    summaryProblem: 'Rural connectivity bottlenecks, lost field logs, and stock/fleet state desynchronization',
+    summarySolution: 'Event-driven engine with Java 21 Virtual Threads, Transactional Outbox, RabbitMQ, and PostgreSQL 17',
+    summaryArch: 'Choreographed saga, SKIP LOCKED, fail-closed RLS, BRIN indexing, and CloudEvents v1.0',
+    summaryResults: '~845 req/s in-memory and ~293 req/s transactional under k6, 583 automated tests (445 in API + 138 in mobile), and pruning in 0.026ms',
+    results:
+      '100% resilient data synchronization for field operations in zero-connectivity zones via FIFO queue; strict regulatory compliance with MAPA agrochemical application guidelines; verified backend capacity of ~845 req/s in-memory, 780.5 req/s Rate Limiting, and ~293 req/s in transactional writes with zero 5xx errors; 583 automated tests ensuring end-to-end stability.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/farmflow-mobile',
+      backendGithub: 'https://github.com/DevYuriVieira/farmflow-backend',
+    },
+  },
+
+  {
+    id: 'aurora-growth-platform',
+    title: 'Aurora | Personal Growth Platform',
+    category: 'Mobile React Native',
+    featured: true,
+    contextTag: 'Mobile App React Native / Expo',
+    collaboration: 'Collaborative project (6 developers - Serratec Multiplatform Final Project)',
+    description:
+      'React Native mobile application (Expo SDK 54, React Navigation 7) for personal, professional, and community growth, combining protected authentication sessions, XP/level gamification, goal tracking CRUD with progress bars, community feeds with offline fallback, and QR Code mentorship check-ins.',
+    context:
+      'Serratec Residency Multiplatform Development final project (Class 36 Nova Friburgo), engineered in a 6-developer agile team to deliver a fluid self-evolution mobile ecosystem for iOS and Android under the motto "Your journey to a new beginning".',
+    problem:
+      'Scattered daily goal tracking, lack of motivation in habit-building routines, manual attendance tracking in group mentorships, and the need to unify remote API consumption with resilient offline local fallback.',
+    solution:
+      'Reactive mobile architecture built on React Native 0.81 and Expo SDK 54 with TypeScript 5.9, featuring tripartite hybrid navigation (Drawer, Bottom Tabs, Stack via React Navigation 7), client-side gamification (XP/levels/achievements), defensive validation via React Hook Form + Zod, API consumption (MockAPI/REST) with fallback to db.json/AsyncStorage, and native Camera, Gallery, GPS, and QR Code access.',
+    development:
+      'Collaborated in a 6-developer team designing application route structures (index, auth.routes, app.routes), global session state management through AuthContext, typed validation schemas with Zod and Hook Form, community feed implementation with local caching fallback, QR Code check-in integration, and credential hardening via Expo Secure Store.',
+    architectureDecisions: [
+      'Tripartite hybrid navigation architecture combining Drawer, Bottom Tabs, and Stack via React Navigation 7',
+      'Client-side gamification engine with time-of-day greetings, dynamic XP tracking, levels, and achievement cards',
+      'Defensive form validation pairing React Hook Form with strict Zod validation schemas',
+      'Hybrid data layer orchestrating REST/MockAPI calls with resilient local fallback (db.json and AsyncStorage)',
+      'Event attendance check-in powered by native device QR Code scanning and generation',
+      'Native device integration via Expo Image Picker (Camera/Gallery), Expo Location (GPS), and Expo Secure Store',
+      'Centralized session persistence and authenticated route guards managed via AuthContext',
+    ],
+    highlights: [
+      'React Native (0.81.5) with Expo SDK 54 and TypeScript 5.9',
+      'Tripartite hybrid navigation (Drawer, Bottom Tabs, and Stack)',
+      'Gamification engine with time-aware greetings, XP calculations, Levels, and Badges',
+      'Full Goals module with CRUD operations and visual progress indicators',
+      'Community feed with local cache fallback and remote API integration',
+      'Mentorship enrollment with native QR Code attendance verification',
+      'Native Camera, Gallery, GPS, AsyncStorage, and Expo Secure Store access',
+      'Defensive form validation with React Hook Form + Zod',
+    ],
+    technologies: [
+      'React Native',
+      'Expo SDK 54',
+      'TypeScript',
+      'React Navigation 7',
+      'React Hook Form',
+      'Zod',
+      'Axios',
+      'AsyncStorage',
+      'Expo Secure Store',
+      'Expo Image Picker',
+      'QR Code Scanner',
+    ],
+    summaryProblem: 'Scattered goal tracking, manual mentorship check-ins, and low user engagement in self-growth routines',
+    summarySolution: 'React Native & Expo SDK 54 mobile app with hybrid navigation, XP gamification, and native QR Code check-ins',
+    summaryArch: 'React Navigation 7 (Drawer/Tabs/Stack), Zod + Hook Form validation, AuthContext, and Expo Secure Store',
+    summaryResults: 'XP levels & badges, goal CRUD with visual progress, offline fallback feed, and instant QR Code validation',
+    results:
+      'Fluid navigation across 3 coordinated hybrid flows (Drawer, Stack, Tabs); high user motivation and retention driven by XP and level progression; frictionless mentorship check-ins via instant QR Code scanning; and fortified credential security backed by native device encryption in Expo Secure Store.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/aurora-growth-platform',
+    },
+  },
+  {
+    id: 'django-ecommerce',
+    title: 'Django Full-Stack E-Commerce',
+    category: 'Full Stack Python/Django',
+    featured: true,
+    contextTag: 'Full-Stack Python (Service Layer & Webhooks)',
+    collaboration: 'Authorial technical reference project',
+    description:
+      'Production-ready full-stack e-commerce platform built with Django 5.x and frameworkless Vanilla JS (ES6+), featuring an asynchronous idempotent payment webhook workflow, Service Layer pattern without DRF, atomic transactions, and native HTML5 <template> modular rendering.',
+    context:
+      'Authorial web application engineered to simulate real-world e-commerce production architecture, focusing on backend service decoupling through the Service Layer pattern without DRF overhead and lightweight frontend state management using native browser APIs.',
+    problem:
+      'Implement a resilient checkout and payment workflow, preventing duplicate concurrent transaction processing (idempotent webhooks), eliminating N+1 ORM query bottlenecks, and manipulating the DOM securely without SPA framework bloat.',
+    solution:
+      'Decoupled architecture using Django as an API (DRF-free for complete HTTP lifecycle control), Service Layer pattern isolating business logic, transaction.atomic database consistency, prefetch_related query optimizations, simulated asynchronous payment webhooks (pending -> paid status transitions), and a modular Vanilla JS frontend using native HTML5 templates and safe textContent rendering.',
+    development:
+      'Solo full-stack engineering covering relational modeling (orders, discount coupons, favorites), versioned JSON REST endpoints without DRF dependencies, idempotent webhook logic preventing double-processing of payment events, centralized client-side state management, and search debounce optimization.',
+    architectureDecisions: [
+      'Django Service Layer pattern ensuring clean domain logic isolation decoupled from views',
+      'Idempotent asynchronous payment Webhook processing (pending -> paid status transitions) backed by atomic database transactions',
+      'ORM query performance optimization with prefetch_related eliminating N+1 query bottlenecks in catalog and order histories',
+      'Modular frameworkless Vanilla JS (ES6+) frontend using HTML5 <template> componentization and textContent (zero XSS attack surface)',
+      'Versioned REST API with strict CSRF protection and custom centralized client-side state management',
+      'Deliberate exclusion of Django REST Framework to retain full granular control over HTTP headers, status codes, and payload lifecycle',
+    ],
+    highlights: [
+      'Django Service Layer & Atomic Transactions (transaction.atomic)',
+      'Idempotent async payment Webhook handling (pending -> paid)',
+      'ORM query optimization with prefetch_related (Zero N+1 queries)',
+      'Modular Vanilla JS frontend with HTML5 <template> and textContent',
+      'Versioned REST API endpoints without DRF framework overhead',
+      'Dynamic sidebar cart, coupon business rules, and user wishlist',
+      'Strict native security against CSRF and cross-site scripting (XSS)',
+      'Debounced search queries preventing redundant network roundtrips',
+    ],
+    technologies: [
+      'Python 3.11+',
+      'Django 5.x',
+      'SQLite',
+      'Vanilla JS (ES6+)',
+      'HTML5 <template>',
+      'CSS3 Modern',
+      'Versioned REST API',
+      'Idempotent Webhooks',
+      'Service Layer',
+    ],
+    summaryProblem: 'Duplicate charges in concurrent payments, N+1 query bottlenecks, and frontend SPA framework overhead',
+    summarySolution: 'Full-stack e-commerce in Django 5 and Vanilla JS with decoupled Service Layer and idempotent webhooks',
+    summaryArch: 'Atomic transactions, prefetch_related, DRF-free API, HTML5 <template> rendering, and search debounce',
+    summaryResults: 'Idempotent pending -> paid transitions, zero N+1 queries, strict CSRF/XSS defense, and zero bundle bloat',
+    results:
+      'Idempotent asynchronous payment Webhook processing eliminating double charges under concurrent requests; complete N+1 query elimination via prefetch_related; lightweight Vanilla JS frontend architecture delivering zero framework overhead and safe DOM manipulation via native <template> and textContent.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/django-fullstack-ecommerce',
+    },
+  },
+  {
+    id: 'playstation-evolution-timeline',
+    title: 'PlayStation Evolution Timeline',
+    category: 'Frontend React & Motion',
+    featured: true,
+    contextTag: 'Production App (Vercel)',
+    collaboration: 'Personal project',
+    description:
+      'Performance-focused interactive timeline spanning 30 years of PlayStation hardware evolution (PS1 to PS5 Pro) built with React 18, TypeScript, and Framer Motion, featuring viewport-centered scroll orchestration via Intersection Observer (rootMargin: "-50%") and automated Vercel CI/CD.',
+    context:
+      'Production web application engineered to demonstrate high-performance UI architecture, scroll-driven state orchestration centered on the viewport without window scroll listeners, and hardware-accelerated 60 FPS Framer Motion animations.',
+    problem:
+      'Render three decades of historical console specs, animated numeric counters, and immersive audio/3D visual effects without main-thread bottlenecking, eliminating layout thrashing and FPS drops inherent to traditional scroll listeners.',
+    solution:
+      'Central viewport scroll orchestration powered by Intersection Observer API (rootMargin: "-50%"), custom useActiveSection hook, visibility-triggered animated counters (StatsAnimated), adaptive SideTimeline with compact labels below 768px, scoped CSS Modules, and zero-config automated Vercel CI/CD.',
+    development:
+      'Solo end-to-end frontend development: strict TypeScript data modeling for 9 console eras (PS1 through PS5 Pro), custom useActiveSection hook eliminating scroll-induced reflows, audio immersion (BackgroundAudio), scroll progress tracking, and automated deployment pipeline on Vercel.',
+    architectureDecisions: [
+      'Central viewport scroll orchestration using Intersection Observer API (rootMargin: "-50%") in useActiveSection hook, replacing expensive window scroll listeners',
+      'Rock-solid 60 FPS performance with minimal main-thread workload, completely eliminating layout thrashing and unnecessary re-renders',
+      'StatsAnimated numeric counters utilizing Framer Motion hardware-accelerated interpolation, triggering strictly upon viewport entry',
+      'SideTimeline navigation with fluid layout marker animations and responsive label adaptation (full names on desktop; compact PS1-PS5 Pro below 768px)',
+      'Strict separation of concerns between type-safe data models (consoles.ts) and modular UI components styled with scoped CSS Modules',
+      'Automated zero-config CI/CD deployment pipeline on Vercel triggered by every push to origin/main',
+    ],
+    highlights: [
+      'Central viewport trigger with Intersection Observer (rootMargin: -50%)',
+      'Rock-solid 60 FPS performance with low CPU overhead',
+      'Hardware-accelerated animated numeric counters (StatsAnimated)',
+      'Adaptive SideTimeline navigation with compact labels (PS1 to PS5 Pro)',
+      '9 console eras covered with comprehensive technical specifications',
+      'Strictly scoped styling architecture with CSS Modules',
+      'Sound immersion with BackgroundAudio and ScrollProgress indicator',
+      'Automated CI/CD deployment on Vercel via GitHub',
+    ],
+    technologies: [
+      'React 18',
+      'TypeScript 5.x',
+      'Vite 5.x',
+      'Framer Motion 11.x',
+      'CSS Modules',
+      'Intersection Observer API',
+      'Vercel CI/CD',
+    ],
+    summaryProblem: 'Frame drops and layout thrashing caused by conventional scroll listeners on media-rich timelines',
+    summarySolution: 'Reactive timeline in React 18 and Framer Motion orchestrated via Intersection Observer viewport triggering',
+    summaryArch: 'useActiveSection hook (rootMargin: -50%), StatsAnimated counters, CSS Modules, and adaptive SideTimeline',
+    summaryResults: 'Rock-solid 60 FPS, precise viewport-center transitions, and adaptive mobile labels (PS1 through PS5 Pro)',
+    results:
+      'Immersive and responsive navigation across 30 years of PlayStation console evolution at a stable 60 FPS; intuitive, center-screen section activation without scroll listener overhead; and fully automated continuous delivery on Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/playstation-evolution-timeline',
+      demo: 'https://playstation-evolution-timeline.vercel.app/',
+    },
+  },
+  {
+    id: 'payroll-system-java',
+    title: 'Sistema de Folha de Pagamento',
+    category: 'Backend Java',
+    featured: false,
+    contextTag: 'Backend Java / MVC+DAO Architecture',
+    collaboration: 'Collaborative project (4 developers - Serratec Residency)',
+    description:
+      'Pure Java 17 backend system (without ORM) built in a 4-developer team for automated batch payroll processing, progressive INSS and IRRF tax calculation, PostgreSQL persistence via JDBC, and CSV export.',
+    context:
+      'Final evaluation project for the Object-Oriented Programming (OOP) course at Serratec ICT Residency 2026.1 (Class 36 Nova Friburgo), developed in a 4-developer team (Yuri Vieira, Yasmim Veríssimo, Gabriel Maia, Ícaro Pinheiro) to simulate a corporate HR financial calculation engine.',
+    problem:
+      'Batch process CSV data files containing employee and dependent records, enforce strict business logic validation, and calculate progressive tax brackets (INSS and IRRF) with dependent deductions while avoiding floating-point financial inaccuracies.',
+    solution:
+      'Layered architecture in pure Java 17 (MVC + DAO) without ORM frameworks, relational persistence via pure JDBC in PostgreSQL, database connection managed via Singleton pattern (ConexaoBancoDados), financial precision using BigDecimal (RoundingMode.HALF_UP), custom domain exceptions (CpfInvalidoException, DependenteSemTitularException), and defensive CSV I/O (CsvReader, CsvWriter).',
+    development:
+      'Collaborative team effort designing the domain UML model, implementing data access abstractions (DAO/DAOImpl), building payroll service logic (CalculoFolhaService), creating custom domain exceptions, and enforcing strict CPF validation & referential integrity.',
+    architectureDecisions: [
+      'Layered MVC + DAO architecture built in pure Java 17 without ORM frameworks, enforcing clean separation of concerns and SQL fundamentals',
+      'Strict usage of BigDecimal with RoundingMode.HALF_UP across all tax and salary computations, eliminating floating-point rounding errors',
+      'Singleton Pattern applied to the JDBC connection manager (ConexaoBancoDados) to optimize database connection overhead',
+      'Custom domain exception handling (CpfInvalidoException, DependenteSemTitularException, SalarioInvalidoException) preventing corrupt database records',
+      'Dual-tier persistence strategy: relational database transactions in PostgreSQL combined with automated CSV payroll report export',
+    ],
+    highlights: [
+      'Automated calculation of progressive INSS & IRRF tax brackets',
+      'Financial precision using BigDecimal & RoundingMode.HALF_UP',
+      'Layered MVC + DAO architecture in Java 17 (frameworkless)',
+      'JDBC connection manager optimized with Singleton Pattern',
+      'Custom domain exception handling & strict CPF validation',
+      'Defensive batch CSV parsing and automated report export',
+      'Collaborative 4-developer team project (Serratec Residency 2026.1)',
+    ],
+    technologies: [
+      'Java 17',
+      'PostgreSQL',
+      'JDBC',
+      'MVC Architecture',
+      'DAO Pattern',
+      'BigDecimal',
+      'Singleton Pattern',
+      'CSV I/O Parsing',
+    ],
+    summaryProblem: 'Automated batch processing of employees via CSV and progressive INSS/IRRF tax calculation',
+    summarySolution: 'Layered MVC and DAO architecture in pure Java 17 with JDBC persistence on PostgreSQL',
+    summaryArch: 'Singleton and DAO patterns, exact precision with BigDecimal, and domain exception handling',
+    summaryResults: 'High-precision tax calculation eliminating floating-point errors with dual persistence (DB and CSV)',
+    results:
+      'Automated, zero-defect calculation of progressive INSS and IRRF tax brackets adhering to official labor legislation; real-time validation of CPFs and dependent relationships using custom domain exceptions; dual-tier transactional persistence in PostgreSQL and automated CSV report generation.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/payroll-system-java',
+    },
+  },
+  {
+    id: 'fleet-management-system',
+    title: 'FrotaControl: Fleet Management System',
+    category: 'Operations Frontend',
+    featured: false,
+    contextTag: 'Fleet Management / Context API',
+    collaboration: 'Collaborative project (6 developers - Serratec Residency)',
+    description:
+      'Fleet management SPA built collaboratively with React 19, Vite 8, and Styled Components, featuring real-time dashboard metrics, catalog of cars, motorcycles, and trucks, instant text/category filtering, global favorites management, institutional lookup (CNPJ/CEP) with Regex masks, and seamless Dark/Light theme switching powered by Context API.',
+    context:
+      'Collaborative web application engineered by a 6-developer team during the Serratec Software Residency to streamline logistics operations: centralized fleet status monitoring, maintenance tracking, and fast institutional data lookups without reliance on fragmented spreadsheets.',
+    problem:
+      'Logistics operators faced data fragmentation across manual spreadsheets when tracking active versus in-maintenance vehicles, lacked instant search across models or license plates, and needed a unified high-contrast interface supporting dark mode for continuous shifts.',
+    solution:
+      'Modular React 19 SPA powered by 3 global contexts (FrotaContext, FavoritosContext, TemaContext), dynamic routing via React Router DOM 7 (/veiculo/:id, /busca, /favoritos, /empresa), auto-calculated dashboard KPI cards, reusable CardVeiculo component, real-time search by model/plate, Regex-masked forms for CNPJ/CEP, and complete Dark/Light theming via Styled Components ThemeProvider.',
+    development:
+      'Collaborative 6-developer team engineering: structuring vehicle data model (Dados.jsx), implementing global state with React Context API, building real-time search and multi-category filters (Cars, Motorcycles, Trucks), integrating toast feedback with React Toastify, and architecting modular CSS-in-JS themes.',
+    architectureDecisions: [
+      'Decoupled global state architecture featuring 3 specialized context providers: FrotaContext, FavoritosContext, and TemaContext',
+      'Declarative client-side routing via React Router DOM 7 managing Dashboard, Search, Details (/veiculo/:id), Favorites, and Company views',
+      'Real-time dashboard KPIs auto-calculating total fleet size, active vehicles, maintenance backlog, and user favorites',
+      'Modular and reusable CardVeiculo component dynamically rendering Cars, Motorcycles, and Trucks with persistent favorite toggles',
+      'Instant search bar matching models and license plates in real time alongside category filters and quick-reset action',
+      'Global dynamic Dark and Light theme engine via Styled Components ThemeProvider swapping surface tokens, contrast, and action accents',
+      'Institutional lookup forms with built-in Regex masks for structured CNPJ and CEP input formatting and toast feedback',
+    ],
+    highlights: [
+      'Operational dashboard with real-time auto-calculated fleet KPIs',
+      'Decoupled global state management using 3 React Contexts',
+      'Fleet catalog covering Cars, Motorcycles, and Trucks',
+      'Real-time search matching vehicle models and license plates',
+      'Declarative routing with React Router DOM 7 and detail views',
+      'Seamless Dark/Light theme switching via Styled Components',
+      'Institutional search with Regex input masks for CNPJ and CEP',
+      'Collaborative 6-developer team project (Serratec Residency)',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 8',
+      'Styled Components 6',
+      'React Router 7',
+      'Context API',
+      'Axios',
+      'React Toastify',
+      'DotLottie React',
+      'JavaScript (ES6+)',
+    ],
+    summaryProblem: 'Fragmented spreadsheet data for monitoring vehicle status, maintenance logs, and fleet favorites',
+    summarySolution: 'React 19 & Styled Components fleet management SPA with 3 global contexts and real-time dashboard KPIs',
+    summaryArch: 'Context API (Fleet/Favorites/Theme), React Router 7, model/plate search, and Regex masks for CNPJ/CEP',
+    summaryResults: 'Auto-calculated fleet KPIs, seamless Dark/Light theme toggle, instant search, and dedicated detail routes',
+    results:
+      'Efficient centralization of fleet operations with real-time status and maintenance indicators; responsive search by plate and model without UI reloads; global state persistence for favorites and Dark/Light themes; and smooth navigation live on Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/fleet-management-system',
+      demo: 'https://fleet-management-system-chi.vercel.app/',
+    },
+  },
+  {
+    id: 'anime-weather-platform',
+    title: 'Anime Weather Platform',
+    category: 'Frontend + APIs + IA',
+    featured: false,
+    contextTag: 'Frontend & AI Integration',
+    collaboration: 'Collaborative project (Pair Programming - Yuri Vieira & Micaela Paes)',
+    description:
+      'Frontend orchestration system combining real-time meteorological intelligence (OpenWeather API), atmospheric anime recommendation engine (Jikan API / MyAnimeList), live weather-adaptive themes via CSS Modules, and contextual AI interaction with Google Gemini.',
+    context:
+      'Engineered in Pair Programming by Yuri Vieira and Micaela Paes during the Serratec Residency, designed to explore multi-layered API orchestration combined with generative contextual artificial intelligence.',
+    problem:
+      'Orchestrating disparate real-time external data streams (geolocated weather, cultural catalog, and generative AI) into a responsive, atmospheric user experience with adaptive themes without blocking interface interactivity.',
+    solution:
+      'Layered React 18 & Vite architecture implementing a multi-tiered pipeline (Weather → Mood → Anime Genre), orchestrating OpenWeather, Jikan API, and Google Gemini SDK via Prompt Engineering, CSS Modules with live adaptive weather themes, Glassmorphism aesthetics, simulated authentication with protected routes, and an ambient Lofi player.',
+    development:
+      'Pair programming delivery covering the meteorological-to-genre recommendation engine, Google Gemini SDK prompt engineering for structured contextual responses and weather puns, CSS Modules style isolation, global state management in React, and defensive error fallbacks for API reconnection.',
+    architectureDecisions: [
+      'Multi-layer logic pipeline mapping Weather → Atmospheric Mood → Anime Genre (e.g. Clear → Slice of Life, Rain → Drama/Mystery, Storm → Action/Psychological)',
+      'Asynchronous orchestration consuming live weather from OpenWeather API and curated titles from MyAnimeList via Jikan API',
+      'Context-aware AI weather assistant via Google Gemini SDK synthesizing responses from city, live temperature, atmospheric mood, and curated anime',
+      'State-driven adaptive UI reacting to live weather conditions using React Global State and isolated CSS Modules',
+      'Immersive sensory experience combining Glassmorphism visual design, micro-interactions, and optional ambient Lofi audio',
+      'Simulated authentication module demonstrating protected routes, input validation, and redirect navigation flows',
+    ],
+    highlights: [
+      'Atmospheric recommendation pipeline: Weather → Mood → Genre',
+      'Context-aware AI assistant powered by Google Gemini SDK',
+      'Multi-API orchestration: OpenWeather + Jikan API (MyAnimeList)',
+      'Live weather-driven adaptive themes and Glassmorphism styling',
+      'Component styling isolation using modular CSS Modules',
+      'Immersive UX featuring an optional ambient Lofi music player',
+      'Structured simulated authentication with protected route guards',
+      'Pair programming collaborative delivery (Yuri Vieira & Micaela Paes)',
+    ],
+    technologies: [
+      'React 18',
+      'Vite',
+      'OpenWeather API',
+      'Jikan API',
+      'Google Gemini SDK',
+      'CSS Modules',
+      'JavaScript ES6+',
+      'Glassmorphism',
+    ],
+    summaryProblem: 'Challenge of orchestrating live weather data, anime cultural catalog, and contextual generative AI',
+    summarySolution: 'React & Vite frontend orchestrating OpenWeather, Jikan API, and Google Gemini via a Weather → Mood → Genre pipeline',
+    summaryArch: 'Multi-layer logic pipeline, adaptive CSS Modules matching live weather, Glassmorphism, and route guards',
+    summaryResults: 'Real-time atmospheric recommendations, contextual AI weather assistant, and adaptive ambient UI',
+    results:
+      'Seamless multi-API orchestration delivering fluid rendering; deterministic meteorological mapping into moods and anime genres; context-aware AI assistant capable of tailoring discussions to the user\'s local climate; and real-time adaptive UI theming.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/anime-weather-platform',
+    },
+  },
+  {
+    id: 'hogwarts-interactive-hub',
+    title: 'Mundo Bruxo: Hogwarts Interactive Hub',
+    category: 'Frontend Architecture',
+    featured: false,
+    contextTag: 'Vanilla JS SPA & Clean Architecture',
+    collaboration: 'Personal project',
+    description:
+      'Immersive Single Page Application inspired by the Wizarding World built entirely with pure Vanilla JavaScript (ES6 Modules), semantic HTML5, and modern CSS3 without any external frameworks or build dependencies, demonstrating advanced DOM manipulation, custom SPA routing, dynamic catalog rendering, and mathematical animations.',
+    context:
+      'Authorial project engineered to demonstrate deep mastery of core software engineering fundamentals and browser-native APIs (DOM, History API, Intersection Observer, LocalStorage), proving that a scalable, modular, and high-performance SPA can be built without the bloat of external frameworks like React or Vue.',
+    problem:
+      'Engineer a rich multi-section immersive experience (movies, books, fantastic beasts, series tracker, spell grimoire), interactive Sorting Hat ceremony with typewriter effect and UI interaction lock, foldable Marauders Map with trigonometric footstep paths, and dynamic Lumos/Nox house theming, while maintaining 60 FPS and zero external dependencies.',
+    solution:
+      'Clean modular architecture separated into components/, pages/, data/, and utils/; custom client-side SPA router (router.js) driving seamless History API navigation; dynamic DOM rendering engine via ES6 Modules; Intersection Observer for lazy-loaded visual animations; CSS custom properties (:root) for house-based dynamic theming; fluid clamp() typography; and state persistence via LocalStorage.',
+    development:
+      'Solo end-to-end frontend engineering in native JavaScript: building client-side router without page refreshes, structuring comprehensive datasets (books, movies, series, spells), implementing asynchronous typewriter Sorting Hat ceremony, calculating trigonometric trajectories for Marauders Map footprints, and engineering Lumos/Nox theme system with keyboard shortcuts.',
+    architectureDecisions: [
+      'Custom client-side SPA router (router.js) built from scratch over the native History API, enabling seamless navigation without page reloads',
+      'Dynamic Vanilla JS DOM rendering engine replacing static hardcoded HTML with decoupled, reusable ES6 Modules',
+      'Trigonometric calculations (sine/cosine) driving realistic fluid trajectories for animated footprints in the foldable Marauders Map',
+      'Interactive Sorting Hat ceremony featuring asynchronous typewriter effect, dynamic house assignment, and UI interaction locks',
+      'Global Lumos / Nox theme switching system dynamically mutating CSS custom properties (:root) based on Hogwarts house palettes, with keyboard shortcut support',
+      'Native browser performance optimization using Intersection Observer API for lazy-loaded animations and fluid clamp() responsiveness with zero build-tool overhead',
+    ],
+    highlights: [
+      '100% Vanilla JavaScript (ES6 Modules) Single Page Application with zero frameworks',
+      'Custom client-side SPA router over native History API (zero page reload)',
+      'Interactive Sorting Hat ceremony with typewriter effect and UI interaction lock',
+      'Foldable Marauders Map with trigonometric animated footsteps',
+      'Dynamic catalog rendering: movies, books, fantastic beasts, and spell grimoire',
+      'Global Lumos/Nox theme switching system via CSS Variables (:root) and keyboard shortcuts',
+      'Lazy-loaded animations with Intersection Observer API and fluid clamp() typography',
+      'Client-side LocalStorage persistence for user preferences and house selection',
+    ],
+    technologies: [
+      'Vanilla JavaScript (ES6+)',
+      'ES6 Modules',
+      'Semantic HTML5',
+      'Modern CSS3',
+      'DOM API',
+      'History API',
+      'Intersection Observer API',
+      'LocalStorage API',
+    ],
+    summaryProblem: 'Build an immersive SPA with rich animations, routing, and multiple catalogs without frameworks',
+    summarySolution: 'Pure Vanilla JS (ES6 Modules) Single Page Application with custom router and rendering engine',
+    summaryArch: 'History API, trigonometric Marauders Map math, dynamic CSS Variables theming, and Intersection Observer',
+    summaryResults: 'Zero framework bloat, interactive Sorting Hat ceremony, 60 FPS, and LocalStorage state persistence',
+    results:
+      'Instant and seamless client-side navigation without page refreshes and with zero external dependencies or build tools; smooth mathematical animations at 60 FPS; dynamic Lumos/Nox theming and Hogwarts house selection persisted in LocalStorage; and outstanding native browser performance.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/Hogwarts-Interactive-Hub',
+      demo: 'https://devyurivieira.github.io/Hogwarts-Interactive-Hub/',
+    },
+  },
+  {
+    id: 'kuro-seafood-ecommerce',
+    title: 'Kuro Seafood E-Commerce',
+    category: 'Frontend E-commerce',
+    featured: false,
+    contextTag: 'Frontend E-commerce (MPA)',
+    collaboration: 'Collaborative project (4 developers - Serratec Residency)',
+    description:
+      'High-end B2C/B2B premium seafood e-commerce platform built with frameworkless Multi-Page Architecture (MPA) in Vanilla JS (ES6+), featuring offcanvas LocalStorage cart, async ViaCEP shipping calculation, and MockAPI Admin CRUD dashboard.',
+    context:
+      'Final evaluation project for the Front-End Web Development course at Serratec ICT Residency 2026.1 (Class 36 Nova Friburgo), built in a 4-developer team (Yuri Vieira, Yasmim Veríssimo, Gabriel Maia, Ícaro Pinheiro).',
+    problem:
+      'Deliver an advanced e-commerce user journey (dynamic search & category filtering, persistent cart, wholesale rules, real-time async shipping, and protected administrative CRUD dashboard) without SPA framework overhead.',
+    solution:
+      'Multi-Page Architecture (MPA) setup in Vanilla JS and Bootstrap 5.3, offcanvas LocalStorage cart state management, non-blocking REST API integration with ViaCEP for shipping, and MockAPI product CRUD.',
+    development:
+      'Collaborative teamwork on frontend architecture design, building feature-isolated JS modules (cart, auth, catalog, admin, checkout), non-blocking API consumption with async/await, wholesale discount rules (> R$ 500 or > 5kg), and Mobile-First responsive CSS styling.',
+    architectureDecisions: [
+      'Frameworkless Multi-Page Architecture (MPA) in Vanilla JS (ES6+) eliminating heavy framework abstraction overhead for maximum performance',
+      'Feature-isolated JS modules for clean separation of concerns (cart.js, auth.js, catalogo.js, admin.js, checkout.js, dashboard-crud.js)',
+      'Encapsulated client-side state in LocalStorage for persistent offcanvas shopping cart, user sessions, and catalog state',
+      'Real-time asynchronous shipping calculation integrating ViaCEP REST API using non-blocking async/await flows',
+      'Private administrative dashboard with full product CRUD (Create, Read, Update, Delete) integrated with MockAPI',
+      'Dynamic wholesale pricing rules (automatic discount > R$500 or > 5kg) and URL Query String catalog filters',
+    ],
+    highlights: [
+      'Frontend e-commerce in Vanilla JS (ES6+) & Bootstrap 5.3',
+      'Private Admin dashboard with complete MockAPI CRUD',
+      'Persistent offcanvas shopping cart in LocalStorage',
+      'Real-time async shipping calculation via ViaCEP API',
+      'Automatic wholesale discount rules (> R$ 500 or > 5kg)',
+      'Modular MPA structure with zero framework overhead',
+      'Collaborative 4-developer team project (Serratec Residency 2026.1)',
+    ],
+    technologies: [
+      'Vanilla JS (ES6+)',
+      'HTML5',
+      'CSS3',
+      'Bootstrap 5.3',
+      'ViaCEP API',
+      'MockAPI',
+      'LocalStorage',
+    ],
+    summaryProblem: 'Production-grade e-commerce emulation without traditional backend',
+    summarySolution: 'Vanilla JS MPA architecture with client state in LocalStorage',
+    summaryArch: 'Feature-modular architecture and async API integration (ViaCEP/MockAPI)',
+    summaryResults: 'Zero framework overhead, dynamic logistics, and automated wholesale rules',
+    results:
+      'Automated real-time address lookup and shipping calculation via ViaCEP REST API; offcanvas shopping cart state maintained across page transitions; secure administrative dashboard for catalog management.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/kuro-seafood-ecommerce',
+      demo: 'https://kuro-seafood-ecommerce.vercel.app/',
+    },
+  },
+  {
+    id: 'modern-fighter-jets',
+    title: 'Modern Fighter Jets',
+    category: 'Frontend React',
+    featured: false,
+    contextTag: 'Interactive React UI & Multi-Page',
+    collaboration: 'Personal project',
+    description:
+      'Interactive web application built with modern React 19, Vite 8, and Styled Components for technical exploration of combat aircraft, featuring generation-based filtering (4.5 and 5th Gen), stateful favorite toggles, expandable specifications, and multi-page routing via React Router 7.',
+    context:
+      'Authorial web application engineered to demonstrate core modern React principles: modular and reusable component architecture, unidirectional props data flow, granular local state management (favorites and collapsible specs), multi-page routing with React Router, and scoped CSS-in-JS via Styled Components.',
+    problem:
+      'Deliver a structured catalog of 10 modern combat aircraft and detailed engineering specs (speed, first flight, manufacturer, role) with reactive instant filtering, card-level favorite state, and seamless multi-page navigation across all screen sizes without layout shifts.',
+    solution:
+      'Component-driven architecture in React 19 featuring reusable FighterCard components, local structured dataset (fighters.jsx), generation filters (All, 4.5 Gen, 5th Gen), hero section with smooth-scroll CTA and Top Gun-inspired quotes, dedicated About page via React Router 7, mobile hamburger navigation, and dynamic CSS-in-JS styling with Styled Components 6.',
+    development:
+      'Solo end-to-end development: modeling structured data array for 10 modern combat jets, engineering FighterCard with local state for expanding/collapsing specs and toggling favorites, implementing generation filter logic, configuring multi-page routes (Home, About) with React Router 7, and production optimization for Vercel deployment.',
+    architectureDecisions: [
+      'Fully reusable FighterCard component decoupled from data sources, consuming structured props and managing isolated state for favorite toggling and spec expansion',
+      'Declarative client-side routing via React Router DOM 7 separating Home (catalog, hero, featured) and About views',
+      'Reactive generation-based filtering (All, 4.5 Generation, 5th Generation) driven by parent state with instant DOM updates',
+      'Modular and dynamic CSS-in-JS styling via Styled Components 6, preventing global stylesheet pollution and ensuring robust responsive breakpoints',
+      'Responsive navigation featuring mobile hamburger menu, smooth in-page anchor scrolling to aircraft database, and scroll restoration on route changes',
+    ],
+    highlights: [
+      'Technical database of 10 modern combat aircraft',
+      'Dynamic generation filters (All, 4.5 Gen, 5th Gen)',
+      'Reusable FighterCard component with props and local state',
+      'Stateful favorite toggle and expandable specifications',
+      'Multi-page architecture with React Router DOM 7 (Home & About)',
+      'Scoped and dynamic CSS-in-JS styling with Styled Components 6',
+      'Responsive navigation with mobile hamburger drawer',
+      'Live production deployment on Vercel',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 8',
+      'Styled Components 6',
+      'React Router 7',
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+    ],
+    summaryProblem: 'Present technical specs of 10 combat jets with dynamic filtering, favorite toggles, and responsive UX',
+    summarySolution: 'Reactive app in React 19, Styled Components, and React Router 7 with reusable FighterCard architecture',
+    summaryArch: 'Decoupled components, generation filters (4.5/5th Gen), Styled Components 6, and multi-page routing',
+    summaryResults: 'Instant reactive filtering, stateful favorites, collapsible tech specs, and mobile hamburger navigation',
+    results:
+      'Smooth technical exploration of modern combat jets; instant generation filtering (4.5 and 5th Gen) without page reloads; intuitive multi-page navigation between Home and About via React Router 7; and fully responsive UI live on Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/modern-fighter-jets',
+      demo: 'https://modern-fighter-jets.vercel.app/',
+    },
+  },
+  {
+    id: 'dental-clinic-db',
+    title: 'Dental Clinic Management System (DCMS)',
+    category: 'Relational Database',
+    featured: false,
+    contextTag: 'Database Modeling / 3NF',
+    collaboration: 'Collaborative project (6 developers - Serratec Residency)',
+    description:
+      'Relational database system rigorously modeled in 3NF and implemented in PostgreSQL 16+ during the Serratec Residency for dental clinic management, integrating patients, dentists (CRO), dynamic weekly scheduling, clinical appointments lifecycle, and an N:N procedure catalog.',
+    context:
+      'Final database project for the Serratec ICT Residency 2026.1, developed by a team of 6 engineers (Yuri Vieira, Pedro Martins, Marcelo Ribeiro, Jhonata Raibolt, Lucas Alves, and Pedro Dayer) to provide a consistent, standardized, and high-performance transactional core for dental practice software.',
+    summaryProblem:
+      'Centralize dental records and scheduling with zero tolerance for orphan records or inconsistent data',
+    problem:
+      'Centralize appointment scheduling, clinical records, and practitioner data with zero tolerance for inconsistency, preventing orphan records, schedule collisions, and procedure redundancy without scattering rules across application code.',
+    summarySolution:
+      'Relational PostgreSQL 16+ database normalized to 3NF with business logic enforced via DDL constraints',
+    solution:
+      'Conceptual and logical relational modeling normalized in 3NF on PostgreSQL 16+, business constraints enforced via DDL with Regex validation for CPF and CRO, logical temporal restrictions, strict referential integrity via RESTRICT and CASCADE, N:N procedure mapping, strategic indexes, and analytical SQL Views.',
+    development:
+      'Collaborated in a team of 6 developers: authored conceptual and logical ERDs, developed full SQL scripts structured into DDL (tables and constraints), DML (seed data), and DQL (complex multi-table queries with joins and aggregations), created high-selectivity indexes, and built analytical views for clinical reporting.',
+    summaryArch:
+      '3NF normalization, RESTRICT/CASCADE referential integrity, Regex CPF/CRO validation, indexes, and SQL Views',
+    architectureDecisions: [
+      'Strict relational normalization up to 3rd Normal Form (3NF) covering patients, dentists, weekly schedules, procedures, and appointments',
+      'Enforcement of business rules via DDL: Regex validation for CPF and CRO, logical temporal constraints for dates/times, and unique keys',
+      'Strict referential integrity control using RESTRICT rules (orphan record prevention) and CASCADE triggers for dependent associations',
+      'N:N associative modeling between appointments and procedures (consulta_procedimento) supporting multi-procedure dental visits',
+      'Performance optimization using strategic B-tree indexes on foreign keys and frequently searched attributes',
+      'Creation of analytical SQL Views encapsulating complex join and aggregation queries for clinical and managerial reporting',
+    ],
+    highlights: [
+      'PostgreSQL 16+ relational database strictly normalized to 3NF',
+      'DDL-level business rules with Regex validation for CPF and CRO',
+      'Robust referential integrity with RESTRICT and CASCADE policies',
+      'N:N procedure catalog mapping for complex dental consultations',
+      'Dynamic weekly availability and schedule management per dentist',
+      'Appointment lifecycle state machine: Scheduled, Completed, Canceled',
+      'Performance optimization via relational indexes and analytical SQL Views',
+      'Collaborative engineering by a 6-developer team (Serratec Residency)',
+    ],
+    technologies: [
+      'PostgreSQL 16+',
+      'Advanced SQL',
+      'DDL',
+      'DML',
+      'DQL',
+      'Database Indexing',
+      'SQL Views',
+      'ERD Modeling (3NF)',
+    ],
+    summaryResults:
+      'Zero clinical redundancy, guaranteed referential integrity, accelerated queries, and reporting Views',
+    results:
+      'Complete elimination of update anomalies and clinical redundancy through 3NF relational normalization in PostgreSQL; guaranteed data integrity and defensive validation at the DDL layer; and fast operational report generation via index-optimized analytical SQL Views.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/dentacare-management-system',
+    },
+  },
+  {
+    id: 'interactive-auth-ui',
+    title: 'Interactive Authentication UI',
+    category: 'Frontend React',
+    featured: false,
+    contextTag: 'UX Engineering & Motion',
+    collaboration: 'Authorial technical reference project',
+    description:
+      'Reactive authentication interface engineered with React 19 and Vite 7, featuring 4 animated characters that respond dynamically to user interactions via real-time trigonometric mouse tracking, context-sensitive mouth animations, and gesture feedback.',
+    context:
+      'Authorial UX Engineering prototype exploring advanced interaction patterns in React, real-time cursor angle trigonometry for pupil positioning, and state-driven animations linked to form lifecycle events.',
+    problem:
+      'Transform static, uninspiring authentication forms into delightful, engaging user experiences that provide immediate visual feedback during focus, password typing, and validation failures without sacrificing performance.',
+    solution:
+      'Single Page Application in React 19 and Vite 7 featuring React Router v7 and CSS Modules, incorporating 4 geometric characters (rectangle, box, semicircle, and cylinder) across 6 behavioral states (idle, typing, closed, side, surprise, submit), trigonometric mouse tracking via Math.cos/sin, Dark/Light theme switching with CSS Variables, and responsive scaling down to 320px.',
+    development:
+      'Solo full-cycle delivery: mathematical implementation of pupil vector tracking based on cursor coordinates, character reaction state machine in React, CSS keyframe animations (shake-tilt on validation error), iOS zoom prevention (16px base font size), and modular architecture spanning SignIn, SignUp, and ForgotPassword pages.',
+    architectureDecisions: [
+      'Real-time trigonometric pupil vector tracking using Math.cos and Math.sin to translate pupils smoothly within a 5px radius',
+      'State-driven behavioral reaction machine with 6 discrete character states (idle, typing, closed, side, surprise, submit)',
+      'Oscillatory tilt-shake keyframe animation (-8° to -2°) paired with 36px wide white eyes triggered on form validation failure',
+      'Component composition using React 19 and CSS Modules to ensure zero style leakage across character shapes, eyes, and form controls',
+      'Design token system supporting smooth Dark and Light theme transitions powered by native CSS Custom Properties',
+      'Client-side SPA routing across SignIn, SignUp, and ForgotPassword flows managed via React Router 7',
+      'Mobile-first responsive architecture with proportional character scaling (Desktop, Tablet 768px, Mobile 480px, Tiny 320px)',
+    ],
+    highlights: [
+      '4 state-driven animated characters (rectangle, box, semicircle, cylinder)',
+      'Real-time mouse-tracking eye system with trigonometric pupil positioning',
+      '6 contextual reaction states: idle, typing, closed, side, surprise, submit',
+      'Tilt-shake keyframe animation providing playful validation error feedback',
+      'Dark and Light theme toggle powered by native CSS Variables',
+      'Complete SPA authentication flows: SignIn, SignUp, ForgotPassword in React Router 7',
+      'Modern architecture built with React 19, Vite 7, and scoped CSS Modules',
+      'Responsive layout validated down to 320px with >= 44px touch targets',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 7',
+      'React Router 7',
+      'CSS Modules',
+      'CSS Variables',
+      'JavaScript ES6+',
+      'Trigonometric Math',
+      'Dark / Light Mode',
+    ],
+    summaryProblem: 'Static, uninspiring authentication forms lacking dynamic visual feedback and user engagement',
+    summarySolution: 'Reactive React 19 and Vite 7 interface featuring 4 animated characters with real-time eye tracking',
+    summaryArch: 'Real-time trigonometric pupil vector math (cos/sin), CSS Modules with theme tokens, and React Router v7',
+    summaryResults: '6 state-driven reactions (idle/typing/closed/side/surprise/submit), tilt-shake validation, and Dark Mode',
+    results:
+      'Engaging, highly responsive authentication experience with real-time eye tracking running at 60 FPS via lightweight client-side trigonometry; 100% CSS encapsulation through CSS Modules; and seamless transitions between Dark and Light modes.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/kinetic-auth-ux-showcase',
+      demo: 'https://kinetic-auth-ux-showcase.vercel.app/',
+    },
+  },
+];

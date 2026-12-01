@@ -1,0 +1,1092 @@
+import { Project } from './project.model';
+
+export const PROJECTS_PT_BR: readonly Project[] = [
+  {
+    id: 'zeiss-recommendation-assistant',
+    title: 'ZEISS Recommendation Assistant',
+    category: 'Projeto Profissional (Confidencial)',
+    featured: true,
+    contextTag: 'Projeto Corporativo (NDA)',
+    collaboration: 'Projeto colaborativo (11 desenvolvedores + PO + Scrum Master)',
+    client: 'Carl Zeiss Vision',
+    confidential: true,
+    description:
+      'Plataforma web e API REST corporativa desenvolvida em parceria institucional com a Carl Zeiss Vision para digitalizar receitas médicas via OCR/RAG (n8n), executar motor algorítmico de recomendação de lentes e gerenciar o ciclo de vida comercial em óticas parceiras credenciadas.',
+    context:
+      'MVP corporativo desenvolvido em equipe ágil de 11 desenvolvedores durante a Residência em Software Serratec 2026.1 em parceria direta com a Carl Zeiss Vision. Atuação full-cycle no desenvolvimento da API REST em Spring Boot 4, integração reativa com webhook n8n, motor de recomendação clínica e frontend em React.',
+    problem:
+      'Entrada manual suscetível a erros de receitas oftálmicas complexas (graus esféricos, cilíndricos, eixos e adições), recomendações de lentes dependentes do conhecimento individual de cada vendedor, tempo elevado de atendimento no balcão e ausência de métricas consolidadas de conversão por filial.',
+    solution:
+      'Arquitetura full-stack corporativa composta por frontend reativo em React 19, TypeScript e Styled Components com ApexCharts, e backend em Spring Boot 4.1 e PostgreSQL 18. Integra pipeline n8n para OCR e RAG de receitas com modal de validação assistida Human-in-the-Loop (DinamicModal), motor multiparamétrico de recomendação de lentes baseado em dioptrias e estilo de vida, máquina de estados comercial (RECOMMENDED, SOLD, CANCELLED), segurança RBAC e dashboards analíticos.',
+    development:
+      'Atuação full-stack em squad ágil (11 engenheiros de software, PO e Scrum Master): desenvolvimento da interface em React 19 com Styled Components e gráficos ApexCharts, estruturação de controllers REST protegidos por JWT, integração reativa não-bloqueante via WebClient (Spring WebFlux) com o webhook do n8n, implementação do ConfidenceAssessmentService e modelagem relacional no PostgreSQL 18.',
+    architectureDecisions: [
+      'Autenticação stateless via JWT (jjwt 0.11.5) com criptografia BCrypt e RBAC estrito em 3 níveis hierárquicos: RETAILER/EMPLOYEE, MANAGER e ADMINISTRATOR',
+      'Integração reativa não-bloqueante via Spring WebFlux WebClient para streaming de arquivos de receitas (PDF/imagens até 10MB) ao webhook n8n',
+      'Pipeline inteligente de OCR & RAG no n8n associado ao ConfidenceAssessmentService e modal de revisão assistida Human-in-the-Loop (DinamicModal)',
+      'Motor de recomendação algorítmico cruzando limites físicos de fabricação de dioptrias com matriz de hábitos (telas, esportes, direção, primeira multifocal)',
+      'Máquina de estados transacional de atendimentos (RECOMMENDED, SOLD, CANCELLED) com visibilidade escopada por filial e vendedor',
+      'Dashboards analíticos interativos com ApexCharts apresentando taxas de conversão, evolução temporal e ranking de produtos mais vendidos',
+      'Auditoria ativa de acessos corporativos (entidade Login) com rastreamento de IP do cliente e timestamps de login e logout',
+    ],
+    highlights: [
+      'Parceria corporativa com Carl Zeiss Vision (Residência Serratec 2026.1)',
+      'Arquitetura Full Stack: React 19, Styled Components, Spring Boot 4 e PostgreSQL 18',
+      'Extração inteligente de receitas via OCR & RAG com pipeline n8n',
+      'Validação assistida Human-in-the-Loop com indicador de confiança de campos',
+      'Motor multiparamétrico de recomendação de lentes Zeiss por estilo de vida',
+      'Controle de acesso por papéis (RBAC) em 3 níveis: Retailer, Manager, Admin',
+      'Dashboards analíticos executivos com gráficos interativos ApexCharts',
+      'Documentação interativa com Swagger UI / OpenAPI 3.0',
+    ],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Styled Components',
+      'ApexCharts',
+      'Java 17',
+      'Spring Boot 4.1',
+      'Spring Security',
+      'PostgreSQL 18',
+      'Spring WebFlux',
+      'n8n (OCR & RAG)',
+      'JWT (JJWT)',
+      'OpenAPI 3 / Swagger',
+    ],
+    summaryProblem: 'Entrada manual de receitas oftálmicas complexas, prescrições sem padronização e ausência de métricas de conversão em óticas',
+    summarySolution: 'Plataforma Full-Stack (React 19, Spring Boot 4.1) com pipeline OCR/RAG no n8n, motor de recomendação Zeiss e gestão comercial',
+    summaryArch: 'React 19 + ApexCharts, Spring Boot 4.1, PostgreSQL 18, WebClient reativo para n8n, JWT RBAC (3 níveis) e OpenAPI 3',
+    summaryResults: 'Extração via OCR/RAG com score de confiança, motor de lentes por estilo de vida e ciclo RECOMMENDED/SOLD/CANCELLED',
+    results:
+      'Padronização clínica e comercial da recomendação de lentes em lojas ZEISS Vision Center e óticas credenciadas; eliminação de erros de digitação via OCR/RAG com índice de confiança; transparência em tempo real sobre taxa de conversão e produtos mais vendidos; e segurança corporativa com RBAC e auditoria de sessões.',
+    links: {},
+  },
+  {
+    id: 'fleetops-api',
+    title: 'FleetOps API',
+    category: 'Backend Distribuído (.NET 10)',
+    featured: true,
+    contextTag: 'Estudo Arquitetural & Referência',
+    collaboration: 'Projeto autoral de referência técnica',
+    description:
+      'Motor backend distribuído e orientado a eventos para gestão de frotas e logística em .NET 10 (C# 14), demonstrando Clean Architecture, Transactional Outbox, RabbitMQ, PostgreSQL 18 e Keycloak OIDC com 300 testes automatizados.',
+    context:
+      'Projeto de estudo e referência técnica para resolver desafios críticos de sistemas distribuidos: prevenção de dual-write hazard, semântica de entrega at-least-once com consumidor idempotente e concorrência defensiva.',
+    problem:
+      'Prevenção de inconsistência entre banco relacional e mensageria (dual-write hazard), duplicação de processamento por falhas de rede transitórias e contenção de locks em workers de polling concorrentes.',
+    solution:
+      'Arquitetura orientada a eventos com Transactional Outbox e FOR UPDATE SKIP LOCKED no PostgreSQL 18, mensageria com Publisher Confirms no RabbitMQ (DLX/TTL/DLQ), concorrência otimista via xmin, rastreamento distribuído W3C com OpenTelemetry/Jaeger e autenticação OIDC via Keycloak (RS256/JWKS).',
+    development:
+      'Desenvolvimento baseado em Clean Architecture e DDD em 5 contextos delimitados (Veículos, Motoristas, Entregas, Rotas e Manutenção), implementação de worker resiliente com RabbitMQ.Client 7.2.2 e suíte de 300 testes automatizados.',
+    architectureDecisions: [
+      'Transactional Outbox Pattern integrado ao DbContext.SaveChangesAsync eliminando dual-write hazard',
+      'Concorrência multi-worker via PostgreSQL FOR UPDATE SKIP LOCKED sem espera de locks',
+      'Concorrência otimista física via coluna de sistema PostgreSQL xmin (MVCC)',
+      'Consumidor idempotente com chave MessageId e semântica Bounded At-Least-Once',
+      'Topologia resiliente RabbitMQ com Filas TTL de Retry (10s, 30s, 90s) e Dead-Letter Queue (DLQ)',
+      'Rastreamento distribuído ponta a ponta W3C traceparent (HTTP → Outbox → RabbitMQ → Consumidor) no Jaeger',
+      'Resource Server OAuth 2.0 / OIDC com Keycloak, validação assimétrica RS256 e descoberta JWKS dinâmica',
+      'Rate Limiting Fixed Window em memória (RFC 9457 / HTTP 429) e métricas System.Diagnostics.Metrics',
+    ],
+    highlights: [
+      '300 testes automatizados (166 unitários + 134 integração, concorrência e injeção de falhas)',
+      'Clean Architecture + DDD com isolamento estrito em 5 contextos delimitados',
+      'PostgreSQL 18 com índices parciais únicos e integridade referencial estrita',
+      'RabbitMQ 3.x com Async API e Publisher Confirms habilitado',
+      'OpenTelemetry .NET + Jaeger UI com visualização causal de latência',
+      'Capacidade transacional empírica de 278 RPS em escritas ACID de domínio (k6 P2)',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core',
+      'PostgreSQL 18',
+      'EF Core 10',
+      'RabbitMQ',
+      'Docker Compose',
+      'OpenTelemetry',
+      'Keycloak OIDC',
+      'xUnit (300 Testes)',
+    ],
+    summaryProblem: 'Risco de dual-write hazard entre banco e mensageria, reprocessamento duplicado e contenção de locks',
+    summarySolution: 'Motor distribuído em .NET 10 (C# 14) com Transactional Outbox, RabbitMQ, PostgreSQL 18 e Keycloak OIDC',
+    summaryArch: 'Clean Architecture + DDD, FOR UPDATE SKIP LOCKED, concorrência via xmin, DLX/TTL/DLQ e OpenTelemetry W3C',
+    summaryResults: '300 testes automatizados (0 falhas), 278 RPS em escritas ACID no k6 e zero perda de eventos sob falhas',
+    results:
+      '300 testes automatizados aprovados (0 falhas); throughput sustentado de 278 RPS em escritas ACID de domínio no PostgreSQL; recuperação em < 15ms sob spikes; zero perda de eventos sob queda do RabbitMQ e revisão arquitetural verificada.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/fleetops-api',
+    },
+  },
+  {
+    id: 'gatesight',
+    title: 'GateSight',
+    category: 'Edge AI & Sistemas (.NET 10)',
+    featured: true,
+    contextTag: 'Edge AI Offline-First (.NET 10)',
+    collaboration: 'Projeto autoral de engenharia de borda',
+    description:
+      'Sistema Offline-First em .NET 10 (C# 14) para leitura automática de placas (ANPR/LPR) e controle de cancelas na borda. Roda inferência ONNX Runtime local sem depender da nuvem, entrega P95 de 1,135 ms com hot path de zero alocação (22,05 ns | 0 B), grava passagens em SQLite WAL e conta com 180 testes automatizados.',
+    context:
+      'Desenvolvido para portarias físicas e cancelas que não podem parar quando a internet cai nem sofrer engasgos de memória sob fluxo contínuo de câmeras IP.',
+    problem:
+      'Controladores de cancela não toleram round-trips em nuvem, quedas de link WAN ou picos de latência causados por alocações no Large Object Heap (> 50 ms) ao validar placas Mercosul e Antigas em múltiplos frames ruidosos.',
+    solution:
+      'Arquitetura Single-Node Edge Clean Architecture em .NET 10 (C# 14) com OnnxSessionPool embarcado (ref-counting atômico + warmup), buffers em ArrayPool<T>, NMS in-place via Span<Detection> (0 B), normalização ReadOnlySpan<char> Mercosul/Antiga, cache L1 lock-free em FrozenDictionary, votação temporal de 450 ms com anti-passback de 15 s, SQLite WAL ACID com Transactional Outbox, sincronização idempotente opcional com o ParkMesh e console 2D em HTML5 Canvas via SSE.',
+    development:
+      'Desenvolvimento em C# 14 e ASP.NET Core 10 Minimal APIs com foco em simetria de memória (zero LOH), testes de caos e concorrência, benchmarks com BenchmarkDotNet, observabilidade OpenTelemetry/Prometheus/Grafana e 180 testes automatizados.',
+    architectureDecisions: [
+      'Inferência embarcada com Microsoft.ML.OnnxRuntime 1.22 (OnnxSessionPool com ref-counting atômico e hot-swap) pareada a DeterministicAnprEngine zero-setup',
+      'Hot path sem GC usando ArrayPool<byte>/ArrayPool<float>, NMS in-place em Span<Detection> (0 B) e normalização ReadOnlySpan<char> Mercosul/Antiga (22.05 ns | 0 B)',
+      'Cache L1 lock-free de políticas de acesso com FrozenDictionary<string, PlatePolicy> atualizado atomicamente via Volatile.Read e Interlocked.Exchange',
+      'Consenso multi-frame em janela deslizante de 450 ms com voto ponderado por confiança, fast-track em 2 frames (>= 0.97), anti-passback de 15 s e lock array de 64 faixas',
+      'Persistência ACID em SQLite WAL (synchronous=NORMAL + guarda .db.lock) gravando gate_passages e outbox_events na mesma transação com leases de 30 s e zero churn offline',
+      'Integração downstream ParkMeshAllocationSyncTarget (POST /api/parking/allocations com Idempotency-Key) e streaming SSE autenticado por header (/api/gate/stream)',
+      'Fronteira Minimal API endurecida com RFC 9457 Problem Details (400/401/404/413/429/503), OpenTelemetry + Prometheus/Grafana e testes de carga k6',
+    ],
+    highlights: [
+      '180 testes automatizados (140 unitários + 40 integração, caos e NFR; 98,0% de cobertura em Storage e 94,0% em Domain)',
+      'Latência fim a fim P95 de 1,135 ms (orçamento de borda < 50 ms) e 22,05 ns | 0 B em normalização + lookup L1 (BenchmarkDotNet)',
+      'Reconhecimento e saneamento posicional OCR de placas Mercosul (LLLNLNN) e Antigas (LLLNNNN) com no máximo 2 correções',
+      'Operação 100% Offline-First com SQLite WAL ACID, Transactional Outbox e zero perda de passagens em quedas de WAN',
+      'Console operacional zero-build em HTML5 Canvas 2D alimentado por Server-Sent Events (SSE) autenticados',
+      'Integração nativa e idempotente com o motor ParkMesh para reserva imediata de vagas na abertura da cancela',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core 10',
+      'ONNX Runtime 1.22',
+      'SQLite WAL',
+      'Span<T> & ArrayPool',
+      'FrozenDictionary',
+      'Server-Sent Events',
+      'OpenTelemetry',
+      'xUnit (180 Testes)',
+    ],
+    summaryProblem: 'Dependência de nuvem, pausas de GC no LOH e leituras OCR ruidosas em cancelas físicas de baixa latência (< 50 ms)',
+    summarySolution: 'Motor Edge ANPR Offline-First em .NET 10 com ONNX Runtime, hot path Span<T> zero-alloc, consenso de 450 ms e SQLite WAL',
+    summaryArch: 'OnnxSessionPool, Span<Detection> NMS (0 B), FrozenDictionary L1, SQLite WAL + Outbox ACID, SSE e OpenTelemetry',
+    summaryResults: '180 testes automatizados, 1,135 ms P95 fim a fim, 22,05 ns | 0 B no BenchmarkDotNet e zero perda offline',
+    results:
+      '180 testes automatizados aprovados (98,0% cobertura Storage / 94,0% Domain); latência P95 fim a fim de 1,135 ms (44x abaixo do orçamento de 50 ms); 22,05 ns com 0 bytes alocados em normalização + lookup L1; e resiliência total sob desconexão WAN.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/GateSight',
+    },
+  },
+  {
+    id: 'parkmesh',
+    title: 'ParkMesh',
+    category: 'Sistemas Distribuídos (.NET 10)',
+    featured: true,
+    contextTag: 'Coordenação Distribuída & IoT (.NET 10)',
+    collaboration: 'Projeto autoral de sistemas distribuídos',
+    description:
+      'Sistema multi-tenant em .NET 10 (C# 14) para roteamento em estacionamentos (A* em 3 andares), reserva atômica de vagas com Redis 7.4 Lua e fencing tokens, telemetria IoT via MQTT e isolamento por tenant com PostgreSQL 17 RLS. Sustenta 6.847,9 req/s (P95 de 5,33 ms) com 106 testes automatizados.',
+    context:
+      'Criado para gerenciar edifícios-garagem de alta rotatividade com múltiplos operadores no mesmo ambiente, evitando reservas duplicadas mesmo quando vários carros chegam ao mesmo tempo.',
+    problem:
+      'Garagens multi-andar de alto fluxo sofrem com reservas duplicadas (split-brain) em cancelas paralelas, flapping de sensores ultrassônicos, vazamento de dados entre tenants e rotas bloqueadas quando motoristas invadem fisicamente vagas reservadas.',
+    solution:
+      'Monólito modular em .NET 10 (C# 14) combinando grafo espacial direcionado de 3 andares (120 vagas F0/F1/F2 para Standard/EV/SUV/Pcd/Moto) com AStarPathfinder indexado, scripts Lua atômicos no Redis 7.4 com TTL e fencing tokens monotônicos, ingestão MQTT com debounce anti-flapping, auto-reroteamento em intrusão física, SignalR em tempo real, PostgreSQL 17 FORCE ROW LEVEL SECURITY e simulador 2D CAD/BMS em Canvas.',
+    development:
+      'Implementação ponta a ponta em C# 14 cobrindo motor de grafos A*, scripts Lua no Redis 7.4, worker MQTTnet/Mosquitto, canal assíncrono de auditoria em lote (NpgsqlBatch), simulador visual 2D e suíte de 106 testes (incluindo Testcontainers reais).',
+    architectureDecisions: [
+      'Grafo espacial direcionado e ponderado de 3 pavimentos (120 vagas) resolvido por AStarPathfinder single-pass com ArrayPool<T> e penalidade dinâmica de congestionamento',
+      'Scripts Lua atômicos no Redis 7.4 (AcquireBayLease / ReleaseBayLease) com SET ... PX (TTL 90 s) e fencing tokens monotônicos (INCR) eliminando dupla alocação',
+      'Idempotência determinística de sessão (Idempotency-Key), replanejamento multi-round sob contenção e auto-cura por intrusão física (IntrusionRerouted)',
+      'Isolamento multi-tenant em profundidade: TenantRuntime (~97,5 KiB/tenant), prefixos Redis, grupos SignalR tenant:{id} e PostgreSQL 17 FORCE ROW LEVEL SECURITY',
+      'TelemetryWorker MQTT (MQTTnet / Mosquitto 2.0) com SensorReadingFilter de debounce suprimindo ruído/flapping de sensores ultrassônicos',
+      'Auditoria assíncrona não-bloqueante via Channel<T> limitado (AuditChannelSink) persistindo lotes NpgsqlBatch fora do caminho crítico de alocação',
+      'Observabilidade OpenTelemetry + Prometheus/Grafana, contratos RFC 9457 e gêmeo digital 2D CAD/BMS zero-build em HTML5 Canvas',
+    ],
+    highlights: [
+      '106 testes automatizados (72 unitários + 26 integração + 8 suítes Testcontainers com Redis 7.4 e PostgreSQL 17 RLS reais)',
+      'Throughput sustentado de 6.847,9 req/s com latência P95 de 5,33 ms e zero conflitos ou duplas alocações sob carga concorrente',
+      'Coordenação distribuída com fencing tokens monotônicos no Redis 7.4 + auto-reroteamento automático em intrusão física de vaga',
+      'Isolamento estrito entre tenants garantido no banco via PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
+      'Footprint enxuto de ~97,5 KiB por tenant em memória e zero dependência de frameworks pesados no simulador 2D Canvas',
+    ],
+    technologies: [
+      'C# 14',
+      '.NET 10',
+      'ASP.NET Core 10',
+      'Redis 7.4 (Lua)',
+      'PostgreSQL 17 (RLS)',
+      'A* Pathfinding',
+      'MQTT (Mosquitto)',
+      'SignalR',
+      'OpenTelemetry',
+      'xUnit (106 Testes)',
+    ],
+    summaryProblem: 'Dupla reserva de vagas sob concorrência, ruído de sensores ultrassônicos IoT, intrusão física e isolamento multi-tenant',
+    summarySolution: 'Motor .NET 10 com roteamento A* em 3 andares, leases atômicos Redis 7.4 Lua com fencing tokens, MQTT, SignalR e PG17 RLS',
+    summaryArch: 'AStarPathfinder (ArrayPool), Redis Lua + Fencing Tokens, MQTT debounce, NpgsqlBatch Channel e PostgreSQL 17 FORCE RLS',
+    summaryResults: '6.847,9 req/s (P95 5,33 ms, 0 conflitos), ~97,5 KiB/tenant e 106 testes automatizados com Testcontainers',
+    results:
+      '6.847,9 req/s sustentados (P95 = 5,33 ms) com zero duplas reservas; footprint de memória de ~97,5 KiB por tenant; isolamento multi-tenant provado em PostgreSQL 17 RLS e Redis 7.4 via 106 testes automatizados.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/parkmesh',
+    },
+  },
+  {
+    id: 'skybook',
+    title: 'Skybook',
+    category: 'Plataforma Full-Stack (React 19 3D & Java 21)',
+    featured: true,
+    contextTag: 'Full-Stack 3D & Saga (React 19 + Java 21)',
+    collaboration: 'Projeto autoral Full-Stack (Frontend 3D + Backend Hexagonal)',
+    description:
+      'Plataforma Full-Stack bilíngue (EN / PT-BR) para busca e reserva de voos com cabines 3D interativas do Airbus A380-800 e Boeing 777-300ER em React 19 + Three.js e backend em Java 21 (Virtual Threads + Spring Boot 4.1) com locks Redis 7 Lua, Saga de pagamento em 3 fases, AES-256-GCM e 258+ testes automatizados.',
+    context:
+      'Projeto completo que une um frontend em React 19 e Three.js (TypeScript estrito sem uso de any) a um backend modular em Java 21 com arquitetura Hexagonal em 13 módulos validados pelo ArchUnit.',
+    problem:
+      'Portais aéreos sofrem com dupla reserva sob contenção simultânea de assentos (deadlocks em pares cruzados), manipulação de tarifas/câmbio no cliente, conexões JDBC retidas durante chamadas a gateways de pagamento, exposição de documentos (PII) e telas 3D pesadas ou inacessíveis por teclado.',
+    solution:
+      'Frontend em React 19, Vite 6, TanStack Query 5, Zustand 5 e Three.js/React Three Fiber gerando fuselagens procedurais A380/B777 (chunk inicial de 84,83 KB gzip) com fallback 2D WCAG 2.1 AA por teclado e sincronia SSE; acoplado a backend Java 21 (Virtual Threads + ZGC) com locks Redis 7 Lua ordenados + PostgreSQL 16 FOR UPDATE, Saga de pagamento em 3 fases fora de transação JDBC, Transactional Outbox com CloudEvents v1.0, criptografia PII AES-256-GCM e cartões SKYBOOK-V2 assinados via HMAC-SHA256.',
+    development:
+      'Desenvolvimento ponta a ponta dos dois repositórios: geometria procedural em BufferGeometry, paridade i18n recursiva EN/PT-BR, gate arquitetural automatizado (check:arch), 13 módulos hexagonais com Flyway V1–V5, propagação W3C traceparent e qualidade verificada com JaCoCo (95,53%) e PITest (92%).',
+    architectureDecisions: [
+      'Monólito modular Clean + Hexagonal em Java 21 (Virtual Threads + ZGC) e Spring Boot 4.1 com 13 módulos governados em build por 14 regras ArchUnit',
+      'Controle de concorrência livre de deadlocks: ordenação lexicográfica de assentos + locks atômicos Redis 7 Lua (TTL 600 s e rollback compensatório) + PostgreSQL 16 FOR UPDATE e @Version',
+      'Saga de pagamento idempotente em 3 fases (PaymentTransactionCoordinator) mantendo I/O externo fora de transações JDBC e gravando reserva, assentos, cartões SKYBOOK-V2 e Outbox em 1 commit ACID',
+      'Segurança de dados sensíveis: criptografia PII em repouso com AES-256-GCM (PiiCryptoConverter), assinatura HMAC-SHA256 em tempo constante para QR Codes SKYBOOK-V2 e Anti-IDOR 404 cloaking',
+      'Transactional Outbox (LIMIT ... FOR UPDATE SKIP LOCKED) publicando contratos CNCF CloudEvents v1.0 validados por JSON Schema v7 e malha SSE multi-réplica via Redis Pub/Sub (afterCommit)',
+      'Motor 3D procedural em Three.js + React Three Fiber (A380-800 e B777-300ER + Window View em 3 baias) com chunk lazy, WebGLErrorBoundary e mapa 2D acessível por teclado (WCAG 2.1 AA)',
+      'Gate estático automatizado no frontend (check:arch): 0 ocorrências de any, 100% dos arquivos < 500 linhas, bundle principal <= 120 KB gzip e correlação ponta a ponta via W3C traceparent',
+    ],
+    highlights: [
+      '258+ testes automatizados combinados: 184 JUnit/Surefire + 14 regras ArchUnit no backend e 74 testes Vitest (33 suítes) + E2E Playwright em 5 viewports (incluindo dobráveis, 0px overflow)',
+      'Qualidade de código verificada por mutação: 95,53% de cobertura JaCoCo e 92% de mutantes mortos no PITest em 15 classes críticas de domínio/transação',
+      'Cabines 3D procedurais (A380-800 de 66 assentos e B777-300ER de 76 assentos) sem downloads .glb pesados, mantendo entry chunk em 84,83 KB gzip',
+      'Precificação multi-moeda autoritativa no servidor (USD, BRL, EUR, GBP com RoundingMode.HALF_EVEN) + exportação de cartão de embarque em .ics (RFC 5545) e PDF sob demanda (jsPDF)',
+      'Motor bilíngue (EN / PT-BR) com 100% de paridade recursiva de chaves e placeholders verificada automaticamente em CI nos 20 hubs editoriais',
+      'Modo de demonstração interativo resiliente no frontend quando o backend está offline + containerização Nginx 1.27 hardened e Docker Compose fullstack/observability',
+    ],
+    technologies: [
+      'React 19',
+      'TypeScript Strict',
+      'Three.js / R3F',
+      'Java 21 (VThreads)',
+      'Spring Boot 4.1',
+      'PostgreSQL 16',
+      'Redis 7 (Lua & SSE)',
+      'i18n (EN / PT-BR)',
+      'TanStack Query & Zustand',
+      'ArchUnit & PITest (92%)',
+      'Vitest & Playwright',
+    ],
+    summaryProblem: 'Dupla reserva de assentos sob alta concorrência, conexões JDBC presas em gateways, exposição PII e cabines 3D pesadas ou inacessíveis',
+    summarySolution: 'Plataforma Full-Stack bilíngue (EN/PT-BR) com cabines 3D em React 19 + R3F (2D WCAG AA) e motor Java 21 + Spring Boot 4.1 com Redis Lua e Saga ACID',
+    summaryArch: '13 módulos Hexagonais (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, Outbox CloudEvents v1.0, AES-256-GCM, SSE e Three.js procedural',
+    summaryResults: '258+ testes automatizados, 95,53% JaCoCo, 92% PITest mutation score, 84,83 KB gzip inicial e 0px overflow em 5 viewports',
+    results:
+      '258+ testes automatizados aprovados (184 Surefire + 74 Vitest + Playwright em 5 viewports); 95,53% de cobertura JaCoCo e 92% de mutation score no PITest; bundle inicial enxuto de 84,83 KB gzip com 0 uso de any; e zero double-booking sob estresse concorrente com Virtual Threads.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/skybook-frontend',
+      githubLabel: 'GitHub (Frontend)',
+      backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+    },
+  },
+  {
+    id: 'spring-boot-ecommerce-api',
+    title: 'Spring Boot E-Commerce API',
+    category: 'Backend Java',
+    featured: true,
+    contextTag: 'Backend Java / REST API',
+    collaboration: 'Projeto colaborativo (5 desenvolvedores - Residência Serratec)',
+    description:
+      'API RESTful de e-commerce desenvolvida em equipe com Java 17, Spring Boot 3 e PostgreSQL, com envio automatizado de e-mails, integração ViaCEP, totalização de pedidos N:N e documentação OpenAPI 3.',
+    context:
+      'Projeto final da disciplina de Desenvolvimento de API Restful da Residência em TIC/Software Serratec 2026.1 (Turma 36 Nova Friburgo), desenvolvido em equipe de 5 integrantes (Emanuel Valinhos, Nícolas Oliveira, Nívea D\'Avila, Victor Lima e Yuri Vieira).',
+    problem:
+      'Construir um ecossistema backend de e-commerce com validação cadastral rigorosa, amarração obrigatória de produtos a categorias, relacionamento N:N entre produtos e pedidos com totalização dinâmica, consumo de serviço postal externo e notificações por e-mail.',
+    solution:
+      'Arquitetura em camadas (Controller, Service, Repository, Entity, DTO) em Spring Boot com Spring Data JPA/Hibernate, PostgreSQL, segurança com Spring Security, envio transacional de e-mails via JavaMail, integração com ViaCEP, tratamento global de exceções via @ControllerAdvice e Swagger UI.',
+    development:
+      'Atuação no desenho de entidades e relacionamentos N:N (Produto-Pedido), integração da API do ViaCEP para autopreenchimento de endereços, implementação de serviços de e-mail com JavaMail, validações defensivas com Bean Validation (@NotNull, @Size) e documentação interativa com Springdoc OpenAPI.',
+    architectureDecisions: [
+      'Arquitetura em camadas desacopladas (Controller, Service, Repository, Entity) garantindo alta coesão e isolamento de regras de negócio',
+      'Mapeamento objeto-relacional N:N (Muitos-para-Muitos) entre Pedidos e Produtos com persistência transacional em PostgreSQL via Spring Data JPA',
+      'Integração assíncrona/síncrona com API externa do ViaCEP para consulta e preenchimento automático de CEP no cadastro de clientes',
+      'Disparo automatizado de e-mails transacionais via Spring Boot Starter Mail (JavaMail) a cada inserção ou atualização de cliente',
+      'Tratamento centralizado de exceções com classe anotada com @ControllerAdvice e exceptions de domínio semânticas',
+      'Validação defensiva de dados de entrada via Bean Validation e controle de status de pedidos gerenciado via Enums',
+      'Documentação viva e interativa de todos os endpoints via Springdoc OpenAPI UI (Swagger v2.8.16)',
+    ],
+    highlights: [
+      'API RESTful em Java 17 e Spring Boot 3 com PostgreSQL',
+      'Relacionamento N:N entre Pedidos e Produtos com totalização automática',
+      'Integração com serviço externo ViaCEP para consulta de CEP',
+      'Envio de e-mails transacionais com Spring Mail (JavaMail)',
+      'Tratamento global de exceções com @ControllerAdvice',
+      'Validação estrita de dados com Bean Validation e Enums',
+      'Documentação interativa com Swagger UI / OpenAPI 3',
+      'Projeto colaborativo em equipe de 5 devs (Residência Serratec 2026.1)',
+    ],
+    technologies: [
+      'Java 17',
+      'Spring Boot 3',
+      'Spring Data JPA',
+      'Spring Security',
+      'PostgreSQL',
+      'Bean Validation',
+      'JavaMail',
+      'ViaCEP API',
+      'Swagger/OpenAPI',
+      'Maven',
+      'Lombok',
+    ],
+    summaryProblem: 'Gerenciamento de e-commerce com validação cadastral, integração ViaCEP e disparo de e-mails',
+    summarySolution: 'API RESTful em Java 17 e Spring Boot com JPA/Hibernate, Spring Security e JavaMail',
+    summaryArch: 'Camadas desacopladas, relação N:N produto-pedido, @ControllerAdvice e Swagger OpenAPI 3',
+    summaryResults: 'Preenchimento automático via ViaCEP, totalização de pedidos e e-mails transacionais',
+    results:
+      'Processamento consistente de pedidos com totalização dinâmica de itens e controle de status via Enum; autopreenchimento de endereços via integração ViaCEP; confirmações automáticas disparadas por e-mail para clientes; cobertura de documentação OpenAPI 3 interativa via Swagger UI.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/Spring-Boot-ECommerce-API',
+    },
+  },
+
+  {
+    id: 'work-fitness',
+    title: 'Work-Fitness | Plataforma Comercial & Consultoria',
+    category: 'Plataforma Comercial (Freelance)',
+    featured: true,
+    contextTag: 'Projeto Comercial em Produção',
+    collaboration: 'Projeto freelance autoral sob medida',
+    client: 'Vinicius Santos (Personal Trainer)',
+    description:
+      'Plataforma web comercial e motor de avaliação biomecânica desenvolvida sob medida para o personal trainer Vinicius Santos (Arena Complexo Esportivo, Nova Friburgo - RJ), combinando cálculo de composição corporal (IMC OMS, gordura Deurenberg 1991, TMB Mifflin-St Jeor), Clean Architecture desacoplada, acessibilidade WCAG 2.1 AA com VLibras, nota 100/100 no Lighthouse e conversão estruturada para WhatsApp com tags UTM.',
+    context:
+      'Solução comercial desenvolvida como engenheiro freelancer para o personal trainer Vinicius Santos (formado pela UCB em 2008 e atuante há mais de 15 anos na Arena Complexo Esportivo em Nova Friburgo - RJ), substituindo formulários e planilhas manuais por um fluxo automatizado de captação de leads qualificados com diagnóstico corporal instantâneo.',
+    problem:
+      'Lentidão em redes móveis com SPAs pesadas provocando desistência de leads antes do clique; contatos desqualificados no WhatsApp sem informações prévias de dores articulares ou rotina física; ausência de critérios de acessibilidade em sites do setor fitness, violando a Lei Brasileira de Inclusão (LBI nº 13.146/2015).',
+    solution:
+      'Aplicação web em Vanilla TypeScript 5.7 e Vite 6 estruturada em Clean Architecture com desacoplamento estrito entre o núcleo matemático (src/core/ - sem DOM) e a camada visual (src/modules/). Motor biomecânico com equações clínicas (OMS, Deurenberg, Mifflin-St Jeor), conversão com disparo sincronizado em 3 canais (GA4, GTM, Meta Pixel), mensagem pré-formatada no WhatsApp preservando tags UTM, suíte assistiva WCAG 2.1 AA com VLibras, PWA offline com Service Worker e esteira com 170 testes unitários no Vitest e 47 specs E2E no Playwright em 26 viewports.',
+    development:
+      'Desenvolvimento full-cycle como engenheiro freelancer: desenho da Clean Architecture com núcleo desacoplado, implementação de algoritmos antropométricos em TypeScript puro, arquitetura CSS modular em tokens, suíte assistiva WCAG 2.1 AA (Live Announcer, Leitura Biônica, filtros SVG para daltonismo e fix de Shadow DOM no VLibras), validação em 26 viewports e esteira com 170 testes no Vitest e 47 specs no Playwright.',
+    architectureDecisions: [
+      'Clean Architecture com isolamento absoluto do núcleo matemático (src/core/ - zero DOM), viabilizando testes unitários puros em microssegundos (ADR-002)',
+      'Vanilla TypeScript 5.7 e Vite 6 em vez de frameworks SPA pesados, eliminando taxa de hidratação com bundle de 32.46 kB JS (11.34 kB gzipped) (ADR-001)',
+      'Arquitetura CSS modular orientada a tokens em src/styles/ com cascata canônica determinística em main.css e zero runtime de CSS-in-JS (ADR-003)',
+      'Motor biomecânico baseado nas equações de Deurenberg (1991) para gordura corporal por idade/sexo, Mifflin-St Jeor para TMB e faixas da OMS para IMC (ADR-004)',
+      'Engenharia de conversão multicanal síncrona (GA4, GTM e Meta Pixel) com montagem de mensagem pronta no WhatsApp e preservação de tags UTM (ADR-005)',
+      'Suíte de acessibilidade universal WCAG 2.1 AA / Senac com Leitura Biônica, filtros SVG de daltonismo, máscara/régua focal, Live Announcer e VLibras (ADR-006)',
+      'Matriz de responsividade rigorosa validada em 26 formatos de tela (de dobráveis estreitos de 280px a ultrawide 32:9 de 5120px) sem corte lateral (ADR-007)',
+      'Pílula flutuante de conversão com sincronização dinâmica para ocultar o botão flutuante de WhatsApp via body.has-sticky-bar (ADR-012)',
+      'Esteira quádrupla de testes: 170 testes unitários Vitest (20 suítes em < 5s), 47 specs Playwright em 26 viewports, Cypress e carga k6 (ADR-009)',
+      'Conteinerização multi-stage imutável (Node 22 Alpine builder + Nginx 1.27 Alpine runtime) com compressão gzip e headers de segurança (ADR-011)',
+    ],
+    highlights: [
+      'Nota perfeita 100/100 nas 4 categorias do Google Lighthouse (Performance, Acessibilidade, Boas Práticas e SEO)',
+      '170 testes unitários no Vitest (20 suítes) + 47 specs E2E no Playwright em 26 viewports com 100% de aprovação',
+      'Bundle compilado ultraleve de apenas 32.46 kB JS (11.34 kB gzipped) e zero overhead de hidratação',
+      'Métricas Core Web Vitals de elite: LCP < 0.8s, CLS = 0.00 e INP < 16ms (P98)',
+      'Motor biomecânico com equações clínicas (IMC OMS, gordura Deurenberg 1991, TMB Mifflin-St Jeor)',
+      'Suíte de acessibilidade WCAG 2.1 AA com Leitura Biônica, filtros SVG de daltonismo e VLibras sem layout shift',
+      'Telemetria multicanal em 3 canais simultâneos (GA4, GTM, Meta Pixel) com retenção de UTM no WhatsApp',
+      'PWA Offline com Service Worker nativo e avisos de conectividade via toasts',
+      'Conteinerização Docker Compose com imagem multi-stage Nginx Alpine na porta 5500',
+    ],
+    technologies: [
+      'TypeScript',
+      'Vite',
+      'Clean Architecture',
+      'Vitest (170 Testes)',
+      'Playwright',
+      'Docker',
+      'Nginx Alpine',
+      'PWA Offline',
+      'Google Analytics 4',
+      'Meta Pixel',
+    ],
+    summaryProblem: 'Leads dispersos no WhatsApp, ausência de triagem física prévia e lentidão de builders SPA em redes móveis',
+    summarySolution: 'Vanilla TypeScript 5.7 e Vite 6 em Clean Architecture com motor biomecânico desacoplado da interface',
+    summaryArch: 'Núcleo matemático puro (OMS/Deurenberg/Mifflin), CSS modular em tokens e suíte WCAG 2.1 AA com VLibras',
+    summaryResults: '100/100 Lighthouse, 170 testes Vitest, 47 specs Playwright em 26 telas e bundle de 32 kB',
+    results:
+      'Plataforma comercial em produção com nota máxima cravada de 100/100 em todas as 4 categorias do Google Lighthouse (LCP < 0.8s, CLS = 0.00, INP < 16ms e bundle de 32 kB); aumento substancial na taxa de conversão de novos alunos para o treinador Vinicius Santos, entregando leads qualificados com queixas articulares e histórico físico direto no WhatsApp; 170 testes automatizados garantindo zero regressões.',
+    links: {
+      demo: 'https://viniciusantos.vercel.app/',
+      demoLabel: 'Ver em Produção',
+    },
+  },
+  {
+    id: 'farmflow',
+    title: 'FarmFlow | Plataforma Agroindustrial & Mobile Precision',
+    category: 'Full-Stack Agroindustrial (Mobile & API)',
+    featured: true,
+    contextTag: 'Mobile Offline-First & API Distribuída',
+    collaboration: 'Projeto autoral de arquitetura distribuída',
+    description:
+      'Plataforma de precisão agrícola e operações críticas de campo combinando aplicativo mobile Offline-First em React Native (Expo SDK 54, React 19) e motor backend distribuído de alta concorrência em Java 21 LTS (Spring Boot 4.1.1, Virtual Threads, RabbitMQ, PostgreSQL 17 particionado) para operações remotas de campo, conformidade regulatória MAPA com assinatura digital SHA-256 e telemetria IoT de pivôs e silos.',
+    context:
+      'Solução de engenharia desenvolvida para resolver os desafios críticos do agronegócio em campo: conectividade nula ou intermitente, necessidade de assinatura digital em caderno de defensivos para auditoria do MAPA e telemetria contínua de pivôs de irrigação e sensores termométricos de grãos.',
+    problem:
+      'Gargalo de conexão em áreas rurais remotas provocando perda de apontamentos de pulverização, divergência de estoques químicos, multas pelo MAPA por falha em dossiês e falta de visibilidade em tempo real sobre maquinário e sensores de silos.',
+    solution:
+      'Arquitetura integrada ponta a ponta: frontend mobile Offline-First com fila transacional FIFO de mutações e reconciliação assíncrona; backend distribuído em Java 21 com Virtual Threads, Transactional Outbox Pattern e FOR UPDATE SKIP LOCKED no RabbitMQ, PostgreSQL 17 com particionamento temporal declarativo e RLS fail-closed, além de 583 testes automatizados (445 no backend + 138 no mobile em 26 suítes Jest).',
+    architectureDecisions: [
+      'Frontend Mobile Offline-First com fila FIFO transacional em AsyncStorage e reconciliação determinística com netinfo',
+      'Módulo regulatório do MAPA com geração de caderno de aplicação e assinatura digital em Canvas com hash SHA-256',
+      'Backend em Java 21 LTS com Virtual Threads e Spring Boot 4.1.1 atingindo ~845 req/s in-memory e ~293 req/s em escrita transacional em testes k6',
+      'Transactional Outbox Pattern com RabbitMQ (CloudEvents v1.0, DLX, TTL, Dead Letter Queue) e FOR UPDATE SKIP LOCKED',
+      'PostgreSQL 17 com Particionamento Temporal Declarativo, índices BRIN e Fail-Closed Row Level Security (RLS)',
+      'Sagas distribuídas orquestradas com locks consultivos (pg_try_advisory_xact_lock) e rastreamento W3C traceparent OpenTelemetry',
+      'Autenticação Keycloak 26.1 OIDC com proteção contra enumeração IDOR (HTTP 404 em vez de 403) e biometria mobile',
+      'Suíte de 583 testes automatizados (445 no backend com 100 Virtual Threads e 138 no mobile em 26 suítes Jest)',
+    ],
+    highlights: [
+      '583 testes automatizados (445 testes no Backend Java + 138 testes no Mobile)',
+      'Mobile Offline-First em React Native (Expo 54, React 19) com fila FIFO',
+      'Backend Java 21 LTS com Virtual Threads (~845 req/s in-memory e ~293 req/s transacional em k6)',
+      'Transactional Outbox com RabbitMQ e CloudEvents v1.0',
+      'PostgreSQL 17 com particionamento temporal e Row Level Security (RLS)',
+      'Caderno regulatório MAPA com assinatura digital canvas SHA-256',
+      'Telemetria IoT de pivôs de irrigação central e silos graneleiros',
+      'Rastreamento distribuído ponta a ponta W3C com OpenTelemetry',
+    ],
+    technologies: [
+      'React Native',
+      'Expo SDK 54',
+      'Java 21 LTS',
+      'Spring Boot 4',
+      'Virtual Threads',
+      'PostgreSQL 17',
+      'RabbitMQ',
+      'Offline-First',
+      'IoT Telemetry',
+      'Docker Compose',
+      'Keycloak OIDC',
+      'OpenTelemetry',
+    ],
+    summaryProblem: 'Gargalos de conectividade rural, perdas de apontamento e descompasso de estoque e maquinário',
+    summarySolution: 'Arquitetura com Virtual Threads (Java 21), Transactional Outbox, RabbitMQ e PostgreSQL 17',
+    summaryArch: 'Saga coreografada, SKIP LOCKED, RLS fail-closed, índices BRIN e CloudEvents v1.0',
+    summaryResults: '~845 req/s in-memory e ~293 req/s transacional em k6, 583 testes automatizados (445 na API + 138 no mobile) e poda em 0,026ms',
+    results:
+      'Sincronização 100% resiliente de dados de campo em áreas sem conectividade via fila FIFO; conformidade regulatória estrita com exigências de defensivos do MAPA; capacidade aferida no backend de ~845 req/s in-memory, 780,5 req/s em Rate Limiting e ~293 req/s em escrita transacional com zero erros 5xx; 583 testes automatizados garantindo qualidade total entre cliente mobile e API.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/farmflow-mobile',
+      backendGithub: 'https://github.com/DevYuriVieira/farmflow-backend',
+    },
+  },
+
+  {
+    id: 'aurora-growth-platform',
+    title: 'Aurora | Plataforma de Evolução Pessoal',
+    category: 'Mobile React Native',
+    featured: true,
+    contextTag: 'App Mobile React Native / Expo',
+    collaboration: 'Projeto colaborativo (6 desenvolvedores - Residência Serratec)',
+    description:
+      'Aplicativo mobile em React Native (Expo SDK 54, React Navigation 7) para evolução pessoal, profissional e comunitária, combinando autenticação com sessão protegida, gamificação por XP e níveis, CRUD de metas com progresso, feed com fallback local e check-in em mentorias via QR Code.',
+    context:
+      'Projeto final da disciplina de Desenvolvimento Multiplataforma da Residência em TIC/Software Serratec 2026.1 (Turma 36 Nova Friburgo), desenvolvido em equipe de 6 integrantes como ecossistema nativo para iOS e Android focado na jornada de autodesenvolvimento.',
+    problem:
+      'Fragmentação no acompanhamento de metas diárias, falta de engajamento em rotinas de crescimento pessoal, ausência de validação de presença em mentorias e necessidade de conciliar consumo de APIs com fallback de armazenamento local offline.',
+    solution:
+      'Arquitetura mobile reativa em React Native 0.81 e Expo SDK 54 com TypeScript 5.9, integrando navegação híbrida tripartite (Drawer, Stack, Tabs via React Navigation 7), motor de gamificação com cálculo de XP/níveis/conquistas, validação estrita com React Hook Form + Zod, consumo de APIs (MockAPI/REST) com fallback local em db.json e AsyncStorage, e acesso nativo a Câmera, Galeria, GPS e QR Code.',
+    development:
+      'Atuação em equipe de 6 desenvolvedores no desenho de rotas (index, auth.routes, app.routes), gerenciamento de estado global via AuthContext, criação de formulários tipados com Zod e Hook Form, implementação do feed da comunidade com fallback de cache local, fluxo de check-in de mentorias com leitor nativo de QR Code e segurança de credenciais com Expo Secure Store.',
+    architectureDecisions: [
+      'Navegação híbrida tripartite integrando Drawer, Bottom Tabs e Stack Navigation no React Navigation 7',
+      'Motor de gamificação cliente-side com saudação dinâmica por horário, acúmulo de XP, níveis e cards de conquistas',
+      'Validação defensiva de formulários combinando React Hook Form com esquemas Zod estritos',
+      'Estratégia de dados híbrida com consumo de APIs REST/MockAPI e fallback local tolerante a falhas (db.json e AsyncStorage)',
+      'Check-in de presença em eventos e mentorias via leitor e gerador nativo de QR Code',
+      'Integração nativa com periféricos via Expo Image Picker (Câmera/Galeria), Expo Location (GPS) e Expo Secure Store',
+      'Gerenciamento de sessão persistente e rotas autenticadas controladas centralizadamente pelo AuthContext',
+    ],
+    highlights: [
+      'App Mobile React Native (0.81.5) com Expo SDK 54 e TypeScript 5.9',
+      'Navegação híbrida tripartite (Drawer, Bottom Tabs e Stack)',
+      'Gamificação com saudação por horário, cálculo de XP, Níveis e Conquistas',
+      'Módulo completo de Metas com CRUD e acompanhamento de progresso',
+      'Feed da comunidade com fallback local e integração com APIs remotas',
+      'Inscrição em mentorias com confirmação de presença por QR Code nativo',
+      'Acesso a Câmera, Galeria, GPS, AsyncStorage e Expo Secure Store',
+      'Validação robusta de formulários com React Hook Form + Zod',
+    ],
+    technologies: [
+      'React Native',
+      'Expo SDK 54',
+      'TypeScript',
+      'React Navigation 7',
+      'React Hook Form',
+      'Zod',
+      'Axios',
+      'AsyncStorage',
+      'Expo Secure Store',
+      'Expo Image Picker',
+      'QR Code Scanner',
+    ],
+    summaryProblem: 'Fragmentação no acompanhamento de metas, presença em mentorias e falta de engajamento em rotinas de evolução',
+    summarySolution: 'App mobile em React Native e Expo SDK 54 com navegação híbrida, gamificação por XP e check-in por QR Code',
+    summaryArch: 'Drawer/Tabs/Stack no React Navigation 7, validação Zod + Hook Form, AuthContext e Expo Secure Store',
+    summaryResults: 'Gamificação com níveis/conquistas, CRUD de metas com progresso, fallback offline e check-in por QR Code',
+    results:
+      'Experiência fluida de navegação em iOS e Android com 3 fluxos híbridos coordenados; alta retenção e motivação através do sistema de níveis e XP; processo ágil de credenciamento em mentorias por leitura instantânea de QR Code; e segurança de credenciais com criptografia nativa no Expo Secure Store.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/aurora-growth-platform',
+    },
+  },
+  {
+    id: 'django-ecommerce',
+    title: 'Django Full-Stack E-Commerce',
+    category: 'Full Stack Python/Django',
+    featured: true,
+    contextTag: 'Full-Stack Python (Service Layer & Webhooks)',
+    collaboration: 'Projeto autoral de referência técnica',
+    description:
+      'Plataforma de e-commerce full-stack construída com Django 5.x e JavaScript puro (ES6+), implementando fluxo de pagamento assíncrono via webhook idempotente, arquitetura com Service Layer sem DRF, transações atômicas e renderização nativa baseada em HTML5 <template>.',
+    context:
+      'Projeto autoral desenvolvido para simular uma arquitetura de produção real de e-commerce, explorando desacoplamento de regras de negócio no backend através do padrão Service Layer e um frontend modular ultraleve sem overhead de frameworks SPA.',
+    problem:
+      'Implementar um fluxo de checkout e pagamentos resiliente prevenindo cobranças duplicadas em requisições concorrentes (webhooks idempotentes), eliminando problemas de lentidão de N+1 queries no ORM e manipulando a DOM com segurança sem a carga de frameworks pesados.',
+    solution:
+      'Arquitetura desacoplada utilizando Django como API (sem DRF para controle total da camada HTTP), padrão Service Layer para isolamento de regras de negócio, controle transacional com transaction.atomic, consultas otimizadas com prefetch_related, simulação de webhook de pagamento assíncrono (transição pending -> paid), e frontend modular em Vanilla JS com templates HTML5 e manipulação segura via textContent.',
+    development:
+      'Desenvolvimento full-stack autoral cobrindo modelagem relacional de pedidos, cupons de desconto com regras de negócio e favoritos; endpoints REST versionados em JSON; lógica de webhook idempotente para proteção contra reenvios; gerenciamento de estado cliente-side centralizado; e estratégia de debounce na busca.',
+    architectureDecisions: [
+      'Padrão Service Layer no Django para isolamento completo da lógica de domínio e desacoplamento das Views',
+      'Processamento assíncrono idempotente de Webhooks de pagamento (transição de status pending -> paid) com transações atômicas',
+      'Otimização de performance no ORM com prefetch_related eliminando gargalos de N+1 queries no catálogo e pedidos',
+      'Frontend modular em JavaScript puro com componentização via <template> nativo do HTML5 e manipulação segura com textContent (XSS zero)',
+      'Controle de acesso por API REST versionada com proteção CSRF rigorosa e gerenciamento de estado cliente-side customizado',
+      'Eliminação deliberada do Django REST Framework para controle minucioso do ciclo de vida das requisições HTTP',
+    ],
+    highlights: [
+      'Service Layer & Transações Atômicas (transaction.atomic) no Django',
+      'Processamento assíncrono idempotente via Webhook de pagamento (pending -> paid)',
+      'Otimização de consultas ORM com prefetch_related (Zero N+1 queries)',
+      'Frontend modular em JavaScript puro com <template> HTML5 e textContent',
+      'API REST versionada com respostas em JSON sem dependência do DRF',
+      'Sistema dinâmico de carrinho lateral, cupons de desconto e lista de favoritos',
+      'Proteção nativa rigorosa contra ataques CSRF e injeção XSS',
+      'Estratégia de debounce para redução de requisições de busca desnecessárias',
+    ],
+    technologies: [
+      'Python 3.11+',
+      'Django 5.x',
+      'SQLite',
+      'Vanilla JS (ES6+)',
+      'HTML5 <template>',
+      'CSS3 Modern',
+      'REST API Versionada',
+      'Webhooks Idempotentes',
+      'Service Layer',
+    ],
+    summaryProblem: 'Cobranças duplicadas em pagamentos concorrentes, gargalos de N+1 queries e overhead de frameworks SPA',
+    summarySolution: 'E-commerce full-stack em Django 5 e Vanilla JS com Service Layer desacoplada e webhook idempotente',
+    summaryArch: 'Transações atômicas, prefetch_related, API sem DRF, renderização com <template> e debounce na busca',
+    summaryResults: 'Transição pending -> paid sem duplicidade, zero N+1 no ORM, proteção CSRF/XSS e zero overhead de bundle',
+    results:
+      'Processamento assíncrono idempotente de Webhooks de pagamento zerando cobranças duplicadas; eliminação total de N+1 queries através de prefetch_related; arquitetura frontend em JavaScript puro com zero overhead de frameworks e manipulação estritamente segura da DOM via <template> e textContent.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/django-fullstack-ecommerce',
+    },
+  },
+  {
+    id: 'playstation-evolution-timeline',
+    title: 'PlayStation Evolution Timeline',
+    category: 'Frontend React & Motion',
+    featured: true,
+    contextTag: 'App em Produção (Vercel)',
+    collaboration: 'Projeto pessoal',
+    description:
+      'Timeline interativa cobrindo 30 anos de evolução dos consoles PlayStation (do PS1 ao PS5 Pro), desenvolvida com React 18, TypeScript e Framer Motion, implementando orquestração de scroll com Intersection Observer (rootMargin: "-50%") e deploy contínuo na Vercel.',
+    context:
+      'Aplicação web em produção desenvolvida para demonstrar engenharia de UI de alta performance, orquestração de estados orientada ao centro da viewport sem event listeners de scroll na janela, e animações declarativas a 60 FPS com Framer Motion.',
+    problem:
+      'Apresentar três décadas de especificações de hardware, contadores numéricos e áudio/efeitos imersivos sem sobrecarregar a main thread, evitando layout thrashing e quedas de FPS decorrentes de listeners de scroll convencionais.',
+    solution:
+      'Orquestração centralizada de scroll com Intersection Observer API (rootMargin: "-50%"), hook customizado useActiveSection, contadores numéricos com StatsAnimated ativados apenas quando visíveis, sidebar reativa SideTimeline com marcadores adaptativos móveis (abaixo de 768px), estilos escopados em CSS Modules e esteira de CI/CD automatizada na Vercel.',
+    development:
+      'Desenvolvimento frontend de ponta a ponta: modelagem de dados estritamente tipados para 9 eras de consoles (PS1 a PS5 Pro), criação do hook useActiveSection para detecção de viewport sem reflows, componentes de áudio (BackgroundAudio) e progresso (ScrollProgress), e pipeline de entrega contínua.',
+    architectureDecisions: [
+      'Orquestração de scroll com Intersection Observer API (rootMargin: "-50%") no hook useActiveSection, garantindo ativação precisa no centro da tela sem listeners de scroll',
+      'Taxa estável de 60 FPS com mínima carga na main thread, eliminando layout thrashing e re-renderizações desnecessárias',
+      'Componente StatsAnimated com contadores numéricos acionados via Framer Motion somente quando visíveis no viewport',
+      'Sidebar de navegação SideTimeline com animação de marcador de layout e adaptação responsiva de rótulos (nomes completos em desktop; PS1 a PS5 Pro abaixo de 768px)',
+      'Separação rigorosa entre camada de dados (consoles.ts) e UI modular com estilos escopados via CSS Modules',
+      'Pipeline automatizado de CI/CD na Vercel integrado ao GitHub a cada commit na branch main',
+    ],
+    highlights: [
+      'Gatilho de scroll centralizado com Intersection Observer (rootMargin: -50%)',
+      'Performance estável a 60 FPS com baixo consumo de CPU',
+      'Contadores numéricos animados (StatsAnimated) com Framer Motion',
+      'SideTimeline com marcador dinâmico e rótulos adaptativos (PS1 a PS5 Pro)',
+      '9 eras de consoles cobertas com dados históricos e especificações',
+      'Estilização modular escopada com CSS Modules',
+      'Imersão sonora com BackgroundAudio e indicador ScrollProgress',
+      'Deploy contínuo automatizado na Vercel via GitHub',
+    ],
+    technologies: [
+      'React 18',
+      'TypeScript 5.x',
+      'Vite 5.x',
+      'Framer Motion 11.x',
+      'CSS Modules',
+      'Intersection Observer API',
+      'Vercel CI/CD',
+    ],
+    summaryProblem: 'Quedas de FPS e layout thrashing causados por listeners de scroll tradicionais em páginas ricas em mídia',
+    summarySolution: 'Timeline reativa em React 18 e Framer Motion orquestrada pelo centro da viewport via Intersection Observer',
+    summaryArch: 'Hook useActiveSection (rootMargin: -50%), contadores StatsAnimated, CSS Modules e SideTimeline adaptativa',
+    summaryResults: '60 FPS estáveis, transições ativadas precisamente no centro da tela e rótulos dinâmicos (PS1 ao PS5 Pro)',
+    results:
+      'Navegação imersiva e responsiva por 30 anos de evolução dos consoles PlayStation a 60 FPS estáveis; ativação de seções precisa e intuitiva no centro da tela sem sobrecarga de scroll listeners; e entrega contínua automatizada na Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/playstation-evolution-timeline',
+      demo: 'https://playstation-evolution-timeline.vercel.app/',
+    },
+  },
+  {
+    id: 'payroll-system-java',
+    title: 'Sistema de Folha de Pagamento',
+    category: 'Backend Java',
+    featured: false,
+    contextTag: 'Backend Java / Arquitetura MVC+DAO',
+    collaboration: 'Projeto colaborativo (4 desenvolvedores - Residência Serratec)',
+    description:
+      'Sistema backend em Java 17 puro (sem ORM) desenvolvido em equipe para processamento automatizado em lote de folha de pagamento, cálculo de alíquotas progressivas de INSS e IRRF, persistência em PostgreSQL via JDBC e exportação CSV.',
+    context:
+      'Projeto final de avaliação da disciplina de Programação Orientada a Objetos (POO) na Residência em TIC Serratec 2026.1 (Turma 36 Nova Friburgo), desenvolvido em equipe de 4 integrantes (Yuri Vieira, Yasmim Veríssimo, Gabriel Maia e Ícaro Pinheiro) para simular o motor de cálculo financeiro de um sistema corporativo de RH.',
+    problem:
+      'Processar lotes de arquivos CSV com dados de funcionários e dependentes, efetuar a validação rigorosa de regras de negócio e calcular alíquotas tributárias progressivas (INSS e IRRF) com deduções por dependente, evitando falhas de precisão financeira por ponto flutuante e persistindo os dados com segurança.',
+    solution:
+      'Arquitetura em camadas em Java 17 puro (MVC + DAO) sem ORM, persistência relacional otimizada via JDBC no PostgreSQL, conexão gerenciada via Singleton (ConexaoBancoDados), precisão financeira com BigDecimal (RoundingMode.HALF_UP), exceções customizadas de domínio (CpfInvalidoException, DependenteSemTitularException, SalarioInvalidoException) e I/O defensivo via CsvReader e CsvWriter.',
+    development:
+      'Atuação colaborativa na definição do modelo conceitual (DER/UML), implementação da camada de acesso a dados (DAO/DAOImpl), estruturação do serviço de cálculo (CalculoFolhaService), criação de exceções de domínio e validação estrita de CPF e integridade referencial.',
+    architectureDecisions: [
+      'Arquitetura em camadas MVC + DAO construída em Java 17 puro sem frameworks ORM, garantindo baixo acoplamento e isolamento total das regras de negócio',
+      'Utilização estrita da classe BigDecimal com RoundingMode.HALF_UP em operações tributárias e salariais, eliminando erros de arredondamento inerentes ao ponto flutuante',
+      'Padrão Singleton aplicado à fábrica de conexões JDBC (ConexaoBancoDados) para otimização de recursos e gerenciamento de instância única',
+      'Tratamento de exceções customizadas de domínio (CpfInvalidoException, DependenteSemTitularException, SalarioInvalidoException) impedindo inconsistências no banco',
+      'Dupla camada de persistência: gravações relacionais transacionais no PostgreSQL e exportação automatizada de relatórios em arquivos CSV',
+    ],
+    highlights: [
+      'Cálculo automatizado de alíquotas progressivas de INSS e IRRF',
+      'Precisão financeira exata com BigDecimal e RoundingMode.HALF_UP',
+      'Arquitetura em camadas MVC + DAO em Java 17 (sem ORM)',
+      'Gerenciador de conexões JDBC com Padrão Singleton',
+      'Exceções customizadas de domínio e validação rigorosa de CPF',
+      'Parsing defensivo e exportação automatizada em arquivos CSV',
+      'Projeto colaborativo em equipe de 4 devs (Residência Serratec 2026.1)',
+    ],
+    technologies: [
+      'Java 17',
+      'PostgreSQL',
+      'JDBC',
+      'Arquitetura MVC',
+      'Padrão DAO',
+      'BigDecimal',
+      'Singleton Pattern',
+      'Leitura/Escrita CSV',
+    ],
+    summaryProblem: 'Processamento em lote de funcionários via CSV e cálculo progressivo de INSS/IRRF',
+    summarySolution: 'Arquitetura em camadas MVC e DAO em Java 17 puro com persistência JDBC no PostgreSQL',
+    summaryArch: 'Padrões Singleton e DAO, precisão com BigDecimal e exceções customizadas de domínio',
+    summaryResults: 'Cálculo tributário de alta precisão sem imprecisão financeira e dupla persistência (BD e CSV)',
+    results:
+      'Cálculo automatizado e preciso de alíquotas progressivas de INSS e IRRF conforme legislação vigente, zerando distorções financeiras via BigDecimal; validação em tempo de execução de CPFs e vínculos de dependentes via exceções customizadas; persistência transacional dupla em PostgreSQL e relatórios CSV gerados automaticamente.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/payroll-system-java',
+    },
+  },
+  {
+    id: 'fleet-management-system',
+    title: 'FrotaControl: Fleet Management System',
+    category: 'Frontend Operacional',
+    featured: false,
+    contextTag: 'Gestão de Frotas / Context API',
+    collaboration: 'Projeto colaborativo (6 desenvolvedores - Residência Serratec)',
+    description:
+      'Plataforma SPA desenvolvida em equipe com React 19, Vite 8 e Styled Components para gestão operacional de frotas veiculares, integrando dashboard de métricas em tempo real, catálogo de carros, motos e caminhões, filtros avançados por texto e categoria, sistema global de favoritos, busca institucional (CNPJ/CEP) com máscaras Regex e alternância entre temas Dark e Light via Context API.',
+    context:
+      'Aplicação web desenvolvida em equipe de 6 desenvolvedores durante a Residência em Software Serratec para resolver desafios operacionais de logística: visualização centralizada do estado de veículos, alocação de manutenção e consulta rápida de dados corporativos sem dependência de planilhas manuais.',
+    problem:
+      'Operadores logísticos sofriam com dispersão de dados em planilhas para controlar veículos em circulação versus veículos em manutenção, ausência de busca rápida por modelo ou placa e falta de uma ferramenta unificada com tema noturno para operação contínua.',
+    solution:
+      'SPA modular em React 19 com 3 contextos globais (FrotaContext, FavoritosContext, TemaContext), roteamento dinâmico via React Router DOM 7 (/veiculo/:id, /busca, /favoritos, /empresa), cards de métricas calculados automaticamente, componente CardVeiculo reutilizável, busca instantânea por modelo/placa, formulário com máscaras Regex para CNPJ/CEP e suporte completo a Dark/Light mode com ThemeProvider.',
+    development:
+      'Atuação em equipe de 6 desenvolvedores: estruturação do modelo de dados de veículos (Dados.jsx), criação dos contextos globais com React Context API, desenvolvimento da busca em tempo real e filtros segmentados (Carros, Motos, Caminhões), integração de toasts via React Toastify e estilização modular com Styled Components.',
+    architectureDecisions: [
+      'Arquitetura de estado global desacoplada com 3 provedores de contexto especializados: FrotaContext, FavoritosContext e TemaContext',
+      'Roteamento cliente-side declarativo com React Router DOM 7 gerenciando visualizações de Dashboard, Busca, Detalhes (/veiculo/:id), Favoritos e Empresa',
+      'Dashboard com cálculo automático de métricas da frota: total de veículos, veículos em operação ativa, em manutenção e favoritados',
+      'Componente CardVeiculo modular e reutilizável com tratamento dinâmico para múltiplos tipos (Carros, Motos e Caminhões) e favoritação persistente',
+      'Busca em tempo real por placa e modelo com filtros segmentados por categoria e ação de restauração instantânea ("Limpar Filtros")',
+      'Alternância global entre temas Dark e Light com ThemeProvider de Styled Components mapeando superfícies, contraste e botões de ação',
+      'Formulários institucionais na página Empresa com máscaras Regex para validação de entrada de CNPJ e CEP',
+    ],
+    highlights: [
+      'Dashboard operacional com cálculo de métricas em tempo real',
+      'Gestão de estado global com 3 Contexts (Frota, Favoritos, Tema)',
+      'Catálogo com 10 veículos: Carros, Motos e Caminhões',
+      'Busca em tempo real por modelo/placa e filtros por categoria',
+      'Rotas declarativas com React Router DOM 7 e página de detalhes',
+      'Alternância completa entre temas Dark e Light sem quebra de layout',
+      'Consulta institucional fictícia (CNPJ e CEP) com máscaras Regex',
+      'Projeto colaborativo em equipe de 6 desenvolvedores (Serratec)',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 8',
+      'Styled Components 6',
+      'React Router 7',
+      'Context API',
+      'Axios',
+      'React Toastify',
+      'DotLottie React',
+      'JavaScript (ES6+)',
+    ],
+    summaryProblem: 'Dispersão de dados em planilhas para controle de status de frota, manutenção e veículos favoritos',
+    summarySolution: 'Plataforma SPA em React 19 e Styled Components com 3 contextos globais e métricas em tempo real',
+    summaryArch: 'Context API (Frota/Favoritos/Tema), React Router 7, busca por modelo/placa e máscaras Regex para CNPJ/CEP',
+    summaryResults: 'Métricas automáticas de frota, alternância Dark/Light, busca instantânea e rotas detalhadas por veículo',
+    results:
+      'Centralização eficiente do controle de frotas com indicadores automáticos de status e manutenção; busca ágil por placa e modelo sem recarregamento da interface; persistência global de favoritos e preferências de tema Dark/Light; e navegação fluida em produção na Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/fleet-management-system',
+      demo: 'https://fleet-management-system-chi.vercel.app/',
+    },
+  },
+  {
+    id: 'anime-weather-platform',
+    title: 'Anime Weather Platform',
+    category: 'Frontend + APIs + IA',
+    featured: false,
+    contextTag: 'Frontend & Integração com IA',
+    collaboration: 'Projeto colaborativo (Pair Programming - Yuri Vieira & Micaela Paes)',
+    description:
+      'Sistema de orquestração frontend que combina análise climática em tempo real (OpenWeather API), motor de recomendação atmosférica de animes (Jikan API / MyAnimeList), temas adaptativos ao clima via CSS Modules e assistente contextual com Google Gemini AI.',
+    context:
+      'Plataforma desenvolvida em Pair Programming por Yuri Vieira e Micaela Paes durante a Residência Serratec, projetada para explorar a orquestração assíncrona de múltiplas APIs REST combinadas com IA generativa contextual.',
+    problem:
+      'Orquestrar fluxos de dados heterogêneos em tempo real (geolocalização, condições meteorológicas e catálogo cultural), mapeando atmosferas climáticas em humores e gêneros com temas dinâmicos e assistente de IA sem bloquear a interface.',
+    solution:
+      'Aplicação React 18 e Vite com arquitetura em camadas e pipeline lógico multicamada (Clima → Humor → Gênero de Anime), integrando OpenWeather API, Jikan API e Google Gemini SDK via Engenharia de Prompts, estilização com CSS Modules e Glassmorphism adaptativo ao tempo, autenticação simulada com rotas protegidas e ambiente imersivo Lofi.',
+    development:
+      'Desenvolvimento em pair programming cobrindo o motor de mapeamento meteorológico-cultural, integração com o SDK do Google Gemini para respostas contextuais e chatbot de humor climático, isolamento de estilos com CSS Modules, gerenciamento de estado global no React e tratamento defensivo com fallbacks de reconexão de APIs.',
+    architectureDecisions: [
+      'Pipeline lógico multicamada mapeando Clima → Humor Atmosférico → Gênero de Anime (Ex: Céu Limpo → Slice of Life, Chuva → Drama, Tempestade → Ação/Psicológico)',
+      'Orquestração assíncrona consumindo dados meteorológicos da OpenWeather API e catálogo do MyAnimeList via Jikan API',
+      'Assistente de clima contextualizado via Google Gemini SDK considerando cidade, temperatura, condição atmosférica e animes sugeridos',
+      'Interface visual adaptativa com temas que reagem dinamicamente ao clima ao vivo via React Global State e CSS Modules isolados',
+      'Design imersivo combinando estética Glassmorphism, microinterações e ambientação sonora Lofi',
+      'Módulo de autenticação simulada demonstrando proteção de rotas, validação de campos e fluxo de redirecionamento',
+    ],
+    highlights: [
+      'Pipeline de recomendação atmosférica: Clima → Humor → Gênero',
+      'Assistente contextual com Google Gemini SDK',
+      'Orquestração de APIs: OpenWeather + Jikan API (MyAnimeList)',
+      'Temas adaptativos em tempo real baseados nas condições climáticas',
+      'Estilização modular e isolada com CSS Modules e Glassmorphism',
+      'Experiência imersiva com ambiente sonoro Lofi integrado',
+      'Fluxo de autenticação simulada com rotas protegidas',
+      'Projeto colaborativo em Pair Programming (Yuri Vieira & Micaela Paes)',
+    ],
+    technologies: [
+      'React 18',
+      'Vite',
+      'OpenWeather API',
+      'Jikan API',
+      'Google Gemini SDK',
+      'CSS Modules',
+      'JavaScript ES6+',
+      'Glassmorphism',
+    ],
+    summaryProblem: 'Desafio de orquestrar dados climáticos em tempo real com acervo de animes e IA generativa contextual',
+    summarySolution: 'Frontend React e Vite orquestrando OpenWeather, Jikan API e Google Gemini com pipeline Clima → Humor → Gênero',
+    summaryArch: 'Pipeline multicamada, CSS Modules com temas adaptativos ao clima, Glassmorphism e rotas protegidas',
+    summaryResults: 'Recomendações atmosféricas em tempo real, assistente com IA contextualizada e interface imersiva adaptativa',
+    results:
+      'Orquestração precisa de múltiplas APIs externas com renderização fluida; mapeamento determinístico de clima em humores e recomendações; assistente com Google Gemini capaz de contextualizar recomendações com base no clima da cidade do usuário; e temas dinâmicos adaptados ao vivo.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/anime-weather-platform',
+    },
+  },
+  {
+    id: 'hogwarts-interactive-hub',
+    title: 'Mundo Bruxo: Hogwarts Interactive Hub',
+    category: 'Arquitetura Frontend',
+    featured: false,
+    contextTag: 'SPA Nativa / Vanilla JS',
+    collaboration: 'Projeto pessoal',
+    description:
+      'Single Page Application imersiva inspirada no universo Wizarding World construída inteiramente com Vanilla JavaScript puro (ES6 Modules), HTML5 e CSS3, sem nenhum framework ou dependência de build, demonstrando manipulação avançada de DOM, roteamento SPA autoral, renderização dinâmica de catálogos e animações matemáticas.',
+    context:
+      'Projeto autoral desenvolvido para demonstrar domínio profundo dos fundamentos de engenharia de software e APIs nativas do navegador (DOM, History API, Intersection Observer, LocalStorage), provando que é possível arquitetar uma SPA escalável, modular e de altíssima performance sem sobrecarga de frameworks externos como React ou Vue.',
+    problem:
+      'Criar uma experiência imersiva com múltiplas seções dinâmicas (filmes, livros, animais fantásticos, séries e grimório), cerimônia interativa do Chapéu Seletor com efeito typewriter e bloqueio de UI, mapa dobrável do Maroto com pegadas animadas por trigonometria e sistema de temas Lumos/Nox por casa de Hogwarts, mantendo 60 FPS e zero dependências externas.',
+    solution:
+      'Arquitetura modular limpa dividida em components/, pages/, data/ e utils/; roteador SPA autoral (router.js) integrado à History API; motor de renderização dinâmica em ES6 Modules; animações com Intersection Observer para lazy loading visual; custom properties CSS (:root) para personalização cromática por casa de Hogwarts; responsividade com clamp(); e persistência de preferências em LocalStorage.',
+    development:
+      'Desenvolvimento de ponta a ponta em JavaScript nativo: implementação do roteador cliente-side sem reload de página, modelagem dos dados estruturados (livros, filmes, séries, feitiços), desenvolvimento do componente do Chapéu Seletor com typewriter assíncrono, cálculo trigonométrico das pegadas do Mapa do Maroto, e alternância de temas Lumos/Nox com suporte a atalhos de teclado.',
+    architectureDecisions: [
+      'Roteador SPA cliente-side autoral (router.js) construído do zero sobre a History API, permitindo navegação fluida sem recarregamento',
+      'Motor de renderização dinâmica em JavaScript nativo substituindo HTML estático por componentes modulares e desacoplados em ES6 Modules',
+      'Cálculos trigonométricos (seno e cosseno) para animar trajetórias fluidas de pegadas no componente do Mapa do Maroto dobrável',
+      'Cerimônia interativa do Chapéu Seletor com efeito typewriter assíncrono, atribuição aleatória de casas e bloqueio temporário de interação da UI',
+      'Sistema global de temas Lumos / Nox com atualização dinâmica de variáveis CSS (:root) baseadas na paleta da casa de Hogwarts e suporte a atalhos de teclado',
+      'Otimização de renderização via Intersection Observer API para lazy animation e responsividade fluida via clamp() sem dependências de build',
+    ],
+    highlights: [
+      'SPA 100% construída em Vanilla JavaScript (ES6 Modules) sem frameworks',
+      'Roteador SPA autoral sobre a History API nativa (zero recarga)',
+      'Cerimônia do Chapéu Seletor interativa com efeito Typewriter e UI lock',
+      'Mapa do Maroto dobrável com pegadas animadas por trigonometria',
+      'Renderização dinâmica de catálogos: filmes, livros, animais fantásticos e feitiços',
+      'Sistema global de temas Lumos/Nox com CSS Variables (:root) e atalhos',
+      'Animações otimizadas com Intersection Observer e tipografia fluida com clamp()',
+      'Persistência cliente-side em LocalStorage para preferências e casa selecionada',
+    ],
+    technologies: [
+      'Vanilla JavaScript (ES6+)',
+      'ES6 Modules',
+      'HTML5 Semântico',
+      'CSS3 Moderno',
+      'DOM API',
+      'History API',
+      'Intersection Observer API',
+      'LocalStorage API',
+    ],
+    summaryProblem: 'Criar uma SPA imersiva com animações ricas, roteamento e múltiplos catálogos sem frameworks',
+    summarySolution: 'Single Page Application em Vanilla JS puro (ES6 Modules) com router autoral e motor de renderização',
+    summaryArch: 'History API, cálculos trigonométricos no Mapa do Maroto, temas via CSS Variables e Intersection Observer',
+    summaryResults: 'Zero overhead de frameworks, cerimônia do Chapéu Seletor interativa, 60 FPS e persistência LocalStorage',
+    results:
+      'Navegação cliente-side fluida e instantânea sem recarga de página e com zero dependências externas ou build tools; animações matemáticas suaves a 60 FPS; alternância dinâmica de tema Lumos/Nox e casa de Hogwarts persistidas em LocalStorage; e performance nativa de excelência.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/Hogwarts-Interactive-Hub',
+      demo: 'https://devyurivieira.github.io/Hogwarts-Interactive-Hub/',
+    },
+  },
+  {
+    id: 'kuro-seafood-ecommerce',
+    title: 'Kuro Seafood E-Commerce',
+    category: 'Frontend E-commerce',
+    featured: false,
+    contextTag: 'Frontend E-commerce (MPA)',
+    collaboration: 'Projeto colaborativo (4 desenvolvedores - Residência Serratec)',
+    description:
+      'Plataforma e-commerce B2C/B2B de pescados premium com arquitetura Multi-Page (MPA) em JavaScript (ES6+), carrinho offcanvas em LocalStorage e frete via ViaCEP API.',
+    context:
+      'Projeto final da disciplina de Desenvolvimento Web Frontend da Residência Serratec 2026.1 (Turma 36 Nova Friburgo), desenvolvido em equipe de 4 integrantes (Yuri Vieira, Yasmim Veríssimo, Gabriel Maia e Ícaro Pinheiro).',
+    problem:
+      'Construir um e-commerce com catálogo dinâmico, regras de atacado, carrinho persistente, consulta de frete em tempo real e painel administrativo protegido sem utilizar frameworks SPA.',
+    solution:
+      'Estrutura Multi-Page (MPA) em JavaScript nativo e Bootstrap 5.3, carrinho offcanvas com estado cliente-side em LocalStorage, integração assíncrona com a ViaCEP REST API e CRUD administrativo com MockAPI.',
+    development:
+      'Atuação em equipe na divisão de módulos JS reutilizáveis (cart, auth, catalog, admin), consumo de APIs via async/await, regras de desconto automático no atacado (> R$ 500 ou > 5kg) e layout Mobile-First.',
+    architectureDecisions: [
+      'Arquitetura Multi-Page (MPA) em JavaScript (ES6+) eliminando o overhead de frameworks e garantindo carregamento veloz',
+      'Módulos JS isolados por funcionalidade para separação limpa de responsabilidades (cart.js, auth.js, catalogo.js, admin.js, checkout.js)',
+      'Persistência de estado cliente-side via LocalStorage para carrinho de compras offcanvas e sessão de usuário',
+      'Cálculo logístico assíncrono em tempo real integrando a ViaCEP REST API com fluxos não bloqueantes (async/await)',
+      'Painel administrativo privado com CRUD completo de produtos (Create, Read, Update, Delete) integrado à MockAPI',
+      'Regras dinâmicas de atacado com descontos automáticos (> R$ 500 ou > 5kg) e filtros dinâmicos por URL Query Strings',
+    ],
+    highlights: [
+      'E-commerce frontend em JavaScript (ES6+) e Bootstrap 5.3',
+      'Painel Admin privado com CRUD completo via MockAPI',
+      'Carrinho offcanvas persistente em LocalStorage',
+      'Cálculo de frete assíncrono via ViaCEP REST API',
+      'Regras automáticas de atacado (> R$ 500 ou > 5kg)',
+      'Estrutura modular MPA sem overhead de frameworks',
+      'Desenvolvimento em equipe de 4 devs (Residência Serratec 2026.1)',
+    ],
+    technologies: [
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+      'Bootstrap 5.3',
+      'ViaCEP API',
+      'MockAPI',
+      'LocalStorage',
+    ],
+    summaryProblem: 'Simulação de e-commerce de produção sem backend tradicional',
+    summarySolution: 'Arquitetura MPA em Vanilla JS com estado cliente em LocalStorage',
+    summaryArch: 'Separação modular por funcionalidade e integração assíncrona (ViaCEP/MockAPI)',
+    summaryResults: 'Zero overhead de frameworks, frete dinâmico e regras de atacado automatizadas',
+    results:
+      'Cálculo logístico e preenchimento automático de endereço em tempo real via ViaCEP API; carrinho de compras mantido durante a navegação entre páginas; painel administrativo seguro para gestão de produtos.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/kuro-seafood-ecommerce',
+      demo: 'https://kuro-seafood-ecommerce.vercel.app/',
+    },
+  },
+  {
+    id: 'modern-fighter-jets',
+    title: 'Modern Fighter Jets',
+    category: 'Frontend React',
+    featured: false,
+    contextTag: 'Frontend React / UI Reutilizável',
+    collaboration: 'Projeto pessoal',
+    description:
+      'Aplicação web interativa desenvolvida com React 19, Vite 8 e Styled Components para exploração técnica de aeronaves de combate modernas, com filtragem por geração (4.5ª e 5ª Geração), alternância de favoritos via useState, expansão de fichas técnicas e roteamento com React Router 7.',
+    context:
+      'Projeto autoral construído para exercitar conceitos fundamentais e modernos de React: arquitetura de componentes modulares reutilizáveis, fluxo unidirecional de dados via props, controle de estado local granular (favoritos e detalhes expansíveis), navegação declarativa com React Router e estilização encapsulada com Styled Components.',
+    problem:
+      'Apresentar um catálogo estruturado com 10 aeronaves militares modernas e seus parâmetros de engenharia (velocidade, primeiro voo, fabricante, função), permitindo filtragem reativa sem recarregamento, controle de favoritos por card e navegação entre seções e páginas em uma interface totalmente responsiva.',
+    solution:
+      'Arquitetura modular em React 19 composta por FighterCard reutilizável, banco de dados local tipificado (fighters.jsx), filtros dinâmicos por geração (Todas, 4.5ª Geração, 5ª Geração), seção Hero com CTA scroll e citações de Top Gun, página About via React Router 7, navbar responsiva com menu hambúrguer móvel e estilização dinâmica com Styled Components 6.',
+    development:
+      'Desenvolvimento completo da aplicação: estruturação do array de dados com 10 caças modernos, criação do componente FighterCard com controle local de exibição/ocultação de especificações e botão de favorito, implementação dos filtros por geração de aeronaves, configuração do React Router DOM 7 com páginas Home e About, e layout responsivo testado para produção na Vercel.',
+    architectureDecisions: [
+      'Componente FighterCard totalmente reutilizável e desacoplado, recebendo dados estruturados via props e gerenciando estado local de favorito e expansão de detalhes',
+      'Roteamento cliente-side declarativo com React Router DOM 7 separando as páginas Home (catálogo e hero) e About (apresentação do projeto e stack)',
+      'Filtragem reativa por geração de aeronaves (Todas, 4.5ª Geração e 5ª Geração) controlada por estado no componente pai',
+      'Estilização modular e dinâmica utilizando Styled Components 6, garantindo escopamento total de regras CSS e adaptação fluida a breakpoints móveis',
+      'Barra de navegação inteligente com menu hambúrguer para dispositivos móveis, transições suaves de scroll até o banco de dados e reset de scroll na página About',
+    ],
+    highlights: [
+      'Catálogo técnico com 10 aeronaves de combate modernas',
+      'Filtros dinâmicos por geração (Todas, 4.5ª e 5ª Geração)',
+      'Componente FighterCard reutilizável com props e estado local',
+      'Favoritar caças e expandir/ocultar fichas técnicas',
+      'Multi-page routing com React Router DOM 7 (Home e About)',
+      'Estilização dinâmica e escopada com Styled Components 6',
+      'Navbar responsiva com menu hambúrguer para dispositivos móveis',
+      'Deploy otimizado e ativo em produção na Vercel',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 8',
+      'Styled Components 6',
+      'React Router 7',
+      'JavaScript (ES6+)',
+      'HTML5',
+      'CSS3',
+    ],
+    summaryProblem: 'Apresentar fichas técnicas de 10 caças militares com filtragem dinâmica e interação de favoritos',
+    summarySolution: 'Aplicação reativa em React 19, Styled Components e React Router 7 com FighterCard reutilizável',
+    summaryArch: 'Componentes desacoplados, filtros por geração (4.5ª/5ª), Styled Components 6 e rotas com React Router',
+    summaryResults: 'Filtragem reativa instantânea, favoritos com useState, expansão de detalhes e layout responsivo',
+    results:
+      'Experiência fluida de exploração técnica de caças de combate modernos; filtragem instantânea por gerações (4.5ª e 5ª Geração) sem recarregar a tela; navegação intuitiva entre Home e About com React Router 7; e interface 100% responsiva em produção na Vercel.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/modern-fighter-jets',
+      demo: 'https://modern-fighter-jets.vercel.app/',
+    },
+  },
+  {
+    id: 'dental-clinic-db',
+    title: 'Dental Clinic Management System (DCMS)',
+    category: 'Banco de Dados Relacional',
+    featured: false,
+    contextTag: 'Modelagem de Banco de Dados / 3FN',
+    collaboration: 'Projeto colaborativo (6 desenvolvedores - Residência Serratec)',
+    description:
+      'Sistema de banco de dados relacional modelado rigorosamente em 3FN e implementado em PostgreSQL 16+ durante a Residência Serratec para gestão integral de clínicas odontológicas, integrando controle de pacientes, dentistas (CRO), agenda semanal dinâmica, prontuário com ciclo de vida e catálogo N:N de procedimentos.',
+    context:
+      'Projeto final da disciplina de Banco de Dados da Residência em TIC Serratec 2026.1, desenvolvido em equipe de 6 integrantes (Yuri Vieira, Pedro Martins, Marcelo Ribeiro, Jhonata Raibolt, Lucas Alves e Pedro Dayer) para prover uma base transacional consistente, padronizada e de alta performance para softwares de gestão odontológica.',
+    summaryProblem:
+      'Centralizar prontuários e agendamentos odontológicos prevenindo registros órfãos e dados inconsistentes',
+    problem:
+      'Centralizar agendamentos, históricos clínicos e dados de profissionais com tolerância zero a inconsistências, prevenindo registros órfãos, conflitos de agenda e redundância de procedimentos sem depender de regras dispersas no código da aplicação.',
+    summarySolution:
+      'Banco relacional em PostgreSQL 16+ normalizado em 3FN com regras de negócio direto no DDL',
+    solution:
+      'Modelagem relacional conceitual e lógica normalizada em 3FN no PostgreSQL 16+, regras de negócio impostas via DDL com validação de CPF e CRO por Regex, restrições lógicas de datas, integridade referencial estrita com RESTRICT e CASCADE, mapeamento N:N de procedimentos por consulta, índices estratégicos e Views analíticas em SQL.',
+    development:
+      'Atuação em equipe de 6 desenvolvedores: elaboração dos diagramas conceituais e lógicos (DER), escrita completa dos scripts SQL estruturados em DDL (criação e constraints), DML (carga de dados) e DQL (consultas complexas com joins e agregações), criação de índices de alta seletividade e views analíticas para relatórios clínicos.',
+    summaryArch:
+      'Normalização 3FN, integridade com RESTRICT/CASCADE, validação de CPF/CRO com Regex, índices e Views SQL',
+    architectureDecisions: [
+      'Normalização relacional estrita até a 3ª Forma Normal (3FN) abrangendo pacientes, dentistas, horários de atendimento, procedimentos e consultas',
+      'Aplicação de regras de negócio via DDL: validação de CPF e CRO por Regex, restrições lógicas de datas e horários, e constraints de unicidade',
+      'Controle estrito de integridade referencial utilizando RESTRICT (prevenção de registros órfãos) e CASCADE (limpeza de vínculos dependentes)',
+      'Modelagem N:N entre consultas e procedimentos com tabela associativa (consulta_procedimento) suportando múltiplos tratamentos por sessão',
+      'Otimização de performance com índices estratégicos em chaves estrangeiras e campos de busca frequente',
+      'Criação de Views analíticas em SQL encapsulando consultas complexas com joins e agregações para relatórios gerenciais e clínicos',
+    ],
+    highlights: [
+      'Banco relacional PostgreSQL 16+ totalmente normalizado em 3FN',
+      'Regras de negócio via DDL com validação de CPF e CRO por Regex',
+      'Integridade referencial robusta com RESTRICT e CASCADE',
+      'Modelagem N:N entre consultas e catálogo de procedimentos',
+      'Controle dinâmico de disponibilidade e agenda semanal por dentista',
+      'Máquina de estados de consulta: Agendada, Realizada e Cancelada',
+      'Otimização com índices relacionais e Views analíticas em SQL',
+      'Projeto colaborativo em equipe de 6 desenvolvedores (Serratec)',
+    ],
+    technologies: [
+      'PostgreSQL 16+',
+      'SQL Avançado',
+      'DDL',
+      'DML',
+      'DQL',
+      'Database Indexing',
+      'SQL Views',
+      'Modelagem DER (3FN)',
+    ],
+    summaryResults:
+      'Zero redundância clínica, integridade referencial garantida, consultas analíticas velozes e relatórios via Views',
+    results:
+      'Eliminação completa de redundâncias e anomalias de atualização via normalização em 3FN no PostgreSQL; garantia de integridade referencial e validação defensiva de dados na camada DDL; e geração ágil de relatórios clínicos e operacionais através de Views analíticas otimizadas por índices.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/dentacare-management-system',
+    },
+  },
+  {
+    id: 'interactive-auth-ui',
+    title: 'Interactive Authentication UI',
+    category: 'Frontend React',
+    featured: false,
+    contextTag: 'UX Engineering & Motion',
+    collaboration: 'Projeto autoral de referência técnica',
+    description:
+      'Interface de autenticação reativa desenvolvida com React 19 e Vite 7, apresentando 4 personagens animados que reagem em tempo real às ações do usuário via rastreamento trigonométrico do cursor, expressões faciais dinâmicas e feedback visual.',
+    context:
+      'Protótipo autoral de UX Engineering explorando padrões de microinteração em React, cálculo trigonométrico em tempo real para posicionamento de pupilas e animações orientadas ao ciclo de vida do formulário.',
+    problem:
+      'Transformar formulários estáticos de autenticação em experiências visuais engajadoras que ofereçam feedback imediato durante foco, digitação de senha e erros de validação sem comprometer a performance.',
+    solution:
+      'Single Page Application em React 19 e Vite 7 com React Router v7 e CSS Modules, incorporando 4 personagens geométricos (retângulo, caixa, semicírculo e cilindro) em 6 estados comportamentais (idle, typing, closed, side, surprise, submit), rastreamento do cursor via Math.cos/sin, alternância Dark/Light com CSS Variables e responsividade até 320px.',
+    development:
+      'Desenvolvimento autoral completo: implementação matemática do rastreamento ocular baseado nas coordenadas do mouse, máquina de estados para reações dos personagens, animações CSS com keyframes (oscilação tilt-shake em falha de validação), prevenção de zoom no iOS (16px) e fluxos SignIn, SignUp e ForgotPassword.',
+    architectureDecisions: [
+      'Rastreamento trigonométrico em tempo real do vetor da pupila com Math.cos e Math.sin, deslocando suavemente as pupilas dentro de um raio de 5px',
+      'Máquina de estados com 6 reações comportamentais discretas vinculadas aos eventos do formulário (idle, typing, closed, side, surprise, submit)',
+      'Animação keyframe tilt-shake oscilatória (-8° a -2°) combinada com olhos brancos abertos de 36px acionada em falhas de validação',
+      'Composição modular em React 19 e CSS Modules garantindo zero vazamento de regras CSS entre formas dos personagens, olhos e controles',
+      'Sistema de design tokens para transições suaves entre temas Dark e Light alimentado por Custom Properties nativas do CSS',
+      'Roteamento SPA cliente-side entre os fluxos SignIn, SignUp e ForgotPassword gerenciado com React Router 7',
+      'Arquitetura responsiva mobile-first com escala proporcional dos personagens (Desktop, Tablet 768px, Mobile 480px, Tiny 320px)',
+    ],
+    highlights: [
+      '4 personagens animados orientados a estados (retângulo, caixa, semicírculo, cilindro)',
+      'Rastreamento ocular em tempo real com posicionamento trigonométrico das pupilas',
+      '6 estados de reação contextual: idle, typing, closed, side, surprise, submit',
+      'Animação tilt-shake para feedback visual imediato em erros de validação',
+      'Alternância entre temas Dark e Light baseada em CSS Variables nativas',
+      'Fluxos completos de autenticação SPA: SignIn, SignUp e ForgotPassword no React Router 7',
+      'Arquitetura moderna com React 19, Vite 7 e estilos isolados em CSS Modules',
+      'Layout responsivo validado até 320px com áreas de toque >= 44px',
+    ],
+    technologies: [
+      'React 19',
+      'Vite 7',
+      'React Router 7',
+      'CSS Modules',
+      'CSS Variables',
+      'JavaScript ES6+',
+      'Trigonometric Math',
+      'Dark / Light Mode',
+    ],
+    summaryProblem: 'Formulários estáticos de autenticação sem feedback visual imediato ou engajamento interativo',
+    summarySolution: 'Interface reativa em React 19 e Vite 7 com 4 personagens animados e rastreamento ocular em tempo real',
+    summaryArch: 'Trigonometria de vetor de pupila (Math.cos/sin), CSS Modules com tokens de tema e React Router v7',
+    summaryResults: '6 reações de estado (idle/typing/closed/side/surprise/submit), validação tilt-shake e Dark Mode',
+    results:
+      'Experiência de autenticação altamente responsiva com rastreamento ocular em tempo real a 60 FPS via trigonometria leve no cliente; encapsulamento completo de estilos com CSS Modules; e transição fluida entre os modos Dark e Light.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/kinetic-auth-ux-showcase',
+      demo: 'https://kinetic-auth-ux-showcase.vercel.app/',
+    },
+  },
+];
