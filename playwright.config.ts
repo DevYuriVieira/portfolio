@@ -40,7 +40,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm start',
+    command: process.env['PLAYWRIGHT_PROD_DIST'] ? 'node scripts/serve-dist.mjs' : 'npm start',
     url: 'http://localhost:4200',
     reuseExistingServer: true,
     timeout: 120000,
