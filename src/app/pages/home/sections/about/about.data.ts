@@ -44,37 +44,37 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
         id: 'clean-architecture',
         title: 'Contrato de API e DTOs',
         description:
-          'Definição clara de contratos, esquemas e DTOs antes de implementar controladores.',
+          'Especificação explícita de contratos REST, DTOs imutáveis, validação de entrada e códigos de erro RFC 9457 antes de expor endpoints.',
       },
       {
         id: 'communication-first',
         title: 'Integridade Transacional',
         description:
-          'Tratamento de concorrência, idempotência em webhooks e proteção contra dados duplicados.',
+          'Consistência sob concorrência com transações ACID, Transactional Outbox, locks distribuídos em Redis Lua, FOR UPDATE SKIP LOCKED e consumidores idempotentes.',
       },
       {
         id: 'systems-thinking',
         title: 'Arquitetura Modular',
         description:
-          'Separação clara de responsabilidades em camadas (MVT, MVC+DAO) para facilitar a manutenção.',
+          'Isolamento de domínio com Clean e Hexagonal Architecture, fronteiras de módulos validadas em build (ArchUnit) e infraestrutura desacoplada por portas e adaptadores.',
       },
       {
         id: 'maintainability',
-        title: 'Automação Pragmática',
+        title: 'Qualidade e Observabilidade',
         description:
-          'Uso diário de IA e rotinas automatizadas para acelerar análises de logs e refatorações sob validação técnica.',
+          'Testes automatizados em camadas (unitários, mutação PITest, integração com Testcontainers e E2E com Playwright/Axe) combinados com rastreamento OpenTelemetry.',
       },
       {
         id: 'value-delivery',
         title: 'Alinhamento de Equipe',
         description:
-          'Comunicação clara de requisitos e alinhamento contínuo para evitar abstrações desnecessárias.',
+          'Documentação de decisões técnicas (ADRs), code reviews objetivos e comunicação direta para evitar abstrações prematuras.',
       },
       {
         id: 'simplicity-scalability',
         title: 'Análise de Causa Raiz',
         description:
-          'Aplicação de metodologias como PDCA e 5W2H para resolver a origem técnica dos problemas.',
+          'Uso de Lean, PDCA e benchmarks empíricos (k6, BenchmarkDotNet) para atacar gargalos reais antes de otimizar.',
       },
     ],
   },
@@ -109,37 +109,37 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
         id: 'clean-architecture',
         title: 'API Contracts & DTOs',
         description:
-          'Clear specification of contracts, schemas, and DTOs prior to controller implementation.',
+          'Explicit REST contracts, immutable DTOs, strict input validation, and RFC 9457 error semantics defined before writing controllers.',
       },
       {
         id: 'communication-first',
         title: 'Transactional Integrity',
         description:
-          'Handling concurrency, webhook idempotency, and safeguarding against data duplication.',
+          'Consistency under concurrency via ACID boundaries, Transactional Outbox, Redis Lua leases, FOR UPDATE SKIP LOCKED, and idempotent consumers.',
       },
       {
         id: 'systems-thinking',
         title: 'Modular Architecture',
         description:
-          'Clean separation of concerns into distinct layers (MVT, MVC+DAO) for long-term maintainability.',
+          'Domain isolation with Clean and Hexagonal Architecture, build-time module rules (ArchUnit), and infrastructure decoupled behind explicit ports and adapters.',
       },
       {
         id: 'maintainability',
-        title: 'Pragmatic Automation',
+        title: 'Quality & Observability',
         description:
-          'Daily application of AI and automated scripts to speed up log analysis under engineering oversight.',
+          'Layered test gates (unit, PITest mutation, Testcontainers integration, and Playwright/Axe E2E) paired with OpenTelemetry distributed tracing.',
       },
       {
         id: 'value-delivery',
         title: 'Team Alignment',
         description:
-          'Clear communication of technical requirements to eliminate premature complexity.',
+          'Clear Architecture Decision Records (ADRs), focused code reviews, and direct communication to avoid premature complexity.',
       },
       {
         id: 'simplicity-scalability',
         title: 'Root Cause Analysis',
         description:
-          'Applying Lean/PDCA methodologies to address technical issues at their core origin.',
+          'Applying Lean, PDCA, and empirical benchmarks (k6, BenchmarkDotNet) to fix real bottlenecks instead of guessing.',
       },
     ],
   },
@@ -174,37 +174,37 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
         id: 'clean-architecture',
         title: 'Contratos de API & DTOs',
         description:
-          'Especificación clara de contratos, esquemas y DTOs antes de la implementación de controladores.',
+          'Contratos REST explícitos, DTOs inmutables, validación estricta de entrada y errores RFC 9457 definidos antes de implementar controladores.',
       },
       {
         id: 'communication-first',
         title: 'Integridad Transaccional',
         description:
-          'Manejo de concurrencia, idempotencia en webhooks y protección contra duplicación de datos.',
+          'Consistencia bajo concurrencia con transacciones ACID, Transactional Outbox, leases en Redis Lua, FOR UPDATE SKIP LOCKED y consumidores idempotentes.',
       },
       {
         id: 'systems-thinking',
         title: 'Arquitectura Modular',
         description:
-          'Separación clara de responsabilidades en capas (MVT, MVC+DAO) para mantenibilidad a largo plazo.',
+          'Aislamiento de dominio con Clean y Hexagonal Architecture, reglas de módulos verificadas en build (ArchUnit) e infraestructura desacoplada por puertos y adaptadores.',
       },
       {
         id: 'maintainability',
-        title: 'Automatización Pragmática',
+        title: 'Calidad y Observabilidad',
         description:
-          'Aplicación diaria de IA y scripts automatizados para acelerar el análisis de logs bajo supervisión de ingeniería.',
+          'Pruebas automatizadas en capas (unitarias, mutación PITest, integración con Testcontainers y E2E con Playwright/Axe) junto con trazabilidad OpenTelemetry.',
       },
       {
         id: 'value-delivery',
         title: 'Alineación de Equipo',
         description:
-          'Comunicación clara de requisitos técnicos para eliminar complejidad prematura.',
+          'Decisiones técnicas documentadas en ADRs, revisiones de código directas y comunicación clara para evitar complejidad prematura.',
       },
       {
         id: 'simplicity-scalability',
         title: 'Análisis de Causa Raíz',
         description:
-          'Aplicación de metodologías Lean/PDCA para abordar los problemas técnicos en su origen.',
+          'Aplicación de Lean, PDCA y benchmarks empíricos (k6, BenchmarkDotNet) para resolver cuellos de botella reales.',
       },
     ],
   },

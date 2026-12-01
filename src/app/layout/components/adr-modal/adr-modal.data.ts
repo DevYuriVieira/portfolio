@@ -137,13 +137,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Aplicações Angular historicamente dependiam do Zone.js para interceptar APIs assíncronas e disparar ciclos de detecção de mudanças top-down na árvore de componentes. Em interfaces interativas em tempo real com cenas WebGL Three.js e interações rápidas, a reavaliação top-down consome tempo de frame precioso e gera microtravamentos.',
       decision:
-        'Padronizar exclusivamente em Angular Signals de granularidade fina (signal, computed, effect) combinados com ChangeDetectionStrategy.OnPush em todos os componentes. Todas as derivações de estado são executadas como grafos de dependência puros com propagação de notificações O(1), eliminando checagens redundantes.',
+        'Executar o Angular 22 em modo nativamente zoneless (sem zone.js no bundle nem nos polyfills), padronizando o estado em Angular Signals (signal, computed, effect) combinados com ChangeDetectionStrategy.OnPush em 100% dos componentes.',
       consequences: {
         positive: [
-          'Zero ciclos desnecessários de verificação no template durante quadros de animação',
-          'Fluxo unidirecional determinístico de dados com zero erros de change-after-checked',
-          'Interoperabilidade direta com as primitivas zoneless nativas do Angular',
-          'Pegada de memória mínima e memoização sem esforço de derivações computacionais',
+          'Zero ciclos desnecessários de detecção de mudanças durante quadros de animação',
+          'Fluxo unidirecional determinístico sem erros de change-after-checked',
+          'Remoção completa do overhead de monkey-patching e tamanho de bundle do zone.js',
+          'Memoização automática de derivações computacionais via computed()',
         ],
         negative: [
           'Exige disciplina rigorosa para evitar mutação de estado fora das fronteiras de signals',
@@ -165,15 +165,15 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       deciders: 'Yuri Vieira Teixeira (Software Engineer)',
       category: 'Estilização',
       context:
-        'Soluções CSS-in-JS e utilitários pesados introduzem custo de parsing de script em tempo de execução, recálculos de tags style e acoplamento a ferramentas. Um sistema web de alto nível deve manter transições instantâneas de temas, aceleração por hardware e conformidade estrita com contraste WCAG 2.1 AAA sem sobrecarga de execução de scripts.',
+        'Soluções CSS-in-JS e abstrações utilitárias pesadas adicionam custo de parsing em runtime, injeção dinâmica de tags style e acoplamento a ferramentas. O portfólio precisa de troca imediata de tokens visuais, filtros de acessibilidade combináveis e conformidade com contraste WCAG 2.1 AA/AAA sem custo de execução em JavaScript.',
       decision:
-        'Adotar uma arquitetura de design tokens em duas camadas: mapas de tokens SCSS em tempo de compilação gerando variáveis CSS nativas (--bg-*, --text-*, --space-*), aplicadas sob rigorosa metodologia BEM (Block Element Modifier).',
+        'Adotar uma arquitetura de design tokens em duas camadas: mapas de tokens SCSS em tempo de compilação gerando variáveis CSS nativas (--bg-*, --text-*, --space-*), aplicadas sob metodologia BEM (Block Element Modifier) e filtros raiz compostos no elemento html.',
       consequences: {
         positive: [
-          'Zero penalidade de runtime JavaScript para renderização de layout e resolução de estilos',
-          'Transições de propriedades CSS nativas aceleradas por hardware a 120 FPS cravados',
-          'Troca universal de tokens de alto contraste WCAG 2.1 AAA via alternância de classe raiz',
-          'Máxima manutenibilidade sem lock-in em frameworks de terceiros ou inchaço de estilos',
+          'Zero penalidade de runtime JavaScript para resolução de estilos e layout',
+          'Troca instantânea de contraste e daltonismo via variáveis CSS nativas sem re-renderizar componentes',
+          'Composição limpa de filtros de acessibilidade no elemento raiz sem sobrescrever preferências',
+          'Manutenibilidade direta sem lock-in em bibliotecas CSS-in-JS',
         ],
         negative: [
           'Exige higiene rigorosa na nomenclatura de classes para evitar divergência semântica',
@@ -200,10 +200,10 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Adotar o Vitest com execução ESM pura, cobrindo lógica de domínio, grafos de signals reativos, interações de acessibilidade (foco, regiões ARIA live) e catálogos de internacionalização com zero testes instáveis (flaky).',
       consequences: {
         positive: [
-          'Ciclos rápidos de execução em 31 suítes unitárias (168 testes automatizados)',
-          'Taxa de 100% de aprovação nos testes automatizados verificada antes de qualquer deploy',
+          'Feedback rápido em 32+ suítes unitárias e baseadas em propriedades no Vitest',
+          'Suítes E2E no Playwright cobrindo fluxos reais, auditoria Axe-core WCAG 2.1 AA, segurança, PWA e regressão visual',
           'Isolamento estrito de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
-          'Feedback imediato para o desenvolvedor durante pair programming local e refatoração',
+          'Validação determinística executada no CI (GitHub Actions) antes de qualquer merge',
         ],
         negative: [
           'Demanda disciplina em mocks de globais de navegador no ambiente de testes Node',
@@ -227,13 +227,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Integrar telas 3D interativas (Neural Canvas Three.js) com seções densas de conteúdo pode saturar a thread principal e drenar bateria de dispositivos móveis se o loop de requestAnimationFrame continuar rodando fora do campo de visão.',
       decision:
-        'Executar os loops do Three.js totalmente fora da zona do Angular (runOutsideAngular). Suspender as chamadas de renderização via IntersectionObserver quando o canvas rolar para fora da tela, e desativar o WebGL 3D em telas mobile (<768px).',
+        'Aproveitar o runtime zoneless do Angular 22 para que requestAnimationFrame não dispare detecção de mudanças, reutilizar vetores pré-alocados no raycasting (zero alocações por frame), suspender o loop via IntersectionObserver e evento portfolio:a11y-motion quando oculto ou em movimento reduzido, e omitir WebGL em viewports menores que 768px.',
       consequences: {
         positive: [
-          'Garante orçamento de 60 a 120 FPS cravados em hardware desktop',
-          'Zero consumo de GPU e economia total de bateria quando o canvas está fora da tela',
-          'Assegura Core Web Vitals instantâneos (LCP < 0.6s) em dispositivos móveis',
-          'Descarte explícito de recursos (geometria, materiais, texturas) prevenindo vazamento de VRAM',
+          'Zero alocações de heap por frame no loop de raycasting, evitando pausas de Garbage Collector',
+          'Zero consumo de GPU quando o canvas sai da viewport ou quando o usuário ativa movimento reduzido',
+          'Carregamento mais leve em dispositivos móveis ao dispensar inicialização WebGL abaixo de 768px',
+          'Descarte explícito de geometria, materiais e renderer no OnDestroy prevenindo vazamento de VRAM',
         ],
         negative: [
           'Requer manter duas camadas visuais distintas (WebGL 3D versus fallback estático)',
@@ -289,13 +289,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Angular applications historically depended on Zone.js to intercept asynchronous APIs and execute top-down change detection cycles across the component tree. In real-time interactive interfaces featuring Three.js WebGL scenes and rapid user interactions, top-down tree re-evaluation consumes valuable frame budget and creates micro-stutters.',
       decision:
-        'Standardize exclusively on fine-grained Angular Signals (signal, computed, effect) paired with ChangeDetectionStrategy.OnPush across all component trees. All state derivations are executed as pure dependency graphs with O(1) notification propagation, eliminating redundant checks.',
+        'Run Angular 22 natively zoneless (no zone.js in the bundle or polyfills), standardizing state on Angular Signals (signal, computed, effect) paired with ChangeDetectionStrategy.OnPush across 100% of components.',
       consequences: {
         positive: [
-          'Zero unnecessary template dirty checking cycles during animation frames',
+          'Zero unnecessary template change detection cycles during animation frames',
           'Deterministic unidirectional data flow with zero change-after-checked errors',
-          'Direct interoperability with upcoming zoneless Angular runtime primitives',
-          'Minimal memory footprint and effortless memoization of expensive derivations',
+          'Complete removal of zone.js monkey-patching overhead and bundle footprint',
+          'Automatic memoization of derived state via computed()',
         ],
         negative: [
           'Requires rigorous discipline to avoid state mutation outside of signal boundaries',
@@ -317,15 +317,15 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       deciders: 'Yuri Vieira Teixeira (Software Engineer)',
       category: 'Styling',
       context:
-        'CSS-in-JS solutions and heavyweight utility abstractions introduce runtime script parsing costs, style tag recalculations, and build lock-in. A staff-grade web system must maintain instantaneous theme switching, hardware acceleration, and strict WCAG 2.1 AAA contrast without incurring script evaluation overhead.',
+        'CSS-in-JS solutions and heavyweight utility layers add runtime script parsing costs, dynamic style tag injection, and tooling lock-in. The portfolio needs instant token switching, composable accessibility filters, and strict WCAG 2.1 AA/AAA contrast without JavaScript runtime styling overhead.',
       decision:
-        'Adopt a dual-tier design token architecture: compile-time SCSS token maps generating native CSS custom properties (--bg-*, --text-*, --space-*), enforced through strict BEM (Block Element Modifier) component scoping.',
+        'Adopt a dual-tier design token architecture: compile-time SCSS token maps generating native CSS custom properties (--bg-*, --text-*, --space-*), structured with BEM (Block Element Modifier) scoping and composable root filters on the html element.',
       consequences: {
         positive: [
           'Zero JavaScript runtime penalty for layout rendering and style resolution',
-          'Hardware-accelerated CSS custom property transitions at locked 120 FPS',
-          'Universal WCAG 2.1 AAA high-contrast token swapping via root class toggles',
-          'Maximum maintainability without vendor framework lock-in or style bloat',
+          'Instant contrast and color-vision adjustments via native CSS custom properties without component re-renders',
+          'Composable accessibility filters on the root element without overriding sibling preferences',
+          'Straightforward maintainability without CSS-in-JS runtime lock-in',
         ],
         negative: [
           'Requires diligent class naming hygiene to avoid semantic divergence',
@@ -352,10 +352,10 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Enforce Vitest with pure ESM execution, covering domain logic, reactive signal graphs, accessibility interactions (keyboard traps, ARIA live regions), and internationalization catalogs with zero flaky tests.',
       consequences: {
         positive: [
-          'Fast feedback loop across 31 comprehensive unit test suites (168 automated tests)',
-          '100% automated test pass rate verified before every deployment gate',
+          'Fast feedback across 32+ Vitest unit and property-based test suites',
+          'Playwright E2E suites covering real user flows, Axe-core WCAG 2.1 AA audits, security, PWA, and visual regression',
           'Strict isolation of browser APIs (PerformanceObserver, WebGL, ServiceWorker)',
-          'Immediate developer feedback loop during local pair-programming and refactoring',
+          'Deterministic checks enforced in GitHub Actions CI before any merge',
         ],
         negative: [
           'Demands mocking discipline for browser globals in Node test runners',
@@ -379,13 +379,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Embedding 3D interactive canvases (Three.js Neural Canvas) alongside content-heavy sections can saturate the main thread and drain mobile battery if the requestAnimationFrame loop continues running when the canvas is outside the viewport.',
       decision:
-        'Execute Three.js loops entirely outside Angular NgZone (runOutsideAngular). Gate canvas execution using IntersectionObserver to suspend draw calls when scrolled out of view, and bypass 3D WebGL initialization entirely on mobile viewports (<768px).',
+        'Rely on Angular 22 native zoneless execution so requestAnimationFrame never triggers change detection, reuse pre-allocated raycasting scratch vectors (zero per-frame heap allocations), pause the loop via IntersectionObserver and portfolio:a11y-motion when off-screen or under reduced motion, and skip WebGL initialization on viewports below 768px.',
       consequences: {
         positive: [
-          'Maintains rock-solid 60-120 FPS animation budget on desktop hardware',
-          'Zero GPU draw call and battery waste when the canvas is off-screen',
-          'Guarantees instant Core Web Vitals (LCP < 0.6s) on mobile devices',
-          'Explicit resource disposal (geometry, materials, textures) preventing VRAM leaks',
+          'Zero per-frame heap allocations during pointer raycasting, preventing GC stutter',
+          'Zero GPU work when the canvas leaves the viewport or reduced motion is enabled',
+          'Lighter mobile load by skipping WebGL initialization below 768px',
+          'Explicit geometry, material, and renderer disposal on OnDestroy preventing VRAM leaks',
         ],
         negative: [
           'Requires managing two distinct visual presentation tiers (3D WebGL vs fallback)',
@@ -441,13 +441,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Las aplicaciones Angular dependían históricamente de Zone.js para interceptar APIs asíncronas y ejecutar ciclos de detección de cambios descendentes en el árbol de componentes. En interfaces interactivas en tiempo real con escenas Three.js WebGL, esto consume valioso presupuesto de frames y genera micro-pausas.',
       decision:
-        'Estandarizar exclusivamente en Angular Signals de granularidad fina (signal, computed, effect) combinados con ChangeDetectionStrategy.OnPush en todos los componentes. Todas las derivaciones de estado se ejecutan como grafos puros con propagación O(1), eliminando comprobaciones redundantes.',
+        'Ejecutar Angular 22 en modo nativamente zoneless (sin zone.js en el bundle ni en polyfills), estandarizando el estado con Angular Signals (signal, computed, effect) junto con ChangeDetectionStrategy.OnPush en el 100% de los componentes.',
       consequences: {
         positive: [
-          'Cero ciclos innecesarios de verificación en plantillas durante frames de animación',
-          'Flujo unidireccional determinista de datos con cero errores de change-after-checked',
-          'Interoperabilidad directa con las primitivas nativas zoneless de Angular',
-          'Mínima huella de memoria y memoización sin esfuerzo de derivaciones costosas',
+          'Cero ciclos innecesarios de detección de cambios durante frames de animación',
+          'Flujo unidireccional determinista sin errores de change-after-checked',
+          'Eliminación completa del overhead de monkey-patching y peso de bundle de zone.js',
+          'Memoización automática de derivaciones computacionales mediante computed()',
         ],
         negative: [
           'Exige disciplina rigurosa para evitar mutación de estado fuera de signals',
@@ -469,15 +469,15 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       deciders: 'Yuri Vieira Teixeira (Software Engineer)',
       category: 'Estilización',
       context:
-        'Las soluciones CSS-in-JS introducen costos de parsing de scripts en tiempo de ejecución y bloqueos de compilación. Un sistema web de ingeniería avanzada debe mantener cambios de tema instantáneos, aceleración por hardware y contraste estricto WCAG 2.1 AAA sin penalización de scripts.',
+        'Las soluciones CSS-in-JS introducen costos de parsing de scripts en tiempo de ejecución e inyección dinámica de estilos. El portafolio necesita cambios inmediatos de tokens visuales, filtros de accesibilidad componibles y contraste WCAG 2.1 AA/AAA sin penalización de JavaScript en runtime.',
       decision:
-        'Adoptar arquitectura de tokens en dos niveles: mapas SCSS en tiempo de compilación que generan variables CSS nativas (--bg-*, --text-*, --space-*), aplicadas bajo estricta metodología BEM (Block Element Modifier).',
+        'Adoptar arquitectura de tokens en dos niveles: mapas SCSS en tiempo de compilación que generan variables CSS nativas (--bg-*, --text-*, --space-*), aplicadas bajo metodología BEM (Block Element Modifier) y filtros raíz compuestos en el elemento html.',
       consequences: {
         positive: [
           'Cero penalización de runtime JavaScript para renderizado de layout y estilos',
-          'Transiciones de propiedades CSS aceleradas por hardware a 120 FPS fijos',
-          'Intercambio universal de tokens de alto contraste WCAG 2.1 AAA mediante clase raíz',
-          'Máxima mantenibilidad sin dependencia de frameworks propietarios de estilos',
+          'Ajustes instantáneos de contraste y daltonismo mediante variables CSS nativas sin re-renderizar componentes',
+          'Composición limpia de filtros de accesibilidad en el elemento raíz sin sobrescribir preferencias',
+          'Mantenibilidad directa sin dependencia de librerías CSS-in-JS',
         ],
         negative: [
           'Exige higiene diligente en nombres de clases para evitar divergencia semántica',
@@ -504,10 +504,10 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Aplicar Vitest con ejecución ESM pura, cubriendo lógica de dominio, grafos de signals reactivos, interacciones de accesibilidad (foco, regiones ARIA live) e internacionalización con cero pruebas inestables.',
       consequences: {
         positive: [
-          'Ciclo rápido de ejecución en 31 suites unitarias completas (168 pruebas automatizadas)',
-          'Tasa de aprobación del 100% en pruebas automatizadas antes de cada despliegue',
+          'Ciclo rápido de ejecución en más de 32 suites unitarias y basadas en propiedades con Vitest',
+          'Suites E2E en Playwright cubriendo flujos reales, auditoría Axe-core WCAG 2.1 AA, seguridad, PWA y regresión visual',
           'Aislamiento estricto de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
-          'Feedback inmediato durante pair programming y refactorización local',
+          'Validación determinista ejecutada en GitHub Actions CI antes de cada merge',
         ],
         negative: [
           'Demanda disciplina en mocks de objetos globales de navegador en entornos Node',
@@ -531,13 +531,13 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       context:
         'Integrar canvas 3D interactivos (Three.js Neural Canvas) con secciones densas de contenido puede saturar el hilo principal y agotar la batería móvil si el bucle requestAnimationFrame sigue ejecutándose fuera de pantalla.',
       decision:
-        'Ejecutar los bucles de Three.js totalmente fuera de Angular NgZone (runOutsideAngular). Suspender llamadas de renderizado mediante IntersectionObserver cuando el canvas sale de vista y omitir inicialización WebGL en móviles (<768px).',
+        'Aprovechar el runtime zoneless de Angular 22 para que requestAnimationFrame no dispare detección de cambios, reutilizar vectores preasignados en raycasting (cero asignaciones por frame), pausar el bucle mediante IntersectionObserver y portfolio:a11y-motion fuera de pantalla o con movimiento reducido, y omitir WebGL en móviles (<768px).',
       consequences: {
         positive: [
-          'Mantiene presupuesto sólido de 60-120 FPS en hardware de escritorio',
-          'Cero consumo de GPU y ahorro total de batería cuando el canvas no es visible',
-          'Garantiza Core Web Vitals instantáneos (LCP < 0.6s) en dispositivos móviles',
-          'Liberación explícita de recursos (geometría, materiales, texturas) evitando fugas de VRAM',
+          'Cero asignaciones en heap por frame durante el raycasting, evitando pausas de Garbage Collector',
+          'Cero consumo de GPU cuando el canvas sale de vista o se activa movimiento reducido',
+          'Carga más ligera en dispositivos móviles al omitir la inicialización WebGL por debajo de 768px',
+          'Liberación explícita de geometría, materiales y renderer en OnDestroy evitando fugas de VRAM',
         ],
         negative: [
           'Requiere gestionar dos niveles visuales distintos (3D WebGL vs fallback estático)',
