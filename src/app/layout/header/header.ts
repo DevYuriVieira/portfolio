@@ -1,9 +1,12 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   HostListener,
   OnInit,
+  PLATFORM_ID,
   afterNextRender,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -26,6 +29,10 @@ interface HeaderNavLabels {
   readonly primaryActionAriaLabel: string;
   readonly primaryActionUrl: string;
   readonly langMenuAriaLabel: string;
+  readonly linkedinAriaLabel: string;
+  readonly cvLabel: string;
+  readonly cvAriaLabel: string;
+  readonly cmdAriaLabel: string;
 }
 
 const SECTION_IDS = ['projects', 'experience', 'about', 'skills', 'ai-experience', 'contact'] as const;
@@ -39,6 +46,7 @@ const SECTION_IDS = ['projects', 'experience', 'about', 'skills', 'ai-experience
 })
 export class Header implements OnInit {
   private readonly i18n = inject(I18nService);
+  private readonly platformId = inject(PLATFORM_ID);
   readonly telemetry = inject(TelemetryService);
 
   readonly mobileMenuOpen = signal<boolean>(false);
@@ -46,6 +54,24 @@ export class Header implements OnInit {
   readonly isScrolledPastHero = signal<boolean>(false);
   readonly langMenuOpen = signal<boolean>(false);
   readonly activeSection = signal<string>('top');
+
+  readonly isApplePlatform =
+    isPlatformBrowser(this.platformId) &&
+    /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+
+  readonly cmdShortcutLabel = this.isApplePlatform ? '⌘K' : 'Ctrl K';
+
+  readonly cvHref = computed(() =>
+    this.currentLang() === 'pt-BR'
+      ? 'assets/cv-yuri-vieira-teixeira-pt.pdf'
+      : 'assets/cv-yuri-vieira-teixeira-en.pdf',
+  );
+
+  readonly cvDownloadName = computed(() =>
+    this.currentLang() === 'pt-BR'
+      ? 'Yuri-Vieira-Teixeira-CV-PT.pdf'
+      : 'Yuri-Vieira-Teixeira-Resume-EN.pdf',
+  );
 
   private readonly navI18n: Record<SupportedLang, HeaderNavLabels> = {
     en: {
@@ -64,6 +90,10 @@ export class Header implements OnInit {
       primaryActionAriaLabel: 'Connect with Yuri Vieira on LinkedIn',
       primaryActionUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       langMenuAriaLabel: 'Select language',
+      linkedinAriaLabel: 'Visit Yuri Vieira LinkedIn profile',
+      cvLabel: 'Resume',
+      cvAriaLabel: 'Download Full-Stack Resume PDF',
+      cmdAriaLabel: 'Open quick search',
     },
     'pt-BR': {
       about: 'Sobre',
@@ -82,6 +112,10 @@ export class Header implements OnInit {
       primaryActionUrl:
         'https://wa.me/5522998962216?text=Ol%C3%A1%20Yuri%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade.',
       langMenuAriaLabel: 'Selecionar idioma',
+      linkedinAriaLabel: 'Visitar perfil no LinkedIn de Yuri Vieira',
+      cvLabel: 'CV',
+      cvAriaLabel: 'Baixar currículo Full-Stack em PDF',
+      cmdAriaLabel: 'Abrir busca rápida',
     },
     es: {
       about: 'Sobre mí',
@@ -100,6 +134,10 @@ export class Header implements OnInit {
       primaryActionUrl:
         'https://wa.me/5522998962216?text=Hola%20Yuri%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad.',
       langMenuAriaLabel: 'Seleccionar idioma',
+      linkedinAriaLabel: 'Visitar perfil de LinkedIn de Yuri Vieira',
+      cvLabel: 'CV',
+      cvAriaLabel: 'Descargar currículum Full-Stack en PDF',
+      cmdAriaLabel: 'Abrir búsqueda rápida',
     },
   };
 
@@ -168,6 +206,10 @@ export class Header implements OnInit {
 
   onWhatsAppClick(): void {
     this.telemetry.trackWhatsAppClick('header', this.currentLang());
+  }
+
+  onCvDownloadClick(): void {
+    this.telemetry.trackCvDownload('fullstack', this.currentLang());
   }
 
   openCommandPalette(): void {

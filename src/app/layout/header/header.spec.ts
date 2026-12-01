@@ -241,4 +241,44 @@ describe('Header', () => {
 
     document.body.removeChild(targetElement);
   });
+
+  it('should render LinkedIn direct icon button in header actions', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const linkedinLink = compiled.querySelector('.header__social-btn--linkedin') as HTMLAnchorElement;
+    expect(linkedinLink).toBeTruthy();
+    expect(linkedinLink.href).toContain('linkedin.com/in/yuri-vieira-teixeira');
+    expect(linkedinLink.getAttribute('target')).toBe('_blank');
+    expect(linkedinLink.getAttribute('rel')).toContain('noopener');
+  });
+
+  it('should toggle sticky CV button visibility, localize PDF href, and track downloads', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cvBtn = compiled.querySelector('.header__cv-btn') as HTMLAnchorElement;
+    expect(cvBtn).toBeTruthy();
+    expect(cvBtn.classList.contains('is-visible')).toBe(false);
+
+    component.isScrolledPastHero.set(true);
+    i18n.setLang('pt-BR');
+    fixture.detectChanges();
+    expect(cvBtn.classList.contains('is-visible')).toBe(true);
+    expect(cvBtn.getAttribute('href')).toBe('assets/cv-yuri-vieira-teixeira-pt.pdf');
+
+    i18n.setLang('en');
+    fixture.detectChanges();
+    expect(cvBtn.getAttribute('href')).toBe('assets/cv-yuri-vieira-teixeira-en.pdf');
+
+    const trackSpy = vi.spyOn(telemetry, 'trackCvDownload');
+    component.onCvDownloadClick();
+    expect(trackSpy).toHaveBeenCalledWith('fullstack', 'en');
+  });
+
+  it('should localize command palette button aria-label across languages', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const cmdBtn = compiled.querySelector('.header__cmd-btn') as HTMLButtonElement;
+    expect(cmdBtn.getAttribute('aria-label')).toContain('Abrir busca rápida');
+
+    i18n.setLang('en');
+    fixture.detectChanges();
+    expect(cmdBtn.getAttribute('aria-label')).toContain('Open quick search');
+  });
 });
