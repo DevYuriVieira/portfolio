@@ -556,7 +556,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
         <li><strong>Front-End Development with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
@@ -930,7 +930,7 @@ const BACKEND_EN = `<!DOCTYPE html>
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
         <li><strong>Python / Django Programming (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Intermediate/Advanced</strong> - Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
@@ -1304,7 +1304,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
         <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Programme (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
