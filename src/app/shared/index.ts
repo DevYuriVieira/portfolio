@@ -3,3 +3,4 @@ export { SpotlightDirective } from './directives/spotlight.directive';
 export { ModalA11yDirective } from './directives/modal-a11y.directive';
 export { InteractiveParticles } from './components/interactive-particles/interactive-particles';
 export { AccessibilityWidget } from './components/accessibility-widget/accessibility-widget';
+export { BootLoader, ModalLoader, ScrollProgress, SectionSkeleton } from './components/loading';

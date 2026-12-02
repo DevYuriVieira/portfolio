@@ -1,0 +1,78 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.section-skeleton {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  &__eyebrow,
+  &__title,
+  &__card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(56, 189, 248, 0.08) 50%,
+        transparent 100%
+      );
+      animation: sectionSkeletonSweep 1.6s ease-in-out infinite;
+    }
+  }
+
+  &__eyebrow {
+    width: min(180px, 48%);
+    height: 14px;
+    border-radius: 999px;
+  }
+
+  &__title {
+    width: min(380px, 82%);
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__card {
+    height: 220px;
+    border-radius: 16px;
+  }
+}
+
+@keyframes sectionSkeletonSweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-skeleton__eyebrow::after,
+  .section-skeleton__title::after,
+  .section-skeleton__card::after {
+    animation: none;
+  }
+}
