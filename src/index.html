@@ -325,10 +325,63 @@
     ]
   }
   </script>
+  <style>
+    .yv-initial-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      background: #05070e;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .yv-initial-splash__ring {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: clamp(92px, 24vw, 118px);
+      height: clamp(92px, 24vw, 118px);
+    }
+    .yv-initial-splash__arc {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 215deg, #38bdf8 320deg, #6366f1 356deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      animation: yvSplashSpin 1.35s linear infinite;
+    }
+    .yv-initial-splash__svg {
+      width: 62%;
+      height: 62%;
+      border-radius: 18px;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22);
+    }
+    @keyframes yvSplashSpin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .yv-initial-splash { display: none; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
-  <app-root></app-root>
+  <app-root>
+    <div class="yv-initial-splash" aria-hidden="true">
+      <div class="yv-initial-splash__ring">
+        <div class="yv-initial-splash__arc"></div>
+        <svg class="yv-initial-splash__svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="10.5" fill="#070a13" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5" />
+          <path d="M9.5 11.5L16.2 20.5V28.5" stroke="#e0f2fe" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22.9 11.5L16.2 20.5" stroke="#e0f2fe" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M20.5 15.5L25.5 28.5L31.5 11.5" stroke="#38bdf8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="31.5" cy="28.5" r="2.1" fill="#38bdf8" />
+        </svg>
+      </div>
+    </div>
+  </app-root>
 
   <svg style="display: none;" aria-hidden="true">
     <defs>
