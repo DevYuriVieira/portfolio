@@ -120,6 +120,10 @@
       outline: 2px solid var(--accent-primary);
       outline-offset: -2px;
     }
+
+    &.is-done {
+      color: #a7f3d0;
+    }
   }
 
   &__cv-icon {
@@ -127,6 +131,10 @@
     height: 16px;
     color: var(--accent-primary);
     flex-shrink: 0;
+
+    &--done {
+      color: #34d399;
+    }
   }
 
   &__cv-active-tag {
@@ -370,6 +378,15 @@
     }
   }
 
+  &__visual-orbit {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 1px dashed rgba(56, 189, 248, 0.22);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+    animation: heroOrbitPulse 2.4s ease-in-out infinite;
+  }
+
   &__scroll {
     position: absolute;
     bottom: var(--space-6);
@@ -379,5 +396,17 @@
     @include respond-to('lg') {
       grid-column: 1 / -1;
     }
+  }
+}
+
+@keyframes heroOrbitPulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
   }
 }

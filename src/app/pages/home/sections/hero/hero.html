@@ -25,11 +25,18 @@
               target="_blank"
               rel="noopener noreferrer"
               class="hero__cv-main-btn"
+              [class.is-done]="cvDownloaded()"
               (click)="onCvDownload()">
-              <svg class="hero__cv-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 3.25V12.75M10 12.75L6.5 9.25M10 12.75L13.5 9.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M4 14.75V15.5C4 16.1904 4.55964 16.75 5.25 16.75H14.75C15.4404 16.75 16 16.1904 16 15.5V14.75" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
-              </svg>
+              @if (cvDownloaded()) {
+                <svg class="hero__cv-icon hero__cv-icon--done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              } @else {
+                <svg class="hero__cv-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.25V12.75M10 12.75L6.5 9.25M10 12.75L13.5 9.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 14.75V15.5C4 16.1904 4.55964 16.75 5.25 16.75H14.75C15.4404 16.75 16 16.1904 16 15.5V14.75" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+                </svg>
+              }
               <span>{{ data().cvButtonLabel }}</span>
               <span class="hero__cv-active-tag">{{ activeCv().shortLabel }}</span>
             </a>
@@ -104,6 +111,8 @@
       <div class="hero__visual" aria-hidden="true">
         @defer (when isDesktop()) {
           <app-hero-particles-visual />
+        } @placeholder {
+          <div class="hero__visual-orbit"></div>
         }
       </div>
 

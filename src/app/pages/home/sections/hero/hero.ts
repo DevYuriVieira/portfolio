@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   HostListener,
+  OnDestroy,
   OnInit,
   PLATFORM_ID,
   computed,
@@ -23,7 +24,7 @@ import { CvTrack, HeroCvOption } from './hero.model';
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeroSection implements OnInit {
+export class HeroSection implements OnInit, OnDestroy {
   private readonly i18n = inject(I18nService);
   private readonly telemetry = inject(TelemetryService);
   private readonly platformId = inject(PLATFORM_ID);
@@ -33,6 +34,9 @@ export class HeroSection implements OnInit {
   readonly isDesktop = signal<boolean>(false);
   readonly selectedCvTrack = signal<CvTrack>('fullstack');
   readonly cvMenuOpen = signal<boolean>(false);
+  readonly cvDownloaded = signal<boolean>(false);
+
+  private cvResetTimerId: ReturnType<typeof setTimeout> | null = null;
 
   readonly activeCv = computed<HeroCvOption>(() => {
     const options = this.data().cvOptions;
@@ -43,6 +47,9 @@ export class HeroSection implements OnInit {
   selectCvTrack(track: CvTrack): void {
     this.selectedCvTrack.set(track);
     this.cvMenuOpen.set(false);
+    if (isPlatformBrowser(this.platformId)) {
+      window.dispatchEvent(new CustomEvent('portfolio:cv-track', { detail: track }));
+    }
   }
 
   toggleCvMenu(): void {
@@ -55,6 +62,15 @@ export class HeroSection implements OnInit {
 
   onCvDownload(): void {
     this.telemetry.trackCvDownload(this.selectedCvTrack(), this.i18n.currentLang());
+    if (this.cvResetTimerId !== null) clearTimeout(this.cvResetTimerId);
+    this.cvDownloaded.set(true);
+    this.cvResetTimerId = setTimeout(() => {
+      this.cvDownloaded.set(false);
+    }, 1200);
+  }
+
+  ngOnDestroy(): void {
+    if (this.cvResetTimerId !== null) clearTimeout(this.cvResetTimerId);
   }
 
   onSecondaryCtaClick(): void {

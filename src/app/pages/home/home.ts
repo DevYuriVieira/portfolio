@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, HostListener, OnInit, inject, signal } from '@angular/core';
 import { SeoService } from '@core';
-import { InteractiveParticles } from '@shared';
+import { InteractiveParticles, SectionSkeleton } from '@shared';
 import { AboutSection } from './sections/about';
 import { ContactSection } from './sections/contact';
 import { ExperienceSection } from './sections/experience';
@@ -13,6 +13,7 @@ import { SkillsSection } from './sections/skills';
   selector: 'app-home',
   imports: [
     InteractiveParticles,
+    SectionSkeleton,
     HeroSection,
     AboutSection,
     ExperienceSection,
