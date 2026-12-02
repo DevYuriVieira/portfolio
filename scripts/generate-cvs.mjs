@@ -9,7 +9,7 @@ const ASSETS_DIR = path.resolve(process.cwd(), 'src/assets');
 const EXACT_ORIGINAL_STYLES = `
   @page {
     size: A4;
-    margin: 20px 0 18px 0;
+    margin: 14px 0 14px 0;
   }
   @page :first {
     margin-top: 0;
@@ -25,8 +25,8 @@ const EXACT_ORIGINAL_STYLES = `
     font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
     color: #222222;
     background: #ffffff;
-    font-size: 8.85pt;
-    line-height: 1.28;
+    font-size: 9.7pt;
+    line-height: 1.24;
   }
   a {
     color: inherit;
@@ -35,30 +35,30 @@ const EXACT_ORIGINAL_STYLES = `
   .header {
     background-color: #163050;
     color: #ffffff;
-    padding: 18px 36px 14px 36px;
+    padding: 15px 30px 12px 30px;
     border-bottom: 3.5px solid #2b6cb0;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
   }
   .header__name {
-    font-size: 21pt;
+    font-size: 21.5pt;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     letter-spacing: -0.2px;
   }
   .header__subtitle {
-    font-size: 10.2pt;
+    font-size: 10.6pt;
     color: #bfd4ea;
     font-weight: 400;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .header__contact {
-    font-size: 8.5pt;
+    font-size: 9.1pt;
     color: #d1e2f3;
     margin-bottom: 2px;
   }
   .header__links {
-    font-size: 8.5pt;
+    font-size: 9.1pt;
     color: #9ec5eb;
   }
   .header__sep {
@@ -66,19 +66,19 @@ const EXACT_ORIGINAL_STYLES = `
     color: #7b9ebd;
   }
   .container {
-    padding: 0 36px;
+    padding: 0 30px;
   }
   .section {
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .section-title {
-    font-size: 9.2pt;
+    font-size: 10pt;
     font-weight: 700;
     text-transform: uppercase;
     color: #16697a;
     border-bottom: 1px solid #cbd5e1;
-    padding-bottom: 2px;
-    margin-bottom: 4px;
+    padding-bottom: 1.5px;
+    margin-bottom: 3.5px;
     letter-spacing: 0.3px;
     break-after: avoid;
     page-break-after: avoid;
@@ -88,9 +88,9 @@ const EXACT_ORIGINAL_STYLES = `
     page-break-before: always;
   }
   .summary {
-    font-size: 8.75pt;
+    font-size: 9.5pt;
     color: #222222;
-    line-height: 1.3;
+    line-height: 1.26;
   }
   /* Destaques / Key Achievements (Linear ATS-safe Block Layout) */
   .ach-box {
@@ -99,10 +99,10 @@ const EXACT_ORIGINAL_STYLES = `
     border-bottom: 1px solid #e2e8f0;
   }
   .ach-item {
-    padding: 3.8px 9px;
+    padding: 3px 8px;
     border-bottom: 1px solid #e2e8f0;
-    font-size: 8.55pt;
-    line-height: 1.26;
+    font-size: 9.35pt;
+    line-height: 1.23;
     color: #222222;
   }
   .ach-item:last-child {
@@ -117,9 +117,9 @@ const EXACT_ORIGINAL_STYLES = `
     display: block;
   }
   .sk-row {
-    padding: 1px 0;
-    font-size: 8.55pt;
-    line-height: 1.26;
+    padding: 0.8px 0;
+    font-size: 9.35pt;
+    line-height: 1.23;
     color: #222222;
   }
   .sk-label {
@@ -128,13 +128,13 @@ const EXACT_ORIGINAL_STYLES = `
   }
   /* Experience & Projects (Linear Single-Column ATS Flow) */
   .entry {
-    margin-bottom: 4px;
+    margin-bottom: 3.5px;
   }
   .entry:last-child {
     margin-bottom: 0;
   }
   .entry-title {
-    font-size: 8.9pt;
+    font-size: 9.7pt;
     font-weight: 700;
     color: #111827;
     break-after: avoid;
@@ -145,10 +145,10 @@ const EXACT_ORIGINAL_STYLES = `
     font-weight: 700;
   }
   .entry-meta {
-    font-size: 8.1pt;
+    font-size: 8.8pt;
     color: #555555;
     font-style: italic;
-    margin-bottom: 1.2px;
+    margin-bottom: 1px;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -158,23 +158,23 @@ const EXACT_ORIGINAL_STYLES = `
     margin: 0;
   }
   .bullets li {
-    margin-bottom: 1px;
-    font-size: 8.45pt;
-    line-height: 1.24;
+    margin-bottom: 0.8px;
+    font-size: 9.25pt;
+    line-height: 1.21;
     color: #222222;
   }
   /* Education */
   .edu-item {
-    margin-bottom: 2px;
+    margin-bottom: 1.5px;
     page-break-inside: avoid;
   }
   .edu-title {
-    font-size: 8.65pt;
+    font-size: 9.35pt;
     font-weight: 700;
     color: #111827;
   }
   .edu-meta {
-    font-size: 8.1pt;
+    font-size: 8.85pt;
     color: #555555;
   }
   /* Certifications */
@@ -184,13 +184,13 @@ const EXACT_ORIGINAL_STYLES = `
     margin: 0;
   }
   .cert-list li {
-    font-size: 8.4pt;
-    line-height: 1.23;
-    margin-bottom: 0.8px;
+    font-size: 9.15pt;
+    line-height: 1.21;
+    margin-bottom: 0.6px;
     color: #222222;
   }
   .languages {
-    font-size: 8.6pt;
+    font-size: 9.35pt;
     color: #222222;
     padding-top: 1px;
   }
@@ -222,7 +222,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Front-End e Mobile com foco em <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> e <strong>React Native (Expo)</strong>, com vivência prática na integração de <strong>APIs RESTful</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> e <strong>C#/.NET</strong>. Experiência em plataformas comerciais em produção, arquiteturas offline-first, interfaces 3D com Three.js/WebGL, acessibilidade WCAG 2.1 AA, performance web e testes automatizados (Vitest, Jest, Playwright e Axe-Core). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+ (Avançado). Disponível para trabalho remoto no Brasil e exterior.
+        Engenheiro de Software Front-End e Mobile com foco em <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> e <strong>React Native (Expo)</strong>, com vivência prática na integração de <strong>APIs RESTful</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> e <strong>C#/.NET</strong>. Experiência em plataformas comerciais em produção, arquiteturas offline-first, interfaces 3D com Three.js/WebGL, acessibilidade WCAG 2.1 AA, performance web e testes automatizados (Vitest, Jest, Playwright e Axe-Core). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês Intermediário Avançado (B2+). Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -332,7 +332,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Portfólio de Engenharia Interativo - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> · <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
+        <div class="entry-title">Portfólio de Engenharia Interativo - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
         <div class="entry-meta">Pessoal | 2026 | Angular 22 (Zoneless) | Signals | Three.js / WebGL | SCSS | Vitest | Playwright | Axe-Core | PWA</div>
         <ul class="bullets">
           <li>SPA em <strong>Angular 22 nativamente zoneless</strong> com Signals, <code>OnPush</code>, lazy-loading via <code>@defer</code>, canvas WebGL/Three.js com zero alocação por frame no raycasting, telemetria RUM nativa (<code>PerformanceObserver</code>) e PWA offline-ready.</li>
@@ -341,7 +341,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> · <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
+        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> | <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
         <div class="entry-meta">Pessoal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
         <ul class="bullets">
           <li>Linha do tempo interativa em <strong>React, TypeScript e CSS Modules</strong> orquestrada via <strong>Intersection Observer API</strong> sem listeners bloqueantes de scroll, com transições fluidas a 60 FPS no Framer Motion e deploy contínuo na Vercel.</li>
@@ -376,7 +376,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Intermediário Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -409,7 +409,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Front-End and Mobile Software Engineer specializing in <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> and <strong>React Native (Expo)</strong>, with practical background integrating <strong>RESTful APIs</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> and <strong>C#/.NET</strong>. Experienced in shipping commercial production web apps, offline-first mobile architectures, interactive Three.js/WebGL views, WCAG 2.1 AA accessibility and automated test suites (Vitest, Jest, Playwright, Axe-Core). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
+        Front-End and Mobile Software Engineer specializing in <strong>TypeScript</strong>, <strong>React 19</strong>, <strong>Angular 22 (Signals, Zoneless)</strong> and <strong>React Native (Expo)</strong>, with practical background integrating <strong>RESTful APIs</strong>, <strong>Server-Sent Events (SSE)</strong>, <strong>Java (Spring Boot)</strong> and <strong>C#/.NET</strong>. Experienced in shipping commercial production web apps, offline-first mobile architectures, interactive Three.js/WebGL views, WCAG 2.1 AA accessibility and automated test suites (Vitest, Jest, Playwright, Axe-Core). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Upper-Intermediate English (B2+). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -519,7 +519,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">Interactive Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> · <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
+        <div class="entry-title">Interactive Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
         <div class="entry-meta">Personal | 2026 | Angular 22 (Zoneless) | Signals | Three.js / WebGL | SCSS | Vitest | Playwright | Axe-Core | PWA</div>
         <ul class="bullets">
           <li>Natively <strong>zoneless Angular 22</strong> SPA built with Signals, <code>OnPush</code>, <code>@defer</code> code-splitting, zero-allocation per-frame WebGL/Three.js raycasting, native RUM telemetry (<code>PerformanceObserver</code>) and offline-ready PWA.</li>
@@ -528,7 +528,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> · <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
+        <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> | <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
         <div class="entry-meta">Personal | 2026 | React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
         <ul class="bullets">
           <li>Interactive hardware timeline in <strong>React, TypeScript and CSS Modules</strong> driven by the <strong>Intersection Observer API</strong> with zero blocking scroll listeners, 60 FPS Framer Motion transitions and Vercel CI/CD.</li>
@@ -563,7 +563,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate (B2+)
       </div>
     </section>
   </div>
@@ -596,7 +596,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Back-End com foco em <strong>Java 17/21 (Spring Boot)</strong> e <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> e <strong>TypeScript</strong>. Experiência em sistemas distribuídos, Clean e Hexagonal Architecture, Transactional Outbox, concorrência transacional, segurança de APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) e testes automatizados (JUnit 5, xUnit, Testcontainers, PITest e k6). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+/C1. Disponível para trabalho remoto no Brasil e exterior.
+        Engenheiro de Software Back-End com foco em <strong>Java 17/21 (Spring Boot)</strong> e <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> e <strong>TypeScript</strong>. Experiência em sistemas distribuídos, Clean e Hexagonal Architecture, Transactional Outbox, concorrência transacional, segurança de APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) e testes automatizados (JUnit 5, xUnit, Testcontainers, PITest e k6). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês Intermediário Avançado (B2+). Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -750,7 +750,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Intermediário Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -783,7 +783,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Back-End Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong> and <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> and <strong>TypeScript</strong>. Experienced in distributed systems, Clean and Hexagonal Architecture, Transactional Outbox, database concurrency, API security (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) and automated testing (JUnit 5, xUnit, Testcontainers, PITest, k6). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
+        Back-End Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong> and <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> and <strong>TypeScript</strong>. Experienced in distributed systems, Clean and Hexagonal Architecture, Transactional Outbox, database concurrency, API security (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) and automated testing (JUnit 5, xUnit, Testcontainers, PITest, k6). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Upper-Intermediate English (B2+). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -937,7 +937,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate (B2+)
       </div>
     </section>
   </div>
@@ -970,7 +970,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Full-Stack com foco em <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> e <strong>TypeScript (React 19, Angular 22 e React Native)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> e <strong>Python (Django)</strong>. Experiência na entrega de plataformas comerciais em produção, sistemas distribuídos orientados a eventos, APIs seguras (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), acessibilidade WCAG 2.1 AA e testes automatizados (JUnit 5, xUnit, Testcontainers, Vitest e Playwright). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês B2+/C1. Disponível para trabalho remoto no Brasil e exterior.
+        Engenheiro de Software Full-Stack com foco em <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> e <strong>TypeScript (React 19, Angular 22 e React Native)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> e <strong>Python (Django)</strong>. Experiência na entrega de plataformas comerciais em produção, sistemas distribuídos orientados a eventos, APIs seguras (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), acessibilidade WCAG 2.1 AA e testes automatizados (JUnit 5, xUnit, Testcontainers, Vitest e Playwright). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês Intermediário Avançado (B2+). Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -1071,7 +1071,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Mobile Offline-First &amp; Backend Distribuído - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
+        <div class="entry-title">FarmFlow - Mobile Offline-First &amp; Backend Distribuído - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> | <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
         <div class="entry-meta">Pessoal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
           <li>App <strong>React Native offline-first</strong> com fila FIFO transacional e caderno MAPA assinado em canvas com hash <strong>SHA-256</strong>, integrado a backend <strong>Java 21 Virtual Threads</strong> (~845 req/s in-memory e ~293 req/s ACID no k6, zero 5xx).</li>
@@ -1124,7 +1124,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Avançado (B2+/C1) &nbsp;|&nbsp; <strong>Espanhol</strong> Avançado (B2+)
+        <strong>Português</strong> Nativo &nbsp;|&nbsp; <strong>Inglês</strong> Intermediário Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -1157,7 +1157,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Full-Stack Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> and <strong>TypeScript (React 19, Angular 22, React Native)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> and <strong>Python (Django)</strong>. Experienced in delivering live commercial web platforms, event-driven distributed systems, secure APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), WCAG 2.1 AA accessibility and automated testing (JUnit 5, xUnit, Testcontainers, Vitest, Playwright). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Advanced English (B2+/C1). Open to remote roles in Brazil and internationally.
+        Full-Stack Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong>, <strong>C# 14 / .NET 10 (ASP.NET Core)</strong> and <strong>TypeScript (React 19, Angular 22, React Native)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong> and <strong>Python (Django)</strong>. Experienced in delivering live commercial web platforms, event-driven distributed systems, secure APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC), WCAG 2.1 AA accessibility and automated testing (JUnit 5, xUnit, Testcontainers, Vitest, Playwright). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Upper-Intermediate English (B2+). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -1258,7 +1258,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
-        <div class="entry-title">FarmFlow - Offline-First Mobile &amp; Distributed Backend - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> · <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
+        <div class="entry-title">FarmFlow - Offline-First Mobile &amp; Distributed Backend - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> | <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
         <div class="entry-meta">Personal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
           <li><strong>Offline-first React Native</strong> app with a FIFO mutation queue and canvas <strong>SHA-256</strong> MAPA signatures integrated with a <strong>Java 21 Virtual Threads</strong> backend (~845 req/s in-memory and ~293 req/s ACID writes in k6, zero 5xx).</li>
@@ -1311,7 +1311,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">LANGUAGES</h2>
       <div class="languages">
-        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Advanced (B2+/C1) &nbsp;|&nbsp; <strong>Spanish</strong> Advanced (B2+)
+        <strong>Portuguese</strong> Native &nbsp;|&nbsp; <strong>English</strong> Upper-Intermediate (B2+) &nbsp;|&nbsp; <strong>Spanish</strong> Upper-Intermediate (B2+)
       </div>
     </section>
   </div>
