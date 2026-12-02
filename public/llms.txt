@@ -8,7 +8,7 @@
 - Location: Nova Friburgo, Rio de Janeiro, Brazil (Timezone: UTC-3 / BRT)
 - Target Markets: Remote roles in Canada (1-2h EST overlap), Europe (3-5h GMT/CET overlap), USA, and Brazil
 - Contract Modality: B2B / Independent Contractor / EOR (via Deel, Remote.com, OysterHR, Wise, direct wire transfer)
-- Languages: English (Advanced B2+/C1, professional technical proficiency), Spanish (Advanced B2+), Portuguese (Native)
+- Languages: English (Upper-Intermediate B2+, professional technical proficiency), Spanish (Upper-Intermediate B2+), Portuguese (Native)
 - Education: Postgraduate in Software Engineering (Estácio), B.S. in Industrial Engineering (Estácio), Lean Six Sigma White Belt
 - Practical Training: 910+ hours of software engineering residency (Serratec 790h + UECE 120h)
 

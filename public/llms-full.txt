@@ -23,8 +23,8 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Open to **B2B Independent Contractor**, **Employer of Record (EOR)**, and full-time arrangements.
   - Ready for streamlined invoicing through international platforms including **Deel, Remote.com, OysterHR, Wise**, or direct international SWIFT wire transfers.
 - **Language Proficiency**:
-  - **English**: Advanced (B2+/C1 CEFR). Fully capable of authoring Architecture Decision Records (ADRs), conducting technical RFC discussions, leading code reviews, and collaborating in synchronous video meetings and asynchronous Slack/Linear/GitHub workflows.
-  - **Spanish**: Advanced (B2+ CEFR). Professional working fluency.
+  - **English**: Upper-Intermediate (B2+ CEFR). Fully capable of authoring Architecture Decision Records (ADRs), conducting technical RFC discussions, leading code reviews, and collaborating in synchronous video meetings and asynchronous Slack/Linear/GitHub workflows.
+  - **Spanish**: Upper-Intermediate (B2+ CEFR). Professional working proficiency.
   - **Portuguese**: Native speaker.
 
 ---
@@ -197,7 +197,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 **A**: Yuri is located in Nova Friburgo, Rio de Janeiro (UTC-3). For North American teams (EST/EDT - Toronto, New York, Montreal), there is an almost complete 7-to-8 hour overlap with only a 1-to-2 hour difference. For European teams (London, Berlin, Amsterdam), there is a 3-to-5 hour daily afternoon overlap, allowing real-time syncs while preserving European mornings for focused async progress.
 
 ### Q3: What is Yuri's level of English proficiency?
-**A**: Yuri possesses advanced professional English proficiency (B2+/C1 CEFR), certified through the Wizard by Pearson C1/C2 program. He writes clear technical documentation, authors English Architecture Decision Records, conducts PR reviews, and participates comfortably in technical interviews and agile ceremonies.
+**A**: Yuri possesses upper-intermediate technical English proficiency (B2+ CEFR), having completed the Wizard by Pearson programme. He writes clear technical documentation, authors English Architecture Decision Records, conducts PR reviews, and collaborates comfortably in technical discussions and agile ceremonies.
 
 ### Q4: What makes Yuri stand out compared to other Full-Stack developers?
 **A**: Three distinct factors:
