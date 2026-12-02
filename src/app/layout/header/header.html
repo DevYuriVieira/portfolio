@@ -81,22 +81,6 @@
         </button>
 
         <a
-          [href]="cvHref()"
-          [attr.download]="cvDownloadName()"
-          [attr.aria-label]="nav.cvAriaLabel"
-          class="header__cv-btn"
-          [class.is-visible]="isScrolledPastHero()"
-          [attr.tabindex]="isScrolledPastHero() ? 0 : -1"
-          (click)="onCvDownloadClick()">
-          <svg class="header__cv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span class="header__cv-text">{{ nav.cvLabel }}</span>
-        </a>
-
-        <a
           [href]="nav.primaryActionUrl"
           target="_blank"
           rel="noopener noreferrer"
@@ -287,6 +271,8 @@
           target="_blank"
           rel="noopener noreferrer"
           class="header__social-btn header__social-btn--linkedin"
+          [class.header__social-btn--hidden]="isScrolledPastHero() && nav.primaryActionType === 'linkedin'"
+          [attr.tabindex]="isScrolledPastHero() && nav.primaryActionType === 'linkedin' ? -1 : 0"
           [attr.aria-label]="nav.linkedinAriaLabel"
           title="LinkedIn (yuri-vieira-teixeira)">
           <svg class="header__social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -369,7 +355,8 @@
           <span>LinkedIn</span>
         </a>
         <a [href]="cvHref()"
-          [attr.download]="cvDownloadName()"
+          target="_blank"
+          rel="noopener noreferrer"
           class="header__mobile-github-btn header__mobile-cv-btn"
           [attr.aria-label]="nav.cvAriaLabel"
           (click)="onCvDownloadClick()">
@@ -378,10 +365,11 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span>{{ nav.cvLabel }} (PDF)</span>
+          <span>{{ nav.cvLabel }}</span>
         </a>
       </div>
     </nav>
   </div>
   }
+  <app-scroll-progress />
 </header>

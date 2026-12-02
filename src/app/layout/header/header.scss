@@ -225,71 +225,6 @@
     }
   }
 
-  &__cv-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    height: 34px;
-    border-radius: var(--radius-full);
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #e0f2fe;
-    font-family: var(--font-sans);
-    font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
-    text-decoration: none;
-    white-space: nowrap;
-    max-width: 0;
-    opacity: 0;
-    overflow: hidden;
-    padding: 0;
-    border-width: 0;
-    pointer-events: none;
-    transform: scale(0.85);
-    transition:
-      max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.25s ease,
-      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      padding 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-      background-color var(--duration-fast) var(--ease-default),
-      border-color var(--duration-fast) var(--ease-default);
-
-    &.is-visible {
-      max-width: 112px;
-      opacity: 1;
-      padding: 0 var(--space-3);
-      border-width: 1px;
-      pointer-events: auto;
-      transform: scale(1);
-    }
-
-    &:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: #38bdf8;
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    &:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 2px;
-    }
-  }
-
-  &__cv-icon {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-  }
-
-  &__cv-text {
-    display: none;
-
-    @include respond-to('sm') {
-      display: inline;
-    }
-  }
-
   &__whatsapp-btn {
     display: inline-flex;
     align-items: center;
@@ -683,6 +618,17 @@
     &:focus-visible {
       outline: 2px solid var(--text-secondary);
       outline-offset: 2px;
+    }
+
+    &--hidden {
+      width: 0;
+      max-width: 0;
+      opacity: 0;
+      margin: 0;
+      border-width: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: scale(0.75);
     }
   }
 

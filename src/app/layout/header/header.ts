@@ -11,6 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { I18nService, SupportedLang, TelemetryService } from '@core';
+import { ScrollProgress } from '@shared';
 import { Container } from '@ui';
 
 interface HeaderNavLabels {
@@ -35,11 +36,13 @@ interface HeaderNavLabels {
   readonly cmdAriaLabel: string;
 }
 
+type HeaderCvTrack = 'fullstack' | 'backend' | 'frontend';
+
 const SECTION_IDS = ['projects', 'experience', 'about', 'skills', 'ai-experience', 'contact'] as const;
 
 @Component({
   selector: 'app-header',
-  imports: [Container],
+  imports: [Container, ScrollProgress],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +57,7 @@ export class Header implements OnInit {
   readonly isScrolledPastHero = signal<boolean>(false);
   readonly langMenuOpen = signal<boolean>(false);
   readonly activeSection = signal<string>('top');
+  readonly selectedCvTrack = signal<HeaderCvTrack>('fullstack');
 
   readonly isApplePlatform =
     isPlatformBrowser(this.platformId) &&
@@ -61,17 +65,13 @@ export class Header implements OnInit {
 
   readonly cmdShortcutLabel = this.isApplePlatform ? '⌘K' : 'Ctrl K';
 
-  readonly cvHref = computed(() =>
-    this.currentLang() === 'pt-BR'
-      ? 'assets/cv-yuri-vieira-teixeira-pt.pdf'
-      : 'assets/cv-yuri-vieira-teixeira-en.pdf',
-  );
-
-  readonly cvDownloadName = computed(() =>
-    this.currentLang() === 'pt-BR'
-      ? 'Yuri-Vieira-Teixeira-CV-PT.pdf'
-      : 'Yuri-Vieira-Teixeira-Resume-EN.pdf',
-  );
+  readonly cvHref = computed(() => {
+    const suffix = this.currentLang() === 'pt-BR' ? 'pt' : 'en';
+    const track = this.selectedCvTrack();
+    if (track === 'backend') return `assets/cv-yuri-vieira-teixeira-backend-${suffix}.pdf`;
+    if (track === 'frontend') return `assets/cv-yuri-vieira-teixeira-frontend-${suffix}.pdf`;
+    return `assets/cv-yuri-vieira-teixeira-${suffix}.pdf`;
+  });
 
   private readonly navI18n: Record<SupportedLang, HeaderNavLabels> = {
     en: {
@@ -91,8 +91,8 @@ export class Header implements OnInit {
       primaryActionUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       langMenuAriaLabel: 'Select language',
       linkedinAriaLabel: 'Visit Yuri Vieira LinkedIn profile',
-      cvLabel: 'Resume',
-      cvAriaLabel: 'Download Full-Stack Resume PDF',
+      cvLabel: 'Download CV',
+      cvAriaLabel: 'Download CV PDF',
       cmdAriaLabel: 'Open quick search',
     },
     'pt-BR': {
@@ -113,8 +113,8 @@ export class Header implements OnInit {
         'https://wa.me/5522998962216?text=Ol%C3%A1%20Yuri%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade.',
       langMenuAriaLabel: 'Selecionar idioma',
       linkedinAriaLabel: 'Visitar perfil no LinkedIn de Yuri Vieira',
-      cvLabel: 'CV',
-      cvAriaLabel: 'Baixar currículo Full-Stack em PDF',
+      cvLabel: 'Baixar CV',
+      cvAriaLabel: 'Baixar currículo em PDF',
       cmdAriaLabel: 'Abrir busca rápida',
     },
     es: {
@@ -135,8 +135,8 @@ export class Header implements OnInit {
         'https://wa.me/5522998962216?text=Hola%20Yuri%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad.',
       langMenuAriaLabel: 'Seleccionar idioma',
       linkedinAriaLabel: 'Visitar perfil de LinkedIn de Yuri Vieira',
-      cvLabel: 'CV',
-      cvAriaLabel: 'Descargar currículum Full-Stack en PDF',
+      cvLabel: 'Descargar CV',
+      cvAriaLabel: 'Descargar currículum en PDF',
       cmdAriaLabel: 'Abrir búsqueda rápida',
     },
   };
@@ -149,6 +149,14 @@ export class Header implements OnInit {
 
   ngOnInit(): void {
     this.updateScrollState();
+  }
+
+  @HostListener('window:portfolio:cv-track', ['$event'])
+  onCvTrackChange(event: Event): void {
+    const track = (event as CustomEvent<HeaderCvTrack>).detail;
+    if (track === 'fullstack' || track === 'backend' || track === 'frontend') {
+      this.selectedCvTrack.set(track);
+    }
   }
 
   get nav(): HeaderNavLabels {
@@ -209,7 +217,7 @@ export class Header implements OnInit {
   }
 
   onCvDownloadClick(): void {
-    this.telemetry.trackCvDownload('fullstack', this.currentLang());
+    this.telemetry.trackCvDownload(this.selectedCvTrack(), this.currentLang());
   }
 
   openCommandPalette(): void {
