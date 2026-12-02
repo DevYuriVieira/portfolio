@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18nService, SeoService } from '@core';
+import { ModalLoader } from '@shared';
 import { Button, Container, Heading, Link, Section, Text } from '@ui';
 import { ArchitectureModal } from './components/architecture-modal/architecture-modal';
 import { FleetOpsModal } from './components/fleetops-modal/fleetops-modal';
@@ -78,6 +79,7 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
     FleetOpsModal,
     FarmFlowModal,
     CaseStudyModal,
+    ModalLoader,
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
@@ -226,6 +228,11 @@ export class ProjectsSection implements OnInit {
       expandLabel: (_count?: number) => expandLabel,
       collapseText: t('Collapse projects', 'Recolher projetos', 'Contraer proyectos'),
       expandText: (_count?: number) => expandText,
+      loadingDossier: t(
+        'Loading technical dossier...',
+        'Carregando dossiê técnico...',
+        'Cargando dossier técnico...',
+      ),
     };
   });
 

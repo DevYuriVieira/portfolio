@@ -6,6 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { I18nService, SupportedLang, TelemetryService } from '@core';
+import { ModalLoader } from '@shared';
 import { Container, Text } from '@ui';
 import { AdrModal } from '../components/adr-modal/adr-modal';
 
@@ -35,7 +36,7 @@ interface FooterLabels {
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [Container, Text, AdrModal],
+  imports: [Container, Text, AdrModal, ModalLoader],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

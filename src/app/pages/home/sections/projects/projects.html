@@ -436,18 +436,24 @@
     @if (architectureModalOpen()) {
     <app-architecture-modal (close)="closeArchitectureModal()" />
     }
+  } @loading (after 80ms; minimum 250ms) {
+    <app-modal-loader [label]="labels().loadingDossier" />
   }
 
   @defer (when fleetOpsModalOpen()) {
     @if (fleetOpsModalOpen()) {
     <app-fleetops-modal (close)="closeFleetOpsModal()" />
     }
+  } @loading (after 80ms; minimum 250ms) {
+    <app-modal-loader [label]="labels().loadingDossier" />
   }
 
   @defer (when farmFlowModalOpen()) {
     @if (farmFlowModalOpen()) {
     <app-farmflow-modal (close)="closeFarmFlowModal()" />
     }
+  } @loading (after 80ms; minimum 250ms) {
+    <app-modal-loader [label]="labels().loadingDossier" />
   }
 
   @if (selectedCaseStudyProject(); as activeProject) {

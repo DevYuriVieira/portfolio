@@ -6,8 +6,12 @@
   <app-footer />
   <app-accessibility-widget />
 
-  @if (telemetry.isModalOpen()) {
-    <app-telemetry-modal (close)="telemetry.closeModal()" />
+  @defer (when telemetry.isModalOpen()) {
+    @if (telemetry.isModalOpen()) {
+      <app-telemetry-modal (close)="telemetry.closeModal()" />
+    }
+  } @loading (after 80ms; minimum 250ms) {
+    <app-modal-loader />
   }
 
   <app-command-palette />

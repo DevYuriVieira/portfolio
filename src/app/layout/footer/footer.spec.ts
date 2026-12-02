@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FooterComponent } from './footer';
@@ -10,6 +10,7 @@ describe('FooterComponent', () => {
   beforeEach(async () => {
     localStorage.removeItem('portfolio-lang');
     await TestBed.configureTestingModule({
+      deferBlockBehavior: DeferBlockBehavior.Playthrough,
       imports: [FooterComponent],
       providers: [provideRouter([])],
     }).compileComponents();
@@ -60,8 +61,10 @@ describe('FooterComponent', () => {
     expect(component.isAdrModalOpen()).toBe(false);
   });
 
-  it('should toggle ADR modal state', () => {
+  it('should toggle ADR modal state', async () => {
     component.openAdrModal();
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(component.isAdrModalOpen()).toBe(true);
 

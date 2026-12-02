@@ -111,6 +111,10 @@
   </app-container>
 </footer>
 
-@if (isAdrModalOpen()) {
-  <app-adr-modal (close)="closeAdrModal()"></app-adr-modal>
+@defer (when isAdrModalOpen()) {
+  @if (isAdrModalOpen()) {
+    <app-adr-modal (close)="closeAdrModal()"></app-adr-modal>
+  }
+} @loading (after 80ms; minimum 250ms) {
+  <app-modal-loader />
 }
