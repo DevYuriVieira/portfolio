@@ -200,3 +200,70 @@ All descriptions follow recruiter-oriented PT-BR storytelling with technical cla
   - Navegação entre fluxos com React Router
 - **Stack**: React, Vite, CSS Modules, React Router
 - **Links**: GitHub (https://github.com/DevYuriVieira/UXwebsite)
+
+
+---
+
+# 12. LedgerPulse (Cloud-Native Financial Reconciliation Engine)
+
+- **Título**: LedgerPulse
+- **Categoria**: Backend Java / Cloud-Native AWS & IaC
+- **Contexto**: Motor assíncrono cloud-native de conciliação financeira e geração de relatórios de extratos bancários (PIX, TED, Boleto e cartões) projetado com Java 21, Spring Boot 4.2.0, AWS S3, SQS/DLQ e Terraform.
+- **Como foi desenvolvido**: Projeto autoral em Clean Architecture / Hexagonal validada por 10 regras ArchUnit, utilizando o padrão Claim-Check (`Presigned PUT -> S3 Event Notification -> SQS`), leitura CSV em streaming O(1) com SHA-256 on-the-fly, persistência de falhas em transação `REQUIRES_NEW`, relatórios PDF/CSV com cadeia de custódia SHA-256, filtros dinâmicos via JPA `Specification`, `RuntimeGuardFilter` (`X-Api-Key` em tempo constante + rate limiting), módulos Terraform AWS e CI/CD keyless via GitHub Actions OIDC.
+- **Destaques técnicos**:
+  - Java 21 LTS (Virtual Threads) + Spring Boot 4.2.0 + Hibernate 7.4 + Jackson 3 + Flyway (`V1–V2`)
+  - Claim-Check via S3 Presigned PUT + disparo nativo `s3:ObjectCreated:*` para Amazon SQS + DLQ Redrive
+  - Consumidor idempotente por `(tenant_id, file_sha256)` + `@Version` + recuperação de race conditions
+  - 43 testes Surefire (`0` warnings com `-Werror`), 89,55% cobertura de linhas (JaCoCo >= 80%), 10 regras ArchUnit e Testcontainers (`PostgreSQL 16` + `LocalStack 4.0`)
+  - Terraform modular (`s3`, `sqs`, `rds`, `ecs` com autoscaling por fila SQS, `iam` least-privilege + GitHub OIDC)
+- **Stack**: Java 21, Spring Boot 4.2.0, PostgreSQL 16, AWS S3, Amazon SQS/DLQ, OpenTelemetry, Terraform, Docker, ArchUnit, JUnit 5, Mockito
+- **Links**: GitHub (https://github.com/DevYuriVieira/LedgerPulse)
+
+---
+
+# 13. Skybook Platform (Aviation Booking Engine & 3D Cabin Explorer)
+
+- **Título**: Skybook (Backend API + Frontend 3D)
+- **Categoria**: Full-Stack Enterprise (Java 21 + React 19 + Three.js)
+- **Contexto**: Plataforma completa de busca de voos internacionais, reserva concorrente de assentos em aeronaves widebody (A380-800 e B777-300ER) e cartões de embarque criptográficos (`SKYBOOK-V2`).
+- **Destaques técnicos**:
+  - Backend: Monólito modular em Java 21 + Spring Boot 4.1.1, Redis Lua locks + `FOR UPDATE`, Transactional Outbox + CloudEvents v1.0, AES-256-GCM PII, HMAC-SHA256, 184 testes, 95,53% JaCoCo, 92% PITest e 14 regras ArchUnit
+  - Frontend: React 19 + TypeScript Strict (`0 any`), cabines 3D procedurais em Three.js/R3F, acessibilidade WCAG 2.1 AA com mapa 2D, 20 hubs internacionais EN/PT-BR e 74 testes Vitest + Playwright em 5 viewports
+- **Stack**: Java 21, Spring Boot 4.1.1, PostgreSQL 16, Redis 7, React 19, TypeScript, Three.js, Docker
+- **Links**: Backend (https://github.com/DevYuriVieira/skybook-backend), Frontend (https://github.com/DevYuriVieira/skybook-frontend)
+
+---
+
+# 14. FarmFlow API (Agro-Industrial & Distributed Saga Engine)
+
+- **Título**: FarmFlow API
+- **Categoria**: Backend Java / Distributed Systems
+- **Contexto**: API REST agroindustrial multi-tenant com telemetria IoT particionada no PostgreSQL 17, sagas coreografadas via RabbitMQ e isolamento RLS fail-closed.
+- **Destaques técnicos**:
+  - Java 21 (Virtual Threads) + Spring Boot 4.1.1 + PostgreSQL 17 Range Partitioning & FORCE RLS + Flyway (`V1–V21`)
+  - Transactional Outbox (`FOR UPDATE SKIP LOCKED`), CloudEvents v1.0, Keycloak OIDC, OpenTelemetry e 445 testes automatizados
+- **Stack**: Java 21, Spring Boot 4.1.1, PostgreSQL 17, RabbitMQ, Keycloak, OpenTelemetry, Docker
+- **Links**: GitHub (https://github.com/DevYuriVieira/farmflow-backend)
+
+---
+
+# 15. GateSight & ParkMesh (.NET 10 Edge ANPR + Smart Parking Engine)
+
+- **Título**: GateSight & ParkMesh
+- **Categoria**: Backend .NET 10 / Edge & Real-Time Systems
+- **Contexto**: Ecossistema de controle de acesso veicular de borda offline-first (`GateSight`) e motor de roteamento multi-andares com coordenação distribuída de vagas (`ParkMesh`).
+- **Destaques técnicos**:
+  - `GateSight`: .NET 10 / C# 14, ONNX Runtime, normalização Mercosul `0 B` (`ReadOnlySpan<char>`), cache L1 `FrozenDictionary`, SQLite WAL outbox e 180 testes
+  - `ParkMesh`: .NET 10, pathfinding A\* em grafo multi-andares, Redis Lua fencing tokens, PostgreSQL 17 FORCE RLS, MQTT, SignalR e 106 testes
+- **Stack**: C# 14, .NET 10, ONNX Runtime, SQLite WAL, Redis 7.4, PostgreSQL 17, MQTT, SignalR, OpenTelemetry
+- **Links**: GateSight (https://github.com/DevYuriVieira/GateSight), ParkMesh (https://github.com/DevYuriVieira/parkmesh)
+
+---
+
+# 16. FleetOps API (Fleet & Logistics Backend Engine)
+
+- **Título**: FleetOps API
+- **Categoria**: Backend .NET 10 / Distributed Systems
+- **Contexto**: Engine de gestão de frotas e logística em .NET 10 com Clean Architecture, Transactional Outbox, RabbitMQ, Keycloak OIDC e 300 testes automatizados.
+- **Stack**: C# 14, .NET 10, PostgreSQL 18, EF Core 10, RabbitMQ, Keycloak, OpenTelemetry, Docker
+- **Links**: GitHub (https://github.com/DevYuriVieira/fleetops-api)
