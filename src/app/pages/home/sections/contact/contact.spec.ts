@@ -80,13 +80,21 @@ describe('ContactSection', () => {
 
     expect(component.data().primaryChannel).toBe('whatsapp');
     expect(compiled.querySelector('.contact__whatsapp-btn')?.getAttribute('href')).toContain('wa.me');
-    expect(compiled.querySelector('.contact__hiring-box')?.textContent).toContain('PJ (CNPJ Ativo)');
+    const ptHiringText = compiled.querySelector('.contact__hiring-box')?.textContent ?? '';
+    expect(ptHiringText).toContain('100% Remoto');
+    expect(ptHiringText).toContain('Híbrido');
+    expect(ptHiringText).toContain('Presencial');
+    expect(ptHiringText).toContain('PJ (CNPJ Ativo)');
 
     i18n.setLang('en');
     fixture.detectChanges();
     expect(component.data().primaryChannel).toBe('linkedin');
     expect(compiled.querySelector('.contact__whatsapp-btn')?.getAttribute('href')).toContain('linkedin.com');
     expect(compiled.querySelector('.contact__secondary-wa-link')?.getAttribute('href')).toContain('wa.me');
-    expect(compiled.querySelector('.contact__hiring-box')?.textContent).toContain('B2B Contractor');
+    const enHiringText = compiled.querySelector('.contact__hiring-box')?.textContent ?? '';
+    expect(enHiringText).toContain('100% Remote');
+    expect(enHiringText).toContain('Hybrid');
+    expect(enHiringText).toContain('On-site');
+    expect(enHiringText).toContain('B2B Contractor');
   });
 });

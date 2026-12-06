@@ -10,42 +10,10 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { I18nService, SupportedLang } from '@core';
+import { I18nService } from '@core';
 import { SpotlightDirective, TiltDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getAboutData } from './about.data';
-
-export function formatBrazilLocalTime(date: Date, lang: SupportedLang): string {
-  try {
-    if (lang === 'en') {
-      const time = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/Sao_Paulo',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      }).format(date);
-      return `${time} (UTC-3)`;
-    }
-    if (lang === 'es') {
-      const time = new Intl.DateTimeFormat('es-ES', {
-        timeZone: 'America/Sao_Paulo',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(date);
-      return `${time} (UTC-3)`;
-    }
-    const time = new Intl.DateTimeFormat('pt-BR', {
-      timeZone: 'America/Sao_Paulo',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).format(date);
-    return `${time} BRT (UTC-3)`;
-  } catch {
-    return 'UTC-3';
-  }
-}
 
 @Component({
   selector: 'app-about',

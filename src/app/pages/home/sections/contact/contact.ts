@@ -1,18 +1,19 @@
-import { isPlatformBrowser } from '@angular/common';
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  OnDestroy,
-  PLATFORM_ID,
   computed,
   inject,
   signal,
 } from '@angular/core';
-import { I18nService, TelemetryService, copyTextToClipboard } from '@core';
+import {
+  I18nService,
+  LocalClockService,
+  TelemetryService,
+  copyTextToClipboard,
+  formatBrazilLocalTime,
+} from '@core';
 import { RevealDirective, SpotlightDirective } from '@shared';
 import { Button, Container, Heading, Section, Text } from '@ui';
-import { formatBrazilLocalTime } from '../about/about';
 import { getContactData } from './contact.data';
 
 @Component({
@@ -23,32 +24,16 @@ import { getContactData } from './contact.data';
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ContactSection implements AfterViewInit, OnDestroy {
+export class ContactSection {
   private readonly i18n = inject(I18nService);
   private readonly telemetry = inject(TelemetryService);
-  private readonly platformId = inject(PLATFORM_ID);
-  private clockIntervalId: ReturnType<typeof setInterval> | null = null;
-  private readonly now = signal<Date>(new Date());
+  private readonly clock = inject(LocalClockService);
 
   readonly data = computed(() => getContactData(this.i18n.currentLang()));
   readonly copied = signal<boolean>(false);
   readonly localTimeDisplay = computed(() =>
-    formatBrazilLocalTime(this.now(), this.i18n.currentLang()),
+    formatBrazilLocalTime(this.clock.now(), this.i18n.currentLang()),
   );
-
-  ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    this.clockIntervalId = setInterval(() => {
-      this.now.set(new Date());
-    }, 30_000);
-  }
-
-  ngOnDestroy(): void {
-    if (this.clockIntervalId !== null) {
-      clearInterval(this.clockIntervalId);
-      this.clockIntervalId = null;
-    }
-  }
 
   get emailUrl(): string {
     return `https://mail.google.com/mail/?view=cm&fs=1&to=${this.data().info.email}`;

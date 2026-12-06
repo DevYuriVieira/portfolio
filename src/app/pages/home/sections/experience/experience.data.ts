@@ -30,7 +30,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Engenharia de Software Freelance & Sistemas Distribuídos',
         subtitle: 'Sistemas Comerciais Sob Demanda & Arquiteturas Distribuídas',
         description:
-          'Atuação como engenheiro freelancer no desenvolvimento da plataforma comercial Work-Fitness, aplicando Clean Architecture, esteiras CI/CD automatizadas, nota 100/100 no Lighthouse e captação de leads. Em paralelo, concepção e desenvolvimento de sistemas autorais de alta complexidade como LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight e ParkMesh, explorando AWS S3/SQS com Terraform OIDC, cabines 3D em React 19/Three.js, mensageria com RabbitMQ/MQTT, inferência ONNX Edge Offline-First, coordenação distribuída com Redis Lua e motores transacionais em Java 21 e .NET 10.',
+          'Desenvolvimento freelance de plataformas comerciais em produção (Work-Fitness, 100/100 no Lighthouse) e concepção autoral de arquiteturas distribuídas com Java 21, .NET 10, AWS S3/SQS + Terraform OIDC, mensageria RabbitMQ/MQTT, Edge AI em ONNX Runtime, coordenação Redis Lua e interfaces 3D em React 19/Three.js.',
         tag: 'FREELANCE & ENGENHARIA AUTORAL',
         highlighted: true,
         categoryType: 'career',
@@ -123,9 +123,6 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     certifications: [
       { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Teste de Software (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
-      { id: 'dio-philips', title: 'Bootcamp Full-Stack (132h)', issuer: 'DIO & Philips' },
-      { id: 'senac-fe', title: 'Front-End com IA (80h)', issuer: 'Senac' },
       { id: 'matera-sql', title: 'SQL Avançado', issuer: 'Instituto Matera' },
       { id: 'wizard-en', title: 'Inglês Completo', issuer: 'Wizard by Pearson' },
     ],
@@ -189,7 +186,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Freelance Software Engineering & Distributed Systems',
         subtitle: 'On-Demand Commercial Systems & Distributed Architectures',
         description:
-          'Freelance engineering delivery of the Work-Fitness commercial platform, implementing Clean Architecture, automated CI/CD pipelines, a perfect 100/100 Google Lighthouse audit, and lead conversion. In parallel, architecting complex authorial engineering systems including LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight, and ParkMesh, focusing on AWS S3/SQS + Terraform OIDC, procedural 3D React 19/Three.js interfaces, RabbitMQ/MQTT messaging, Offline-First ONNX Edge AI, Redis Lua distributed coordination, and high-throughput engines in Java 21 and .NET 10.',
+          'Freelance delivery of commercial web platforms (Work-Fitness, 100/100 Google Lighthouse) alongside end-to-end architecture of distributed systems across Java 21, .NET 10, AWS S3/SQS + Terraform OIDC, RabbitMQ/MQTT messaging, Offline-First ONNX Edge AI, Redis Lua coordination, and procedural React 19/Three.js interfaces.',
         tag: 'FREELANCE & AUTHORIAL ENGINEERING',
         highlighted: true,
         categoryType: 'career',
@@ -282,9 +279,6 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     certifications: [
       { id: 'venturus-cloud', title: 'Applied Cloud (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Software Testing (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
-      { id: 'dio-philips', title: 'Philips Full-Stack (132h)', issuer: 'DIO & Philips' },
-      { id: 'senac-fe', title: 'Front-End with AI (80h)', issuer: 'Senac' },
       { id: 'matera-sql', title: 'Advanced SQL', issuer: 'Instituto Matera' },
       { id: 'wizard-en', title: 'English Program', issuer: 'Wizard by Pearson' },
     ],
@@ -348,7 +342,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Ingeniería de Software Freelance & Sistemas Distribuidos',
         subtitle: 'Sistemas Comerciales a Medida & Arquitecturas Distribuidas',
         description:
-          'Actuación como ingeniero freelance en el desarrollo de la plataforma comercial Work-Fitness, aplicando Clean Architecture, pipelines CI/CD automatizados, nota 100/100 en Lighthouse y captación de leads. En paralelo, concepción y diseño de sistemas autorales de alta complejidad como LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight y ParkMesh, explorando AWS S3/SQS con Terraform OIDC, interfaces 3D en React 19/Three.js, mensajería con RabbitMQ/MQTT, inferencia ONNX Edge Offline-First, coordinación distribuida con Redis Lua y motores transaccionales en Java 21 y .NET 10.',
+          'Desarrollo freelance de plataformas comerciales en producción (Work-Fitness, 100/100 en Lighthouse) junto con diseño de arquitecturas distribuidas en Java 21, .NET 10, AWS S3/SQS + Terraform OIDC, mensajería RabbitMQ/MQTT, inferencia ONNX Edge AI, coordinación Redis Lua e interfaces 3D en React 19/Three.js.',
         tag: 'FREELANCE & INGENIERÍA AUTORAL',
         highlighted: true,
         categoryType: 'career',
@@ -441,9 +435,6 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     certifications: [
       { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Pruebas de Software (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
-      { id: 'dio-philips', title: 'Bootcamp Full-Stack (132h)', issuer: 'DIO & Philips' },
-      { id: 'senac-fe', title: 'Front-End con IA (80h)', issuer: 'Senac' },
       { id: 'matera-sql', title: 'SQL Avanzado', issuer: 'Instituto Matera' },
       { id: 'wizard-en', title: 'Inglés Completo', issuer: 'Wizard by Pearson' },
     ],

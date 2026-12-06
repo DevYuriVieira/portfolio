@@ -52,7 +52,7 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
       { value: '2.100+', label: 'Testes automatizados' },
       { value: '910h+', label: 'Residência técnica' },
       { value: '100/100', label: 'Lighthouse em produção' },
-      { value: 'PT · EN · ES', label: 'Remoto BR · CA · EU · US' },
+      { value: 'PT · EN · ES', label: 'Remoto · Híbrido · Presencial' },
     ],
   },
   en: {
@@ -104,7 +104,7 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
       { value: '2,100+', label: 'Automated tests' },
       { value: '910h+', label: 'Tech residency' },
       { value: '100/100', label: 'Production Lighthouse' },
-      { value: 'EN · PT · ES', label: 'Remote CA · EU · US · BR' },
+      { value: 'EN · PT · ES', label: 'Remote · Hybrid · On-site' },
     ],
   },
   es: {
@@ -157,7 +157,7 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
       { value: '2.100+', label: 'Pruebas automatizadas' },
       { value: '910h+', label: 'Residencia técnica' },
       { value: '100/100', label: 'Lighthouse en producción' },
-      { value: 'ES · EN · PT', label: 'Remoto EU · CA · US · BR' },
+      { value: 'ES · EN · PT', label: 'Remoto · Híbrido · Presencial' },
     ],
   },
 };

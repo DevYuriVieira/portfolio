@@ -21,9 +21,9 @@ interface ContactI18n extends ContactSectionData {
 const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
   'pt-BR': {
     eyebrow: '06 // CONTATO',
-    title: 'Aberto a oportunidades remotas em Engenharia de Software.',
+    title: 'Vamos construir algo sólido juntos.',
     subtitle:
-      'Disponível para posições Full-Stack ou Back-End (Java / .NET / TypeScript) remotas no Brasil e no exterior, além de projetos sob demanda.',
+      'Aberto a oportunidades Full-Stack ou Back-End (Java, .NET e TypeScript) nos modelos 100% Remoto (Brasil e exterior), Híbrido ou Presencial, além de projetos sob demanda.',
     primaryChannel: 'whatsapp',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
@@ -31,15 +31,15 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
         'https://wa.me/5522998962216?text=Ol%C3%A1%20Yuri%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade.',
       location: 'Nova Friburgo, RJ, Brasil',
       availability:
-        'Disponível para oportunidades remotas ou híbridas (aberto a relocação para presencial).',
+        '100% Remoto (Brasil & Exterior) · Híbrido · Presencial (aberto a mudança)',
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
     },
     hiring: {
-      label: '03B // FUSO HORÁRIO & MODALIDADES',
+      label: '03B // CONTRATAÇÃO & FUSO HORÁRIO',
       liveClockPrefix: 'Agora no Brasil',
       overlapSummary: 'Horário comercial BRT alinhado no Brasil e 7–8h de overlap com EUA/Canadá (EST).',
-      contractModes: ['PJ (CNPJ Ativo)', 'CLT', 'Contractor B2B / EOR'],
+      contractModes: ['100% Remoto', 'Híbrido', 'Presencial', 'CLT', 'PJ (CNPJ Ativo)', 'Contractor B2B'],
     },
     labels: {
       emailLabel: '01 // E-MAIL DE CONTATO DIRETO',
@@ -59,9 +59,9 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
   },
   en: {
     eyebrow: '06 // GET IN TOUCH',
-    title: 'Open to remote Software Engineering roles.',
+    title: 'Let’s build reliable software together.',
     subtitle:
-      'Available for remote Full-Stack and Back-End (Java / .NET / TypeScript) roles across Canada, Europe, the USA, and Brazil via B2B/Contractor or full-time contracts.',
+      'Open to Full-Stack and Back-End (Java, .NET, TypeScript) roles: 100% Remote across the US, Canada, Europe, and Brazil, as well as Hybrid or On-site relocation.',
     primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
@@ -69,7 +69,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
         'https://wa.me/5522998962216?text=Hi%20Yuri%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity.',
       location: 'Nova Friburgo, RJ, Brazil',
       availability:
-        'Available for remote or hybrid opportunities (open to on-site relocation).',
+        '100% Remote (US · CA · EU · BR) · Hybrid · On-site (Relocation-ready)',
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
     },
@@ -77,7 +77,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       label: '03B // TIMEZONE OVERLAP & HIRING READY',
       liveClockPrefix: 'Local time',
       overlapSummary: '7–8h daily overlap with US/Canada (EST) and 4–5h afternoon overlap with Europe (GMT/CET).',
-      contractModes: ['B2B Contractor', 'Deel / Remote / OysterHR', 'Invoice-Ready Entity'],
+      contractModes: ['100% Remote', 'Hybrid', 'On-site', 'B2B Contractor', 'Deel / Remote / EOR'],
     },
     labels: {
       emailLabel: '01 // DIRECT CONTACT EMAIL',
@@ -97,9 +97,9 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
   },
   es: {
     eyebrow: '06 // CONTACTO',
-    title: 'Disponible para roles remotos de Ingeniería de Software.',
+    title: 'Construyamos software sólido juntos.',
     subtitle:
-      'Abierto a oportunidades Full-Stack o Back-End (Java / .NET / TypeScript) remotas para Europa, Canadá, EE.UU. y Latinoamérica, además de proyectos a medida.',
+      'Disponible para roles Full-Stack o Back-End (Java, .NET y TypeScript) en modalidad 100% Remota (Europa, EE.UU., Canadá y LATAM), Híbrida o Presencial.',
     primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
@@ -107,7 +107,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
         'https://wa.me/5522998962216?text=Hola%20Yuri%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad.',
       location: 'Nova Friburgo, RJ, Brasil',
       availability:
-        'Disponible para oportunidades remotas o híbridas (abierto a reubicación presencial).',
+        '100% Remoto (UE · EE.UU. · LATAM) · Híbrido · Presencial (Reubicación)',
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
     },
@@ -115,7 +115,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       label: '03B // ZONA HORARIA & CONTRATACIÓN',
       liveClockPrefix: 'Hora local',
       overlapSummary: '7–8h de solapamiento diario con Américas (EST) y 4–5h con España/Europa (CET).',
-      contractModes: ['Contractor B2B', 'Deel / Remote.com', 'Facturación Internacional'],
+      contractModes: ['100% Remoto', 'Híbrido', 'Presencial', 'Contractor B2B', 'Deel / Remote.com'],
     },
     labels: {
       emailLabel: '01 // CORREO DE CONTACTO DIRECTO',
