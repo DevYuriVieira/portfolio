@@ -5,6 +5,7 @@ import { AboutSection } from './sections/about';
 import { ContactSection } from './sections/contact';
 import { ExperienceSection } from './sections/experience';
 import { HeroSection } from './sections/hero';
+import { TechMarquee } from './sections/tech-marquee';
 import { ProjectsSection } from './sections/projects';
 import { AiExperienceSection } from './sections/ai-experience';
 import { SkillsSection } from './sections/skills';
@@ -15,6 +16,7 @@ import { SkillsSection } from './sections/skills';
     InteractiveParticles,
     SectionSkeleton,
     HeroSection,
+    TechMarquee,
     AboutSection,
     ExperienceSection,
     SkillsSection,

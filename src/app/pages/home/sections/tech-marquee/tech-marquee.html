@@ -1,0 +1,25 @@
+<section class="marquee" [attr.aria-label]="data().ariaLabel">
+  <div class="marquee__eyebrow">{{ data().eyebrow }}</div>
+
+  <div class="marquee__viewport">
+    <div class="marquee__track">
+      <ul class="marquee__list">
+        @for (item of data().items; track $index) {
+          <li class="marquee__chip" [class.marquee__chip--accent]="item.accent">
+            <span class="marquee__dot" aria-hidden="true"></span>
+            <span>{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+
+      <ul class="marquee__list" aria-hidden="true">
+        @for (item of data().items; track $index) {
+          <li class="marquee__chip" [class.marquee__chip--accent]="item.accent">
+            <span class="marquee__dot"></span>
+            <span>{{ item.label }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
