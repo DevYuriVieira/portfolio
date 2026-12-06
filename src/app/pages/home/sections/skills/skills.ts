@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { I18nService } from '@core';
+import { SpotlightDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getSkillsData } from './skills.data';
 
 @Component({
   selector: 'app-skills',
-  imports: [Section, Container, Heading, Text],
+  imports: [Section, Container, Heading, Text, SpotlightDirective],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

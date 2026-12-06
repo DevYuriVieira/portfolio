@@ -6,7 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { I18nService, SupportedLang, TelemetryService } from '@core';
-import { ModalLoader } from '@shared';
+import { CountUpDirective, ModalLoader, SpotlightDirective } from '@shared';
 import { Container, Text } from '@ui';
 import { AdrModal } from '../components/adr-modal/adr-modal';
 
@@ -36,7 +36,7 @@ interface FooterLabels {
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [Container, Text, AdrModal, ModalLoader],
+  imports: [Container, Text, AdrModal, ModalLoader, SpotlightDirective, CountUpDirective],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,7 +61,7 @@ export class FooterComponent {
       viewSourceText: 'Source Code, Architecture & Tests on GitHub',
       viewSourceAria:
         'Source Code, Architecture & Tests on GitHub (opens in a new tab)',
-      badgeTestsMetric: '225+ Automated Tests',
+      badgeTestsMetric: '235+ Automated Tests',
       badgeTestsLabel: 'Vitest Unit Suites & Playwright E2E',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Accessibility Suite & Native VLibras',
@@ -86,7 +86,7 @@ export class FooterComponent {
       viewSourceText: 'Código-fonte, Arquitetura & Testes no GitHub',
       viewSourceAria:
         'Código-fonte, Arquitetura & Testes no GitHub (abre em nova aba)',
-      badgeTestsMetric: '225+ Testes Automatizados',
+      badgeTestsMetric: '235+ Testes Automatizados',
       badgeTestsLabel: 'Suítes Vitest & E2E com Playwright',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Suíte de Acessibilidade & VLibras Nativo',
@@ -111,7 +111,7 @@ export class FooterComponent {
       viewSourceText: 'Código Fuente, Arquitectura & Pruebas en GitHub',
       viewSourceAria:
         'Código Fuente, Arquitectura & Pruebas en GitHub (abre en nueva pestaña)',
-      badgeTestsMetric: '225+ Pruebas Automatizadas',
+      badgeTestsMetric: '235+ Pruebas Automatizadas',
       badgeTestsLabel: 'Suites Vitest & E2E con Playwright',
       badgeA11yMetric: 'WCAG 2.1 AA / AAA',
       badgeA11yLabel: 'Suite de Accesibilidad & VLibras Nativo',

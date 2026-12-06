@@ -15,7 +15,7 @@
 
       <div class="skills__grid" [attr.aria-label]="data().ariaLabel">
         @for (category of categories(); track category.id) {
-        <article class="skills__card">
+        <article class="skills__card" appSpotlight>
           <header class="skills__card-header">
             <app-heading level="h3" size="h3" class="skills__category-title">
               {{ category.title }}

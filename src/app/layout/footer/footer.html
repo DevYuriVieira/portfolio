@@ -52,15 +52,15 @@
       </div>
 
       <div class="footer__badges-grid">
-        <div class="footer__badge-card">
+        <div class="footer__badge-card" appSpotlight>
           <div class="footer__badge-status">
             <span class="footer__badge-dot footer__badge-dot--green" aria-hidden="true"></span>
-            <span class="footer__badge-metric">{{ labels().badgeTestsMetric }}</span>
+            <span class="footer__badge-metric" [appCountUp]="labels().badgeTestsMetric">{{ labels().badgeTestsMetric }}</span>
           </div>
           <span class="footer__badge-label">{{ labels().badgeTestsLabel }}</span>
         </div>
 
-        <div class="footer__badge-card">
+        <div class="footer__badge-card" appSpotlight>
           <div class="footer__badge-status">
             <span class="footer__badge-dot footer__badge-dot--cyan" aria-hidden="true"></span>
             <span class="footer__badge-metric">{{ labels().badgeA11yMetric }}</span>
@@ -68,7 +68,7 @@
           <span class="footer__badge-label">{{ labels().badgeA11yLabel }}</span>
         </div>
 
-        <div class="footer__badge-card">
+        <div class="footer__badge-card" appSpotlight>
           <div class="footer__badge-status">
             <span class="footer__badge-dot footer__badge-dot--purple" aria-hidden="true"></span>
             <span class="footer__badge-metric">{{ labels().badgePwaMetric }}</span>
@@ -76,7 +76,7 @@
           <span class="footer__badge-label">{{ labels().badgePwaLabel }}</span>
         </div>
 
-        <div class="footer__badge-card">
+        <div class="footer__badge-card" appSpotlight>
           <div class="footer__badge-status">
             <span class="footer__badge-dot footer__badge-dot--blue" aria-hidden="true"></span>
             <span class="footer__badge-metric">{{ labels().badgeSignalsMetric }}</span>

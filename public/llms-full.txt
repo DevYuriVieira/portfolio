@@ -173,7 +173,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Hardened with strict HTTP security headers (CSP, HSTS Preload, Permissions-Policy) and non-destructive TreeWalker Bionic Reading + composable CSS root accessibility filters.
   - GPU-accelerated WebGL / Three.js particle canvas with zero-allocation per-frame raycasting and automatic viewport/motion-preference pausing.
   - Dynamic trilingual internationalization (PT-BR, EN, ES) with canonical `/projects/<id>` case-study deep links across 20 engineering case studies.
-  - 3-layer automated testing suite: 174 Vitest unit tests (32 suites), 36 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits & visual regression, and 17 Cypress E2E specs (total: 227 automated tests, 100% pass rate).
+  - 3-layer automated testing suite: 192 Vitest unit tests (37 suites), 36 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits & visual regression, and 17 Cypress E2E specs (total: 245 automated tests, 100% pass rate).
 - **Technologies**: Angular 22, TypeScript 6.0, Three.js, WebGL, SCSS, Vitest, Playwright, Axe-core, Cypress, PWA, RUM Telemetry.
 
 ---
