@@ -488,7 +488,11 @@
   @if (selectedCaseStudyProject(); as activeProject) {
   <app-case-study-modal
     [project]="activeProject"
+    [prevProjectTitle]="prevCaseProject()?.title ?? null"
+    [nextProjectTitle]="nextCaseProject()?.title ?? null"
     (close)="closeCaseStudyModal()"
+    (navigatePrev)="navigateCaseOffset(-1)"
+    (navigateNext)="navigateCaseOffset(1)"
     (openArchitecture)="openArchitectureModal()"
     (openFleetOps)="openFleetOpsModal()"
     (openFarmFlow)="openFarmFlowModal()" />

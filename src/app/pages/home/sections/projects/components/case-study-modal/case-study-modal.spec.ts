@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { I18nService } from '@core';
 import { CaseStudyModal } from './case-study-modal';
 import { Project } from '../../project.model';
 
@@ -134,6 +135,47 @@ describe('CaseStudyModal', () => {
 
     component.onEscape();
     expect(closed).toBe(true);
+  });
+
+  it('should render top impact pills, append lang param to share URL when not pt-BR, and emit prev/next navigation', () => {
+    const i18n = TestBed.inject(I18nService);
+    fixture.componentRef.setInput('project', {
+      ...MOCK_PROJECT,
+      impactMetrics: ['300 tests', '278 RPS', 'Zero dual-writes'],
+    });
+    fixture.componentRef.setInput('prevProjectTitle', 'ZEISS Recommendation Assistant');
+    fixture.componentRef.setInput('nextProjectTitle', 'FarmFlow');
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const pills = compiled.querySelectorAll('.case-modal__impact-pill');
+    expect(pills.length).toBe(3);
+
+    i18n.setLang('pt-BR');
+    expect(component.buildShareUrl()).toContain('/projects/fleetops-api');
+    expect(component.buildShareUrl()).not.toContain('?lang=');
+
+    i18n.setLang('en');
+    expect(component.buildShareUrl()).toContain('/projects/fleetops-api?lang=en');
+
+    let prevEmitted = false;
+    let nextEmitted = false;
+    component.navigatePrev.subscribe(() => {
+      prevEmitted = true;
+    });
+    component.navigateNext.subscribe(() => {
+      nextEmitted = true;
+    });
+
+    const navBtns = compiled.querySelectorAll('.case-modal__nav-btn') as NodeListOf<HTMLButtonElement>;
+    navBtns[0].click();
+    navBtns[1].click();
+    expect(prevEmitted).toBe(true);
+    expect(nextEmitted).toBe(true);
+
+    prevEmitted = false;
+    component.onArrowLeft(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+    expect(prevEmitted).toBe(true);
   });
 });
 

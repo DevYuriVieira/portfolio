@@ -121,6 +121,23 @@ export class ProjectsSection implements OnInit {
     return this.projects().find((p) => p.id === id) ?? null;
   });
 
+  readonly activeCaseIndex = computed<number>(() => {
+    const id = this.selectedCaseStudyId();
+    if (!id) return -1;
+    return this.filteredProjects().findIndex((p) => p.id === id);
+  });
+
+  readonly prevCaseProject = computed<Project | null>(() => {
+    const idx = this.activeCaseIndex();
+    return idx > 0 ? this.filteredProjects()[idx - 1] : null;
+  });
+
+  readonly nextCaseProject = computed<Project | null>(() => {
+    const idx = this.activeCaseIndex();
+    const list = this.filteredProjects();
+    return idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  });
+
   constructor() {
     effect(() => {
       const lang = this.i18n.currentLang();
@@ -306,6 +323,13 @@ export class ProjectsSection implements OnInit {
     this.selectedCaseStudyId.set(project.id);
     this.syncProjectUrl(project.id);
     this.applyProjectSeo(project);
+  }
+
+  navigateCaseOffset(offset: -1 | 1): void {
+    const target = offset < 0 ? this.prevCaseProject() : this.nextCaseProject();
+    if (target) {
+      this.openCaseStudyModal(target);
+    }
   }
 
   closeCaseStudyModal(): void {

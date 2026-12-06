@@ -32,6 +32,14 @@
     </header>
 
     <div class="case-modal__body">
+      @if (project.impactMetrics?.length) {
+      <ul class="case-modal__impact-pills" [attr.aria-label]="labels().impactAria">
+        @for (metric of project.impactMetrics; track $index) {
+        <li class="case-modal__impact-pill">{{ metric }}</li>
+        }
+      </ul>
+      }
+
       @if (project.previewImage && !project.confidential) {
       <figure class="case-modal__preview-frame">
         <div class="case-modal__preview-bar">
@@ -199,13 +207,40 @@
         }
       </div>
 
-      <button
-        type="button"
-        class="case-modal__btn case-modal__btn--ghost"
-        (click)="closeModal()"
-        [attr.aria-label]="labels().closeAria">
-        {{ labels().closeBtn }}
-      </button>
+      <div class="case-modal__footer-end">
+        @if (prevProjectTitle || nextProjectTitle) {
+        <div class="case-modal__nav-group">
+          <button
+            type="button"
+            class="case-modal__nav-btn"
+            [disabled]="!prevProjectTitle"
+            [title]="prevProjectTitle || ''"
+            [attr.aria-label]="labels().prevCaseAria(prevProjectTitle)"
+            (click)="navigatePrev.emit()">
+            <span aria-hidden="true">←</span>
+            <span>{{ labels().prevCase }}</span>
+          </button>
+          <button
+            type="button"
+            class="case-modal__nav-btn"
+            [disabled]="!nextProjectTitle"
+            [title]="nextProjectTitle || ''"
+            [attr.aria-label]="labels().nextCaseAria(nextProjectTitle)"
+            (click)="navigateNext.emit()">
+            <span>{{ labels().nextCase }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        }
+
+        <button
+          type="button"
+          class="case-modal__btn case-modal__btn--ghost"
+          (click)="closeModal()"
+          [attr.aria-label]="labels().closeAria">
+          {{ labels().closeBtn }}
+        </button>
+      </div>
     </footer>
   </div>
 

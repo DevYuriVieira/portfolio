@@ -1,10 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   EventEmitter,
   HostListener,
   Input,
+  OnChanges,
   Output,
+  SimpleChanges,
   computed,
   inject,
   signal,
@@ -38,6 +41,11 @@ interface CaseStudyModalLabels {
   readonly previewBadge: string;
   readonly zoomHint: string;
   readonly closeZoomAria: string;
+  readonly impactAria: string;
+  readonly prevCase: string;
+  readonly nextCase: string;
+  readonly prevCaseAria: (title: string | null) => string;
+  readonly nextCaseAria: (title: string | null) => string;
 }
 
 const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
@@ -60,11 +68,16 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     results: 'Resultados',
     resultsTitle: 'Resultados & Métricas Conquistadas',
     viewFleetOpsDossier: 'Ver Dossiê Completo',
-    viewFarmFlowDossier: 'Ver Dossiê Completo',
+    viewFarmFlowDossier: 'Ver Dossier Completo',
     viewArchitecture: 'Ver Diagrama de Arquitetura',
     previewBadge: 'INTERFACE EM PRODUÇÃO',
     zoomHint: 'Ampliar tela ↗',
     closeZoomAria: 'Fechar visualização ampliada',
+    impactAria: 'Principais métricas de impacto',
+    prevCase: 'Anterior',
+    nextCase: 'Próximo',
+    prevCaseAria: (title: string | null) => (title ? `Projeto anterior: ${title}` : 'Sem projeto anterior'),
+    nextCaseAria: (title: string | null) => (title ? `Próximo projeto: ${title}` : 'Sem próximo projeto'),
   },
   en: {
     eyebrow: 'CASE STUDY',
@@ -90,6 +103,11 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     previewBadge: 'LIVE SYSTEM PREVIEW',
     zoomHint: 'Expand screen ↗',
     closeZoomAria: 'Close enlarged preview',
+    impactAria: 'Key impact metrics',
+    prevCase: 'Previous',
+    nextCase: 'Next',
+    prevCaseAria: (title: string | null) => (title ? `Previous project: ${title}` : 'No previous project'),
+    nextCaseAria: (title: string | null) => (title ? `Next project: ${title}` : 'No next project'),
   },
   es: {
     eyebrow: 'ESTUDIO DE CASO',
@@ -115,6 +133,11 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     previewBadge: 'VISTA PREVIA DEL SISTEMA',
     zoomHint: 'Ampliar pantalla ↗',
     closeZoomAria: 'Cerrar vista ampliada',
+    impactAria: 'Métricas de impacto clave',
+    prevCase: 'Anterior',
+    nextCase: 'Siguiente',
+    prevCaseAria: (title: string | null) => (title ? `Proyecto anterior: ${title}` : 'Sin proyecto anterior'),
+    nextCaseAria: (title: string | null) => (title ? `Siguiente proyecto: ${title}` : 'Sin proyecto siguiente'),
   },
 };
 
@@ -127,15 +150,20 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
   styleUrl: './case-study-modal.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CaseStudyModal {
+export class CaseStudyModal implements OnChanges {
   @Input({ required: true }) project!: Project;
+  @Input() prevProjectTitle: string | null = null;
+  @Input() nextProjectTitle: string | null = null;
 
   @Output() close = new EventEmitter<void>();
   @Output() openArchitecture = new EventEmitter<void>();
   @Output() openFleetOps = new EventEmitter<void>();
   @Output() openFarmFlow = new EventEmitter<void>();
+  @Output() navigatePrev = new EventEmitter<void>();
+  @Output() navigateNext = new EventEmitter<void>();
 
   private readonly i18n = inject(I18nService);
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
   readonly linkCopied = signal<boolean>(false);
   readonly previewZoomed = signal<boolean>(false);
 
@@ -144,13 +172,29 @@ export class CaseStudyModal {
     return LABELS_I18N[lang] ?? LABELS_I18N['pt-BR'];
   });
 
-  async copyCaseUrl(): Promise<void> {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['project']) {
+      this.previewZoomed.set(false);
+      this.linkCopied.set(false);
+      const body = this.elementRef.nativeElement.querySelector('.case-modal__body') as HTMLElement | null;
+      if (body) {
+        body.scrollTop = 0;
+      }
+    }
+  }
+
+  buildShareUrl(): string {
     const origin =
       typeof window !== 'undefined'
         ? window.location.origin
         : 'https://devyurivieira.vercel.app';
-    const url = `${origin}/projects/${encodeURIComponent(this.project.id)}`;
-    const ok = await copyTextToClipboard(url);
+    const lang = this.i18n.currentLang();
+    const query = lang !== 'pt-BR' ? `?lang=${lang}` : '';
+    return `${origin}/projects/${encodeURIComponent(this.project.id)}${query}`;
+  }
+
+  async copyCaseUrl(): Promise<void> {
+    const ok = await copyTextToClipboard(this.buildShareUrl());
     this.linkCopied.set(ok);
     if (ok) {
       setTimeout(() => this.linkCopied.set(false), 2500);
@@ -167,6 +211,28 @@ export class CaseStudyModal {
       return;
     }
     this.closeModal();
+  }
+
+  @HostListener('document:keydown.arrowleft', ['$event'])
+  onArrowLeft(event: Event): void {
+    if (!this.canNavigateByArrow(event) || !this.prevProjectTitle) return;
+    this.navigatePrev.emit();
+  }
+
+  @HostListener('document:keydown.arrowright', ['$event'])
+  onArrowRight(event: Event): void {
+    if (!this.canNavigateByArrow(event) || !this.nextProjectTitle) return;
+    this.navigateNext.emit();
+  }
+
+  private canNavigateByArrow(event: Event): boolean {
+    if (this.previewZoomed()) return false;
+    if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
+      return false;
+    }
+    const target = event.target as HTMLElement | null;
+    const tag = target?.tagName?.toUpperCase();
+    return tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT';
   }
 
   togglePreviewZoom(): void {
