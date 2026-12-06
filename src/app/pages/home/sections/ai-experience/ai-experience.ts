@@ -123,8 +123,23 @@ export class AiExperienceSection {
   }
 
   openProjectCase(projectId: string): void {
-    if (isPlatformBrowser(this.platformId)) {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections'));
+
+    const dispatchOpen = () => {
+      const projectsEl = document.getElementById('projects');
+      if (projectsEl && typeof projectsEl.scrollIntoView === 'function') {
+        projectsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       window.dispatchEvent(new CustomEvent('portfolio:open-case', { detail: { projectId } }));
+    };
+
+    const projectsEl = document.getElementById('projects');
+    if (projectsEl && projectsEl.classList.contains('home__section-placeholder')) {
+      setTimeout(dispatchOpen, 80);
+    } else {
+      dispatchOpen();
     }
   }
 }
