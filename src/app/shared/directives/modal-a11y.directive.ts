@@ -19,6 +19,7 @@ const FOCUSABLE_SELECTOR = [
 
 let openModalCount = 0;
 let savedBodyOverflow = '';
+const activeModalStack: HTMLElement[] = [];
 
 @Directive({
   selector: '[appModalA11y]',
@@ -37,7 +38,11 @@ export class ModalA11yDirective implements AfterViewInit, OnDestroy {
     const host = this.elementRef.nativeElement;
     if (!host.isConnected) return;
 
-    // Defer focus trapping to Command Palette when it is stacked on top of another modal
+    const topHost = activeModalStack[activeModalStack.length - 1];
+    if (topHost && topHost !== host) {
+      return;
+    }
+
     const cmdBackdrop = document.querySelector<HTMLElement>('.cmd-backdrop');
     if (cmdBackdrop && !host.contains(cmdBackdrop) && host !== cmdBackdrop) {
       return;
@@ -70,6 +75,7 @@ export class ModalA11yDirective implements AfterViewInit, OnDestroy {
     }
 
     this.previousActiveElement = document.activeElement as HTMLElement | null;
+    activeModalStack.push(this.elementRef.nativeElement);
 
     if (openModalCount === 0) {
       savedBodyOverflow = document.body.style.overflow;
@@ -97,6 +103,12 @@ export class ModalA11yDirective implements AfterViewInit, OnDestroy {
     }
 
     document.removeEventListener('keydown', this.onKeydown, true);
+
+    const host = this.elementRef.nativeElement;
+    const idx = activeModalStack.lastIndexOf(host);
+    if (idx !== -1) {
+      activeModalStack.splice(idx, 1);
+    }
 
     if (this.didLockScroll) {
       openModalCount = Math.max(0, openModalCount - 1);

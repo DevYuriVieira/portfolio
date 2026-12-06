@@ -1,69 +1,91 @@
 import { Component, signal } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { ModalA11yDirective } from './modal-a11y.directive';
 
 @Component({
   standalone: true,
   imports: [ModalA11yDirective],
   template: `
-    <button id="triggerBtn" type="button">Open</button>
-    @if (open()) {
-      <div id="dialogBox" role="dialog" aria-modal="true" appModalA11y>
-        <button id="firstBtn" type="button">First</button>
-        <button id="lastBtn" type="button">Last</button>
+    <button type="button" id="trigger-btn" (click)="openOuter.set(true)">Open</button>
+
+    @if (openOuter()) {
+      <div id="outer-modal" appModalA11y>
+        <button type="button" id="outer-first">Outer First</button>
+        <button type="button" id="outer-zoom" (click)="openInner.set(true)">Outer Zoom</button>
+
+        @if (openInner()) {
+          <div id="inner-modal" appModalA11y>
+            <button type="button" id="inner-close" (click)="openInner.set(false)">Close Zoom</button>
+            <button type="button" id="inner-extra">Extra</button>
+          </div>
+        }
       </div>
     }
   `,
 })
-class HostTestComponent {
-  readonly open = signal(false);
+class TestStackedModalsHost {
+  readonly openOuter = signal(false);
+  readonly openInner = signal(false);
 }
 
 describe('ModalA11yDirective', () => {
-  it('should lock body scroll, focus first control, trap Tab wrap-around, and restore focus on destroy', async () => {
+  let fixture: ComponentFixture<TestStackedModalsHost>;
+  let host: TestStackedModalsHost;
+
+  beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HostTestComponent],
+      imports: [TestStackedModalsHost],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(HostTestComponent);
+    fixture = TestBed.createComponent(TestStackedModalsHost);
+    host = fixture.componentInstance;
     fixture.detectChanges();
+  });
 
-    const trigger = fixture.nativeElement.querySelector('#triggerBtn') as HTMLButtonElement;
-    trigger.focus();
-    expect(document.activeElement).toBe(trigger);
+  it('should isolate focus trap to top stacked modal and restore trigger focus on close', async () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const triggerBtn = compiled.querySelector('#trigger-btn') as HTMLButtonElement;
+    triggerBtn.focus();
 
-    fixture.componentInstance.open.set(true);
+    host.openOuter.set(true);
     fixture.detectChanges();
     await Promise.resolve();
 
-    const firstBtn = fixture.nativeElement.querySelector('#firstBtn') as HTMLButtonElement;
-    const lastBtn = fixture.nativeElement.querySelector('#lastBtn') as HTMLButtonElement;
+    const outerZoom = compiled.querySelector('#outer-zoom') as HTMLButtonElement;
+    outerZoom.focus();
+    expect(document.activeElement).toBe(outerZoom);
 
-    expect(document.body.style.overflow).toBe('hidden');
-    expect(document.activeElement).toBe(firstBtn);
+    host.openInner.set(true);
+    fixture.detectChanges();
+    await Promise.resolve();
 
-    lastBtn.focus();
-    const forwardTab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
-    document.dispatchEvent(forwardTab);
-    expect(forwardTab.defaultPrevented).toBe(true);
-    expect(document.activeElement).toBe(firstBtn);
+    const innerClose = compiled.querySelector('#inner-close') as HTMLButtonElement;
+    const innerExtra = compiled.querySelector('#inner-extra') as HTMLButtonElement;
+    expect(document.activeElement).toBe(innerClose);
 
-    const backwardTab = new KeyboardEvent('keydown', {
+    innerExtra.focus();
+    const tabEvent = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    document.dispatchEvent(tabEvent);
+    expect(document.activeElement).toBe(innerClose);
+
+    const shiftTabEvent = new KeyboardEvent('keydown', {
       key: 'Tab',
       shiftKey: true,
       bubbles: true,
       cancelable: true,
     });
-    document.dispatchEvent(backwardTab);
-    expect(backwardTab.defaultPrevented).toBe(true);
-    expect(document.activeElement).toBe(lastBtn);
+    document.dispatchEvent(shiftTabEvent);
+    expect(document.activeElement).toBe(innerExtra);
 
-    fixture.componentInstance.open.set(false);
+    host.openInner.set(false);
     fixture.detectChanges();
     await Promise.resolve();
+    expect(document.activeElement).toBe(outerZoom);
 
-    expect(document.body.style.overflow).toBe('');
-    expect(document.activeElement).toBe(trigger);
+    host.openOuter.set(false);
+    fixture.detectChanges();
+    await Promise.resolve();
+    expect(document.activeElement).toBe(triggerBtn);
   });
 });

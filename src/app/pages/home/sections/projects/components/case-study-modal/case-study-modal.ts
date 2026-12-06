@@ -121,7 +121,7 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
 @Component({
   selector: 'app-case-study-modal',
   standalone: true,
-  imports: [Heading],
+  imports: [Heading, ModalA11yDirective],
   hostDirectives: [ModalA11yDirective],
   templateUrl: './case-study-modal.html',
   styleUrl: './case-study-modal.scss',

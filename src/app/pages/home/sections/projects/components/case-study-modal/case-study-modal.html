@@ -210,17 +210,22 @@
   </div>
 
   @if (previewZoomed() && project.previewImage && !project.confidential) {
-    <div class="case-modal__lightbox" (click)="togglePreviewZoom()" role="dialog" aria-modal="true"
+    <div class="case-modal__lightbox" appModalA11y (click)="togglePreviewZoom()" role="dialog" aria-modal="true"
       [attr.aria-label]="project.previewCaption || project.title">
       <button type="button" class="case-modal__lightbox-close" (click)="togglePreviewZoom()"
         [attr.aria-label]="labels().closeZoomAria">
         ✕
       </button>
-      <img
-        [src]="project.previewImage"
-        [alt]="project.previewCaption || project.title"
-        class="case-modal__lightbox-img"
-        (click)="$event.stopPropagation()" />
+      <figure class="case-modal__lightbox-content" (click)="$event.stopPropagation()">
+        <img
+          [src]="project.previewImage"
+          [alt]="project.previewCaption || project.title"
+          class="case-modal__lightbox-img" />
+        <figcaption class="case-modal__lightbox-caption">
+          <span>{{ project.previewCaption || project.title }}</span>
+          <kbd class="case-modal__lightbox-esc">ESC</kbd>
+        </figcaption>
+      </figure>
     </div>
   }
 </div>
