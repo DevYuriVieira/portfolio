@@ -78,18 +78,17 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       const languageSelectors = [
         '.header__lang-btn[aria-label="Português (Brasil)"]',
         '.header__lang-btn[aria-label="English (US)"]',
-        '.header__lang-btn[aria-label="Español (España)"]',
+        '.header__lang-btn[aria-label="Español"]',
       ];
 
       for (const selector of languageSelectors) {
         const btn = page.locator(selector);
-        if (await btn.isVisible()) {
-          await btn.click();
-          const results = await new AxeBuilder({ page })
-            .withTags(['wcag2a', 'wcag2aa'])
-            .analyze();
-          expect(results.violations).toEqual([]);
-        }
+        await expect(btn).toBeVisible();
+        await btn.click();
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa'])
+          .analyze();
+        expect(results.violations).toEqual([]);
       }
     });
   });

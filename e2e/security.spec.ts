@@ -5,6 +5,10 @@ test.describe('Non-Functional Testing: Security & Defensive Audit Suite', () => 
   test('should protect against reverse tabnabbing on all target="_blank" external links', async ({ page }) => {
     await page.goto('/');
     await page.waitForSelector('#top', { state: 'attached' });
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections')));
+    await expect(page.locator('app-about #about')).toBeAttached({ timeout: 10000 });
+    await expect(page.locator('app-projects #projects')).toBeAttached({ timeout: 10000 });
+    await expect(page.locator('app-contact #contact')).toBeAttached({ timeout: 10000 });
 
     const blankLinks = page.locator('a[target="_blank"]');
     const count = await blankLinks.count();
@@ -24,6 +28,10 @@ test.describe('Non-Functional Testing: Security & Defensive Audit Suite', () => 
 
   test('should enforce secure protocols (HTTPS / Mailto) for all navigation anchors', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections')));
+    await expect(page.locator('app-about #about')).toBeAttached({ timeout: 10000 });
+    await expect(page.locator('app-projects #projects')).toBeAttached({ timeout: 10000 });
+    await expect(page.locator('app-contact #contact')).toBeAttached({ timeout: 10000 });
 
     const allLinks = page.locator('a[href]');
     const count = await allLinks.count();

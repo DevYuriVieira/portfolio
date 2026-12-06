@@ -32,7 +32,7 @@ describe('FooterComponent', () => {
 
   it('should expose engineering quality badges and GitHub repository link', () => {
     const labels = component.labels();
-    expect(labels.badgeTestsMetric).toContain('235+');
+    expect(labels.badgeTestsMetric).toContain('250+');
     expect(labels.badgeA11yMetric).toContain('WCAG 2.1');
     expect(labels.badgePwaMetric).toContain('PWA');
     expect(labels.badgeSignalsMetric).toContain('Angular 22');
