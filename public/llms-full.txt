@@ -189,6 +189,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **ICT Residency 12** (120 hours | Oct 2025 - Dec 2025) - *Universidade Estadual do Ceará (UECE)*
 
 ### Professional Certifications
+- **Applied Cloud (30h)** - Venturus
 - **Software Testing & Quality Assurance (24h)** - Instituto de Pesquisas Eldorado
 - **Lean Six Sigma White Belt** - Frons
 - **Front-End Web Development with Artificial Intelligence** - Senac RJ

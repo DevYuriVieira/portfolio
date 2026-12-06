@@ -749,8 +749,9 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">CERTIFICAÇÕES &amp; FORMAÇÃO COMPLEMENTAR</h2>
       <ul class="cert-list">
-        <li><strong>Programação em Python / Django (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Intermediário/Avançado</strong> - Matera</li>
-        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Programação em Python / Django (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO</li>
+        <li><strong>Cloud Aplicada (30 h)</strong> - Venturus &nbsp;|&nbsp; <strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado</li>
+        <li><strong>SQL Intermediário/Avançado</strong> - Matera &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
@@ -943,8 +944,9 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
-        <li><strong>Python / Django Programming (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Intermediate/Advanced</strong> - Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django Programming (168 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO</li>
+        <li><strong>Applied Cloud (30 h)</strong> - Venturus &nbsp;|&nbsp; <strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado</li>
+        <li><strong>SQL Intermediate/Advanced</strong> - Matera &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson</li>
       </ul>
     </section>
 
@@ -1137,8 +1139,9 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">CERTIFICAÇÕES &amp; FORMAÇÃO COMPLEMENTAR</h2>
       <ul class="cert-list">
-        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End com IA (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera</li>
-        <li><strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End com IA (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack (132 h)</strong> - DIO</li>
+        <li><strong>Cloud Aplicada (30 h)</strong> - Venturus &nbsp;|&nbsp; <strong>Fundamentos em Teste de Software (24 h)</strong> - Instituto Eldorado</li>
+        <li><strong>SQL Avançado</strong> - Matera &nbsp;|&nbsp; <strong>Inglês Completo</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
@@ -1331,8 +1334,9 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">CERTIFICATIONS &amp; ADDITIONAL TRAINING</h2>
       <ul class="cert-list">
-        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera</li>
-        <li><strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
+        <li><strong>Python / Django (168 h)</strong> &amp; <strong>Front-End with AI (80 h)</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp (132 h)</strong> - DIO</li>
+        <li><strong>Applied Cloud (30 h)</strong> - Venturus &nbsp;|&nbsp; <strong>Software Testing Fundamentals (24 h)</strong> - Instituto Eldorado</li>
+        <li><strong>Advanced SQL</strong> - Matera &nbsp;|&nbsp; <strong>English Program (Completed)</strong> - Wizard by Pearson &nbsp;|&nbsp; <strong>White Belt Lean Six Sigma</strong> - Frons</li>
       </ul>
     </section>
 
