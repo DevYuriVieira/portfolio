@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { I18nService, SeoService } from '@core';
-import { ModalLoader } from '@shared';
+import { ModalLoader, SpotlightDirective, TiltDirective } from '@shared';
 import { Button, Container, Heading, Link, Section, Text } from '@ui';
 import { ArchitectureModal } from './components/architecture-modal/architecture-modal';
 import { FleetOpsModal } from './components/fleetops-modal/fleetops-modal';
@@ -82,6 +82,8 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
     FarmFlowModal,
     CaseStudyModal,
     ModalLoader,
+    SpotlightDirective,
+    TiltDirective,
   ],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',

@@ -23,6 +23,9 @@ export interface Project {
   readonly architectureDecisions?: readonly string[];
   readonly development?: string;
   readonly highlights?: readonly string[];
+  readonly impactMetrics?: readonly string[];
+  readonly previewImage?: string;
+  readonly previewCaption?: string;
   readonly results?: string;
   readonly summaryProblem?: string;
   readonly summarySolution?: string;

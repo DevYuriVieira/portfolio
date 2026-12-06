@@ -59,6 +59,7 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: 'Extracción de recetas con score de confianza, motor de recomendación por estilo de vida y ciclo RECOMMENDED/SOLD/CANCELLED',
     results:
       'Estandarización técnica y comercial de la recomendación de lentes en tiendas ZEISS Vision Center y ópticas asociadas; eliminación de errores de ingreso manual mediante OCR/RAG con índice de confianza; visibilidad en tiempo real de tasas de conversión y lentes más vendidas; y seguridad corporativa con RBAC y auditoría de sesiones.',
+    impactMetrics: ['MVP Corporativo ZEISS', 'WebFlux + n8n OCR/RAG', 'Squad Ágil 11 Devs'],
     links: {},
   },
   {
@@ -114,6 +115,7 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '300 pruebas automatizadas (0 fallas), 278 RPS en escrituras ACID en k6 y cero pérdida de eventos ante fallas',
     results:
       '300 pruebas automatizadas aprobadas (0 fallas); rendimiento sostenido de 278 RPS en escrituras ACID de dominio en PostgreSQL; recuperación en < 15ms bajo picos de tráfico; cero pérdida de eventos bajo caída de RabbitMQ y revisión arquitectural verificada.',
+    impactMetrics: ['300 Pruebas xUnit', '278 req/s ACID (k6)', 'RabbitMQ Outbox + DLQ'],
     links: {
       github: 'https://github.com/DevYuriVieira/fleetops-api',
     },
@@ -170,6 +172,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '180 pruebas automatizadas, 1,135 ms P95 extremo a extremo, 22,05 ns | 0 B en BenchmarkDotNet y cero pérdida offline',
     results:
       '180 pruebas automatizadas aprobadas (98,0% cobertura Storage / 94,0% Domain); latencia P95 de 1,135 ms (44 veces por debajo del presupuesto de 50 ms); 22,05 ns con 0 B asignados en normalización + lookup L1; y resiliencia total ante cortes WAN.',
+    impactMetrics: ['22,05 ns | 0 B Hot-Path', '1,135 ms P95 Edge AI', '180 Pruebas + SQLite WAL'],
+    previewImage: 'assets/projects/gatesight-console.webp',
+    previewCaption: 'GateSight — Consola Edge ANPR en tiempo real con inferencia ONNX y cola offline',
     links: {
       github: 'https://github.com/DevYuriVieira/GateSight',
     },
@@ -225,6 +230,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '6.847,9 req/s (P95 5,33 ms, 0 conflictos), ~97,5 KiB/tenant y 106 pruebas automatizadas con Testcontainers',
     results:
       '6.847,9 req/s sostenidos (P95 = 5,33 ms) con cero dobles reservas; huella de memoria de ~97,5 KiB por tenant; y aislamiento multi-tenant demostrado en PostgreSQL 17 RLS y Redis 7.4 mediante 106 pruebas automatizadas.',
+    impactMetrics: ['6.847 req/s (P95 5,3 ms)', 'Redis 7.4 Lua Leases', '106 Pruebas Testcontainers'],
+    previewImage: 'assets/projects/parkmesh-digital-twin.webp',
+    previewCaption: 'ParkMesh — Gemelo Digital 2D CAD/BMS con enrutamiento espacial A* en 3 pisos',
     links: {
       github: 'https://github.com/DevYuriVieira/parkmesh',
     },
@@ -282,6 +290,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '258+ pruebas automatizadas, 95,53% JaCoCo, 92% PITest mutation score, 98,67 KB gzip inicial y 0px overflow en 5 viewports',
     results:
       '258+ pruebas automatizadas aprobadas (184 Surefire + 74 Vitest + Playwright E2E en 5 viewports); 95,53% de cobertura JaCoCo y 92% de mutation score en PITest; bundle inicial ligero de 98,67 KB gzip con 0 any; y cero dobles reservas bajo contención con Virtual Threads.',
+    impactMetrics: ['Cabinas 3D React 19/R3F', '95,5% JaCoCo · 92% PITest', '258+ Pruebas · 14 ArchUnit'],
+    previewImage: 'assets/projects/skybook-cabin.webp',
+    previewCaption: 'Skybook — Exploración procedimental 3D de cabinas A380-800 y B777-300ER en React 19/R3F',
     links: {
       github: 'https://github.com/DevYuriVieira/skybook-frontend',
       githubLabel: 'GitHub (Frontend)',
@@ -340,6 +351,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '47 pruebas Surefire (0 warnings), 92,84% JaCoCo, Testcontainers LocalStack + PG16 y deploy inmutable keyless',
     results:
       '47 pruebas automatizadas aprobadas con 0 warnings (-Werror), 92,84% de cobertura de líneas y 92,94% de instrucciones en JaCoCo, 10 reglas ArchUnit validadas, integración real con LocalStack 4.0 + PostgreSQL 16 y stack AWS en Terraform con OIDC.',
+    impactMetrics: ['AWS S3/SQS + Terraform', '92,8% JaCoCo · 0 Warnings', '47 Pruebas LocalStack+PG16'],
+    previewImage: 'assets/projects/ledgerpulse-console.webp',
+    previewCaption: 'LedgerPulse — Consola institucional USD de conciliación financiera con AWS Claim-Check',
     links: {
       github: 'https://github.com/DevYuriVieira/LedgerPulse',
     },
@@ -461,6 +475,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '100/100 Lighthouse, 170 pruebas Vitest, 47 specs Playwright en 26 pantallas y bundle de 32 kB',
     results:
       'Plataforma comercial en producción con nota máxima de 100/100 en todas las categorías de Google Lighthouse (LCP < 0.8s, CLS = 0.00, INP < 16ms y bundle de 32 kB); aumento sustancial en la tasa de conversión de nuevos alumnos para el entrenador Vinicius Santos, entregando leads calificados con historial articular directo en WhatsApp; 170 pruebas automatizadas garantizando cero regresiones.',
+    impactMetrics: ['Cliente Real en Producción', '100/100 Lighthouse', '32 kB · 217 Pruebas'],
+    previewImage: 'assets/projects/work-fitness-preview.webp',
+    previewCaption: 'Work-Fitness — Plataforma comercial activa en producción con 100/100 en Google Lighthouse',
     links: {
       demo: 'https://viniciusantos.vercel.app/',
       demoLabel: 'Ver en Producción',
@@ -521,6 +538,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryResults: '~845 req/s in-memory y ~293 req/s transaccional bajo k6, 593 tests automatizados (455 en API + 138 en móvil) y poda en 0,026ms',
     results:
       'Sincronización 100% íntegra de datos de campo en zonas sin señal vía cola FIFO; cumplimiento normativo estricto con exigencias del MAPA; capacidad verificada en backend de ~845 req/s in-memory, 780,5 req/s en Rate Limiting y ~293 req/s en escritura transaccional con cero errores 5xx; 593 pruebas automatizadas garantizando estabilidad total.',
+    impactMetrics: ['593 Pruebas (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
+    previewImage: 'assets/projects/farmflow-dashboard.webp',
+    previewCaption: 'FarmFlow — Panel operativo E2E integrado a cola Offline-First y backend Java 21',
     links: {
       github: 'https://github.com/DevYuriVieira/farmflow-mobile',
       backendGithub: 'https://github.com/DevYuriVieira/farmflow-backend',

@@ -54,10 +54,11 @@
 
       <div class="projects__grid">
         @for (project of displayedProjects(); track project.id) {
-        <article class="projects__card" [class.projects__card--confidential]="project.confidential"
-          [class.projects__card--featured]="project.featured">
+        <article class="projects__card" appSpotlight [class.projects__card--confidential]="project.confidential"
+          [class.projects__card--featured]="project.featured"
+          [class.has-border-beam]="project.confidential">
           <div class="projects__card-body">
-            <div class="projects__visual" aria-hidden="true">
+            <div class="projects__visual" appTilt [tiltMax]="2.5" aria-hidden="true">
               @switch (project.id) {
                 @case ('zeiss-recommendation-assistant') {
                   <svg class="projects__visual-svg" viewBox="0 0 640 124" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -65,15 +66,15 @@
                     <rect x="20" y="34" width="112" height="56" rx="8" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.45" />
                     <text x="76" y="57" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="middle" font-family="monospace">React 19 UI</text>
                     <text x="76" y="74" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="monospace">ApexCharts + RX</text>
-                    <path d="M132 62H164" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M132 62H164" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="164" y="34" width="132" height="56" rx="8" fill="#111a2e" stroke="#22c55e" stroke-opacity="0.45" />
                     <text x="230" y="57" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="middle" font-family="monospace">Spring Boot 4</text>
                     <text x="230" y="74" fill="#86efac" font-size="9.5" text-anchor="middle" font-family="monospace">WebFlux + RBAC</text>
-                    <path d="M296 62H328" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M296 62H328" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="328" y="34" width="136" height="56" rx="8" fill="#1c1917" stroke="#eab308" stroke-opacity="0.55" />
                     <text x="396" y="57" fill="#fef08a" font-size="11" font-weight="600" text-anchor="middle" font-family="monospace">n8n OCR / RAG</text>
                     <text x="396" y="74" fill="#fcd34d" font-size="9.5" text-anchor="middle" font-family="monospace">Human-in-the-Loop</text>
-                    <path d="M464 62H496" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M464 62H496" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="496" y="34" width="124" height="56" rx="8" fill="#111a2e" stroke="#a855f7" stroke-opacity="0.45" />
                     <text x="558" y="57" fill="#e2e8f0" font-size="11" font-weight="600" text-anchor="middle" font-family="monospace">PostgreSQL 18</text>
                     <text x="558" y="74" fill="#d8b4fe" font-size="9.5" text-anchor="middle" font-family="monospace">ZEISS Engine</text>
@@ -85,15 +86,15 @@
                     <rect x="16" y="28" width="96" height="56" rx="8" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.5" />
                     <text x="64" y="51" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">.NET 10 API</text>
                     <text x="64" y="67" fill="#7dd3fc" font-size="9" text-anchor="middle" font-family="monospace">C# 14 · DDD</text>
-                    <path d="M112 56H136" stroke="#38bdf8" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M112 56H136" stroke="#38bdf8" stroke-width="1.5" />
                     <rect x="136" y="28" width="114" height="56" rx="8" fill="#111a2e" stroke="#22c55e" stroke-opacity="0.5" />
                     <text x="193" y="51" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">PG18 Outbox</text>
                     <text x="193" y="67" fill="#86efac" font-size="9" text-anchor="middle" font-family="monospace">SKIP LOCKED</text>
-                    <path d="M250 56H274" stroke="#f97316" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M250 56H274" stroke="#f97316" stroke-width="1.5" />
                     <rect x="274" y="28" width="84" height="56" rx="8" fill="#1c1512" stroke="#f97316" stroke-opacity="0.55" />
                     <text x="316" y="51" fill="#fed7aa" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">RabbitMQ</text>
                     <text x="316" y="67" fill="#fdba74" font-size="9" text-anchor="middle" font-family="monospace">TTL + DLQ</text>
-                    <path d="M358 56H376" stroke="#a855f7" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M358 56H376" stroke="#a855f7" stroke-width="1.5" />
                     <rect x="376" y="28" width="68" height="56" rx="8" fill="#151026" stroke="#a855f7" stroke-opacity="0.5" />
                     <text x="410" y="51" fill="#e9d5ff" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">OTel</text>
                     <text x="410" y="67" fill="#c084fc" font-size="8.5" text-anchor="middle" font-family="monospace">300 tests</text>
@@ -105,11 +106,11 @@
                     <rect x="16" y="26" width="128" height="60" rx="8" fill="#0d201a" stroke="#10b981" stroke-opacity="0.55" />
                     <text x="80" y="50" fill="#ecfdf5" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">Expo Offline-First</text>
                     <text x="80" y="67" fill="#6ee7b7" font-size="9" text-anchor="middle" font-family="monospace">FIFO Queue + SHA-256</text>
-                    <path d="M144 56H178" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <path class="svg-flow-line" d="M144 56H178" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 3" />
                     <rect x="178" y="26" width="132" height="60" rx="8" fill="#101c26" stroke="#38bdf8" stroke-opacity="0.5" />
                     <text x="244" y="50" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">Java 21 VThreads</text>
                     <text x="244" y="67" fill="#7dd3fc" font-size="9" text-anchor="middle" font-family="monospace">845 RPS · Spring 4</text>
-                    <path d="M310 56H336" stroke="#38bdf8" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M310 56H336" stroke="#38bdf8" stroke-width="1.5" />
                     <rect x="336" y="26" width="108" height="60" rx="8" fill="#111a2e" stroke="#a855f7" stroke-opacity="0.45" />
                     <text x="390" y="50" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">PG17 + AMQP</text>
                     <text x="390" y="67" fill="#d8b4fe" font-size="9" text-anchor="middle" font-family="monospace">593 tests</text>
@@ -138,15 +139,15 @@
                     <rect x="14" y="28" width="102" height="56" rx="8" fill="#0f1b2d" stroke="#0ea5e9" stroke-opacity="0.55" />
                     <text x="65" y="51" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">ONNX Edge</text>
                     <text x="65" y="67" fill="#7dd3fc" font-size="8.5" text-anchor="middle" font-family="monospace">Span&lt;T&gt; · 0 B</text>
-                    <path d="M116 56H136" stroke="#0ea5e9" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M116 56H136" stroke="#0ea5e9" stroke-width="1.5" />
                     <rect x="136" y="28" width="104" height="56" rx="8" fill="#111a2e" stroke="#22c55e" stroke-opacity="0.5" />
                     <text x="188" y="51" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">450ms Vote</text>
                     <text x="188" y="67" fill="#86efac" font-size="8.5" text-anchor="middle" font-family="monospace">22ns L1 Cache</text>
-                    <path d="M240 56H260" stroke="#22c55e" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M240 56H260" stroke="#22c55e" stroke-width="1.5" />
                     <rect x="260" y="28" width="100" height="56" rx="8" fill="#171426" stroke="#a855f7" stroke-opacity="0.5" />
                     <text x="310" y="51" fill="#f3e8ff" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">SQLite WAL</text>
                     <text x="310" y="67" fill="#d8b4fe" font-size="8.5" text-anchor="middle" font-family="monospace">ACID Outbox</text>
-                    <path d="M360 56H378" stroke="#f59e0b" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M360 56H378" stroke="#f59e0b" stroke-width="1.5" />
                     <rect x="378" y="28" width="68" height="56" rx="8" fill="#1c1610" stroke="#f59e0b" stroke-opacity="0.55" />
                     <text x="412" y="51" fill="#fde68a" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">1.1ms P95</text>
                     <text x="412" y="67" fill="#fcd34d" font-size="8.5" text-anchor="middle" font-family="monospace">180 tests</text>
@@ -158,15 +159,15 @@
                     <rect x="14" y="28" width="100" height="56" rx="8" fill="#0d2129" stroke="#14b8a6" stroke-opacity="0.55" />
                     <text x="64" y="51" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">3-Deck A*</text>
                     <text x="64" y="67" fill="#5eead4" font-size="8.5" text-anchor="middle" font-family="monospace">120 Bays Graph</text>
-                    <path d="M114 56H134" stroke="#14b8a6" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M114 56H134" stroke="#14b8a6" stroke-width="1.5" />
                     <rect x="134" y="28" width="106" height="56" rx="8" fill="#1c1215" stroke="#f43f5e" stroke-opacity="0.5" />
                     <text x="187" y="51" fill="#ffe4e6" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">Redis 7.4 Lua</text>
                     <text x="187" y="67" fill="#fda4af" font-size="8.5" text-anchor="middle" font-family="monospace">Fencing Lease</text>
-                    <path d="M240 56H260" stroke="#38bdf8" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M240 56H260" stroke="#38bdf8" stroke-width="1.5" />
                     <rect x="260" y="28" width="100" height="56" rx="8" fill="#111a2e" stroke="#38bdf8" stroke-opacity="0.5" />
                     <text x="310" y="51" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">PG17 + MQTT</text>
                     <text x="310" y="67" fill="#7dd3fc" font-size="8.5" text-anchor="middle" font-family="monospace">RLS · SignalR</text>
-                    <path d="M360 56H378" stroke="#22c55e" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M360 56H378" stroke="#22c55e" stroke-width="1.5" />
                     <rect x="378" y="28" width="68" height="56" rx="8" fill="#0d201a" stroke="#22c55e" stroke-opacity="0.55" />
                     <text x="412" y="51" fill="#bbf7d0" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">6.8k RPS</text>
                     <text x="412" y="67" fill="#86efac" font-size="8.5" text-anchor="middle" font-family="monospace">106 tests</text>
@@ -178,15 +179,15 @@
                     <rect x="14" y="28" width="104" height="56" rx="8" fill="#111d33" stroke="#eab308" stroke-opacity="0.55" />
                     <text x="66" y="51" fill="#fef08a" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">React 19 · R3F</text>
                     <text x="66" y="67" fill="#fde047" font-size="8.5" text-anchor="middle" font-family="monospace">3D A380 &amp; B777</text>
-                    <path d="M118 56H138" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M118 56H138" stroke="#eab308" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="138" y="28" width="106" height="56" rx="8" fill="#101f2d" stroke="#38bdf8" stroke-opacity="0.5" />
                     <text x="191" y="51" fill="#e2e8f0" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">Java 21 · SB 4.1</text>
                     <text x="191" y="67" fill="#7dd3fc" font-size="8.5" text-anchor="middle" font-family="monospace">13 Hex Modules</text>
-                    <path d="M244 56H264" stroke="#38bdf8" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M244 56H264" stroke="#38bdf8" stroke-width="1.5" />
                     <rect x="264" y="28" width="96" height="56" rx="8" fill="#1c1215" stroke="#f43f5e" stroke-opacity="0.5" />
                     <text x="312" y="51" fill="#ffe4e6" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">Redis 7 + PG16</text>
                     <text x="312" y="67" fill="#fda4af" font-size="8.5" text-anchor="middle" font-family="monospace">Lua · Outbox</text>
-                    <path d="M360 56H378" stroke="#22c55e" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M360 56H378" stroke="#22c55e" stroke-width="1.5" />
                     <rect x="378" y="28" width="68" height="56" rx="8" fill="#0d201a" stroke="#22c55e" stroke-opacity="0.55" />
                     <text x="412" y="51" fill="#bbf7d0" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">92% PIT</text>
                     <text x="412" y="67" fill="#86efac" font-size="8.5" text-anchor="middle" font-family="monospace">258+ tests</text>
@@ -198,15 +199,15 @@
                     <rect x="14" y="28" width="104" height="56" rx="8" fill="#0d221c" stroke="#10b981" stroke-opacity="0.55" />
                     <text x="66" y="51" fill="#ecfdf5" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">S3 Claim-Check</text>
                     <text x="66" y="67" fill="#6ee7b7" font-size="8.5" text-anchor="middle" font-family="monospace">Presigned PUT</text>
-                    <path d="M118 56H138" stroke="#10b981" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M118 56H138" stroke="#10b981" stroke-width="1.5" />
                     <rect x="138" y="28" width="104" height="56" rx="8" fill="#101f2d" stroke="#f59e0b" stroke-opacity="0.55" />
                     <text x="190" y="51" fill="#fef3c7" font-size="10" font-weight="600" text-anchor="middle" font-family="monospace">SQS + DLQ</text>
                     <text x="190" y="67" fill="#fcd34d" font-size="8.5" text-anchor="middle" font-family="monospace">Java 21 · SB 4.2</text>
-                    <path d="M242 56H262" stroke="#f59e0b" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M242 56H262" stroke="#f59e0b" stroke-width="1.5" />
                     <rect x="262" y="28" width="100" height="56" rx="8" fill="#171426" stroke="#8b5cf6" stroke-opacity="0.55" />
                     <text x="312" y="51" fill="#f3e8ff" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">Terraform IaC</text>
                     <text x="312" y="67" fill="#c4b5fd" font-size="8.5" text-anchor="middle" font-family="monospace">ECS + OIDC</text>
-                    <path d="M362 56H378" stroke="#22c55e" stroke-width="1.5" />
+                    <path class="svg-flow-line" d="M362 56H378" stroke="#22c55e" stroke-width="1.5" />
                     <rect x="378" y="28" width="68" height="56" rx="8" fill="#0d201a" stroke="#22c55e" stroke-opacity="0.55" />
                     <text x="412" y="51" fill="#bbf7d0" font-size="9.5" font-weight="600" text-anchor="middle" font-family="monospace">92.8% Cov</text>
                     <text x="412" y="67" fill="#86efac" font-size="8.5" text-anchor="middle" font-family="monospace">47 tests</text>
@@ -218,11 +219,11 @@
                     <rect x="20" y="30" width="124" height="52" rx="8" fill="#111a2e" stroke="rgba(56,189,248,0.4)" />
                     <text x="82" y="53" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">{{ project.technologies[0] }}</text>
                     <text x="82" y="68" fill="#94a3b8" font-size="8.5" text-anchor="middle" font-family="monospace">Interface / Entry</text>
-                    <path d="M144 56H172" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M144 56H172" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="172" y="30" width="124" height="52" rx="8" fill="#111a2e" stroke="rgba(99,102,241,0.45)" />
                     <text x="234" y="53" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">{{ project.technologies[1] || 'Core Logic' }}</text>
                     <text x="234" y="68" fill="#a5b4fc" font-size="8.5" text-anchor="middle" font-family="monospace">Domain &amp; Rules</text>
-                    <path d="M296 56H324" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="3 3" />
+                    <path class="svg-flow-line" d="M296 56H324" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="3 3" />
                     <rect x="324" y="30" width="116" height="52" rx="8" fill="#111a2e" stroke="rgba(34,197,94,0.4)" />
                     <text x="382" y="53" fill="#e2e8f0" font-size="10.5" font-weight="600" text-anchor="middle" font-family="monospace">{{ project.technologies[2] || 'Persistence' }}</text>
                     <text x="382" y="68" fill="#86efac" font-size="8.5" text-anchor="middle" font-family="monospace">Data / Quality</text>
@@ -256,6 +257,14 @@
             <app-text variant="body" class="projects__card-description">
               {{ project.description || project.context }}
             </app-text>
+
+            @if (project.impactMetrics?.length) {
+              <ul class="projects__impact-pills" aria-label="Impact metrics">
+                @for (metric of project.impactMetrics; track $index) {
+                  <li class="projects__impact-pill">{{ metric }}</li>
+                }
+              </ul>
+            }
 
             <button
               type="button"

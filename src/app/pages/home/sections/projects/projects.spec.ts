@@ -244,5 +244,12 @@ describe('ProjectsSection', () => {
     expect(component.selectedCaseStudyProject()).toBeNull();
     expect(component.architectureModalOpen()).toBe(true);
   });
+
+  it('should render impact pills and spotlight attributes on project cards', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const pills = compiled.querySelectorAll('.projects__impact-pill');
+    expect(pills.length).toBeGreaterThan(0);
+    expect(compiled.querySelector('.projects__card')?.classList.contains('has-spotlight')).toBe(true);
+  });
 });
 
