@@ -168,12 +168,12 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Domain**: Modern Frontend Engineering, WebGL Shaders, Telemetry & Test Automation.
 - **Solution**: Developed with Angular 22 standalone components, native Angular Signals (`signal`, `computed`), and `ChangeDetectionStrategy.OnPush` across every component.
 - **Key Architectural Decisions**:
-  - Formal Architectural Decision Records (ADR-001 through ADR-005) documenting engineering invariants.
+  - Formal Architectural Decision Records (ADR-001 through ADR-006) documenting engineering invariants, including on-demand i18n project chunk splitting, LIFO modal focus stacking, CSP `wasm-unsafe-eval`, and post-build static `/projects/<id>` Open Graph pre-rendering.
   - Browser-native Real User Monitoring (RUM) telemetry service via `PerformanceObserver` tracking Core Web Vitals (LCP, CLS, INP, TTFB, Long Tasks) with 0 KB external bundle footprint.
   - Hardened with strict HTTP security headers (CSP, HSTS Preload, Permissions-Policy) and non-destructive TreeWalker Bionic Reading + composable CSS root accessibility filters.
   - GPU-accelerated WebGL / Three.js particle canvas with zero-allocation per-frame raycasting and automatic viewport/motion-preference pausing.
   - Dynamic trilingual internationalization (PT-BR, EN, ES) with canonical `/projects/<id>` case-study deep links across 20 engineering case studies.
-  - 3-layer automated testing suite: 199 Vitest unit tests (38 suites), 36 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits & visual regression, and 17 Cypress E2E specs (total: 252 automated tests, 100% pass rate).
+  - 3-layer automated testing suite: 200 Vitest unit tests (38 suites), 37 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits, static OG pre-render checks & visual regression, and 17 Cypress E2E specs (total: 254 automated tests, 100% pass rate).
 - **Technologies**: Angular 22, TypeScript 6.0, Three.js, WebGL, SCSS, Vitest, Playwright, Axe-core, Cypress, PWA, RUM Telemetry.
 
 ---

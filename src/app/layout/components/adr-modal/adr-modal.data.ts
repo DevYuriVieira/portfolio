@@ -275,6 +275,36 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Apenas headers HTTP de cache: Rejeitado pela incapacidade de funcionar offline ou permitir instalação como PWA.',
       ],
     },
+    {
+      id: 'adr-006',
+      code: 'ADR-006',
+      title: 'Code-Splitting de Dicionários i18n Sob Demanda, Pilha de Foco LIFO e Pré-Renderização Estática de Open Graph',
+      status: 'Accepted',
+      statusLabel: 'Aceito',
+      date: '2026-12',
+      deciders: 'Yuri Vieira Teixeira (Software Engineer)',
+      category: 'Arquitetura & SEO',
+      context:
+        'Carregar estaticamente todos os dicionários de estudos de caso (PT-BR, EN e ES) inflava o chunk de Projetos (~378 kB brutos), modais empilhados (CaseStudyModal + Lightbox) exigiam isolamento estrito de Tab/Shift+Tab, cabeçalhos CSP precisavam eliminar unsafe-eval sem quebrar WebAssembly e links /projects/:id precisavam de metadados Open Graph legíveis por crawlers sem executar JavaScript.',
+      decision:
+        'Dividir projects.data.en e projects.data.es via dynamic import() sob demanda mantendo PT-BR síncrono (~45% menos peso bruto no chunk de Projetos), adicionar pilha LIFO activeModalStack em ModalA11yDirective, endurecer script-src no Vercel para wasm-unsafe-eval e pré-renderizar HTML estático por rota /projects/<id> no pós-build (preservando o index.html raiz intacto para o ngsw.json do PWA).',
+      consequences: {
+        positive: [
+          'Redução de ~170 kB brutos no carregamento inicial da seção de Projetos (~45% menor)',
+          'Isolamento completo de foco por teclado em diálogos empilhados e restauração exata ao botão de origem',
+          'Bloqueio de eval()/new Function() arbitrários em CSP mantendo suporte WebAssembly ao VLibras',
+          'Previews ricos e individuais no LinkedIn/WhatsApp/Slack para cada link /projects/<id> sem custo de servidor SSR',
+        ],
+        negative: [
+          'Exige script pós-build determinístico integrado ao comando npm run build',
+          'Requer sincronia entre o sinal allRawProjects e o idioma ativo ao carregar chunks assíncronos',
+        ],
+      },
+      alternatives: [
+        'Angular SSR completo na Vercel: Rejeitado para preservar hospedagem estática instantânea em CDN e orçamento zero de cold start.',
+        'Manter os 3 idiomas no bundle principal de Projetos: Rejeitado por penalizar o visitante que consome apenas 1 idioma.',
+      ],
+    },
   ],
   en: [
     {
@@ -427,6 +457,36 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Browser HTTP cache headers only: Rejected due to inability to function offline or support PWA installation.',
       ],
     },
+    {
+      id: 'adr-006',
+      code: 'ADR-006',
+      title: 'On-Demand i18n Chunk Splitting, LIFO Modal Focus Stack, and Static Open Graph Pre-Rendering',
+      status: 'Accepted',
+      statusLabel: 'Accepted',
+      date: '2026-12',
+      deciders: 'Yuri Vieira Teixeira (Software Engineer)',
+      category: 'Architecture & SEO',
+      context:
+        'Statically bundling all three case study dictionaries inflated the Projects chunk (~378 kB raw), stacked dialogs (CaseStudyModal + Lightbox) required strict Tab trap isolation, CSP headers needed to drop unsafe-eval without breaking WebAssembly widgets, and /projects/:id deep links lacked crawler-readable Open Graph cards on non-JS social bots.',
+      decision:
+        'Split projects.data.en and projects.data.es via on-demand dynamic import() while keeping default PT-BR synchronous (~45% raw size reduction), introduce a LIFO activeModalStack in ModalA11yDirective, tighten Vercel CSP script-src to wasm-unsafe-eval, and emit static /projects/<id>/index.html files post-build while keeping the root index.html untouched for PWA ngsw.json integrity.',
+      consequences: {
+        positive: [
+          '~170 kB raw reduction on initial Projects section hydration (~45% smaller)',
+          'Deterministic keyboard focus trapping across stacked modals with exact trigger focus restoration',
+          'Blocks arbitrary eval()/new Function() XSS vectors while keeping WebAssembly enabled for VLibras',
+          'Rich per-project social preview cards on LinkedIn/WhatsApp/Slack with zero SSR server runtime',
+        ],
+        negative: [
+          'Adds a deterministic post-build TypeScript compilation step inside npm run build',
+          'Requires reactive language effect coordination when switching into lazy-loaded locales',
+        ],
+      },
+      alternatives: [
+        'Full Angular SSR runtime on Vercel: Rejected to keep instant static edge caching with zero serverless cold starts.',
+        'Static inline bundle of all 3 project locales: Rejected because 99% of sessions read a single language.',
+      ],
+    },
   ],
   es: [
     {
@@ -577,6 +637,36 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       alternatives: [
         'Script Workbox personalizado: Rechazado para evitar dependencias externas y usar integración nativa de Angular CLI.',
         'Solo cabeceras HTTP de caché: Rechazado por incapacidad de funcionar offline o permitir instalación PWA.',
+      ],
+    },
+    {
+      id: 'adr-006',
+      code: 'ADR-006',
+      title: 'División de Diccionarios i18n Bajo Demanda, Pila LIFO de Foco y Pre-Renderizado Estático Open Graph',
+      status: 'Accepted',
+      statusLabel: 'Aceptado',
+      date: '2026-12',
+      deciders: 'Yuri Vieira Teixeira (Software Engineer)',
+      category: 'Arquitectura & SEO',
+      context:
+        'Incluir estáticamente los 3 idiomas de casos de estudio inflaba el chunk de Proyectos (~378 kB), los diálogos apilados requerían aislamiento estricto de foco, la CSP debía eliminar unsafe-eval sin romper WebAssembly y las rutas /projects/:id necesitaban tarjetas Open Graph estáticas para bots sociales sin JavaScript.',
+      decision:
+        'Separar projects.data.en y projects.data.es mediante import() dinámico bajo demanda (~45% menos peso bruto), agregar una pila LIFO activeModalStack en ModalA11yDirective, endurecer script-src con wasm-unsafe-eval y generar /projects/<id>/index.html en post-build manteniendo intacto index.html raíz para PWA ngsw.json.',
+      consequences: {
+        positive: [
+          'Reducción de ~170 kB brutos al hidratar la sección de Proyectos',
+          'Aislamiento estricto de foco en modales apilados y restauración exacta del botón origen',
+          'Bloqueo de eval() manteniendo soporte WebAssembly para VLibras',
+          'Tarjetas sociales dedicadas por proyecto en LinkedIn y WhatsApp sin costo de servidor SSR',
+        ],
+        negative: [
+          'Requiere ejecutar el paso post-build determinístico dentro de npm run build',
+          'Exige sincronización reactiva entre idioma activo y carga asíncrona del catálogo',
+        ],
+      },
+      alternatives: [
+        'Angular SSR completo: Rechazado para preservar caché estático en edge con cero latencia de arranque.',
+        'Empaquetar los 3 idiomas juntos: Rechazado por penalizar innecesariamente al visitante.',
       ],
     },
   ],

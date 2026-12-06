@@ -80,4 +80,18 @@ describe('AdrModal', () => {
     component.onBackdropClick(fakeEvent);
     expect(closeSpy).toHaveBeenCalled();
   });
+
+  it('should expose localized ADR-006 covering i18n chunk splitting and static OG prerendering', () => {
+    component.selectAdr('adr-006');
+    expect(component.activeAdr().code).toBe('ADR-006');
+    expect(component.activeAdr().title).toContain('Open Graph');
+
+    i18n.setLang('en');
+    fixture.detectChanges();
+    expect(component.activeAdr().title).toContain('Chunk Splitting');
+
+    i18n.setLang('es');
+    fixture.detectChanges();
+    expect(component.activeAdr().title).toContain('División de Diccionarios');
+  });
 });
