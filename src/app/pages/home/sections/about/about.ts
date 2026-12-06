@@ -9,7 +9,6 @@ import {
   computed,
   effect,
   inject,
-  signal,
 } from '@angular/core';
 import { I18nService, SupportedLang } from '@core';
 import { SpotlightDirective, TiltDirective } from '@shared';
@@ -60,17 +59,11 @@ export class AboutSection implements AfterViewInit, OnDestroy {
   private readonly elementRef = inject(ElementRef);
   private readonly platformId = inject(PLATFORM_ID);
   private observer: IntersectionObserver | null = null;
-  private clockIntervalId: ReturnType<typeof setInterval> | null = null;
-
-  private readonly now = signal<Date>(new Date());
 
   readonly data = computed(() => getAboutData(this.i18n.currentLang()));
   readonly profile = computed(() => this.data().profile);
   readonly blocks = computed(() => this.data().blocks);
   readonly principles = computed(() => this.data().principles);
-  readonly localTimeDisplay = computed(() =>
-    formatBrazilLocalTime(this.now(), this.i18n.currentLang()),
-  );
 
   constructor() {
     effect(() => {
@@ -85,10 +78,6 @@ export class AboutSection implements AfterViewInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-
-    this.clockIntervalId = setInterval(() => {
-      this.now.set(new Date());
-    }, 30_000);
 
     if ('IntersectionObserver' in window) {
       this.observer = new IntersectionObserver(
@@ -127,9 +116,5 @@ export class AboutSection implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
-    if (this.clockIntervalId !== null) {
-      clearInterval(this.clockIntervalId);
-      this.clockIntervalId = null;
-    }
   }
 }

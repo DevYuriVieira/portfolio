@@ -2,6 +2,29 @@
   <app-container size="xl">
     <div class="about">
       <div class="about__top-grid">
+        <figure class="about__portrait-card has-border-beam" appTilt [tiltMax]="4" appSpotlight>
+          <div class="about__avatar-frame">
+            <img
+              [src]="profile().imageSrc"
+              [alt]="profile().imageAlt"
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="about__avatar" />
+          </div>
+
+          <figcaption class="about__portrait-caption">
+            <span class="about__identity-status">
+              <span class="about__identity-dot" aria-hidden="true"></span>
+              <span>{{ profile().status }}</span>
+            </span>
+            <span class="about__identity-name">{{ profile().name }}</span>
+            <span class="about__identity-role">{{ profile().role }}</span>
+            <span class="about__identity-location">{{ profile().locationBadge }}</span>
+          </figcaption>
+        </figure>
+
         <header class="about__header">
           <app-text variant="caption" element="span" class="about__eyebrow">
             {{ data().eyebrow }}
@@ -13,50 +36,6 @@
             {{ data().intro }}
           </app-text>
         </header>
-
-        <aside class="about__identity-card has-border-beam" appTilt [tiltMax]="3">
-          <div class="about__identity-top">
-            <div class="about__avatar-frame">
-              <img
-                [src]="profile().imageSrc"
-                [alt]="profile().imageAlt"
-                width="480"
-                height="480"
-                loading="lazy"
-                decoding="async"
-                class="about__avatar" />
-            </div>
-
-            <div class="about__identity-meta">
-              <span class="about__identity-status">
-                <span class="about__identity-dot" aria-hidden="true"></span>
-                <span>{{ profile().status }}</span>
-              </span>
-              <span class="about__identity-name">{{ profile().name }}</span>
-              <span class="about__identity-role">{{ profile().role }}</span>
-            </div>
-          </div>
-
-          <div class="about__identity-tags">
-            <span class="about__identity-pill">{{ profile().contractTag }}</span>
-            <span class="about__identity-pill">{{ profile().residencyTag }}</span>
-          </div>
-
-          <div class="about__identity-footer">
-            <div class="about__identity-clock">
-              <span class="about__identity-clock-label">{{ profile().localTimeLabel }} · {{ profile().locationShort }}</span>
-              <span class="about__identity-clock-value">{{ localTimeDisplay() }}</span>
-            </div>
-
-            <a
-              [href]="profile().cvUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="about__identity-cv">
-              {{ profile().cvCta }}
-            </a>
-          </div>
-        </aside>
       </div>
 
       <section class="about__journey" aria-labelledby="journey-heading">

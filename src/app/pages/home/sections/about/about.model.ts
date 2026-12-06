@@ -16,10 +16,5 @@ export interface AboutProfileCard {
   readonly imageAlt: string;
   readonly status: string;
   readonly role: string;
-  readonly contractTag: string;
-  readonly residencyTag: string;
-  readonly localTimeLabel: string;
-  readonly locationShort: string;
-  readonly cvUrl: string;
-  readonly cvCta: string;
+  readonly locationBadge: string;
 }
