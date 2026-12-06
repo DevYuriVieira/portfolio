@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/prerender-projects-og.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:run": "ng test --watch=false",
@@ -18,7 +18,8 @@
     "test:cypress": "cypress run",
     "cypress:open": "cypress open",
     "test:all": "npm run test:run && npm run test:e2e",
-    "generate:cv": "node scripts/generate-cvs.mjs"
+    "generate:cv": "node scripts/generate-cvs.mjs",
+    "generate:og": "node scripts/generate-og-image.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

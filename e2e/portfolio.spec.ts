@@ -39,6 +39,16 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       expect(content).toContain('Yuri Vieira');
       expect(content).toContain('https://devyurivieira.vercel.app/');
     });
+
+    test('should serve pre-rendered project Open Graph metadata on direct HTTP requests', async ({ request }) => {
+      test.skip(!process.env['PLAYWRIGHT_PROD_DIST'], 'Pre-rendered OG HTML runs against production dist');
+      const res = await request.get('/projects/ledgerpulse');
+      expect(res.ok()).toBe(true);
+      const html = await res.text();
+      expect(html).toContain('<title>LedgerPulse');
+      expect(html).toContain('https://devyurivieira.vercel.app/projects/ledgerpulse');
+      expect(html).toContain('https://devyurivieira.vercel.app/assets/projects/ledgerpulse-console.webp');
+    });
   });
 
   test.describe('2. Accessibility & Global Navigation', () => {
