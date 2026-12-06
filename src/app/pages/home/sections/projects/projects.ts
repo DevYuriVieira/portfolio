@@ -6,6 +6,7 @@ import {
   OnInit,
   PLATFORM_ID,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -18,7 +19,7 @@ import { FleetOpsModal } from './components/fleetops-modal/fleetops-modal';
 import { FarmFlowModal } from './components/farmflow-modal/farmflow-modal';
 import { CaseStudyModal } from './components/case-study-modal/case-study-modal';
 import { Project } from './project.model';
-import { getProjectsData } from './projects.data';
+import { getCachedProjectsData, getProjectsData, loadProjectsData } from './projects.data';
 
 export type ProjectFilterTrack = 'all' | 'fullstack' | 'backend' | 'frontend';
 
@@ -95,7 +96,7 @@ export class ProjectsSection implements OnInit {
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly platformId = inject(PLATFORM_ID);
 
-  readonly allRawProjects = computed(() => getProjectsData(this.i18n.currentLang()));
+  readonly allRawProjects = signal<readonly Project[]>(getProjectsData(this.i18n.currentLang()));
 
   readonly projects = computed<readonly Project[]>(() => {
     const raw = this.allRawProjects();
@@ -113,7 +114,32 @@ export class ProjectsSection implements OnInit {
   readonly architectureModalOpen = signal<boolean>(false);
   readonly fleetOpsModalOpen = signal<boolean>(false);
   readonly farmFlowModalOpen = signal<boolean>(false);
-  readonly selectedCaseStudyProject = signal<Project | null>(null);
+  private readonly selectedCaseStudyId = signal<string | null>(null);
+  readonly selectedCaseStudyProject = computed<Project | null>(() => {
+    const id = this.selectedCaseStudyId();
+    if (!id) return null;
+    return this.projects().find((p) => p.id === id) ?? null;
+  });
+
+  constructor() {
+    effect(() => {
+      const lang = this.i18n.currentLang();
+      const cached = getCachedProjectsData(lang);
+      if (cached) {
+        this.allRawProjects.set(cached);
+        const active = this.selectedCaseStudyProject();
+        if (active) this.applyProjectSeo(active);
+        return;
+      }
+      void loadProjectsData(lang).then((data) => {
+        if (this.i18n.currentLang() === lang) {
+          this.allRawProjects.set(data);
+          const active = this.selectedCaseStudyProject();
+          if (active) this.applyProjectSeo(active);
+        }
+      });
+    });
+  }
 
   readonly filteredProjects = computed<readonly Project[]>(() => {
     const filter = this.activeFilter();
@@ -228,6 +254,7 @@ export class ProjectsSection implements OnInit {
         'Dossier & Arquitectura - FarmFlow Ecosystem',
       ),
       techAriaLabel: t('Technologies used in the project', 'Tecnologias utilizadas no projeto', 'Tecnologías utilizadas en el proyecto'),
+      impactMetricsAria: t('Key impact metrics', 'Métricas de impacto do projeto', 'Métricas de impacto del proyecto'),
       collapseLabel: t('Collapse projects list', 'Recolher projetos do portfólio', 'Contraer proyectos del portafolio'),
       expandLabel: (_count?: number) => expandLabel,
       collapseText: t('Collapse projects', 'Recolher projetos', 'Contraer proyectos'),
@@ -251,7 +278,7 @@ export class ProjectsSection implements OnInit {
     if (projectIdFromRoute) {
       const match = this.allRawProjects().find((p) => p.id === projectIdFromRoute);
       if (match) {
-        this.selectedCaseStudyProject.set(match);
+        this.selectedCaseStudyId.set(match.id);
         this.applyProjectSeo(match);
       }
     }
@@ -276,19 +303,19 @@ export class ProjectsSection implements OnInit {
   }
 
   openCaseStudyModal(project: Project): void {
-    this.selectedCaseStudyProject.set(project);
+    this.selectedCaseStudyId.set(project.id);
     this.syncProjectUrl(project.id);
     this.applyProjectSeo(project);
   }
 
   closeCaseStudyModal(): void {
-    this.selectedCaseStudyProject.set(null);
+    this.selectedCaseStudyId.set(null);
     this.syncProjectUrl(null);
     this.seoService.updateSeo();
   }
 
   openArchitectureModal(): void {
-    this.selectedCaseStudyProject.set(null);
+    this.selectedCaseStudyId.set(null);
     this.architectureModalOpen.set(true);
   }
 
@@ -299,7 +326,7 @@ export class ProjectsSection implements OnInit {
   }
 
   openFleetOpsModal(): void {
-    this.selectedCaseStudyProject.set(null);
+    this.selectedCaseStudyId.set(null);
     this.fleetOpsModalOpen.set(true);
   }
 
@@ -310,7 +337,7 @@ export class ProjectsSection implements OnInit {
   }
 
   openFarmFlowModal(): void {
-    this.selectedCaseStudyProject.set(null);
+    this.selectedCaseStudyId.set(null);
     this.farmFlowModalOpen.set(true);
   }
 

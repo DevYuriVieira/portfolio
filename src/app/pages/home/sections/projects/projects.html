@@ -259,7 +259,7 @@
             </app-text>
 
             @if (project.impactMetrics?.length) {
-              <ul class="projects__impact-pills" aria-label="Impact metrics">
+              <ul class="projects__impact-pills" [attr.aria-label]="labels().impactMetricsAria">
                 @for (metric of project.impactMetrics; track $index) {
                   <li class="projects__impact-pill">{{ metric }}</li>
                 }

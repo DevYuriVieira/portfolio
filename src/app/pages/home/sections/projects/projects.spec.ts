@@ -1,7 +1,7 @@
 import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PROJECTS_DATA } from './projects.data';
+import { I18nService } from '@core';
 import { ProjectsSection } from './projects';
 
 describe('ProjectsSection', () => {
@@ -247,9 +247,35 @@ describe('ProjectsSection', () => {
 
   it('should render impact pills and spotlight attributes on project cards', () => {
     const compiled = fixture.nativeElement as HTMLElement;
+    const pillsList = compiled.querySelector('.projects__impact-pills');
     const pills = compiled.querySelectorAll('.projects__impact-pill');
+    expect(pillsList?.getAttribute('aria-label')).toBe('Métricas de impacto do projeto');
     expect(pills.length).toBeGreaterThan(0);
     expect(compiled.querySelector('.projects__card')?.classList.contains('has-spotlight')).toBe(true);
+  });
+
+  it('should lazy-load English and Spanish project dictionaries on demand and localize aria labels', async () => {
+    const i18n = TestBed.inject(I18nService);
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    i18n.setLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r, 20));
+    fixture.detectChanges();
+
+    expect(component.labels().impactMetricsAria).toBe('Key impact metrics');
+    expect(compiled.querySelector('.projects__impact-pills')?.getAttribute('aria-label')).toBe('Key impact metrics');
+    expect(component.projects()[0].title).toBe('ZEISS Recommendation Assistant');
+
+    i18n.setLang('es');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r, 20));
+    fixture.detectChanges();
+
+    expect(component.labels().impactMetricsAria).toBe('Métricas de impacto del proyecto');
+    expect(compiled.querySelector('.projects__impact-pills')?.getAttribute('aria-label')).toBe('Métricas de impacto del proyecto');
   });
 });
 
