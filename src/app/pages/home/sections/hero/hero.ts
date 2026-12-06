@@ -75,9 +75,11 @@ export class HeroSection implements OnInit, OnDestroy {
   }
 
   onSecondaryCtaClick(): void {
-    if (this.data().secondaryCtaType === 'whatsapp') {
-      this.telemetry.trackWhatsAppClick('hero', this.i18n.currentLang());
+    if (this.data().secondaryCtaType === 'linkedin') {
+      this.telemetry.trackLinkedInClick('hero', this.i18n.currentLang());
+      return;
     }
+    this.telemetry.trackWhatsAppClick('hero', this.i18n.currentLang());
   }
 
   onWhatsAppClick(): void {

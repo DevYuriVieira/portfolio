@@ -57,6 +57,10 @@ export interface TelemetryModalLabels {
     readonly trackFrontend: string;
     readonly whatsappTitle: string;
     readonly whatsappDesc: string;
+    readonly linkedinTitle: string;
+    readonly linkedinDesc: string;
+    readonly caseStudiesTitle: string;
+    readonly caseStudiesDesc: string;
     readonly distributionTitle: string;
     readonly lastEventCaptured: string;
     readonly noEventsYet: string;
@@ -171,6 +175,10 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       trackFrontend: 'Currículo Front-End (Angular / React)',
       whatsappTitle: 'Iniciações Diretas via WhatsApp',
       whatsappDesc: 'Cliques nos CTAs de contato imediato disparados pelo visitante.',
+      linkedinTitle: 'Conexões Fast-Track LinkedIn',
+      linkedinDesc: 'Cliques nos botões de contato rápido pelo LinkedIn (EN/ES/Header).',
+      caseStudiesTitle: 'Aberturas de Case Studies',
+      caseStudiesDesc: 'Visualizações completas de estudos de caso técnicos.',
       distributionTitle: 'Distribuição Percentual de Downloads',
       lastEventCaptured: 'Último Evento Capturado no Pipeline:',
       noEventsYet: 'Nenhum evento registrado nesta sessão ainda.',
@@ -284,6 +292,10 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       trackFrontend: 'Front-End (Angular / React) Resume',
       whatsappTitle: 'Direct WhatsApp Inquiries',
       whatsappDesc: 'Direct conversation triggers initiated from hero, header, or contact sections.',
+      linkedinTitle: 'LinkedIn Fast-Track Clicks',
+      linkedinDesc: 'Direct outreach CTA clicks to LinkedIn across hero, header, or contact.',
+      caseStudiesTitle: 'Case Study Deep Views',
+      caseStudiesDesc: 'Full technical case study modals opened by visitors.',
       distributionTitle: 'Percentage Distribution of Downloads',
       lastEventCaptured: 'Latest Pipeline Event:',
       noEventsYet: 'No interactions captured in this session yet.',
@@ -397,6 +409,10 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       trackFrontend: 'Currículum Front-End (Angular / React)',
       whatsappTitle: 'Contactos Directos por WhatsApp',
       whatsappDesc: 'Clics en botones de contacto inmediato iniciados por el visitante.',
+      linkedinTitle: 'Clics Fast-Track LinkedIn',
+      linkedinDesc: 'Clics en botones de contacto directo por LinkedIn.',
+      caseStudiesTitle: 'Vistas de Casos de Estudio',
+      caseStudiesDesc: 'Modales completos de casos técnicos abiertos por visitantes.',
       distributionTitle: 'Distribución Porcentual de Descargas',
       lastEventCaptured: 'Último Evento en Pipeline:',
       noEventsYet: 'No hay interacciones registradas en esta sesión aún.',

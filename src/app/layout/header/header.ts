@@ -207,9 +207,11 @@ export class Header implements OnInit {
   }
 
   onPrimaryActionClick(): void {
-    if (this.nav.primaryActionType === 'whatsapp') {
-      this.telemetry.trackWhatsAppClick('header', this.currentLang());
+    if (this.nav.primaryActionType === 'linkedin') {
+      this.telemetry.trackLinkedInClick('header', this.currentLang());
+      return;
     }
+    this.telemetry.trackWhatsAppClick('header', this.currentLang());
   }
 
   onWhatsAppClick(): void {

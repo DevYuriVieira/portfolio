@@ -89,5 +89,13 @@ describe('TelemetryModal', () => {
     expect(component.inpStatus()).toBe('good');
     expect(component.healthScore()).toBe(70);
   });
+
+  it('should include LinkedIn clicks and Case Study opens in totalConversions', () => {
+    telemetry.resetSession();
+    telemetry.trackLinkedInClick('contact', 'en');
+    telemetry.trackCaseStudyOpen('ledgerpulse', 'en');
+    fixture.detectChanges();
+    expect(component.totalConversions()).toBe(2);
+  });
 });
 

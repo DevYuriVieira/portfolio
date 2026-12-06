@@ -11,6 +11,7 @@ import {
 export type WebVitalsRating = 'optimal' | 'good' | 'degraded';
 export type CvTrackEvent = 'fullstack' | 'backend' | 'frontend';
 export type WhatsAppSourceEvent = 'hero' | 'contact' | 'header';
+export type LinkedInSourceEvent = 'hero' | 'contact' | 'header';
 export type TelemetryTab = 'overview' | 'vitals' | 'events' | 'stream';
 
 export interface TelemetryLogEntry {
@@ -18,13 +19,15 @@ export interface TelemetryLogEntry {
   readonly timestamp: string;
   readonly event: string;
   readonly label: string;
-  readonly category: 'cv' | 'whatsapp' | 'system' | 'vitals';
+  readonly category: 'cv' | 'whatsapp' | 'linkedin' | 'case' | 'system' | 'vitals';
 }
 
 export interface ConversionSnapshot {
   readonly cvDownloads: Record<CvTrackEvent, number>;
   readonly totalCvDownloads: number;
   readonly whatsappClicks: number;
+  readonly linkedinClicks: number;
+  readonly caseStudyOpens: number;
   readonly lastEvent: string | null;
 }
 
@@ -43,6 +46,8 @@ const ANALYTICS_STORAGE_KEY = 'yv_portfolio_analytics_v1';
 interface StoredAnalyticsState {
   cvDownloads: Record<CvTrackEvent, number>;
   whatsappClicks: number;
+  linkedinClicks?: number;
+  caseStudyOpens?: number;
   lastEvent: string | null;
 }
 
@@ -68,6 +73,8 @@ export class TelemetryService {
     frontend: 0,
   });
   readonly whatsappClicks = signal<number>(0);
+  readonly linkedinClicks = signal<number>(0);
+  readonly caseStudyOpens = signal<number>(0);
   readonly lastEvent = signal<string | null>(null);
 
   readonly isModalOpen = signal<boolean>(false);
@@ -84,6 +91,8 @@ export class TelemetryService {
     cvDownloads: this.cvDownloadsByTrack(),
     totalCvDownloads: this.totalCvDownloads(),
     whatsappClicks: this.whatsappClicks(),
+    linkedinClicks: this.linkedinClicks(),
+    caseStudyOpens: this.caseStudyOpens(),
     lastEvent: this.lastEvent(),
   }));
 
@@ -172,7 +181,25 @@ export class TelemetryService {
     this.dispatchExternalAnalytics('whatsapp_click', { source, lang });
   }
 
-  simulateEvent(type: 'cv_fullstack' | 'cv_backend' | 'cv_frontend' | 'whatsapp'): void {
+  trackLinkedInClick(source: LinkedInSourceEvent, lang: string): void {
+    this.linkedinClicks.update((prev) => prev + 1);
+    const eventLabel = `linkedin_click:${source}:${lang}`;
+    this.lastEvent.set(eventLabel);
+    this.appendLogEntry('linkedin', eventLabel, `LinkedIn CTA Clicked (${source}) [${lang}]`);
+    this.persistAnalyticsToStorage();
+    this.dispatchExternalAnalytics('linkedin_click', { source, lang });
+  }
+
+  trackCaseStudyOpen(projectId: string, lang: string): void {
+    this.caseStudyOpens.update((prev) => prev + 1);
+    const eventLabel = `case_study_open:${projectId}:${lang}`;
+    this.lastEvent.set(eventLabel);
+    this.appendLogEntry('case', eventLabel, `Case Study Opened (${projectId}) [${lang}]`);
+    this.persistAnalyticsToStorage();
+    this.dispatchExternalAnalytics('case_study_open', { projectId, lang });
+  }
+
+  simulateEvent(type: 'cv_fullstack' | 'cv_backend' | 'cv_frontend' | 'whatsapp' | 'linkedin'): void {
     switch (type) {
       case 'cv_fullstack':
         this.trackCvDownload('fullstack', 'simulated');
@@ -186,12 +213,17 @@ export class TelemetryService {
       case 'whatsapp':
         this.trackWhatsAppClick('hero', 'simulated');
         break;
+      case 'linkedin':
+        this.trackLinkedInClick('hero', 'simulated');
+        break;
     }
   }
 
   resetSession(): void {
     this.cvDownloadsByTrack.set({ fullstack: 0, backend: 0, frontend: 0 });
     this.whatsappClicks.set(0);
+    this.linkedinClicks.set(0);
+    this.caseStudyOpens.set(0);
     this.lastEvent.set(null);
     this.recentEvents.set([]);
     this.appendLogEntry('system', 'session:reset', 'Session counters reset by user');
@@ -219,6 +251,8 @@ export class TelemetryService {
         totalCvDownloads: this.totalCvDownloads(),
         byTrack: this.cvDownloadsByTrack(),
         whatsappClicks: this.whatsappClicks(),
+        linkedinClicks: this.linkedinClicks(),
+        caseStudyOpens: this.caseStudyOpens(),
         lastEvent: this.lastEvent(),
       },
       eventsLoggedCount: this.recentEvents().length,
@@ -226,7 +260,7 @@ export class TelemetryService {
     return JSON.stringify(payload, null, 2);
   }
 
-  private appendLogEntry(category: 'cv' | 'whatsapp' | 'system' | 'vitals', event: string, label: string): void {
+  private appendLogEntry(category: TelemetryLogEntry['category'], event: string, label: string): void {
     const now = new Date();
     const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -257,6 +291,12 @@ export class TelemetryService {
         if (typeof parsed.whatsappClicks === 'number') {
           this.whatsappClicks.set(parsed.whatsappClicks);
         }
+        if (typeof parsed.linkedinClicks === 'number') {
+          this.linkedinClicks.set(parsed.linkedinClicks);
+        }
+        if (typeof parsed.caseStudyOpens === 'number') {
+          this.caseStudyOpens.set(parsed.caseStudyOpens);
+        }
         if (typeof parsed.lastEvent === 'string') {
           this.lastEvent.set(parsed.lastEvent);
         }
@@ -270,6 +310,8 @@ export class TelemetryService {
       const state: StoredAnalyticsState = {
         cvDownloads: this.cvDownloadsByTrack(),
         whatsappClicks: this.whatsappClicks(),
+        linkedinClicks: this.linkedinClicks(),
+        caseStudyOpens: this.caseStudyOpens(),
         lastEvent: this.lastEvent(),
       };
       localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(state));

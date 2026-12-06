@@ -150,7 +150,7 @@
               <div class="telemetry-quick-card">
                 <span class="telemetry-quick-label">Conversions</span>
                 <span class="telemetry-quick-val">{{ totalConversions() }}</span>
-                <span class="telemetry-quick-target">CV + WhatsApp</span>
+                <span class="telemetry-quick-target">CV · Contacts · Cases</span>
               </div>
             </div>
           </div>
@@ -414,6 +414,44 @@
                 ></div>
               </div>
               <span class="telemetry-track-pct">{{ labels().events.whatsappDesc }}</span>
+            </div>
+
+            <div class="telemetry-track-card telemetry-track-card--fs">
+              <div class="telemetry-track-head">
+                <span class="telemetry-track-icon">💼</span>
+                <span class="telemetry-track-badge">LINKEDIN</span>
+              </div>
+              <div class="telemetry-track-count">
+                {{ telemetry.linkedinClicks() }}
+                <span class="telemetry-track-unit">clicks</span>
+              </div>
+              <div class="telemetry-track-name">{{ labels().events.linkedinTitle }}</div>
+              <div class="telemetry-bar-rail">
+                <div
+                  class="telemetry-bar-fill telemetry-bar-fill--cyan"
+                  style="width: 100%"
+                ></div>
+              </div>
+              <span class="telemetry-track-pct">{{ labels().events.linkedinDesc }}</span>
+            </div>
+
+            <div class="telemetry-track-card telemetry-track-card--fe">
+              <div class="telemetry-track-head">
+                <span class="telemetry-track-icon">📐</span>
+                <span class="telemetry-track-badge">CASE STUDIES</span>
+              </div>
+              <div class="telemetry-track-count">
+                {{ telemetry.caseStudyOpens() }}
+                <span class="telemetry-track-unit">views</span>
+              </div>
+              <div class="telemetry-track-name">{{ labels().events.caseStudiesTitle }}</div>
+              <div class="telemetry-bar-rail">
+                <div
+                  class="telemetry-bar-fill telemetry-bar-fill--purple"
+                  style="width: 100%"
+                ></div>
+              </div>
+              <span class="telemetry-track-pct">{{ labels().events.caseStudiesDesc }}</span>
             </div>
           </div>
 

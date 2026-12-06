@@ -11,7 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { I18nService, SeoService } from '@core';
+import { I18nService, SeoService, TelemetryService } from '@core';
 import { ModalLoader, SpotlightDirective, TiltDirective } from '@shared';
 import { Button, Container, Heading, Link, Section, Text } from '@ui';
 import { ArchitectureModal } from './components/architecture-modal/architecture-modal';
@@ -93,6 +93,7 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
 export class ProjectsSection implements OnInit {
   private readonly i18n = inject(I18nService);
   private readonly seoService = inject(SeoService);
+  private readonly telemetry = inject(TelemetryService);
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly platformId = inject(PLATFORM_ID);
 
@@ -321,6 +322,7 @@ export class ProjectsSection implements OnInit {
 
   openCaseStudyModal(project: Project): void {
     this.selectedCaseStudyId.set(project.id);
+    this.telemetry.trackCaseStudyOpen(project.id, this.i18n.currentLang());
     this.syncProjectUrl(project.id);
     this.applyProjectSeo(project);
   }

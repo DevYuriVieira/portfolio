@@ -47,7 +47,10 @@ export class TelemetryModal {
 
   readonly totalConversions = computed<number>(() => {
     return (
-      this.telemetry.totalCvDownloads() + this.telemetry.whatsappClicks()
+      this.telemetry.totalCvDownloads() +
+      this.telemetry.whatsappClicks() +
+      this.telemetry.linkedinClicks() +
+      this.telemetry.caseStudyOpens()
     );
   });
 
@@ -200,7 +203,7 @@ export class TelemetryModal {
   }
 
   simulateEvent(
-    type: 'cv_fullstack' | 'cv_backend' | 'cv_frontend' | 'whatsapp'
+    type: 'cv_fullstack' | 'cv_backend' | 'cv_frontend' | 'whatsapp' | 'linkedin'
   ): void {
     this.telemetry.simulateEvent(type);
   }

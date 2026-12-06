@@ -112,17 +112,25 @@ describe('TelemetryService', () => {
     service.simulateEvent('cv_backend');
     service.simulateEvent('cv_frontend');
     service.simulateEvent('whatsapp');
+    service.simulateEvent('linkedin');
+    service.trackCaseStudyOpen('ledgerpulse', 'en');
 
     expect(service.totalCvDownloads()).toBe(3);
     expect(service.whatsappClicks()).toBe(1);
+    expect(service.linkedinClicks()).toBe(1);
+    expect(service.caseStudyOpens()).toBe(1);
 
     const json = service.exportSnapshotJson();
     expect(json).toContain('"totalCvDownloads": 3');
     expect(json).toContain('"whatsappClicks": 1');
+    expect(json).toContain('"linkedinClicks": 1');
+    expect(json).toContain('"caseStudyOpens": 1');
 
     service.resetSession();
     expect(service.totalCvDownloads()).toBe(0);
     expect(service.whatsappClicks()).toBe(0);
+    expect(service.linkedinClicks()).toBe(0);
+    expect(service.caseStudyOpens()).toBe(0);
     expect(service.lastEvent()).toBeNull();
   });
 });

@@ -44,9 +44,11 @@ export class ContactSection {
   }
 
   onFastTrackClick(): void {
-    if (this.data().primaryChannel === 'whatsapp') {
-      this.telemetry.trackWhatsAppClick('contact', this.i18n.currentLang());
+    if (this.data().primaryChannel === 'linkedin') {
+      this.telemetry.trackLinkedInClick('contact', this.i18n.currentLang());
+      return;
     }
+    this.telemetry.trackWhatsAppClick('contact', this.i18n.currentLang());
   }
 
   onWhatsAppClick(): void {
