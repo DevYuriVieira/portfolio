@@ -12,6 +12,7 @@ interface ContactI18n extends ContactSectionData {
     copied: string;
     whatsappCta: string;
     whatsappAria: string;
+    secondaryWhatsappText: string;
     whatsappHighlightLabel: string;
     whatsappHighlightText: string;
   };
@@ -23,6 +24,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     title: 'Aberto a oportunidades remotas em Engenharia de Software.',
     subtitle:
       'Disponível para posições Full-Stack ou Back-End (Java / .NET / TypeScript) remotas no Brasil e no exterior, além de projetos sob demanda.',
+    primaryChannel: 'whatsapp',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
       whatsappUrl:
@@ -32,6 +34,12 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
         'Disponível para oportunidades remotas ou híbridas (aberto a relocação para presencial).',
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
+    },
+    hiring: {
+      label: '03B // FUSO HORÁRIO & MODALIDADES',
+      liveClockPrefix: 'Agora no Brasil',
+      overlapSummary: 'Horário comercial BRT alinhado no Brasil e 7–8h de overlap com EUA/Canadá (EST).',
+      contractModes: ['PJ (CNPJ Ativo)', 'CLT', 'Contractor B2B / EOR'],
     },
     labels: {
       emailLabel: '01 // E-MAIL DE CONTATO DIRETO',
@@ -43,6 +51,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       copied: '✓ Copiado!',
       whatsappCta: 'Chamar no WhatsApp ↗',
       whatsappAria: 'Falar diretamente com Yuri Vieira pelo WhatsApp',
+      secondaryWhatsappText: 'Ou chamar no WhatsApp ↗',
       whatsappHighlightLabel: 'CANAL PREFERENCIAL • TEMPO REAL',
       whatsappHighlightText:
         'Canal direto para conversas rápidas sobre oportunidades, propostas de trabalho ou novos projetos.',
@@ -53,6 +62,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     title: 'Open to remote Software Engineering roles.',
     subtitle:
       'Available for remote Full-Stack and Back-End (Java / .NET / TypeScript) roles across Canada, Europe, the USA, and Brazil via B2B/Contractor or full-time contracts.',
+    primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
       whatsappUrl:
@@ -63,6 +73,12 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
     },
+    hiring: {
+      label: '03B // TIMEZONE OVERLAP & HIRING READY',
+      liveClockPrefix: 'Local time',
+      overlapSummary: '7–8h daily overlap with US/Canada (EST) and 4–5h afternoon overlap with Europe (GMT/CET).',
+      contractModes: ['B2B Contractor', 'Deel / Remote / OysterHR', 'Invoice-Ready Entity'],
+    },
     labels: {
       emailLabel: '01 // DIRECT CONTACT EMAIL',
       locationLabel: '02 // LOCATION',
@@ -71,11 +87,12 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       sendEmail: 'Send Email ↗',
       copyEmail: 'Copy Email',
       copied: '✓ Copied!',
-      whatsappCta: 'Chat on WhatsApp ↗',
-      whatsappAria: 'Chat directly with Yuri Vieira on WhatsApp',
-      whatsappHighlightLabel: 'FAST-TRACK CHANNEL • REAL-TIME',
+      whatsappCta: 'Message on LinkedIn ↗',
+      whatsappAria: 'Message Yuri Vieira directly on LinkedIn',
+      secondaryWhatsappText: 'Prefer WhatsApp? Message here ↗',
+      whatsappHighlightLabel: 'FAST-TRACK FOR RECRUITERS • DIRECT INBOX',
       whatsappHighlightText:
-        'Direct channel for quick conversations regarding job opportunities, proposals, or new projects.',
+        'Fastest channel for US, Canadian, and European recruiting teams, interview scheduling, and B2B/EOR contract discussions.',
     },
   },
   es: {
@@ -83,6 +100,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     title: 'Disponible para roles remotos de Ingeniería de Software.',
     subtitle:
       'Abierto a oportunidades Full-Stack o Back-End (Java / .NET / TypeScript) remotas para Europa, Canadá, EE.UU. y Latinoamérica, además de proyectos a medida.',
+    primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
       whatsappUrl:
@@ -93,6 +111,12 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       linkedinUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
       githubUrl: 'https://github.com/DevYuriVieira',
     },
+    hiring: {
+      label: '03B // ZONA HORARIA & CONTRATACIÓN',
+      liveClockPrefix: 'Hora local',
+      overlapSummary: '7–8h de solapamiento diario con Américas (EST) y 4–5h con España/Europa (CET).',
+      contractModes: ['Contractor B2B', 'Deel / Remote.com', 'Facturación Internacional'],
+    },
     labels: {
       emailLabel: '01 // CORREO DE CONTACTO DIRECTO',
       locationLabel: '02 // UBICACIÓN',
@@ -101,11 +125,12 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       sendEmail: 'Enviar Correo ↗',
       copyEmail: 'Copiar Correo',
       copied: '✓ ¡Copiado!',
-      whatsappCta: 'Hablar por WhatsApp ↗',
-      whatsappAria: 'Hablar directamente con Yuri Vieira por WhatsApp',
-      whatsappHighlightLabel: 'CANAL PREFERENCIAL • TIEMPO REAL',
+      whatsappCta: 'Escribir por LinkedIn ↗',
+      whatsappAria: 'Contactar directamente a Yuri Vieira por LinkedIn',
+      secondaryWhatsappText: 'O hablar por WhatsApp ↗',
+      whatsappHighlightLabel: 'CANAL DIRECTO RECLUTADORES • RESPUESTA RÁPIDA',
       whatsappHighlightText:
-        'Canal directo para conversaciones rápidas sobre oportunidades laborales, propuestas o nuevos proyectos.',
+        'Canal ágil para coordinación de entrevistas técnicas, equipos de Europa/EE.UU. y propuestas de contratación remota.',
     },
   },
 };

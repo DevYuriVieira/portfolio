@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { I18nService } from '@core';
 import { CONTACT_SECTION_DATA } from './contact.data';
 import { ContactSection } from './contact';
 
@@ -71,5 +72,21 @@ describe('ContactSection', () => {
 
     const github = compiled.querySelector('.contact__social-chip--github') as HTMLAnchorElement;
     expect(github.href).toContain('github.com');
+  });
+
+  it('should switch fast-track CTA from WhatsApp in pt-BR to LinkedIn in en/es and display hiring readiness', () => {
+    const i18n = TestBed.inject(I18nService);
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(component.data().primaryChannel).toBe('whatsapp');
+    expect(compiled.querySelector('.contact__whatsapp-btn')?.getAttribute('href')).toContain('wa.me');
+    expect(compiled.querySelector('.contact__hiring-box')?.textContent).toContain('PJ (CNPJ Ativo)');
+
+    i18n.setLang('en');
+    fixture.detectChanges();
+    expect(component.data().primaryChannel).toBe('linkedin');
+    expect(compiled.querySelector('.contact__whatsapp-btn')?.getAttribute('href')).toContain('linkedin.com');
+    expect(compiled.querySelector('.contact__secondary-wa-link')?.getAttribute('href')).toContain('wa.me');
+    expect(compiled.querySelector('.contact__hiring-box')?.textContent).toContain('B2B Contractor');
   });
 });
