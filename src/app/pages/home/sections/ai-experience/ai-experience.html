@@ -124,6 +124,32 @@
         </div>
       </div>
 
+      <div class="ai__proofs">
+        <span class="ai__proofs-eyebrow">{{ data().proofsEyebrow }}</span>
+        <div class="ai__proofs-grid">
+          @for (proof of data().productionProofs; track proof.projectId) {
+            <article class="ai__proof-card" appSpotlight>
+              <div class="ai__proof-top">
+                <span class="ai__proof-badge">{{ proof.badge }}</span>
+                <span class="ai__proof-metric">{{ proof.metric }}</span>
+              </div>
+              <app-heading level="h3" size="h4" class="ai__proof-title">
+                {{ proof.title }}
+              </app-heading>
+              <app-text variant="body" class="ai__proof-description">
+                {{ proof.description }}
+              </app-text>
+              <button
+                type="button"
+                class="ai__proof-btn"
+                (click)="openProjectCase(proof.projectId)">
+                {{ proof.ctaLabel }}
+              </button>
+            </article>
+          }
+        </div>
+      </div>
+
       <footer class="ai__closing" appReveal>
         <app-text variant="body" class="ai__closing-text">
           {{ data().closingStatement }}

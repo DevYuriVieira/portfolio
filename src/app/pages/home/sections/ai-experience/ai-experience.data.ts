@@ -40,6 +40,27 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     ],
     closingStatement:
       'O foco não está em ferramentas isoladas de IA, mas na aplicação pragmática de automação combinada com engenharia humana para construir software robusto, legível e de alto valor.',
+    proofsEyebrow: 'IA & EDGE INFERENCE EM PRODUÇÃO NOS MEUS PROJETOS',
+    productionProofs: [
+      {
+        projectId: 'zeiss-recommendation-assistant',
+        badge: 'OCR / RAG · n8n + WebFlux',
+        title: 'ZEISS Recommendation Assistant',
+        description:
+          'Pipeline reativo em Spring WebFlux enviando prescrições oftálmicas para fluxo OCR/RAG no n8n com score de confiança por campo e revisão Human-in-the-Loop.',
+        metric: 'MVP Corporativo em Produção',
+        ctaLabel: 'Abrir Case ZEISS ↗',
+      },
+      {
+        projectId: 'gatesight',
+        badge: 'ONNX Runtime 1.22 · .NET 10',
+        title: 'GateSight Edge ANPR',
+        description:
+          'Inferência local Offline-First em C# 14 com OnnxSessionPool, hot-path Span<T> zero-allocation e consenso temporal em 450 ms.',
+        metric: '22,05 ns | 0 B · 1,135 ms P95',
+        ctaLabel: 'Abrir Case GateSight ↗',
+      },
+    ],
     nodeDetails: {
       OBSERVE: {
         id: 'observe',
@@ -193,6 +214,27 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     ],
     closingStatement:
       'The focus is not on isolated AI tools, but on the pragmatic application of automation combined with human engineering to build robust, readable, high-value software.',
+    proofsEyebrow: 'PRODUCTION AI & EDGE INFERENCE IN MY SYSTEMS',
+    productionProofs: [
+      {
+        projectId: 'zeiss-recommendation-assistant',
+        badge: 'OCR / RAG · n8n + WebFlux',
+        title: 'ZEISS Recommendation Assistant',
+        description:
+          'Non-blocking Spring WebFlux pipeline streaming ophthalmic prescriptions to n8n OCR/RAG workflows with field-level confidence scoring and Human-in-the-Loop validation.',
+        metric: 'Corporate Production MVP',
+        ctaLabel: 'Open ZEISS Case ↗',
+      },
+      {
+        projectId: 'gatesight',
+        badge: 'ONNX Runtime 1.22 · .NET 10',
+        title: 'GateSight Edge ANPR',
+        description:
+          'Offline-First local inference in C# 14 powered by OnnxSessionPool, zero-allocation Span<T> hot path, and 450 ms multi-frame consensus.',
+        metric: '22.05 ns | 0 B · 1.135 ms P95',
+        ctaLabel: 'Open GateSight Case ↗',
+      },
+    ],
     nodeDetails: {
       OBSERVE: {
         id: 'observe',
@@ -346,6 +388,27 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     ],
     closingStatement:
       'El enfoque no está en herramientas aisladas de IA, sino en la aplicación pragmática de automatización combinada con ingeniería humana para construir software robusto, legible y de alto valor.',
+    proofsEyebrow: 'IA & EDGE INFERENCE EN PRODUCCIÓN EN MIS SISTEMAS',
+    productionProofs: [
+      {
+        projectId: 'zeiss-recommendation-assistant',
+        badge: 'OCR / RAG · n8n + WebFlux',
+        title: 'ZEISS Recommendation Assistant',
+        description:
+          'Pipeline reactivo en Spring WebFlux transmitiendo recetas oftálmicas a flujos OCR/RAG en n8n con puntuación de confianza por campo y revisión Human-in-the-Loop.',
+        metric: 'MVP Corporativo en Producción',
+        ctaLabel: 'Abrir Caso ZEISS ↗',
+      },
+      {
+        projectId: 'gatesight',
+        badge: 'ONNX Runtime 1.22 · .NET 10',
+        title: 'GateSight Edge ANPR',
+        description:
+          'Inferencia local Offline-First en C# 14 con OnnxSessionPool, hot path Span<T> zero-allocation y consenso temporal de 450 ms.',
+        metric: '22,05 ns | 0 B · 1,135 ms P95',
+        ctaLabel: 'Abrir Caso GateSight ↗',
+      },
+    ],
     nodeDetails: {
       OBSERVE: {
         id: 'observe',

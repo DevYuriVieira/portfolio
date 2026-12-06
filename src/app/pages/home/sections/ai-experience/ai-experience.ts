@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, ViewChild, computed, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, ViewChild, computed, inject, signal } from '@angular/core';
 import { I18nService, SupportedLang } from '@core';
-import { RevealDirective } from '@shared';
+import { RevealDirective, SpotlightDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getAiData } from './ai-experience.data';
 import { AiNodeDetail } from './ai-experience.model';
@@ -33,13 +34,14 @@ interface AiExperienceLabels {
 @Component({
   selector: 'app-ai-experience',
   standalone: true,
-  imports: [Section, Container, Heading, Text, RevealDirective, NeuralCanvas, AiNodeModal],
+  imports: [Section, Container, Heading, Text, RevealDirective, SpotlightDirective, NeuralCanvas, AiNodeModal],
   templateUrl: './ai-experience.html',
   styleUrl: './ai-experience.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AiExperienceSection {
   private readonly i18n = inject(I18nService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   @ViewChild('neuralCanvas') neuralCanvas?: NeuralCanvas;
 
@@ -118,5 +120,11 @@ export class AiExperienceSection {
 
   closeModal(): void {
     this.selectedNodeDetail.set(null);
+  }
+
+  openProjectCase(projectId: string): void {
+    if (isPlatformBrowser(this.platformId)) {
+      window.dispatchEvent(new CustomEvent('portfolio:open-case', { detail: { projectId } }));
+    }
   }
 }
