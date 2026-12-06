@@ -101,7 +101,7 @@
         <ul class="hero__metrics" [attr.aria-label]="data().metricsAriaLabel">
           @for (metric of data().metrics; track metric.label) {
             <li class="hero__metric-item">
-              <span class="hero__metric-value">{{ metric.value }}</span>
+              <span class="hero__metric-value" [appCountUp]="metric.value">{{ metric.value }}</span>
               <span class="hero__metric-label">{{ metric.label }}</span>
             </li>
           }

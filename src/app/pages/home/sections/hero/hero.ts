@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { I18nService, TelemetryService } from '@core';
+import { CountUpDirective } from '@shared';
 import { Button, Container, Heading, ScrollIndicator, Section, Text } from '@ui';
 import { HeroParticlesVisual } from './hero-particles-visual';
 import { getHeroData } from './hero.data';
@@ -19,7 +20,7 @@ import { CvTrack, HeroCvOption } from './hero.model';
 
 @Component({
   selector: 'app-hero',
-  imports: [Section, Container, Heading, Text, Button, ScrollIndicator, HeroParticlesVisual],
+  imports: [Section, Container, Heading, Text, Button, ScrollIndicator, HeroParticlesVisual, CountUpDirective],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
