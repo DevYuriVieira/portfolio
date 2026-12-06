@@ -3,8 +3,8 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  inject,
   PLATFORM_ID,
+  inject,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -22,18 +22,20 @@ export class SpotlightDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-
-    if (this.prefersReducedMotion()) return;
+    if (this.isMotionPaused()) return;
 
     const host = this.el.nativeElement as HTMLElement;
 
     this.boundMove = (e: MouseEvent) => {
+      if (this.isMotionPaused()) return;
       const rect = host.getBoundingClientRect();
+      host.setAttribute('data-spotlight-active', 'true');
       host.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
       host.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
     };
 
     this.boundLeave = () => {
+      host.removeAttribute('data-spotlight-active');
       host.style.removeProperty('--spotlight-x');
       host.style.removeProperty('--spotlight-y');
     };
@@ -50,9 +52,11 @@ export class SpotlightDirective implements OnInit, OnDestroy {
     this.boundLeave = null;
   }
 
-  private prefersReducedMotion(): boolean {
-    return typeof window !== 'undefined'
-      && typeof window.matchMedia === 'function'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private isMotionPaused(): boolean {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return true;
+    const reduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return reduced || document.documentElement.classList.contains('a11y-pause-animations');
   }
 }
