@@ -105,5 +105,35 @@ describe('CaseStudyModal', () => {
     await component.copyCaseUrl();
     expect(component.linkCopied()).toBe(true);
   });
+
+  it('should render lazy UI preview frame when previewImage is provided and close lightbox before modal on Escape', () => {
+    fixture.componentRef.setInput('project', {
+      ...MOCK_PROJECT,
+      previewImage: 'assets/projects/ledgerpulse-console.webp',
+      previewCaption: 'LedgerPulse Console',
+    });
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const previewImg = compiled.querySelector('.case-modal__preview-img') as HTMLImageElement;
+    expect(previewImg).toBeTruthy();
+    expect(previewImg.getAttribute('loading')).toBe('lazy');
+
+    let closed = false;
+    component.close.subscribe(() => {
+      closed = true;
+    });
+
+    component.togglePreviewZoom();
+    fixture.detectChanges();
+    expect(compiled.querySelector('.case-modal__lightbox')).toBeTruthy();
+
+    component.onEscape();
+    expect(component.previewZoomed()).toBe(false);
+    expect(closed).toBe(false);
+
+    component.onEscape();
+    expect(closed).toBe(true);
+  });
 });
 

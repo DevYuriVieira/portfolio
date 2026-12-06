@@ -35,6 +35,9 @@ interface CaseStudyModalLabels {
   readonly viewFleetOpsDossier: string;
   readonly viewFarmFlowDossier: string;
   readonly viewArchitecture: string;
+  readonly previewBadge: string;
+  readonly zoomHint: string;
+  readonly closeZoomAria: string;
 }
 
 const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
@@ -59,6 +62,9 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     viewFleetOpsDossier: 'Ver Dossiê Completo',
     viewFarmFlowDossier: 'Ver Dossiê Completo',
     viewArchitecture: 'Ver Diagrama de Arquitetura',
+    previewBadge: 'INTERFACE EM PRODUÇÃO',
+    zoomHint: 'Ampliar tela ↗',
+    closeZoomAria: 'Fechar visualização ampliada',
   },
   en: {
     eyebrow: 'CASE STUDY',
@@ -81,6 +87,9 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     viewFleetOpsDossier: 'View Full Dossier',
     viewFarmFlowDossier: 'View Full Dossier',
     viewArchitecture: 'View Architecture Diagram',
+    previewBadge: 'LIVE SYSTEM PREVIEW',
+    zoomHint: 'Expand screen ↗',
+    closeZoomAria: 'Close enlarged preview',
   },
   es: {
     eyebrow: 'ESTUDIO DE CASO',
@@ -103,6 +112,9 @@ const LABELS_I18N: Record<SupportedLang, CaseStudyModalLabels> = {
     viewFleetOpsDossier: 'Ver Dossier Completo',
     viewFarmFlowDossier: 'Ver Dossier Completo',
     viewArchitecture: 'Ver Diagrama de Arquitectura',
+    previewBadge: 'VISTA PREVIA DEL SISTEMA',
+    zoomHint: 'Ampliar pantalla ↗',
+    closeZoomAria: 'Cerrar vista ampliada',
   },
 };
 
@@ -125,6 +137,7 @@ export class CaseStudyModal {
 
   private readonly i18n = inject(I18nService);
   readonly linkCopied = signal<boolean>(false);
+  readonly previewZoomed = signal<boolean>(false);
 
   readonly labels = computed(() => {
     const lang = this.i18n.currentLang();
@@ -149,7 +162,15 @@ export class CaseStudyModal {
     if (typeof document !== 'undefined' && document.querySelector('.cmd-backdrop')) {
       return;
     }
+    if (this.previewZoomed()) {
+      this.previewZoomed.set(false);
+      return;
+    }
     this.closeModal();
+  }
+
+  togglePreviewZoom(): void {
+    this.previewZoomed.update((v) => !v);
   }
 
   onBackdropClick(event: MouseEvent): void {

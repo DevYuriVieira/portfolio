@@ -32,6 +32,39 @@
     </header>
 
     <div class="case-modal__body">
+      @if (project.previewImage && !project.confidential) {
+      <figure class="case-modal__preview-frame">
+        <div class="case-modal__preview-bar">
+          <div class="case-modal__preview-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="case-modal__preview-badge">{{ labels().previewBadge }}</span>
+          <button
+            type="button"
+            class="case-modal__preview-zoom-btn"
+            (click)="togglePreviewZoom()"
+            [attr.aria-label]="labels().zoomHint">
+            {{ labels().zoomHint }}
+          </button>
+        </div>
+        <button
+          type="button"
+          class="case-modal__preview-trigger"
+          (click)="togglePreviewZoom()"
+          [attr.aria-label]="labels().zoomHint">
+          <img
+            [src]="project.previewImage"
+            [alt]="project.previewCaption || project.title"
+            loading="lazy"
+            decoding="async"
+            class="case-modal__preview-img" />
+        </button>
+        @if (project.previewCaption) {
+          <figcaption class="case-modal__preview-caption">{{ project.previewCaption }}</figcaption>
+        }
+      </figure>
+      }
+
       @if (project.description || project.context) {
       <div class="case-modal__intro">
         <p class="case-modal__intro-text">{{ project.description || project.context }}</p>
@@ -175,4 +208,19 @@
       </button>
     </footer>
   </div>
+
+  @if (previewZoomed() && project.previewImage && !project.confidential) {
+    <div class="case-modal__lightbox" (click)="togglePreviewZoom()" role="dialog" aria-modal="true"
+      [attr.aria-label]="project.previewCaption || project.title">
+      <button type="button" class="case-modal__lightbox-close" (click)="togglePreviewZoom()"
+        [attr.aria-label]="labels().closeZoomAria">
+        ✕
+      </button>
+      <img
+        [src]="project.previewImage"
+        [alt]="project.previewCaption || project.title"
+        class="case-modal__lightbox-img"
+        (click)="$event.stopPropagation()" />
+    </div>
+  }
 </div>
