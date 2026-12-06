@@ -183,10 +183,10 @@
     flex-direction: column;
     gap: var(--space-2);
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(10px);
     transition:
-      opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 
     &.is-visible {
       opacity: 1;

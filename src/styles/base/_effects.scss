@@ -16,6 +16,17 @@
   }
 }
 
+@keyframes filter-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .has-spotlight {
   position: relative;
   overflow: hidden;
@@ -129,6 +140,7 @@
   }
 
   .has-border-beam::after,
+  .projects__card,
   .projects__card:hover .svg-flow-line {
     animation: none !important;
   }
@@ -146,6 +158,7 @@ html.a11y-pause-animations {
   }
 
   .has-border-beam::after,
+  .projects__card,
   .projects__card:hover .svg-flow-line {
     animation: none !important;
   }
