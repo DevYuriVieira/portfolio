@@ -318,7 +318,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-meta">Pessoal (Full-Stack) | 2026 | React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
           <li>SPA bilíngue (EN/PT-BR) em <strong>React 19 e TypeScript Strict</strong> com cabines 3D procedurais (A380-800 e B777-300ER) em Three.js/R3F, mapa 2D acessível por teclado (WCAG 2.1 AA) e sincronização de assentos em tempo real via SSE.</li>
-          <li>Chunk principal enxuto de <strong>84,8 kB gzip</strong> com code-splitting dos modelos 3D, estado servidor/cliente via TanStack Query e Zustand, e suíte de <strong>74 testes Vitest</strong> + Playwright E2E em 5 viewports.</li>
+          <li>Chunk principal enxuto de <strong>98,7 kB gzip</strong> com code-splitting dos modelos 3D, estado servidor/cliente via TanStack Query e Zustand, e suíte de <strong>74 testes Vitest</strong> + Playwright E2E em 5 viewports.</li>
         </ul>
       </div>
 
@@ -327,7 +327,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-meta">Pessoal | 2026 | React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | API Spring Boot</div>
         <ul class="bullets">
           <li>Aplicativo para campo sem internet com <strong>fila transacional FIFO em AsyncStorage</strong> e reconciliação determinística ao reconectar, integrado ao caderno MAPA com <strong>assinatura em canvas e hash SHA-256</strong>.</li>
-          <li>Autenticação biométrica via Keycloak OIDC e <strong>138 testes automatizados em 26 suítes Jest</strong>, compondo 583 testes ponta a ponta com o backend Java/Spring Boot.</li>
+          <li>Autenticação biométrica via Keycloak OIDC e <strong>138 testes automatizados em 26 suítes Jest</strong>, compondo 593 testes ponta a ponta com o backend Java/Spring Boot.</li>
         </ul>
       </div>
 
@@ -505,7 +505,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-meta">Personal (Full-Stack) | 2026 | React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
           <li>Bilingual (EN/PT-BR) <strong>React 19 and Strict TypeScript</strong> SPA featuring procedural 3D A380-800 and B777-300ER cabins in Three.js/R3F, a WCAG 2.1 AA keyboard 2D fallback map and real-time seat updates via SSE.</li>
-          <li>Lean <strong>84.8 kB gzip</strong> entry bundle with lazy-loaded 3D chunks, TanStack Query + Zustand state management, and <strong>74 Vitest unit tests</strong> plus 5-viewport Playwright E2E coverage.</li>
+          <li>Lean <strong>98.7 kB gzip</strong> entry bundle with lazy-loaded 3D chunks, TanStack Query + Zustand state management, and <strong>74 Vitest unit tests</strong> plus 5-viewport Playwright E2E coverage.</li>
         </ul>
       </div>
 
@@ -514,7 +514,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-meta">Personal | 2026 | React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | Spring Boot API</div>
         <ul class="bullets">
           <li>Field operations app built for zero-connectivity areas with a <strong>transactional FIFO mutation queue in AsyncStorage</strong>, deterministic sync on reconnect and MAPA compliance records with <strong>canvas SHA-256 signatures</strong>.</li>
-          <li>Biometric Keycloak OIDC login and <strong>138 automated tests across 26 Jest suites</strong>, part of a 583-test full-stack suite paired with a Java/Spring Boot backend.</li>
+          <li>Biometric Keycloak OIDC login and <strong>138 automated tests across 26 Jest suites</strong>, part of a 593-test full-stack suite paired with a Java/Spring Boot backend.</li>
         </ul>
       </div>
 
@@ -583,7 +583,7 @@ const BACKEND_PT = `<!DOCTYPE html>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Engenheiro de Software Back-End | Java (Spring Boot) | C# / .NET | PostgreSQL &amp; Redis</div>
+    <div class="header__subtitle">Engenheiro de Software Back-End | Java (Spring Boot) | C# / .NET | AWS &amp; PostgreSQL</div>
     <div class="header__contact">
       Nova Friburgo, RJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -596,7 +596,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Back-End com foco em <strong>Java 17/21 (Spring Boot)</strong> e <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, além de vivência prática com <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> e <strong>TypeScript</strong>. Experiência em sistemas distribuídos, Clean e Hexagonal Architecture, Transactional Outbox, concorrência transacional, segurança de APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) e testes automatizados (JUnit 5, xUnit, Testcontainers, PITest e k6). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês Intermediário Avançado (B2+). Disponível para trabalho remoto no Brasil e exterior.
+        Engenheiro de Software Back-End com foco em <strong>Java 17/21 (Spring Boot)</strong> e <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, além de vivência prática com <strong>AWS (S3, SQS, ECS, Terraform)</strong>, <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> e <strong>TypeScript</strong>. Experiência em sistemas distribuídos, Clean e Hexagonal Architecture, Transactional Outbox, concorrência transacional, segurança de APIs (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) e testes automatizados (JUnit 5, xUnit, Testcontainers, PITest e k6). Mais de 910 horas de residência técnica (Serratec e UECE) e pós-graduação em Engenharia de Software. Inglês Intermediário Avançado (B2+). Disponível para trabalho remoto no Brasil e exterior.
       </p>
     </section>
 
@@ -607,7 +607,7 @@ const BACKEND_PT = `<!DOCTYPE html>
           <span class="ach-label">ZEISS (MVP Corporativo):</span> API REST em Java, Spring Boot e PostgreSQL desenvolvida em squad de 11 devs para a ZEISS, integrando WebFlux a pipeline de OCR/RAG (n8n), RBAC JWT em 3 níveis e auditoria de acessos.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Java 21 &amp; Spring Boot 4 (Skybook &amp; FarmFlow):</span> Monólito Hexagonal com 14 regras ArchUnit, Redis 7 Lua, Saga de Pagamento em 3 fases e 92% de mutação no PITest (Skybook), além de motor Virtual Threads com PostgreSQL 17 RLS e 445 testes (FarmFlow).
+          <span class="ach-label">Java 21, Spring Boot 4 &amp; AWS (LedgerPulse, Skybook &amp; FarmFlow):</span> Conciliação cloud-native via S3 Presigned PUT, SQS/DLQ, Terraform e GitHub OIDC (LedgerPulse, 92,8% JaCoCo); monólito Hexagonal com Redis Lua e 92% PITest (Skybook); e Virtual Threads com PG17 RLS e 455 testes (FarmFlow).
         </div>
         <div class="ach-item">
           <span class="ach-label">C# 14 &amp; .NET 10 (FleetOps, ParkMesh &amp; GateSight):</span> Motores distribuídos e de baixa latência com RabbitMQ Outbox (300 testes), leases Redis 7.4 Lua a 6.847 req/s com Testcontainers e inferência ONNX Edge zero-allocation (22,05 ns | 0 B).
@@ -620,10 +620,10 @@ const BACKEND_PT = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Linguagens:</span> Java (17/21) | C# (.NET 10) | SQL | Python | TypeScript</div>
         <div class="sk-row"><span class="sk-label">Frameworks Backend:</span> Spring Boot | Spring Security | Spring WebFlux | ASP.NET Core | JPA / Hibernate | Entity Framework Core | Django</div>
-        <div class="sk-row"><span class="sk-label">Mensageria &amp; Coordenação:</span> RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Mensageria &amp; Coordenação:</span> Amazon SQS (DLQ) | RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
         <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL (RLS, Particionamento, SKIP LOCKED, xmin) | SQLite (WAL) | MySQL | Modelagem 3FN | Transações ACID</div>
         <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | BenchmarkDotNet | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Arquitetura:</span> AWS (S3, SQS, ECS, RDS, OIDC) | Terraform (IaC) | Docker | CI/CD (GitHub Actions) | OpenAPI | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
       </div>
     </section>
 
@@ -705,11 +705,19 @@ const BACKEND_PT = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
+        <div class="entry-title">LedgerPulse - Motor Cloud-Native de Conciliação Financeira - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
+        <div class="entry-meta">Pessoal | 2026 | Java 21 (Virtual Threads) | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | PostgreSQL 16 | OpenTelemetry | Testcontainers</div>
+        <ul class="bullets">
+          <li>Arquitetura Clean/Hexagonal (<strong>10 regras ArchUnit</strong>) com padrão <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ Redrive), parser CSV em streaming O(1) com idempotência <strong>SHA-256</strong> e relatórios OpenPDF/CSV assinados.</li>
+          <li><strong>5 módulos Terraform AWS</strong> (S3 com CORS, SQS/DLQ, RDS, ECS Fargate autoscaling e IAM <strong>GitHub OIDC</strong> keyless), Testcontainers (LocalStack 4.0 + PG16), <strong>92,8% JaCoCo</strong> e <strong>47 testes</strong> (0 warnings).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
         <div class="entry-title">ParkMesh - Roteamento &amp; Coordenação Distribuída - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
         <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | A* | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li>Engine multi-tenant com grafo espacial A* (120 vagas em 3 pisos), <strong>leases atômicos em Redis 7.4 Lua com fencing tokens</strong>, debounce MQTT de sensores ultrassônicos e isolamento por <strong>PostgreSQL 17 <code>FORCE ROW LEVEL SECURITY</code></strong>.</li>
-          <li>Validado por <strong>106 testes (incluindo Testcontainers Redis + PostgreSQL)</strong> e benchmark de carga sustentando <strong>6.847 req/s (P95 de 5,33 ms)</strong> sem conflitos de alocação.</li>
+          <li>Engine multi-tenant com grafo A* (120 vagas em 3 pisos), <strong>leases Redis 7.4 Lua com fencing tokens</strong>, MQTT, <strong>PostgreSQL 17 FORCE RLS</strong>, <strong>106 testes (Testcontainers)</strong> e <strong>6.847 req/s (P95 5,33 ms)</strong> sem conflitos.</li>
         </ul>
       </div>
 
@@ -717,8 +725,7 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow - Plataforma Agro Distribuída - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
         <div class="entry-meta">Pessoal | 2026 | Java 21 | Spring Boot 4 | Virtual Threads | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
         <ul class="bullets">
-          <li>Backend em <strong>Java 21 Virtual Threads e Spring Boot 4</strong> atingindo <strong>~845 req/s in-memory e ~293 req/s em escrita ACID</strong> no k6 (zero HTTP 5xx), com Transactional Outbox sobre RabbitMQ e <code>FOR UPDATE SKIP LOCKED</code>.</li>
-          <li>PostgreSQL 17 com particionamento temporal, índices BRIN, <strong>RLS fail-closed</strong>, proteção anti-IDOR e <strong>445 testes automatizados</strong> no backend (583 na plataforma completa).</li>
+          <li>Backend <strong>Java 21 Virtual Threads</strong> (~845 req/s in-memory e ~293 req/s ACID no k6, zero 5xx) com RabbitMQ Outbox, <code>FOR UPDATE SKIP LOCKED</code>, PG17 particionado com <strong>RLS fail-closed</strong> e <strong>455 testes</strong> no backend (593 na plataforma).</li>
         </ul>
       </div>
     </section>
@@ -770,7 +777,7 @@ const BACKEND_EN = `<!DOCTYPE html>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Back-End Software Engineer | Java (Spring Boot) | C# / .NET | PostgreSQL &amp; Redis</div>
+    <div class="header__subtitle">Back-End Software Engineer | Java (Spring Boot) | C# / .NET | AWS &amp; PostgreSQL</div>
     <div class="header__contact">
       Nova Friburgo, Brazil <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -783,7 +790,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Back-End Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong> and <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, with practical background in <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> and <strong>TypeScript</strong>. Experienced in distributed systems, Clean and Hexagonal Architecture, Transactional Outbox, database concurrency, API security (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) and automated testing (JUnit 5, xUnit, Testcontainers, PITest, k6). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Upper-Intermediate English (B2+). Open to remote roles in Brazil and internationally.
+        Back-End Software Engineer specializing in <strong>Java 17/21 (Spring Boot)</strong> and <strong>C# 14 / .NET 10 (ASP.NET Core)</strong>, with practical background in <strong>AWS (S3, SQS, ECS, Terraform)</strong>, <strong>PostgreSQL</strong>, <strong>Redis (Lua)</strong>, <strong>RabbitMQ</strong>, <strong>Python (Django)</strong> and <strong>TypeScript</strong>. Experienced in distributed systems, Clean and Hexagonal Architecture, Transactional Outbox, database concurrency, API security (OAuth 2.0/OIDC, Keycloak, JWT/RBAC) and automated testing (JUnit 5, xUnit, Testcontainers, PITest, k6). Over 910 hours of software engineering residency (Serratec and UECE) and Postgraduate degree in Software Engineering. Upper-Intermediate English (B2+). Open to remote roles in Brazil and internationally.
       </p>
     </section>
 
@@ -794,7 +801,7 @@ const BACKEND_EN = `<!DOCTYPE html>
           <span class="ach-label">ZEISS (Corporate MVP):</span> Enterprise Java, Spring Boot and PostgreSQL REST API built in an 11-developer squad for ZEISS, streaming prescriptions via WebFlux to an OCR/RAG (n8n) pipeline with three-tier JWT RBAC and session auditing.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Java 21 &amp; Spring Boot 4 (Skybook &amp; FarmFlow):</span> Hexagonal modular monolith with 14 ArchUnit rules, Redis 7 Lua, 3-phase Payment Saga and 92% PITest mutation score (Skybook), plus Virtual Threads engine with PostgreSQL 17 RLS and 445 tests (FarmFlow).
+          <span class="ach-label">Java 21, Spring Boot 4 &amp; AWS (LedgerPulse, Skybook &amp; FarmFlow):</span> Cloud-native reconciliation via S3 Presigned PUT, SQS/DLQ, Terraform and GitHub OIDC (LedgerPulse, 92.8% JaCoCo); Hexagonal monolith with Redis Lua and 92% PITest (Skybook); and Virtual Threads with PG17 RLS and 455 tests (FarmFlow).
         </div>
         <div class="ach-item">
           <span class="ach-label">C# 14 &amp; .NET 10 (FleetOps, ParkMesh &amp; GateSight):</span> Distributed and low-latency engines featuring RabbitMQ Outbox (300 tests), Redis 7.4 Lua leases at 6,847 req/s with Testcontainers and zero-allocation ONNX Edge inference (22.05 ns | 0 B).
@@ -807,10 +814,10 @@ const BACKEND_EN = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Languages:</span> Java (17/21) | C# (.NET 10) | SQL | Python | TypeScript</div>
         <div class="sk-row"><span class="sk-label">Backend Frameworks:</span> Spring Boot | Spring Security | Spring WebFlux | ASP.NET Core | JPA / Hibernate | Entity Framework Core | Django</div>
-        <div class="sk-row"><span class="sk-label">Messaging &amp; Coordination:</span> RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
+        <div class="sk-row"><span class="sk-label">Messaging &amp; Coordination:</span> Amazon SQS (DLQ) | RabbitMQ | Redis 7 (Lua, Pub/Sub) | MQTT | SignalR / SSE | Transactional Outbox | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
         <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL (RLS, Partitioning, SKIP LOCKED, xmin) | SQLite (WAL) | MySQL | 3NF Modeling | ACID Transactions</div>
         <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | BenchmarkDotNet | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Architecture:</span> AWS (S3, SQS, ECS, RDS, OIDC) | Terraform (IaC) | Docker | CI/CD (GitHub Actions) | OpenAPI | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
       </div>
     </section>
 
@@ -892,11 +899,19 @@ const BACKEND_EN = `<!DOCTYPE html>
       </div>
 
       <div class="entry">
+        <div class="entry-title">LedgerPulse - Cloud-Native Financial Reconciliation Engine - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
+        <div class="entry-meta">Personal | 2026 | Java 21 (Virtual Threads) | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | PostgreSQL 16 | OpenTelemetry | Testcontainers</div>
+        <ul class="bullets">
+          <li>Clean/Hexagonal architecture (<strong>10 ArchUnit rules</strong>) using <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ Redrive), O(1) streaming CSV parser with <strong>SHA-256</strong> idempotency and signed OpenPDF/CSV reports.</li>
+          <li><strong>5 AWS Terraform modules</strong> (S3 CORS, SQS/DLQ, RDS, ECS Fargate autoscaling and keyless <strong>GitHub OIDC</strong> IAM), LocalStack 4.0 + PG16 Testcontainers, <strong>92.8% JaCoCo</strong> and <strong>47 tests</strong> (0 warnings).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
         <div class="entry-title">ParkMesh - Distributed Routing &amp; Lease Engine - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
         <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 RLS | MQTT | SignalR | A* | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li>Multi-tenant engine combining 3-floor A* pathfinding (120 bays), <strong>atomic Redis 7.4 Lua leases with fencing tokens</strong>, MQTT ultrasonic sensor debounce and <strong>PostgreSQL 17 <code>FORCE ROW LEVEL SECURITY</code></strong>.</li>
-          <li>Verified by <strong>106 automated tests (including Redis + PostgreSQL Testcontainers)</strong> and k6 load testing at <strong>6,847 req/s (P95 5.33 ms)</strong> with zero double-allocation conflicts.</li>
+          <li>Multi-tenant 3-floor A* pathfinder (120 bays) with <strong>atomic Redis 7.4 Lua fencing leases</strong>, MQTT debounce, <strong>PostgreSQL 17 FORCE RLS</strong>, <strong>106 tests (Testcontainers)</strong> and <strong>6,847 req/s (P95 5.33 ms)</strong> with zero conflicts.</li>
         </ul>
       </div>
 
@@ -904,8 +919,7 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow - Distributed Agri-Tech Platform - <a href="https://github.com/DevYuriVieira/farmflow-backend">github.com/DevYuriVieira/farmflow-backend</a></div>
         <div class="entry-meta">Personal | 2026 | Java 21 | Spring Boot 4 | Virtual Threads | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry | k6</div>
         <ul class="bullets">
-          <li><strong>Java 21 Virtual Threads and Spring Boot 4</strong> backend achieving <strong>~845 req/s in-memory and ~293 req/s ACID writes</strong> in k6 (zero HTTP 5xx), built with Transactional Outbox on RabbitMQ and <code>FOR UPDATE SKIP LOCKED</code>.</li>
-          <li>PostgreSQL 17 time-series partitioning, BRIN indexes, <strong>fail-closed RLS</strong>, anti-IDOR protection and <strong>445 automated backend tests</strong> (583 across the full platform).</li>
+          <li><strong>Java 21 Virtual Threads</strong> backend (~845 req/s in-memory and ~293 req/s ACID in k6, zero 5xx) with RabbitMQ Outbox, <code>FOR UPDATE SKIP LOCKED</code>, partitioned PG17 <strong>fail-closed RLS</strong> and <strong>455 backend tests</strong> (593 full-stack).</li>
         </ul>
       </div>
     </section>
@@ -984,7 +998,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
           <span class="ach-label">Work-Fitness (Freelance em Produção) &amp; Portfólio Angular 22:</span> Plataforma comercial ativa para cliente real (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>, 217 testes) e portfólio em Angular 22 zoneless com WebGL e RUM nativo, ambos 100/100 no Lighthouse.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Sistemas Full-Stack &amp; Distribuídos (Java 21 &amp; .NET 10):</span> Skybook (React 19 3D + Spring Boot 4 Hexagonal, 92% PITest), FarmFlow (React Native Offline-First + Java 21, 583 testes), FleetOps e ParkMesh (.NET 10, Redis Lua, 6.847 req/s).
+          <span class="ach-label">Sistemas Full-Stack, Cloud &amp; Distribuídos (Java 21, .NET 10 &amp; AWS):</span> LedgerPulse (AWS S3/SQS + Terraform OIDC, 92,8% JaCoCo), Skybook (React 19 3D + Spring Boot 4, 92% PITest), FarmFlow (593 testes), FleetOps e ParkMesh (6.847 req/s).
         </div>
       </div>
     </section>
@@ -997,7 +1011,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Backend &amp; Mensageria:</span> Spring Boot | Spring Security | ASP.NET Core | Django | RabbitMQ | Redis 7 (Lua) | SignalR / SSE | JPA / EF Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
         <div class="sk-row"><span class="sk-label">Banco de Dados:</span> PostgreSQL (RLS, Particionamento, SKIP LOCKED) | SQLite (WAL) | MySQL | Modelagem 3FN | Transações ACID</div>
         <div class="sk-row"><span class="sk-label">Testes &amp; Observabilidade:</span> JUnit 5 | xUnit | Testcontainers | PITest | Vitest | Jest | Playwright (E2E) | k6 | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Arquitetura:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Arquitetura:</span> AWS (S3, SQS, ECS, OIDC) | Terraform (IaC) | Docker | CI/CD (GitHub Actions, Vercel) | OpenAPI | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
       </div>
     </section>
 
@@ -1065,7 +1079,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Skybook - Plataforma Full-Stack 3D &amp; Reservas Aéreas - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">Pessoal | 2026 | React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li>SPA bilíngue (EN/PT-BR) em <strong>React 19 e Three.js/R3F</strong> (cabines 3D A380/B777, mapa 2D acessível WCAG 2.1 AA, SSE tempo real, 84,8 kB gzip) integrada a backend <strong>Java 21 + Spring Boot 4.1</strong> de 13 módulos Hexagonais (14 regras ArchUnit).</li>
+          <li>SPA bilíngue (EN/PT-BR) em <strong>React 19 e Three.js/R3F</strong> (cabines 3D A380/B777, mapa 2D acessível WCAG 2.1 AA, SSE tempo real, 98,7 kB gzip) integrada a backend <strong>Java 21 + Spring Boot 4.1</strong> de 13 módulos Hexagonais (14 regras ArchUnit).</li>
           <li>Locks de assento em <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong>, Saga de Pagamento em 3 fases, Outbox CloudEvents, criptografia PII AES-256-GCM, 95,5% JaCoCo e <strong>92% PITest</strong> (258+ testes).</li>
         </ul>
       </div>
@@ -1075,7 +1089,15 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-meta">Pessoal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
           <li>App <strong>React Native offline-first</strong> com fila FIFO transacional e caderno MAPA assinado em canvas com hash <strong>SHA-256</strong>, integrado a backend <strong>Java 21 Virtual Threads</strong> (~845 req/s in-memory e ~293 req/s ACID no k6, zero 5xx).</li>
-          <li>Transactional Outbox sobre RabbitMQ, PostgreSQL 17 particionado com <strong>RLS fail-closed</strong>, Keycloak OIDC com biometria e <strong>583 testes automatizados</strong> (445 backend e 138 mobile).</li>
+          <li>Transactional Outbox sobre RabbitMQ, PostgreSQL 17 particionado com <strong>RLS fail-closed</strong>, Keycloak OIDC com biometria e <strong>593 testes automatizados</strong> (455 backend e 138 mobile).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">LedgerPulse - Conciliação Financeira Cloud-Native (AWS) - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
+        <div class="entry-meta">Pessoal | 2026 | Java 21 | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | GitHub OIDC | PostgreSQL 16 | OpenTelemetry</div>
+        <ul class="bullets">
+          <li>Motor Clean/Hexagonal (<strong>10 regras ArchUnit</strong>) com <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ Redrive), CSV streaming O(1) + idempotência SHA-256, OpenPDF/CSV, <strong>5 módulos Terraform AWS</strong>, <strong>92,8% JaCoCo</strong> e <strong>47 testes</strong> (LocalStack + PG16).</li>
         </ul>
       </div>
 
@@ -1083,8 +1105,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">Pessoal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>Motor distribuído de frotas (28 endpoints em 5 contextos DDD) com Clean Architecture, <strong>Transactional Outbox</strong> no RabbitMQ (Publisher Confirms, TTL retry, DLQ), consumidor idempotente e Keycloak OIDC RS256.</li>
-          <li>Concorrência via <code>xmin</code> e <code>FOR UPDATE SKIP LOCKED</code>, tracing no Jaeger, <strong>300 testes xUnit</strong> e <strong>278 req/s em escritas ACID</strong> no k6.</li>
+          <li>Motor distribuído de frotas (5 contextos DDD) com Clean Architecture, <strong>RabbitMQ Outbox</strong> (TTL retry, DLQ), <code>xmin</code> + <code>SKIP LOCKED</code>, Keycloak OIDC RS256, <strong>300 testes xUnit</strong> e <strong>278 req/s ACID</strong> no k6.</li>
         </ul>
       </div>
 
@@ -1171,7 +1192,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
           <span class="ach-label">Work-Fitness (Production Freelance) &amp; Angular 22 Portfolio:</span> Live commercial platform for a real client (<a href="https://viniciusantos.vercel.app">viniciusantos.vercel.app</a>, 217 tests) and zoneless Angular 22 portfolio with WebGL and native RUM, both scoring 100/100 on Lighthouse.
         </div>
         <div class="ach-item">
-          <span class="ach-label">Full-Stack &amp; Distributed Systems (Java 21 &amp; .NET 10):</span> Skybook (React 19 3D + Spring Boot 4 Hexagonal, 92% PITest), FarmFlow (Offline-First React Native + Java 21, 583 tests), FleetOps and ParkMesh (.NET 10, Redis Lua, 6,847 req/s).
+          <span class="ach-label">Full-Stack, Cloud &amp; Distributed Systems (Java 21, .NET 10 &amp; AWS):</span> LedgerPulse (AWS S3/SQS + Terraform OIDC, 92.8% JaCoCo), Skybook (React 19 3D + Spring Boot 4, 92% PITest), FarmFlow (593 tests), FleetOps and ParkMesh (6,847 req/s).
         </div>
       </div>
     </section>
@@ -1184,7 +1205,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Backend &amp; Messaging:</span> Spring Boot | Spring Security | ASP.NET Core | Django | RabbitMQ | Redis 7 (Lua) | SignalR / SSE | JPA / EF Core | OAuth 2.0 / OIDC (Keycloak) &amp; JWT</div>
         <div class="sk-row"><span class="sk-label">Databases:</span> PostgreSQL (RLS, Partitioning, SKIP LOCKED) | SQLite (WAL) | MySQL | 3NF Modeling | ACID Transactions</div>
         <div class="sk-row"><span class="sk-label">Testing &amp; Observability:</span> JUnit 5 | xUnit | Testcontainers | PITest | Vitest | Jest | Playwright (E2E) | k6 | OpenTelemetry &amp; Jaeger</div>
-        <div class="sk-row"><span class="sk-label">DevOps &amp; Architecture:</span> Docker | Nginx | CI/CD (GitHub Actions, Vercel) | AWS | OpenAPI / Swagger | Clean &amp; Hexagonal Architecture | DDD | SOLID | Scrum</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Architecture:</span> AWS (S3, SQS, ECS, OIDC) | Terraform (IaC) | Docker | CI/CD (GitHub Actions, Vercel) | OpenAPI | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
       </div>
     </section>
 
@@ -1252,7 +1273,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Skybook - 3D Aviation &amp; Booking Platform - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">Personal | 2026 | React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li>Bilingual (EN/PT-BR) <strong>React 19 and Three.js/R3F</strong> SPA (procedural A380/B777 3D cabins, WCAG 2.1 AA 2D fallback, real-time SSE, 84.8 kB gzip) paired with a 13-module Hexagonal <strong>Java 21 + Spring Boot 4.1</strong> backend (14 ArchUnit rules).</li>
+          <li>Bilingual (EN/PT-BR) <strong>React 19 and Three.js/R3F</strong> SPA (procedural A380/B777 3D cabins, WCAG 2.1 AA 2D fallback, real-time SSE, 98.7 kB gzip) paired with a 13-module Hexagonal <strong>Java 21 + Spring Boot 4.1</strong> backend (14 ArchUnit rules).</li>
           <li><strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> seat locks, 3-phase Payment Saga, CloudEvents Outbox, AES-256-GCM PII encryption, 95.5% JaCoCo coverage and <strong>92% PITest mutation score</strong> (258+ tests).</li>
         </ul>
       </div>
@@ -1262,7 +1283,15 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-meta">Personal | 2026 | React Native | Expo | Java 21 | Spring Boot 4 | PostgreSQL 17 | RabbitMQ | Keycloak OIDC | OpenTelemetry</div>
         <ul class="bullets">
           <li><strong>Offline-first React Native</strong> app with a FIFO mutation queue and canvas <strong>SHA-256</strong> MAPA signatures integrated with a <strong>Java 21 Virtual Threads</strong> backend (~845 req/s in-memory and ~293 req/s ACID writes in k6, zero 5xx).</li>
-          <li>Transactional Outbox over RabbitMQ, partitioned PostgreSQL 17 with <strong>fail-closed RLS</strong>, biometric Keycloak OIDC and <strong>583 automated tests</strong> (445 backend and 138 mobile).</li>
+          <li>Transactional Outbox over RabbitMQ, partitioned PostgreSQL 17 with <strong>fail-closed RLS</strong>, biometric Keycloak OIDC and <strong>593 automated tests</strong> (455 backend and 138 mobile).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-title">LedgerPulse - Cloud-Native Financial Reconciliation (AWS) - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
+        <div class="entry-meta">Personal | 2026 | Java 21 | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | GitHub OIDC | PostgreSQL 16 | OpenTelemetry</div>
+        <ul class="bullets">
+          <li>Clean/Hexagonal engine (<strong>10 ArchUnit rules</strong>) with <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ Redrive), O(1) CSV streaming + SHA-256 idempotency, OpenPDF/CSV, <strong>5 AWS Terraform modules</strong>, <strong>92.8% JaCoCo</strong> and <strong>47 tests</strong> (LocalStack + PG16).</li>
         </ul>
       </div>
 
@@ -1270,8 +1299,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API (C# / .NET 10) - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">Personal | 2026 | C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li>Event-driven fleet engine (28 endpoints across 5 DDD contexts) with Clean Architecture, <strong>Transactional Outbox</strong> on RabbitMQ (Publisher Confirms, TTL retry, DLQ), idempotent consumer and Keycloak OIDC RS256.</li>
-          <li>Optimistic concurrency via <code>xmin</code> and <code>FOR UPDATE SKIP LOCKED</code>, Jaeger tracing, <strong>300 xUnit tests</strong> and <strong>278 sustained ACID write req/s</strong> in k6.</li>
+          <li>Event-driven fleet engine (5 DDD contexts) with Clean Architecture, <strong>RabbitMQ Outbox</strong> (TTL retry, DLQ), <code>xmin</code> + <code>SKIP LOCKED</code>, Keycloak OIDC RS256, <strong>300 xUnit tests</strong> and <strong>278 ACID req/s</strong> in k6.</li>
         </ul>
       </div>
 

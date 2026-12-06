@@ -25,7 +25,7 @@ describe('ProjectsSection', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render 5 featured project cards initially, 7 on first expansion, and all on full expansion', () => {
+  it('should render 5 featured project cards initially, 8 on first expansion, and all on full expansion', () => {
     const totalCount = component.projects().length;
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -37,8 +37,8 @@ describe('ProjectsSection', () => {
     fixture.detectChanges();
 
     cards = compiled.querySelectorAll('.projects__card');
-    expect(cards.length).toBe(7);
-    expect(component.displayedProjects().length).toBe(7);
+    expect(cards.length).toBe(8);
+    expect(component.displayedProjects().length).toBe(8);
 
     component.toggleShowAll();
     fixture.detectChanges();
@@ -56,6 +56,7 @@ describe('ProjectsSection', () => {
     expect(component.projects()[4].id).toBe('gatesight');
     expect(component.projects()[5].id).toBe('parkmesh');
     expect(component.projects()[6].id).toBe('skybook');
+    expect(component.projects()[7].id).toBe('ledgerpulse');
   });
 
   it('should update canonical link and document title when opening and closing a case study', () => {
@@ -121,7 +122,7 @@ describe('ProjectsSection', () => {
 
   it('should smooth scroll to top of projects section when collapsing', () => {
     component.toggleShowAll();
-    expect(component.displayLimit()).toBe(7);
+    expect(component.displayLimit()).toBe(8);
 
     component.toggleShowAll();
     expect(component.showAll()).toBe(true);

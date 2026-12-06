@@ -30,6 +30,7 @@ const PRIORITY_PROJECT_ORDER: readonly string[] = [
   'gatesight',
   'parkmesh',
   'skybook',
+  'ledgerpulse',
   'aurora-growth-platform',
   'payroll-system-java',
   'django-ecommerce',
@@ -52,6 +53,7 @@ const PROJECT_TRACK_MAP: Record<string, Exclude<ProjectFilterTrack, 'all'>> = {
   gatesight: 'backend',
   parkmesh: 'backend',
   skybook: 'fullstack',
+  ledgerpulse: 'backend',
   'aurora-growth-platform': 'frontend',
   'payroll-system-java': 'backend',
   'django-ecommerce': 'fullstack',
@@ -153,11 +155,11 @@ export class ProjectsSection implements OnInit {
     let expandLabel = '';
 
     if (currentLimit <= 5) {
-      expandText = t('View more projects (7)', 'Ver mais projetos (7)', 'Ver más proyectos (7)');
+      expandText = t('View more projects (8)', 'Ver mais projetos (8)', 'Ver más proyectos (8)');
       expandLabel = t(
-        'View more projects (7) - Featured portfolio projects',
-        'Ver mais projetos (7) de destaque do portfólio',
-        'Ver más proyectos (7) destacados del portafolio',
+        'View more projects (8) - Featured portfolio projects',
+        'Ver mais projetos (8) de destaque do portfólio',
+        'Ver más proyectos (8) destacados del portafolio',
       );
     } else if (currentLimit < total) {
       expandText = t(`View all projects (${total})`, `Ver todos os projetos (${total})`, `Ver todos los proyectos (${total})`);
@@ -321,7 +323,7 @@ export class ProjectsSection implements OnInit {
     const total = this.filteredProjects().length;
 
     if (currentLimit <= 5) {
-      this.displayLimit.set(Math.min(7, total));
+      this.displayLimit.set(Math.min(8, total));
     } else if (currentLimit < total) {
       this.displayLimit.set(total);
     } else {

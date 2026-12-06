@@ -60,5 +60,8 @@ describe('CommandPalette', () => {
 
     component.query.set('skybook');
     expect(component.filteredItems().some((m) => m.id === 'case-skybook')).toBe(true);
+
+    component.query.set('terraform');
+    expect(component.filteredItems().some((m) => m.id === 'case-ledgerpulse')).toBe(true);
   });
 });

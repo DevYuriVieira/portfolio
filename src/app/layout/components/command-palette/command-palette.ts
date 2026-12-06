@@ -130,7 +130,7 @@ export class CommandPalette {
         icon: 'section',
         label: t('Projects & Case Studies', 'Projetos & Casos de Estudo', 'Proyectos & Casos de Estudio'),
         hint: '#projects',
-        keywords: 'projects projetos case studies zeiss fleetops farmflow gatesight parkmesh skybook',
+        keywords: 'projects projetos case studies zeiss fleetops farmflow gatesight parkmesh skybook ledgerpulse',
         run: () => this.scrollTo('projects'),
       },
       {
@@ -240,6 +240,15 @@ export class CommandPalette {
         hint: 'React 19 3D · Java 21 · 258+ tests',
         keywords: 'skybook fullstack react threejs r3f java 21 spring boot redis lua aviation a380',
         run: () => this.openCaseStudy('skybook'),
+      },
+      {
+        id: 'case-ledgerpulse',
+        group: 'cases',
+        icon: 'case',
+        label: 'LedgerPulse',
+        hint: 'Java 21 · AWS S3/SQS · Terraform',
+        keywords: 'ledgerpulse java 21 spring boot aws s3 sqs dlq terraform oidc fintech reconciliation',
+        run: () => this.openCaseStudy('ledgerpulse'),
       },
       {
         id: 'action-cv-fs',

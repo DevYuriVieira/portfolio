@@ -110,7 +110,7 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
   });
 
   test.describe('4. Projects Section & Confidential Case Study', () => {
-    test('should handle progressive project expansion and collapse (5 -> 7 -> Total -> 5)', async ({ page }) => {
+    test('should handle progressive project expansion and collapse (5 -> 8 -> Total -> 5)', async ({ page }) => {
       const projectsSection = page.locator('app-projects #projects');
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
@@ -122,11 +122,11 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       await expect(expandButton).toBeVisible();
 
       await expandButton.click();
-      await expect(projectCards).toHaveCount(7);
+      await expect(projectCards).toHaveCount(8);
 
       await expandButton.click();
       const allCount = await projectCards.count();
-      expect(allCount).toBeGreaterThan(7);
+      expect(allCount).toBeGreaterThan(8);
 
       await expandButton.click();
       await expect(projectCards).toHaveCount(5);
@@ -159,7 +159,12 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
 
       const backendFilter = page.locator('#projects .projects__filter-btn').nth(2);
       await backendFilter.click();
-      await expect(page.locator('#projects .projects__card')).toHaveCount(6);
+      await expect(page.locator('#projects .projects__card')).toHaveCount(7);
+
+      await page.goto('/projects/ledgerpulse?lang=en');
+      const lpModal = page.locator('app-case-study-modal .case-modal');
+      await expect(lpModal).toBeVisible({ timeout: 10000 });
+      await expect(lpModal.locator('.case-modal__title')).toContainText('LedgerPulse');
 
       await page.goto('/projects/skybook?lang=en');
       const skyModal = page.locator('app-case-study-modal .case-modal');

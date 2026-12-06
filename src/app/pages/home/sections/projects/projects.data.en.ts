@@ -243,7 +243,7 @@ export const PROJECTS_EN: readonly Project[] = [
     problem:
       'Airline booking platforms face double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, HikariCP pool starvation during external payment calls, plaintext PII exposure, and bloated or keyboard-inaccessible 3D seat maps.',
     solution:
-      'React 19, Vite 6, TanStack Query 5, Zustand 5, and Three.js/React Three Fiber frontend synthesizing procedural A380/B777 cutaways (84.83 KB gzip entry chunk) with WCAG 2.1 AA keyboard 2D fallback and live SSE seat sync; backed by Java 21 (Virtual Threads + ZGC) with sorted Redis 7 Lua locks + PostgreSQL 16 FOR UPDATE, a 3-phase Payment Saga outside JDBC transactions, Transactional Outbox with CloudEvents v1.0, AES-256-GCM PII encryption, and HMAC-SHA256 SKYBOOK-V2 boarding passes.',
+      'React 19, Vite 6, TanStack Query 5, Zustand 5, and Three.js/React Three Fiber frontend synthesizing procedural A380/B777 cutaways (98.67 KB gzip entry chunk) with WCAG 2.1 AA keyboard 2D fallback and live SSE seat sync; backed by Java 21 (Virtual Threads + ZGC) with sorted Redis 7 Lua locks + PostgreSQL 16 FOR UPDATE, a 3-phase Payment Saga outside JDBC transactions, Transactional Outbox with CloudEvents v1.0, AES-256-GCM PII encryption, and HMAC-SHA256 SKYBOOK-V2 boarding passes.',
     development:
       'Engineered across two dedicated repositories: procedural BufferGeometry synthesis, 100% recursive EN/PT-BR i18n parity, CI budget gate (check:arch), 13 hexagonal domain modules with Flyway V1–V5, W3C traceparent correlation, 95.53% JaCoCo coverage, and 92% PITest mutation score.',
     architectureDecisions: [
@@ -258,7 +258,7 @@ export const PROJECTS_EN: readonly Project[] = [
     highlights: [
       '258+ combined automated tests: 184 JUnit/Surefire + 14 ArchUnit rules on the backend and 74 Vitest specs (33 suites) + 5-viewport Playwright E2E (including foldables, 0px overflow)',
       'Mutation-verified backend quality: 95.53% JaCoCo instruction coverage and 92% PITest mutation score across 15 critical domain and transaction classes',
-      'Procedural 3D widebody cabins (66-seat A380-800 & 76-seat B777-300ER) with zero heavy .glb downloads, keeping the main entry chunk at 84.83 KB gzip',
+      'Procedural 3D widebody cabins (66-seat A380-800 & 76-seat B777-300ER) with zero heavy .glb downloads, keeping the main entry chunk at 98.67 KB gzip',
       'Server-authoritative multi-currency pricing (USD, BRL, EUR, GBP with RoundingMode.HALF_EVEN) + .ics calendar (RFC 5545) and on-demand lazy jsPDF boarding pass export',
       'Bilingual EN / PT-BR i18n engine enforcing 100% recursive key and placeholder parity across all 20 global editorial hubs in CI',
       'Resilient interactive offline demo funnel when the API is unreachable + hardened Nginx 1.27 edge container and Docker Compose fullstack/observability profiles',
@@ -279,13 +279,69 @@ export const PROJECTS_EN: readonly Project[] = [
     summaryProblem: 'Concurrent seat double-booking, JDBC pool starvation during payments, PII exposure, and heavy or inaccessible 3D cabin maps',
     summarySolution: 'Bilingual (EN/PT-BR) Full-Stack platform with procedural 3D React 19 + R3F cabins (WCAG AA 2D) and Java 21 + Spring Boot 4.1 Redis Lua & ACID Saga',
     summaryArch: '13 Hexagonal modules (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, CloudEvents v1.0 Outbox, AES-256-GCM, SSE, and procedural Three.js',
-    summaryResults: '258+ automated tests, 95.53% JaCoCo, 92% PITest mutation score, 84.83 KB gzip entry chunk, and 0px overflow across 5 viewports',
+    summaryResults: '258+ automated tests, 95.53% JaCoCo, 92% PITest mutation score, 98.67 KB gzip entry chunk, and 0px overflow across 5 viewports',
     results:
-      '258+ passing automated tests (184 Surefire + 74 Vitest + 5-viewport Playwright E2E); 95.53% JaCoCo coverage and 92% PITest mutation score; lean 84.83 KB gzip entry bundle with 0 explicit any; and zero double-bookings under Virtual Threads contention.',
+      '258+ passing automated tests (184 Surefire + 74 Vitest + 5-viewport Playwright E2E); 95.53% JaCoCo coverage and 92% PITest mutation score; lean 98.67 KB gzip entry bundle with 0 explicit any; and zero double-bookings under Virtual Threads contention.',
     links: {
       github: 'https://github.com/DevYuriVieira/skybook-frontend',
       githubLabel: 'GitHub (Frontend)',
       backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+    },
+  },
+  {
+    id: 'ledgerpulse',
+    title: 'LedgerPulse',
+    category: 'Cloud-Native & FinTech (Java 21 & AWS)',
+    featured: true,
+    contextTag: 'Cloud-Native AWS & Terraform (Java 21)',
+    collaboration: 'Authorial cloud-native & fintech engineering project',
+    description:
+      'Cloud-native asynchronous financial reconciliation engine in Java 21 (Virtual Threads) and Spring Boot 4.2 combining Claim-Check S3 Presigned PUT uploads, native S3 -> SQS/DLQ notifications, O(1) streaming CSV ingestion with SHA-256 idempotency, signed PDF/CSV reporting, modular AWS Terraform IaC, and keyless GitHub Actions OIDC.',
+    context:
+      'Engineered for bank and acquirer settlement reconciliation pipelines (ACH, Wire, FedNow, Cards, and PIX) where multi-megabyte files must bypass the API heap, duplicate replays must stay idempotent, and malformed statements must isolate cleanly.',
+    problem:
+      'Multipart uploads exhaust servlet threads and JVM heap, duplicate statement replays under different filenames corrupt discrepancy metrics, poison pills stall SQS consumers, and static AWS keys create CI/CD security risk.',
+    solution:
+      'Clean/Hexagonal Java 21 + Spring Boot 4.2 architecture governed by 10 ArchUnit rules: direct S3 Presigned PUT uploads (Claim-Check), native s3:ObjectCreated:* triggers to Amazon SQS + DLQ (maxReceiveCount = 3) with controlled Redrive, single-pass O(1) CSV streaming with on-the-fly SHA-256, UNIQUE(tenant_id, file_sha256) + @Version idempotency, OpenPDF/CSV reports with SHA-256 chain of custody and Formula Injection neutralization, an institutional light-emerald USD console, and 5 AWS Terraform modules with GitHub OIDC.',
+    development:
+      'End-to-end delivery spanning the Java 21 engine, Flyway V1–V2 migrations, dynamic JPA Specification filters, RuntimeGuardFilter (constant-time X-Api-Key + rate limit + path-normalization guard), OpenTelemetry/Prometheus observability, Terraform modules (s3, sqs, rds, ecs, iam), and 47 automated tests including Testcontainers (PostgreSQL 16 + LocalStack 4.0).',
+    architectureDecisions: [
+      'Claim-Check S3 Presigned PUT + native s3:ObjectCreated:* Event Notification directly into Amazon SQS, eliminating API file-upload pressure and polling Outbox tables',
+      'Single-pass O(1) CSV streaming via DigestInputStream + BufferedReader (UTF-8 BOM) with deterministic 5-state classification and exact integer minor-unit arithmetic',
+      'Three-layer idempotency: finalized batch short-circuit, UNIQUE(tenant_id, file_sha256) with concurrent race recovery, and @Version optimistic locking + REQUIRES_NEW failure recording',
+      'SQS resilience with linear visibility backoff (5s..30s), automatic DLQ isolation after 3 attempts, and live inspection + controlled Redrive endpoints',
+      'OpenPDF executive reports (with persisted report_pdf_sha256 chain of custody) and RFC-4180 CSV exports hardened against OWASP Formula Injection via Presigned GET URLs',
+      'Edge hardening via RuntimeGuardFilter (constant-time MessageDigest.isEqual X-Api-Key, 429 rate limiting, normalized path checks), strict tenantId validation, and RFC 7807 ProblemDetail',
+      'Modular AWS Terraform IaC (private S3 + CORS + lifecycle, SQS/DLQ, encrypted RDS PostgreSQL 16 + SSM, ECS Fargate SQS autoscaling, and least-privilege IAM + GitHub OIDC)',
+    ],
+    highlights: [
+      '47 Surefire tests (0 compiler warnings with -Xlint:all -Werror), 92.84% line and 92.94% instruction JaCoCo coverage (gate >= 80%)',
+      '10 ArchUnit rules enforcing strict Clean/Hexagonal boundaries, zero package cycles, and zero @Entity exposure in REST controllers',
+      'Real cloud integration suite with Testcontainers (PostgreSQL 16 + LocalStack 4.0) validating S3 Presigned PUT -> SQS -> signed PDF end-to-end',
+      '100% reproducible AWS infrastructure across 5 Terraform modules with immutable ECR/ECS Task Definition rollouts via keyless GitHub OIDC',
+      'Native Spring Boot 4 observability (OpenTelemetry OTLP -> Jaeger, W3C traceId extraction from SQS traceparent, ECS JSON logs, and Prometheus metrics)',
+      'Zero-build institutional light-emerald USD operations console with live KPIs, match-rate bars, direct S3 upload, and grouped Discrepancy Inspector',
+    ],
+    technologies: [
+      'Java 21 (VThreads)',
+      'Spring Boot 4.2',
+      'AWS S3 & SQS/DLQ',
+      'Terraform (IaC)',
+      'PostgreSQL 16 & Flyway',
+      'OpenTelemetry',
+      'OpenPDF & SHA-256',
+      'GitHub Actions OIDC',
+      'Testcontainers',
+      'ArchUnit & JUnit 5 (47)',
+    ],
+    summaryProblem: 'API heap saturation on bank CSV uploads, duplicate statement replays, and poison pills stalling SQS workers',
+    summarySolution: 'Java 21 + Spring Boot 4.2 engine with Claim-Check S3 -> SQS/DLQ, O(1) CSV + SHA-256, and AWS Terraform + OIDC',
+    summaryArch: 'Clean Architecture (10 ArchUnit), S3 Presigned PUT/GET, SQS Redrive, OpenPDF/CSV, ECS Fargate, and IAM OIDC',
+    summaryResults: '47 Surefire tests (0 warnings), 92.84% JaCoCo, LocalStack + PG16 Testcontainers, and keyless immutable ECS deploy',
+    results:
+      '47 passing automated tests with 0 warnings (-Werror), 92.84% line and 92.94% instruction JaCoCo coverage, 10 passing ArchUnit rules, live Testcontainers verification (LocalStack 4.0 + PostgreSQL 16), and full AWS Terraform IaC with keyless OIDC.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/LedgerPulse',
     },
   },
   {
@@ -426,7 +482,7 @@ export const PROJECTS_EN: readonly Project[] = [
     problem:
       'Connectivity dead-zones in remote agricultural areas causing data loss, chemical inventory mismatches, heavy MAPA regulatory fines due to unsigned spray logs, and lack of real-time asset telemetry.',
     solution:
-      'End-to-end integrated architecture: Offline-First mobile frontend with transactional FIFO mutation queue and asynchronous reconciliation; distributed Java 21 backend with Virtual Threads, Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED over RabbitMQ, PostgreSQL 17 with declarative range time-series partitioning and fail-closed RLS, backed by 583 automated tests (445 on backend + 138 on mobile across 26 Jest suites).',
+      'End-to-end integrated architecture: Offline-First mobile frontend with transactional FIFO mutation queue and asynchronous reconciliation; distributed Java 21 backend with Virtual Threads, Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED over RabbitMQ, PostgreSQL 17 with declarative range time-series partitioning and fail-closed RLS, backed by 593 automated tests (455 on backend + 138 on mobile across 26 Jest suites).',
     architectureDecisions: [
       'Offline-First mobile architecture with transactional FIFO mutation queue in AsyncStorage guaranteeing deterministic replay upon reconnection',
       'MAPA regulatory compliance module with technical dossier generation and SHA-256 hashed canvas digital signatures',
@@ -435,10 +491,10 @@ export const PROJECTS_EN: readonly Project[] = [
       'PostgreSQL 17 with Declarative Range Partitioning, BRIN indexes, and Fail-Closed Row Level Security (RLS)',
       'Distributed choreographed sagas with advisory locks (pg_try_advisory_xact_lock) and W3C traceparent OpenTelemetry tracing',
       'Keycloak 26.1 OIDC authentication with IDOR protection (HTTP 404 instead of 403) and mobile biometrics',
-      'Comprehensive 583 automated test suite (445 backend tests under 100 Virtual Threads and 138 mobile tests across 26 Jest suites)',
+      'Comprehensive 593 automated test suite (455 backend tests under 100 Virtual Threads and 138 mobile tests across 26 Jest suites)',
     ],
     highlights: [
-      '583 automated tests (445 Java Backend tests + 138 Mobile tests)',
+      '593 automated tests (455 Java Backend tests + 138 Mobile tests)',
       'Offline-First mobile client in React Native (Expo 54, React 19) with FIFO sync',
       'Java 21 LTS backend with Virtual Threads (~845 req/s in-memory and ~293 req/s transactional in k6)',
       'Transactional Outbox with RabbitMQ and CloudEvents v1.0',
@@ -464,9 +520,9 @@ export const PROJECTS_EN: readonly Project[] = [
     summaryProblem: 'Rural connectivity bottlenecks, lost field logs, and stock/fleet state desynchronization',
     summarySolution: 'Event-driven engine with Java 21 Virtual Threads, Transactional Outbox, RabbitMQ, and PostgreSQL 17',
     summaryArch: 'Choreographed saga, SKIP LOCKED, fail-closed RLS, BRIN indexing, and CloudEvents v1.0',
-    summaryResults: '~845 req/s in-memory and ~293 req/s transactional under k6, 583 automated tests (445 in API + 138 in mobile), and pruning in 0.026ms',
+    summaryResults: '~845 req/s in-memory and ~293 req/s transactional under k6, 593 automated tests (455 in API + 138 in mobile), and pruning in 0.026ms',
     results:
-      '100% resilient data synchronization for field operations in zero-connectivity zones via FIFO queue; strict regulatory compliance with MAPA agrochemical application guidelines; verified backend capacity of ~845 req/s in-memory, 780.5 req/s Rate Limiting, and ~293 req/s in transactional writes with zero 5xx errors; 583 automated tests ensuring end-to-end stability.',
+      '100% resilient data synchronization for field operations in zero-connectivity zones via FIFO queue; strict regulatory compliance with MAPA agrochemical application guidelines; verified backend capacity of ~845 req/s in-memory, 780.5 req/s Rate Limiting, and ~293 req/s in transactional writes with zero 5xx errors; 593 automated tests ensuring end-to-end stability.',
     links: {
       github: 'https://github.com/DevYuriVieira/farmflow-mobile',
       backendGithub: 'https://github.com/DevYuriVieira/farmflow-backend',

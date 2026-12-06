@@ -208,13 +208,13 @@ All descriptions follow recruiter-oriented PT-BR storytelling with technical cla
 
 - **Título**: LedgerPulse
 - **Categoria**: Backend Java / Cloud-Native AWS & IaC
-- **Contexto**: Motor assíncrono cloud-native de conciliação financeira e geração de relatórios de extratos bancários (PIX, TED, Boleto e cartões) projetado com Java 21, Spring Boot 4.2.0, AWS S3, SQS/DLQ e Terraform.
-- **Como foi desenvolvido**: Projeto autoral em Clean Architecture / Hexagonal validada por 10 regras ArchUnit, utilizando o padrão Claim-Check (`Presigned PUT -> S3 Event Notification -> SQS`), leitura CSV em streaming O(1) com SHA-256 on-the-fly, persistência de falhas em transação `REQUIRES_NEW`, relatórios PDF/CSV com cadeia de custódia SHA-256, filtros dinâmicos via JPA `Specification`, `RuntimeGuardFilter` (`X-Api-Key` em tempo constante + rate limiting), módulos Terraform AWS e CI/CD keyless via GitHub Actions OIDC.
+- **Contexto**: Motor assíncrono cloud-native de conciliação financeira e geração de relatórios de extratos bancários (ACH, Wire, FedNow, Cartões e PIX) projetado com Java 21, Spring Boot 4.2.0, AWS S3, SQS/DLQ e Terraform.
+- **Como foi desenvolvido**: Projeto autoral em Clean Architecture / Hexagonal validada por 10 regras ArchUnit, utilizando o padrão Claim-Check (`Presigned PUT -> S3 Event Notification -> SQS`), leitura CSV em streaming O(1) com SHA-256 on-the-fly, persistência de falhas em transação `REQUIRES_NEW`, relatórios PDF/CSV com cadeia de custódia SHA-256 e proteção contra CSV Formula Injection, filtros dinâmicos via JPA `Specification`, `RuntimeGuardFilter` (`X-Api-Key` em tempo constante + rate limiting), console operacional institucional em USD, módulos Terraform AWS (S3 com CORS, SQS/DLQ, RDS, ECS, IAM) e CI/CD keyless via GitHub Actions OIDC.
 - **Destaques técnicos**:
   - Java 21 LTS (Virtual Threads) + Spring Boot 4.2.0 + Hibernate 7.4 + Jackson 3 + Flyway (`V1–V2`)
   - Claim-Check via S3 Presigned PUT + disparo nativo `s3:ObjectCreated:*` para Amazon SQS + DLQ Redrive
   - Consumidor idempotente por `(tenant_id, file_sha256)` + `@Version` + recuperação de race conditions
-  - 43 testes Surefire (`0` warnings com `-Werror`), 89,55% cobertura de linhas (JaCoCo >= 80%), 10 regras ArchUnit e Testcontainers (`PostgreSQL 16` + `LocalStack 4.0`)
+  - 47 testes Surefire (`0` warnings com `-Werror`), 92,84% cobertura de linhas (JaCoCo >= 80%), 10 regras ArchUnit e Testcontainers (`PostgreSQL 16` + `LocalStack 4.0`)
   - Terraform modular (`s3`, `sqs`, `rds`, `ecs` com autoscaling por fila SQS, `iam` least-privilege + GitHub OIDC)
 - **Stack**: Java 21, Spring Boot 4.2.0, PostgreSQL 16, AWS S3, Amazon SQS/DLQ, OpenTelemetry, Terraform, Docker, ArchUnit, JUnit 5, Mockito
 - **Links**: GitHub (https://github.com/DevYuriVieira/LedgerPulse)
@@ -241,7 +241,7 @@ All descriptions follow recruiter-oriented PT-BR storytelling with technical cla
 - **Contexto**: API REST agroindustrial multi-tenant com telemetria IoT particionada no PostgreSQL 17, sagas coreografadas via RabbitMQ e isolamento RLS fail-closed.
 - **Destaques técnicos**:
   - Java 21 (Virtual Threads) + Spring Boot 4.1.1 + PostgreSQL 17 Range Partitioning & FORCE RLS + Flyway (`V1–V21`)
-  - Transactional Outbox (`FOR UPDATE SKIP LOCKED`), CloudEvents v1.0, Keycloak OIDC, OpenTelemetry e 445 testes automatizados
+  - Transactional Outbox (`FOR UPDATE SKIP LOCKED`), CloudEvents v1.0, Keycloak OIDC, OpenTelemetry e 455 testes automatizados
 - **Stack**: Java 21, Spring Boot 4.1.1, PostgreSQL 17, RabbitMQ, Keycloak, OpenTelemetry, Docker
 - **Links**: GitHub (https://github.com/DevYuriVieira/farmflow-backend)
 

@@ -243,7 +243,7 @@ export const PROJECTS_ES: readonly Project[] = [
     problem:
       'Las plataformas aéreas enfrentan dobles reservas y deadlocks bajo contención simultánea de asientos, manipulación de tarifas/divisas en el cliente, agotamiento del pool JDBC durante llamadas de pago, exposición de documentos PII y mapas 3D pesados o inaccesibles por teclado.',
     solution:
-      'Frontend en React 19, Vite 6, TanStack Query 5, Zustand 5 y Three.js/React Three Fiber sintetizando cabinas procedimentales A380/B777 (chunk inicial de 84,83 KB gzip) con mapa 2D accesible WCAG 2.1 AA y sincronización SSE en vivo; respaldado por Java 21 (Virtual Threads + ZGC) con bloqueos Redis 7 Lua ordenados + PostgreSQL 16 FOR UPDATE, Saga de pago en 3 fases fuera de transacciones JDBC, Transactional Outbox con CloudEvents v1.0, cifrado PII AES-256-GCM y tarjetas SKYBOOK-V2 firmadas con HMAC-SHA256.',
+      'Frontend en React 19, Vite 6, TanStack Query 5, Zustand 5 y Three.js/React Three Fiber sintetizando cabinas procedimentales A380/B777 (chunk inicial de 98,67 KB gzip) con mapa 2D accesible WCAG 2.1 AA y sincronización SSE en vivo; respaldado por Java 21 (Virtual Threads + ZGC) con bloqueos Redis 7 Lua ordenados + PostgreSQL 16 FOR UPDATE, Saga de pago en 3 fases fuera de transacciones JDBC, Transactional Outbox con CloudEvents v1.0, cifrado PII AES-256-GCM y tarjetas SKYBOOK-V2 firmadas con HMAC-SHA256.',
     development:
       'Ingeniería de extremo a extremo en dos repositorios: síntesis procedimental BufferGeometry, paridad i18n recursiva EN/PT-BR, compuerta arquitectónica (check:arch), 13 módulos hexagonales con Flyway V1–V5, correlación W3C traceparent, 95,53% de cobertura JaCoCo y 92% de puntuación de mutación PITest.',
     architectureDecisions: [
@@ -258,7 +258,7 @@ export const PROJECTS_ES: readonly Project[] = [
     highlights: [
       '258+ pruebas automatizadas combinadas: 184 JUnit/Surefire + 14 reglas ArchUnit en el backend y 74 pruebas Vitest (33 suites) + Playwright E2E en 5 viewports (incluidos plegables, 0px overflow)',
       'Calidad verificada por mutación: 95,53% de cobertura de instrucciones JaCoCo y 92% de mutantes eliminados en PITest sobre 15 clases críticas',
-      'Cabinas widebody 3D procedimentales (A380-800 de 66 asientos y B777-300ER de 76 asientos) sin archivos .glb pesados, manteniendo el chunk inicial en 84,83 KB gzip',
+      'Cabinas widebody 3D procedimentales (A380-800 de 66 asientos y B777-300ER de 76 asientos) sin archivos .glb pesados, manteniendo el chunk inicial en 98,67 KB gzip',
       'Precios multidivisa autoritativos en servidor (USD, BRL, EUR, GBP con RoundingMode.HALF_EVEN) + exportación de tarjeta de embarque en .ics (RFC 5545) y PDF bajo demanda (jsPDF)',
       'Motor bilingüe (EN / PT-BR) con 100% de paridad recursiva de claves y marcadores verificada automáticamente en CI para los 20 hubs editoriales',
       'Embudo interactivo de demostración offline resiliente cuando la API no está disponible + contenedor Nginx 1.27 endurecido y Docker Compose fullstack/observability',
@@ -279,13 +279,69 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryProblem: 'Doble reserva de asientos concurrente, agotamiento JDBC durante pagos, exposición PII y mapas de cabina 3D pesados o inaccesibles',
     summarySolution: 'Plataforma Full-Stack bilingüe (EN/PT-BR) con cabinas 3D en React 19 + R3F (2D WCAG AA) y motor Java 21 + Spring Boot 4.1 con Redis Lua y Saga ACID',
     summaryArch: '13 módulos Hexagonales (14 ArchUnit), Redis 7 Lua + PG16 FOR UPDATE, Outbox CloudEvents v1.0, AES-256-GCM, SSE y Three.js procedimental',
-    summaryResults: '258+ pruebas automatizadas, 95,53% JaCoCo, 92% PITest mutation score, 84,83 KB gzip inicial y 0px overflow en 5 viewports',
+    summaryResults: '258+ pruebas automatizadas, 95,53% JaCoCo, 92% PITest mutation score, 98,67 KB gzip inicial y 0px overflow en 5 viewports',
     results:
-      '258+ pruebas automatizadas aprobadas (184 Surefire + 74 Vitest + Playwright E2E en 5 viewports); 95,53% de cobertura JaCoCo y 92% de mutation score en PITest; bundle inicial ligero de 84,83 KB gzip con 0 any; y cero dobles reservas bajo contención con Virtual Threads.',
+      '258+ pruebas automatizadas aprobadas (184 Surefire + 74 Vitest + Playwright E2E en 5 viewports); 95,53% de cobertura JaCoCo y 92% de mutation score en PITest; bundle inicial ligero de 98,67 KB gzip con 0 any; y cero dobles reservas bajo contención con Virtual Threads.',
     links: {
       github: 'https://github.com/DevYuriVieira/skybook-frontend',
       githubLabel: 'GitHub (Frontend)',
       backendGithub: 'https://github.com/DevYuriVieira/skybook-backend',
+    },
+  },
+  {
+    id: 'ledgerpulse',
+    title: 'LedgerPulse',
+    category: 'Cloud-Native & FinTech (Java 21 & AWS)',
+    featured: true,
+    contextTag: 'Cloud-Native AWS & Terraform (Java 21)',
+    collaboration: 'Proyecto autoral de ingeniería cloud-native y fintech',
+    description:
+      'Motor cloud-native de conciliación financiera asíncrona en Java 21 (Virtual Threads) y Spring Boot 4.2 con patrón Claim-Check sobre S3 Presigned PUT, eventos nativos S3 -> SQS/DLQ, lectura CSV en streaming O(1) con SHA-256, reportes PDF/CSV firmados, Terraform modular AWS y CI/CD keyless vía GitHub OIDC.',
+    context:
+      'Diseñado para pipelines bancarios de conciliación (ACH, Wire, FedNow, Tarjetas y PIX) donde archivos pesados no deben pasar por el heap de la API, los reenvíos duplicados deben ser idempotentes y los extractos corruptos deben aislarse sin bloquear la cola.',
+    problem:
+      'Las cargas multipart saturan los hilos HTTP y el heap JVM, los reenvíos bajo otros nombres duplican discrepancias, los poison pills bloquean consumidores SQS y las claves estáticas de AWS elevan el riesgo en CI/CD.',
+    solution:
+      'Arquitectura Clean/Hexagonal en Java 21 y Spring Boot 4.2 validada por 10 reglas ArchUnit: carga directa a S3 vía Presigned PUT (Claim-Check), notificación nativa s3:ObjectCreated:* a Amazon SQS + DLQ (maxReceiveCount = 3) con Redrive controlado, parser CSV O(1) con SHA-256 al vuelo, idempotencia por UNIQUE(tenant_id, file_sha256) + @Version, reportes OpenPDF/CSV con cadena de custodia SHA-256 y protección contra Formula Injection, consola operativa clara esmeralda en USD y 5 módulos Terraform AWS con GitHub OIDC.',
+    development:
+      'Implementación integral del motor Java 21, migraciones Flyway V1–V2, filtros dinámicos con JPA Specification, RuntimeGuardFilter (X-Api-Key en tiempo constante + rate limit + normalización de ruta), observabilidad OpenTelemetry/Prometheus, módulos Terraform (s3, sqs, rds, ecs, iam) y 47 pruebas automatizadas con Testcontainers (PostgreSQL 16 + LocalStack 4.0).',
+    architectureDecisions: [
+      'Patrón Claim-Check con S3 Presigned PUT y notificación nativa s3:ObjectCreated:* directo a Amazon SQS, eliminando presión de archivos en la API y tablas Outbox',
+      'Streaming CSV de una sola pasada O(1) con DigestInputStream + BufferedReader (BOM UTF-8), clasificación determinística en 5 estados y aritmética exacta en centavos enteros',
+      'Idempotencia en 3 capas: short-circuit de lote finalizado, UNIQUE(tenant_id, file_sha256) con recuperación de race condition y bloqueo optimista @Version + fallos duraderos en REQUIRES_NEW',
+      'Resiliencia SQS con backoff lineal de visibilidad (5s..30s), aislamiento automático en DLQ tras 3 intentos y endpoints de inspección y Redrive controlado',
+      'Reportes ejecutivos OpenPDF (con report_pdf_sha256 persistido) y CSV RFC-4180 endurecidos contra OWASP Formula Injection servidos por Presigned GET URLs',
+      'Seguridad en el borde con RuntimeGuardFilter (MessageDigest.isEqual para X-Api-Key, rate limiting 429, normalización de path), validación estricta de tenantId y RFC 7807 ProblemDetail',
+      'Infraestructura Terraform modular (S3 privado + CORS + lifecycle, SQS/DLQ, RDS PostgreSQL 16 + SSM, ECS Fargate con autoescalado por cola SQS e IAM least-privilege + GitHub OIDC)',
+    ],
+    highlights: [
+      '47 pruebas Surefire (0 warnings con -Xlint:all -Werror), 92,84% de cobertura de líneas y 92,94% de instrucciones en JaCoCo (gate >= 80%)',
+      '10 reglas ArchUnit garantizando Clean/Hexagonal Architecture estricta, cero ciclos y cero exposición de @Entity en controladores REST',
+      'Integración cloud real con Testcontainers (PostgreSQL 16 + LocalStack 4.0) validando S3 Presigned PUT -> SQS -> PDF firmado extremo a extremo',
+      'Infraestructura AWS 100% reproducible en 5 módulos Terraform con despliegue inmutable en ECR/ECS vía GitHub Actions OIDC sin claves estáticas',
+      'Observabilidad nativa Spring Boot 4 (OpenTelemetry OTLP -> Jaeger, extracción W3C traceId de SQS, logs JSON ECS y métricas Prometheus)',
+      'Consola operativa zero-build en paleta institucional clara esmeralda (USD) con barras de match rate, carga directa a S3 e inspector agrupado de discrepancias',
+    ],
+    technologies: [
+      'Java 21 (VThreads)',
+      'Spring Boot 4.2',
+      'AWS S3 & SQS/DLQ',
+      'Terraform (IaC)',
+      'PostgreSQL 16 & Flyway',
+      'OpenTelemetry',
+      'OpenPDF & SHA-256',
+      'GitHub Actions OIDC',
+      'Testcontainers',
+      'ArchUnit & JUnit 5 (47)',
+    ],
+    summaryProblem: 'Saturación de heap en cargas bancarias CSV, reenvíos duplicados y poison pills bloqueando workers SQS',
+    summarySolution: 'Motor Java 21 + Spring Boot 4.2 con Claim-Check S3 -> SQS/DLQ, streaming CSV O(1) + SHA-256 y Terraform AWS + OIDC',
+    summaryArch: 'Clean Architecture (10 ArchUnit), S3 Presigned PUT/GET, SQS Redrive, OpenPDF/CSV, ECS Fargate e IAM OIDC',
+    summaryResults: '47 pruebas Surefire (0 warnings), 92,84% JaCoCo, Testcontainers LocalStack + PG16 y deploy inmutable keyless',
+    results:
+      '47 pruebas automatizadas aprobadas con 0 warnings (-Werror), 92,84% de cobertura de líneas y 92,94% de instrucciones en JaCoCo, 10 reglas ArchUnit validadas, integración real con LocalStack 4.0 + PostgreSQL 16 y stack AWS en Terraform con OIDC.',
+    links: {
+      github: 'https://github.com/DevYuriVieira/LedgerPulse',
     },
   },
   {
@@ -424,7 +480,7 @@ export const PROJECTS_ES: readonly Project[] = [
     problem:
       'Operaciones agrícolas críticas en zonas sin señal provocando pérdida de datos de pulverización, desajustes de inventario, multas del MAPA por falta de cuadernos firmados y falta de telemetría de activos.',
     solution:
-      'Arquitectura integrada de extremo a extremo: frontend móvil Offline-First con cola transaccional FIFO y sincronización determinista; backend distribuido en Java 21 con Virtual Threads, Transactional Outbox Pattern y FOR UPDATE SKIP LOCKED sobre RabbitMQ, PostgreSQL 17 con particionamiento temporal y RLS fail-closed, respaldado por 583 pruebas automatizadas (445 en backend + 138 en móvil en 26 suites Jest).',
+      'Arquitectura integrada de extremo a extremo: frontend móvil Offline-First con cola transaccional FIFO y sincronización determinista; backend distribuido en Java 21 con Virtual Threads, Transactional Outbox Pattern y FOR UPDATE SKIP LOCKED sobre RabbitMQ, PostgreSQL 17 con particionamiento temporal y RLS fail-closed, respaldado por 593 pruebas automatizadas (455 en backend + 138 en móvil en 26 suites Jest).',
     architectureDecisions: [
       'Frontend móvil Offline-First con cola FIFO transaccional en AsyncStorage y reconciliación determinista con netinfo',
       'Módulo regulatorio del MAPA con generación de cuaderno técnico y firma digital en Canvas con hash SHA-256',
@@ -433,10 +489,10 @@ export const PROJECTS_ES: readonly Project[] = [
       'PostgreSQL 17 con Particionamiento Temporal Declarativo, índices BRIN y Fail-Closed Row Level Security (RLS)',
       'Sagas distribuidas orquestadas con locks consultivos (pg_try_advisory_xact_lock) y trazabilidad W3C traceparent OpenTelemetry',
       'Autenticación Keycloak 26.1 OIDC con protección contra enumeración IDOR (HTTP 404 en vez de 403) y biometría móvil',
-      'Suite de 583 pruebas automatizadas (445 en backend con 100 Virtual Threads y 138 en móvil en 26 suites Jest)',
+      'Suite de 593 pruebas automatizadas (455 en backend con 100 Virtual Threads y 138 en móvil en 26 suites Jest)',
     ],
     highlights: [
-      '583 pruebas automatizadas (445 pruebas en Backend Java + 138 pruebas en Móvil)',
+      '593 pruebas automatizadas (455 pruebas en Backend Java + 138 pruebas en Móvil)',
       'Cliente móvil Offline-First en React Native (Expo 54, React 19) con sincronización FIFO',
       'Backend Java 21 LTS con Virtual Threads (~845 req/s in-memory y ~293 req/s transaccional en k6)',
       'Transactional Outbox con RabbitMQ y CloudEvents v1.0',
@@ -462,9 +518,9 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryProblem: 'Cuellos de botella de conectividad rural, pérdidas de registros y desfasaje de inventario y maquinaria',
     summarySolution: 'Motor event-driven con Java 21 Virtual Threads, Transactional Outbox, RabbitMQ y PostgreSQL 17',
     summaryArch: 'Saga coreografiada, SKIP LOCKED, RLS fail-closed, índices BRIN y CloudEvents v1.0',
-    summaryResults: '~845 req/s in-memory y ~293 req/s transaccional bajo k6, 583 tests automatizados (445 en API + 138 en móvil) y poda en 0,026ms',
+    summaryResults: '~845 req/s in-memory y ~293 req/s transaccional bajo k6, 593 tests automatizados (455 en API + 138 en móvil) y poda en 0,026ms',
     results:
-      'Sincronización 100% íntegra de datos de campo en zonas sin señal vía cola FIFO; cumplimiento normativo estricto con exigencias del MAPA; capacidad verificada en backend de ~845 req/s in-memory, 780,5 req/s en Rate Limiting y ~293 req/s en escritura transaccional con cero errores 5xx; 583 pruebas automatizadas garantizando estabilidad total.',
+      'Sincronización 100% íntegra de datos de campo en zonas sin señal vía cola FIFO; cumplimiento normativo estricto con exigencias del MAPA; capacidad verificada en backend de ~845 req/s in-memory, 780,5 req/s en Rate Limiting y ~293 req/s en escritura transaccional con cero errores 5xx; 593 pruebas automatizadas garantizando estabilidad total.',
     links: {
       github: 'https://github.com/DevYuriVieira/farmflow-mobile',
       backendGithub: 'https://github.com/DevYuriVieira/farmflow-backend',

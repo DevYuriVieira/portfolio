@@ -59,20 +59,17 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
   });
 
   context('4. Projects Section & Confidential Case Study', () => {
-    it('should handle progressive project expansion and collapse (5 -> 7 -> Total -> 5)', () => {
+    it('should handle progressive project expansion and collapse (5 -> 8 -> Total -> 5)', () => {
       cy.get('#projects').scrollIntoView();
 
       cy.get('#projects .projects__card').should('have.length', 5);
 
-      // Step 1: 5 -> 7
       cy.get('#projects .projects__actions button').click();
-      cy.get('#projects .projects__card').should('have.length', 7);
+      cy.get('#projects .projects__card').should('have.length', 8);
 
-      // Step 2: 7 -> All (13)
       cy.get('#projects .projects__actions button').click();
-      cy.get('#projects .projects__card').should('have.length.greaterThan', 7);
+      cy.get('#projects .projects__card').should('have.length.greaterThan', 8);
 
-      // Step 3: All -> 5
       cy.get('#projects .projects__actions button').click();
       cy.get('#projects .projects__card').should('have.length', 5);
     });

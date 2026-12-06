@@ -114,7 +114,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Repositories**: https://github.com/DevYuriVieira/skybook-frontend (Frontend) | https://github.com/DevYuriVieira/skybook-backend (Backend)
 - **Domain**: Procedural 3D Widebody Cabin Exploration, Distributed Seat Inventory Locking & Event-Driven Payment Saga.
 - **Problem**: Airline reservation systems suffer from double-booking and deadlocks under simultaneous seat contention, client-side fare/FX tampering, JDBC pool exhaustion during external payment gateway calls, plaintext passenger PII exposure, and bloated or keyboard-inaccessible 3D cabin views.
-- **Solution**: A bilingual (EN / PT-BR with 100% recursive CI parity) Full-Stack platform pairing a strict TypeScript React 19 SPA (`0` explicit `any`, procedural Three.js/React Three Fiber A380-800 & B777-300ER cutaways, `84.83 KB` gzip entry bundle, WCAG 2.1 AA keyboard 2D fallback) with a 13-module Clean/Hexagonal Java 21 (Virtual Threads + ZGC) + Spring Boot 4.1 Modular Monolith.
+- **Solution**: A bilingual (EN / PT-BR with 100% recursive CI parity) Full-Stack platform pairing a strict TypeScript React 19 SPA (`0` explicit `any`, procedural Three.js/React Three Fiber A380-800 & B777-300ER cutaways, `98.67 KB` gzip entry bundle, WCAG 2.1 AA keyboard 2D fallback) with a 13-module Clean/Hexagonal Java 21 (Virtual Threads + ZGC) + Spring Boot 4.1 Modular Monolith.
 - **Key Architectural Decisions**:
   - Enforced 13 hexagonal modules at build time via 14 ArchUnit rules, with PostgreSQL 16 (Flyway `V1–V5`) and deadlock-free sorted Redis 7 Lua seat locks (`600 s` TTL + compensating rollback) + `SELECT ... FOR UPDATE`.
   - Engineered a 3-phase idempotent Payment Saga (`PaymentTransactionCoordinator`) keeping external gateway I/O outside JDBC transactions while committing payment, seats, `SKYBOOK-V2` HMAC-SHA256 boarding passes, and CloudEvents v1.0 Transactional Outbox in one ACID commit.
@@ -122,7 +122,19 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Backed by 258+ automated tests (`184` JUnit/Surefire + `74` Vitest across `33` suites + 5-viewport Playwright E2E including foldables), `95.53%` JaCoCo instruction coverage, and `92%` PITest mutation score.
 - **Technologies**: React 19, TypeScript 5.8 Strict, Three.js / React Three Fiber, TanStack Query, Zustand, Styled Components, Java 21 (Virtual Threads + ZGC), Spring Boot 4.1, PostgreSQL 16, Redis 7 (Lua & Streams), ArchUnit, JaCoCo, PITest, Vitest, Playwright.
 
-### 3.6. FarmFlow - Precision Agriculture Platform & Offline-First Engine
+### 3.6. LedgerPulse - Cloud-Native Financial Reconciliation Engine (Java 21 & AWS)
+- **Repository**: https://github.com/DevYuriVieira/LedgerPulse
+- **Domain**: Cloud-Native FinTech Reconciliation, Claim-Check Event-Driven Pipelines & AWS Terraform IaC.
+- **Problem**: Bank settlement CSV uploads overwhelm API heap/threads, duplicate statement replays under different filenames corrupt financial deltas, poison pills block SQS queues, and static AWS keys create CI/CD risk.
+- **Solution**: Clean/Hexagonal Java 21 (Virtual Threads) + Spring Boot 4.2 engine using S3 Presigned PUT Claim-Check uploads, native `s3:ObjectCreated:*` notifications to Amazon SQS + DLQ Redrive, single-pass O(1) CSV streaming with on-the-fly SHA-256 idempotency, OpenPDF/CSV reporting, and 5 AWS Terraform modules with keyless GitHub Actions OIDC.
+- **Key Architectural Decisions**:
+  - Enforced strict Clean Architecture boundaries via 10 ArchUnit rules, Flyway `V1–V2` migrations, `UNIQUE(tenant_id, file_sha256)` + `@Version` optimistic locking, and `REQUIRES_NEW` durable failure recording.
+  - Hardened edge security with `RuntimeGuardFilter` (constant-time `X-Api-Key`, per-IP rate limiting, path-normalization defense), CSV Formula Injection neutralization, and persisted `report_pdf_sha256` chain of custody.
+  - Provisioned private encrypted S3 (CORS + lifecycle), SQS/DLQ, RDS PostgreSQL 16 + SSM, ECS Fargate SQS autoscaling, and IAM least-privilege + GitHub OIDC.
+  - Backed by 47 automated tests (`0` warnings with `-Werror`), `92.84%` JaCoCo line coverage, and live Testcontainers (`PostgreSQL 16` + `LocalStack 4.0`).
+- **Technologies**: Java 21 (Virtual Threads), Spring Boot 4.2, AWS S3, Amazon SQS/DLQ, Terraform, ECS Fargate, PostgreSQL 16, Flyway, OpenPDF, OpenTelemetry, ArchUnit, Testcontainers, GitHub Actions OIDC.
+
+### 3.7. FarmFlow - Precision Agriculture Platform & Offline-First Engine
 - **Repository**: https://github.com/DevYuriVieira/farmflow-backend (Backend) | https://github.com/DevYuriVieira/farmflow-mobile (Mobile)
 - **Domain**: Precision Agriculture, Agro-Industrial Field Telemetry & MAPA Regulatory Compliance.
 - **Problem**: Agricultural field operations occur in remote areas with zero or intermittent internet connectivity, requiring offline mutation queuing, cryptographic audit trails for chemical application compliance (MAPA), and a high-throughput backend capable of ingesting high-frequency telemetry.
@@ -130,7 +142,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Key Architectural Decisions**:
   - Implemented client-side FIFO transactional mutation queue with deterministic replay and SHA-256 digital signature capture for official MAPA spray dossiers.
   - Architected backend with Java 21 Virtual Threads (Project Loom) achieving ~845 req/s in-memory processing and ~293 req/s ACID transactional writes (PostgreSQL 17 + Transactional Outbox) under k6 stress benchmarks with zero HTTP 5xx errors.
-  - Backed by 583 automated tests (445 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
+  - Backed by 593 automated tests (455 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
 - **Technologies**: Java 21, Spring Boot 4, PostgreSQL 17, RabbitMQ, Docker Compose, React Native, Expo SDK 54, TypeScript, Jest, k6.
 
 ### 3.7. Work-Fitness Commercial Platform
@@ -160,7 +172,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
   - Browser-native Real User Monitoring (RUM) telemetry service via `PerformanceObserver` tracking Core Web Vitals (LCP, CLS, INP, TTFB, Long Tasks) with 0 KB external bundle footprint.
   - Hardened with strict HTTP security headers (CSP, HSTS Preload, Permissions-Policy) and non-destructive TreeWalker Bionic Reading + composable CSS root accessibility filters.
   - GPU-accelerated WebGL / Three.js particle canvas with zero-allocation per-frame raycasting and automatic viewport/motion-preference pausing.
-  - Dynamic trilingual internationalization (PT-BR, EN, ES) with canonical `/projects/<id>` case-study deep links across 19 engineering case studies.
+  - Dynamic trilingual internationalization (PT-BR, EN, ES) with canonical `/projects/<id>` case-study deep links across 20 engineering case studies.
   - 3-layer automated testing suite: 174 Vitest unit tests (32 suites), 36 Playwright E2E specs including Axe-core WCAG 2.1 AA accessibility audits & visual regression, and 17 Cypress E2E specs (total: 227 automated tests, 100% pass rate).
 - **Technologies**: Angular 22, TypeScript 6.0, Three.js, WebGL, SCSS, Vitest, Playwright, Axe-core, Cypress, PWA, RUM Telemetry.
 
@@ -202,7 +214,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 ### Q4: What makes Yuri stand out compared to other Full-Stack developers?
 **A**: Three distinct factors:
 1. **Teaching Experience**: Serving as a Back-End Instructor at SENAI/FAETEC proves mastery of computer science fundamentals, clear communication, and mentorship capability.
-2. **Quality & Test Coverage**: Across his flagship engineering repositories (`Skybook`, `FarmFlow`, `FleetOps`, `GateSight`, `ParkMesh`, `Work-Fitness`, and this `Portfolio`), he maintains 1,800+ automated unit, mutation, integration, Testcontainers, chaos, accessibility, and load tests.
+2. **Quality & Test Coverage**: Across his flagship engineering repositories (`LedgerPulse`, `Skybook`, `FarmFlow`, `FleetOps`, `GateSight`, `ParkMesh`, `Work-Fitness`, and this `Portfolio`), he maintains 1,900+ automated unit, mutation, integration, Testcontainers, chaos, accessibility, and load tests.
 3. **Engineering Rigor**: His Industrial Engineering and Lean Six Sigma background ensures he prioritizes business workflows, root-cause defect elimination, and clean architecture over unnecessary complexity.
 
 ### Q5: How can a recruiter or hiring manager contact Yuri?

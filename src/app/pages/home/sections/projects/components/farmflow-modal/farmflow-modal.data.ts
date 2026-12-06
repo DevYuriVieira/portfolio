@@ -118,7 +118,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       offline: 'Offline-First & Mobile Sync',
       messaging: 'RabbitMQ & Telemetria IoT',
       regulatory: 'Conformidade MAPA & SHA-256',
-      benchmarks: '583 Testes & k6 Benchmarks',
+      benchmarks: '593 Testes & k6 Benchmarks',
       readme: 'Dossiê Completo (README)',
     },
     badges: [
@@ -130,7 +130,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       { label: 'RabbitMQ CloudEvents', color: 'amber' },
       { label: 'Keycloak 26.1 OIDC', color: 'purple' },
       { label: 'MAPA SHA-256 Audit', color: 'green' },
-      { label: '583 TESTES PASSANDO', color: 'green' },
+      { label: '593 TESTES PASSANDO', color: 'green' },
     ],
     executiveSummary: [
       {
@@ -206,7 +206,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       {
         area: 'Cobertura de Testes',
         implementation:
-          '583 testes automatizados (445 testes no Backend Java com Testcontainers e 100 Virtual Threads concorrentes + 138 testes no Mobile em 26 suítes Jest)',
+          '593 testes automatizados (455 testes no Backend Java com Testcontainers e 100 Virtual Threads concorrentes + 138 testes no Mobile em 26 suítes Jest)',
       },
     ],
     domainContexts: [
@@ -682,7 +682,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       offline: 'Offline-First & Mobile Sync',
       messaging: 'RabbitMQ & IoT Telemetry',
       regulatory: 'MAPA Compliance & SHA-256',
-      benchmarks: '583 Tests & k6 Benchmarks',
+      benchmarks: '593 Tests & k6 Benchmarks',
       readme: 'Complete Dossier (README)',
     },
     badges: [
@@ -694,7 +694,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       { label: 'RabbitMQ CloudEvents', color: 'amber' },
       { label: 'Keycloak 26.1 OIDC', color: 'purple' },
       { label: 'MAPA SHA-256 Audit', color: 'green' },
-      { label: '583 TESTS PASSING', color: 'green' },
+      { label: '593 TESTS PASSING', color: 'green' },
     ],
     executiveSummary: [
       {
@@ -770,7 +770,7 @@ export const FARMFLOW_MODAL_DATA: Record<'pt-BR' | 'en', FarmFlowModalI18n> = {
       {
         area: 'Test Coverage Rigor',
         implementation:
-          '583 automated tests (445 Java Backend tests with Testcontainers and 100 concurrent Virtual Threads + 138 Mobile tests across 26 Jest suites)',
+          '593 automated tests (455 Java Backend tests with Testcontainers and 100 concurrent Virtual Threads + 138 Mobile tests across 26 Jest suites)',
       },
     ],
     domainContexts: [
