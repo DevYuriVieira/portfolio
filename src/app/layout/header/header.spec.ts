@@ -271,11 +271,11 @@ describe('Header', () => {
 
     const mobileCvBtn = compiled.querySelector('.header__mobile-cv-btn') as HTMLAnchorElement;
     expect(mobileCvBtn).toBeTruthy();
-    expect(mobileCvBtn.getAttribute('href')).toBe('assets/cv-yuri-vieira-teixeira-pt.pdf');
+    expect(mobileCvBtn.getAttribute('href')).toBe('/assets/cv-yuri-vieira-teixeira-pt.pdf');
 
     i18n.setLang('en');
     fixture.detectChanges();
-    expect(mobileCvBtn.getAttribute('href')).toBe('assets/cv-yuri-vieira-teixeira-en.pdf');
+    expect(mobileCvBtn.getAttribute('href')).toBe('/assets/cv-yuri-vieira-teixeira-en.pdf');
 
     const trackSpy = vi.spyOn(telemetry, 'trackCvDownload');
     component.onCvDownloadClick();

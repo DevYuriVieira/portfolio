@@ -173,7 +173,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       '180 testes automatizados aprovados (98,0% cobertura Storage / 94,0% Domain); latência P95 fim a fim de 1,135 ms (44x abaixo do orçamento de 50 ms); 22,05 ns com 0 bytes alocados em normalização + lookup L1; e resiliência total sob desconexão WAN.',
     impactMetrics: ['22,05 ns | 0 B Hot-Path', '1,135 ms P95 Edge AI', '180 Testes + SQLite WAL'],
-    previewImage: 'assets/projects/gatesight-console.webp',
+    previewImage: '/assets/projects/gatesight-console.webp',
     previewCaption: 'GateSight — Console Edge ANPR em tempo real com telemetria ONNX e fila offline',
     links: {
       github: 'https://github.com/DevYuriVieira/GateSight',
@@ -231,7 +231,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       '6.847,9 req/s sustentados (P95 = 5,33 ms) com zero duplas reservas; footprint de memória de ~97,5 KiB por tenant; isolamento multi-tenant provado em PostgreSQL 17 RLS e Redis 7.4 via 106 testes automatizados.',
     impactMetrics: ['6.847 req/s (P95 5,3 ms)', 'Redis 7.4 Lua Leases', '106 Testes Testcontainers'],
-    previewImage: 'assets/projects/parkmesh-digital-twin.webp',
+    previewImage: '/assets/projects/parkmesh-digital-twin.webp',
     previewCaption: 'ParkMesh — Gêmeo Digital 2D CAD/BMS com roteamento espacial A* em 3 pisos',
     links: {
       github: 'https://github.com/DevYuriVieira/parkmesh',
@@ -291,7 +291,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       '258+ testes automatizados aprovados (184 Surefire + 74 Vitest + Playwright em 5 viewports); 95,53% de cobertura JaCoCo e 92% de mutation score no PITest; bundle inicial enxuto de 98,67 KB gzip com 0 uso de any; e zero double-booking sob estresse concorrente com Virtual Threads.',
     impactMetrics: ['Cabines 3D React 19/R3F', '95,5% JaCoCo · 92% PITest', '258+ Testes · 14 ArchUnit'],
-    previewImage: 'assets/projects/skybook-cabin.webp',
+    previewImage: '/assets/projects/skybook-cabin.webp',
     previewCaption: 'Skybook — Exploração procedural 3D de cabines A380-800 e B777-300ER em React 19/R3F',
     links: {
       github: 'https://github.com/DevYuriVieira/skybook-frontend',
@@ -352,7 +352,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       '47 testes automatizados aprovados com 0 warnings (-Werror), 92,84% de cobertura de linhas e 92,94% de instruções no JaCoCo, 10 regras ArchUnit validadas, integração real com LocalStack 4.0 + PostgreSQL 16 e stack AWS provisionável em Terraform com OIDC.',
     impactMetrics: ['AWS S3/SQS + Terraform', '92,8% JaCoCo · 0 Warnings', '47 Testes LocalStack+PG16'],
-    previewImage: 'assets/projects/ledgerpulse-console.webp',
+    previewImage: '/assets/projects/ledgerpulse-console.webp',
     previewCaption: 'LedgerPulse — Console institucional USD de conciliação financeira com AWS S3 Claim-Check',
     links: {
       github: 'https://github.com/DevYuriVieira/LedgerPulse',
@@ -478,7 +478,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       'Plataforma comercial em produção com nota máxima cravada de 100/100 em todas as 4 categorias do Google Lighthouse (LCP < 0.8s, CLS = 0.00, INP < 16ms e bundle de 32 kB); aumento substancial na taxa de conversão de novos alunos para o treinador Vinicius Santos, entregando leads qualificados com queixas articulares e histórico físico direto no WhatsApp; 170 testes automatizados garantindo zero regressões.',
     impactMetrics: ['Cliente Real em Produção', '100/100 Lighthouse', '32 kB · 217 Testes'],
-    previewImage: 'assets/projects/work-fitness-preview.webp',
+    previewImage: '/assets/projects/work-fitness-preview.webp',
     previewCaption: 'Work-Fitness — Plataforma comercial ativa em produção com pontuação 100/100 no Lighthouse',
     links: {
       demo: 'https://viniciusantos.vercel.app/',
@@ -541,7 +541,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     results:
       'Sincronização 100% resiliente de dados de campo em áreas sem conectividade via fila FIFO; conformidade regulatória estrita com exigências de defensivos do MAPA; capacidade aferida no backend de ~845 req/s in-memory, 780,5 req/s em Rate Limiting e ~293 req/s em escrita transacional com zero erros 5xx; 593 testes automatizados garantindo qualidade total entre cliente mobile e API.',
     impactMetrics: ['593 Testes (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
-    previewImage: 'assets/projects/farmflow-dashboard.webp',
+    previewImage: '/assets/projects/farmflow-dashboard.webp',
     previewCaption: 'FarmFlow — Painel operacional E2E integrado à fila Offline-First e backend Java 21',
     links: {
       github: 'https://github.com/DevYuriVieira/farmflow-mobile',

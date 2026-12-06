@@ -46,7 +46,7 @@ describe('AboutSection', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const avatar = compiled.querySelector('.about__avatar') as HTMLImageElement;
     expect(avatar).toBeTruthy();
-    expect(avatar.getAttribute('src')).toBe('assets/profile/yuri-vieira.webp');
+    expect(avatar.getAttribute('src')).toBe('/assets/profile/yuri-vieira.webp');
     expect(avatar.getAttribute('loading')).toBe('lazy');
     expect(compiled.querySelector('.about__identity-clock-value')?.textContent).toContain('UTC-3');
   });

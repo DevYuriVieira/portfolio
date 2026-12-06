@@ -68,9 +68,9 @@ export class Header implements OnInit {
   readonly cvHref = computed(() => {
     const suffix = this.currentLang() === 'pt-BR' ? 'pt' : 'en';
     const track = this.selectedCvTrack();
-    if (track === 'backend') return `assets/cv-yuri-vieira-teixeira-backend-${suffix}.pdf`;
-    if (track === 'frontend') return `assets/cv-yuri-vieira-teixeira-frontend-${suffix}.pdf`;
-    return `assets/cv-yuri-vieira-teixeira-${suffix}.pdf`;
+    if (track === 'backend') return `/assets/cv-yuri-vieira-teixeira-backend-${suffix}.pdf`;
+    if (track === 'frontend') return `/assets/cv-yuri-vieira-teixeira-frontend-${suffix}.pdf`;
+    return `/assets/cv-yuri-vieira-teixeira-${suffix}.pdf`;
   });
 
   private readonly navI18n: Record<SupportedLang, HeaderNavLabels> = {

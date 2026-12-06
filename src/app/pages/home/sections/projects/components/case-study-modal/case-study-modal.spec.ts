@@ -109,7 +109,7 @@ describe('CaseStudyModal', () => {
   it('should render lazy UI preview frame when previewImage is provided and close lightbox before modal on Escape', () => {
     fixture.componentRef.setInput('project', {
       ...MOCK_PROJECT,
-      previewImage: 'assets/projects/ledgerpulse-console.webp',
+      previewImage: '/assets/projects/ledgerpulse-console.webp',
       previewCaption: 'LedgerPulse Console',
     });
     fixture.detectChanges();
