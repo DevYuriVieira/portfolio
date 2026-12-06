@@ -11,6 +11,20 @@
         <app-text variant="lead" class="experience__subtitle">
           {{ data().description }}
         </app-text>
+
+        <div class="experience__track-tabs" role="group" [attr.aria-label]="data().title">
+          @for (tab of filterTabs(); track tab.id) {
+            <button
+              type="button"
+              class="experience__track-tab"
+              [class.is-active]="trackFilter() === tab.id"
+              [attr.aria-pressed]="trackFilter() === tab.id"
+              (click)="setTrackFilter(tab.id)">
+              <span>{{ tab.label }}</span>
+              <span class="experience__track-count">{{ tab.count }}</span>
+            </button>
+          }
+        </div>
       </header>
 
       <ol class="experience__timeline" [attr.aria-label]="data().ariaLabel">
@@ -59,6 +73,23 @@
           <span class="experience__timeline-chevron" [class.is-open]="showAllMilestones()" aria-hidden="true">▾</span>
         </button>
       </div>
+
+      <section class="experience__certs" [attr.aria-label]="data().certsEyebrow">
+        <span class="experience__certs-eyebrow">{{ data().certsEyebrow }}</span>
+        <div class="experience__certs-grid">
+          @for (cert of certifications(); track cert.id) {
+            <article class="experience__cert-card" appSpotlight>
+              <div class="experience__cert-top">
+                <span class="experience__cert-title">{{ cert.title }}</span>
+                @if (cert.badge) {
+                  <span class="experience__cert-badge">{{ cert.badge }}</span>
+                }
+              </div>
+              <span class="experience__cert-issuer">{{ cert.issuer }}</span>
+            </article>
+          }
+        </div>
+      </section>
 
       @if (currentFocus()) {
       <div class="experience__focus">

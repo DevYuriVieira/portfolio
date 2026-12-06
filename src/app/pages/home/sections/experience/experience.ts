@@ -12,12 +12,21 @@ import {
   signal,
 } from '@angular/core';
 import { I18nService } from '@core';
+import { SpotlightDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getExperienceData } from './experience.data';
 
+export type TimelineTrackFilter = 'highlights' | 'career' | 'academic' | 'all';
+
+interface TrackFilterTab {
+  readonly id: TimelineTrackFilter;
+  readonly label: string;
+  readonly count: number;
+}
+
 @Component({
   selector: 'app-experience',
-  imports: [Section, Container, Heading, Text],
+  imports: [Section, Container, Heading, Text, SpotlightDirective],
   templateUrl: './experience.html',
   styleUrl: './experience.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,14 +40,51 @@ export class ExperienceSection implements AfterViewInit, OnDestroy {
   readonly i18nData = computed(() => getExperienceData(this.i18n.currentLang()));
   readonly data = computed(() => this.i18nData().sectionData);
   readonly milestones = computed(() => this.i18nData().milestones);
+  readonly certifications = computed(() => this.i18nData().certifications);
   readonly currentFocus = computed(() => this.i18nData().currentFocus);
 
   readonly activeFocusIndex = signal<number>(0);
-  readonly showAllMilestones = signal<boolean>(false);
+  readonly trackFilter = signal<TimelineTrackFilter>('highlights');
+  readonly showAllMilestones = computed(() => this.trackFilter() === 'all');
+
+  readonly filterTabs = computed<readonly TrackFilterTab[]>(() => {
+    const all = this.milestones();
+    const highlightsCount = all.filter((m) => m.highlighted).length;
+    const careerCount = all.filter((m) => m.categoryType === 'career').length;
+    const academicCount = all.filter((m) => m.categoryType === 'academic').length;
+    const lang = this.i18n.currentLang();
+
+    if (lang === 'en') {
+      return [
+        { id: 'highlights', label: 'Key Highlights', count: highlightsCount },
+        { id: 'career', label: 'Career & Teaching', count: careerCount },
+        { id: 'academic', label: 'Academic Degrees', count: academicCount },
+        { id: 'all', label: 'Full Timeline', count: all.length },
+      ];
+    }
+    if (lang === 'es') {
+      return [
+        { id: 'highlights', label: 'Principales', count: highlightsCount },
+        { id: 'career', label: 'Carrera & Docencia', count: careerCount },
+        { id: 'academic', label: 'Grados Académicos', count: academicCount },
+        { id: 'all', label: 'Trayectoria Completa', count: all.length },
+      ];
+    }
+    return [
+      { id: 'highlights', label: 'Principais', count: highlightsCount },
+      { id: 'career', label: 'Carreira & Docência', count: careerCount },
+      { id: 'academic', label: 'Graduação & Pós', count: academicCount },
+      { id: 'all', label: 'Trilha Completa', count: all.length },
+    ];
+  });
 
   readonly displayedMilestones = computed(() => {
     const all = this.milestones();
-    return this.showAllMilestones() ? all : all.filter((m) => m.highlighted);
+    const filter = this.trackFilter();
+    if (filter === 'all') return all;
+    if (filter === 'career') return all.filter((m) => m.categoryType === 'career');
+    if (filter === 'academic') return all.filter((m) => m.categoryType === 'academic');
+    return all.filter((m) => m.highlighted);
   });
 
   readonly hiddenMilestonesCount = computed(() => {
@@ -81,14 +127,24 @@ export class ExperienceSection implements AfterViewInit, OnDestroy {
   constructor() {
     effect(() => {
       this.i18n.currentLang();
+      this.trackFilter();
       if (isPlatformBrowser(this.platformId)) {
         queueMicrotask(() => this.observeItems());
       }
     });
   }
 
+  setTrackFilter(filter: TimelineTrackFilter): void {
+    this.trackFilter.set(filter);
+    this.markTimelineVisibleSoon();
+  }
+
   toggleMilestones(): void {
-    this.showAllMilestones.update((v) => !v);
+    this.trackFilter.update((current) => (current === 'all' ? 'highlights' : 'all'));
+    this.markTimelineVisibleSoon();
+  }
+
+  private markTimelineVisibleSoon(): void {
     if (isPlatformBrowser(this.platformId)) {
       setTimeout(() => {
         const items = this.elementRef.nativeElement.querySelectorAll('.experience__item');
@@ -178,7 +234,7 @@ export class ExperienceSection implements AfterViewInit, OnDestroy {
         {
           threshold: 0.1,
           rootMargin: '0px 0px -20px 0px',
-        }
+        },
       );
 
       this.observeItems();

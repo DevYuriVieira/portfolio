@@ -83,4 +83,20 @@ describe('ExperienceSection', () => {
     const highlightedTags = compiled.querySelectorAll('.experience__tag--highlighted');
     expect(highlightedTags.length).toBe(highlightedItems.length);
   });
+
+  it('should filter milestones by career vs academic tracks and render verified certifications strip', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Cloud Aplicada (30h)');
+    expect(compiled.textContent).toContain('Venturus');
+
+    component.setTrackFilter('career');
+    fixture.detectChanges();
+    expect(component.displayedMilestones().every((m) => m.categoryType === 'career')).toBe(true);
+    expect(component.displayedMilestones().length).toBe(3);
+
+    component.setTrackFilter('academic');
+    fixture.detectChanges();
+    expect(component.displayedMilestones().every((m) => m.categoryType === 'academic')).toBe(true);
+    expect(component.displayedMilestones().length).toBe(2);
+  });
 });

@@ -1,9 +1,15 @@
 import { SupportedLang } from '@core';
-import { CurrentFocusData, ExperienceSectionData, TimelineMilestone } from './experience.model';
+import {
+  CertificationBadge,
+  CurrentFocusData,
+  ExperienceSectionData,
+  TimelineMilestone,
+} from './experience.model';
 
 interface ExperienceI18n {
   sectionData: ExperienceSectionData;
   milestones: readonly TimelineMilestone[];
+  certifications: readonly CertificationBadge[];
   currentFocus: CurrentFocusData;
 }
 
@@ -15,6 +21,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       description:
         'Atuação prática em engenharia full-stack, sistemas distribuídos e docência técnica, apoiada pela visão sistêmica da Engenharia de Produção e de Software.',
       ariaLabel: 'Trajetória profissional, acadêmica e evolução técnica',
+      certsEyebrow: 'CERTIFICAÇÕES & FORMAÇÃO VERIFICADA',
     },
     milestones: [
       {
@@ -23,9 +30,10 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Engenharia de Software Freelance & Sistemas Distribuídos',
         subtitle: 'Sistemas Comerciais Sob Demanda & Arquiteturas Distribuídas',
         description:
-          'Atuação como engenheiro freelancer no desenvolvimento da plataforma comercial Work-Fitness, aplicando Clean Architecture, esteiras CI/CD automatizadas, nota 100/100 no Lighthouse e captação de leads. Em paralelo, concepção e desenvolvimento de sistemas autorais de alta complexidade como Skybook, FarmFlow, FleetOps, GateSight e ParkMesh, explorando cabines 3D procedurais em React 19/Three.js, mensageria com RabbitMQ/MQTT, inferência ONNX Edge Offline-First, coordenação distribuída com Redis Lua e motores transacionais em Java 21 e .NET 10.',
+          'Atuação como engenheiro freelancer no desenvolvimento da plataforma comercial Work-Fitness, aplicando Clean Architecture, esteiras CI/CD automatizadas, nota 100/100 no Lighthouse e captação de leads. Em paralelo, concepção e desenvolvimento de sistemas autorais de alta complexidade como LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight e ParkMesh, explorando AWS S3/SQS com Terraform OIDC, cabines 3D em React 19/Three.js, mensageria com RabbitMQ/MQTT, inferência ONNX Edge Offline-First, coordenação distribuída com Redis Lua e motores transacionais em Java 21 e .NET 10.',
         tag: 'FREELANCE & ENGENHARIA AUTORAL',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senai-faetec-instructor',
@@ -36,6 +44,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Docência em Programação cobrindo lógica de programação (JavaScript), bancos de dados relacionais (PostgreSQL/DBeaver), POO em Java e desenvolvimento de APIs RESTful com Spring Boot, além da elaboração de materiais didáticos e mentoria técnica.',
         tag: 'DOCÊNCIA TÉCNICA',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'serratec-residency',
@@ -46,6 +55,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Residência imersiva em desenvolvimento de software com 790 horas em disciplinas de Lógica, Banco de Dados, POO em Java, APIs RESTful com Spring Boot, React, React Native, metodologias ágeis e entrega de projeto final corporativo em parceria com a Carl Zeiss Vision.',
         tag: 'RESIDÊNCIA IMERSIVA (790H) & ZEISS',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senac-python-fullstack',
@@ -55,6 +65,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitação abrangendo Lógica de Programação, Python (Django) e Frontend Essencial (HTML5, CSS3, JavaScript) com foco na construção de aplicações web funcionais.',
         tag: 'CAPACITAÇÃO TÉCNICA (168H)',
+        categoryType: 'training',
       },
       {
         id: 'uece-tic-residency',
@@ -64,6 +75,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitação prática em trilhas de conhecimento focadas em Programação Orientada a Objetos (POO) em Java, Banco de Dados MySQL e Estruturas de Dados.',
         tag: 'RESIDÊNCIA TÉCNICA (120H)',
+        categoryType: 'training',
       },
       {
         id: 'dio-tech-bootcamp',
@@ -73,6 +85,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Trilhas intensivas de aceleração prática cobrindo HTML, CSS, JavaScript, TypeScript, Angular, Java, Spring Boot e Banco de Dados (modelagem relacional e SQL).',
         tag: 'BOOTCAMP PRÁTICO (132H)',
+        categoryType: 'training',
       },
       {
         id: 'senac-frontend-dev',
@@ -82,6 +95,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitação prática em HTML, CSS, JavaScript e React para criação de interfaces modernas, responsivas e acessíveis, utilizando ferramentas de IA como suporte para desenvolvimento acelerado.',
         tag: 'CAPACITAÇÃO TÉCNICA (80H)',
+        categoryType: 'training',
       },
       {
         id: 'software-engineering-postgrad',
@@ -92,6 +106,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Aprofundamento em arquitetura de software, padrões de projeto, desenvolvimento web moderno, qualidade de código e ciclo de vida completo de aplicações.',
         tag: 'PÓS-GRADUAÇÃO',
         highlighted: true,
+        categoryType: 'academic',
       },
       {
         id: 'production-engineering-degree',
@@ -102,7 +117,17 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Desenvolvimento de visão sistêmica, otimização de processos, análise de causa raiz, pensamento enxuto (Lean) e metodologia PDCA para resolução de problemas complexos.',
         tag: 'GRADUAÇÃO',
         highlighted: true,
+        categoryType: 'academic',
       },
+    ],
+    certifications: [
+      { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Teste de Software (24h)', issuer: 'Instituto Eldorado' },
+      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
+      { id: 'dio-philips', title: 'Bootcamp Full-Stack (132h)', issuer: 'DIO & Philips' },
+      { id: 'senac-fe', title: 'Front-End com IA (80h)', issuer: 'Senac' },
+      { id: 'matera-sql', title: 'SQL Avançado', issuer: 'Instituto Matera' },
+      { id: 'wizard-en', title: 'Inglês Completo', issuer: 'Wizard by Pearson' },
     ],
     currentFocus: {
       statusBadge: 'APROFUNDAMENTO CONTÍNUO & ESCALA',
@@ -155,6 +180,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       description:
         'Hands-on delivery across full-stack engineering, distributed systems, and technical instruction, grounded in Production and Software Engineering.',
       ariaLabel: 'Professional journey, academic background, and technical evolution',
+      certsEyebrow: 'VERIFIED CERTIFICATIONS & ADDITIONAL TRAINING',
     },
     milestones: [
       {
@@ -163,9 +189,10 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Freelance Software Engineering & Distributed Systems',
         subtitle: 'On-Demand Commercial Systems & Distributed Architectures',
         description:
-          'Freelance engineering delivery of the Work-Fitness commercial platform, implementing Clean Architecture, automated CI/CD pipelines, a perfect 100/100 Google Lighthouse audit, and lead conversion. In parallel, architecting complex authorial engineering systems including Skybook, FarmFlow, FleetOps, GateSight, and ParkMesh, focusing on procedural 3D React 19/Three.js interfaces, RabbitMQ/MQTT messaging, Offline-First ONNX Edge AI, Redis Lua distributed coordination, and high-throughput engines in Java 21 and .NET 10.',
+          'Freelance engineering delivery of the Work-Fitness commercial platform, implementing Clean Architecture, automated CI/CD pipelines, a perfect 100/100 Google Lighthouse audit, and lead conversion. In parallel, architecting complex authorial engineering systems including LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight, and ParkMesh, focusing on AWS S3/SQS + Terraform OIDC, procedural 3D React 19/Three.js interfaces, RabbitMQ/MQTT messaging, Offline-First ONNX Edge AI, Redis Lua distributed coordination, and high-throughput engines in Java 21 and .NET 10.',
         tag: 'FREELANCE & AUTHORIAL ENGINEERING',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senai-faetec-instructor',
@@ -176,6 +203,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Taught programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), OOP in Java, and RESTful APIs with Spring Boot, alongside authoring technical courseware and providing hands-on engineering mentorship.',
         tag: 'TECHNICAL TEACHING',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'serratec-residency',
@@ -186,6 +214,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Immersive 790-hour software development residency spanning progressive coursework in Logic, Databases, OOP Java, RESTful APIs with Spring Boot, React, React Native, agile practices, and corporate final project delivery with Carl Zeiss Vision.',
         tag: 'IMMERSIVE RESIDENCY (790H) & ZEISS',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senac-python-fullstack',
@@ -195,6 +224,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Practical training covering Programming Logic, Python (Django), and Essential Frontend (HTML5, CSS3, JavaScript) focused on building functional web applications.',
         tag: 'TECHNICAL TRAINING (168H)',
+        categoryType: 'training',
       },
       {
         id: 'uece-tic-residency',
@@ -204,6 +234,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Practical training in knowledge tracks focused on Object-Oriented Programming (OOP) in Java, MySQL Databases, and Data Structures.',
         tag: 'TECHNICAL RESIDENCY (120H)',
+        categoryType: 'training',
       },
       {
         id: 'dio-tech-bootcamp',
@@ -213,6 +244,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Intensive acceleration tracks covering HTML, CSS, JavaScript, TypeScript, Angular, Java, Spring Boot, and Databases (relational modeling & SQL).',
         tag: 'PRACTICAL BOOTCAMP (132H)',
+        categoryType: 'training',
       },
       {
         id: 'senac-frontend-dev',
@@ -222,6 +254,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Practical training in HTML, CSS, JavaScript, and React for building modern, responsive, accessible interfaces, leveraging AI tools to accelerate development workflows.',
         tag: 'TECHNICAL TRAINING (80H)',
+        categoryType: 'training',
       },
       {
         id: 'software-engineering-postgrad',
@@ -232,6 +265,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Deepened expertise in software architecture, design patterns, modern web development, code quality, and end-to-end application lifecycle.',
         tag: 'POSTGRADUATE',
         highlighted: true,
+        categoryType: 'academic',
       },
       {
         id: 'production-engineering-degree',
@@ -242,7 +276,17 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Developed systems thinking, process optimization, root cause analysis, Lean methodology, and PDCA cycle for solving complex problems.',
         tag: "BACHELOR'S DEGREE",
         highlighted: true,
+        categoryType: 'academic',
       },
+    ],
+    certifications: [
+      { id: 'venturus-cloud', title: 'Applied Cloud (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Software Testing (24h)', issuer: 'Instituto Eldorado' },
+      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
+      { id: 'dio-philips', title: 'Philips Full-Stack (132h)', issuer: 'DIO & Philips' },
+      { id: 'senac-fe', title: 'Front-End with AI (80h)', issuer: 'Senac' },
+      { id: 'matera-sql', title: 'Advanced SQL', issuer: 'Instituto Matera' },
+      { id: 'wizard-en', title: 'English Program', issuer: 'Wizard by Pearson' },
     ],
     currentFocus: {
       statusBadge: 'CONTINUOUS SPECIALIZATION & SCALE',
@@ -295,6 +339,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       description:
         'Práctica real en ingeniería full-stack, sistemas distribuidos y docencia técnica, combinando Ingeniería de Producción e Ingeniería de Software.',
       ariaLabel: 'Trayectoria profesional, formación académica y evolución técnica',
+      certsEyebrow: 'CERTIFICACIONES & FORMACIÓN VERIFICADA',
     },
     milestones: [
       {
@@ -303,9 +348,10 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Ingeniería de Software Freelance & Sistemas Distribuidos',
         subtitle: 'Sistemas Comerciales a Medida & Arquitecturas Distribuidas',
         description:
-          'Actuación como ingeniero freelance en el desarrollo de la plataforma comercial Work-Fitness, aplicando Clean Architecture, pipelines CI/CD automatizados, nota 100/100 en Lighthouse y captación de leads. En paralelo, concepción y diseño de sistemas autorales de alta complejidad como Skybook, FarmFlow, FleetOps, GateSight y ParkMesh, explorando interfaces 3D procedimentales en React 19/Three.js, mensajería con RabbitMQ/MQTT, inferencia ONNX Edge Offline-First, coordinación distribuida con Redis Lua y motores transaccionales en Java 21 y .NET 10.',
+          'Actuación como ingeniero freelance en el desarrollo de la plataforma comercial Work-Fitness, aplicando Clean Architecture, pipelines CI/CD automatizados, nota 100/100 en Lighthouse y captación de leads. En paralelo, concepción y diseño de sistemas autorales de alta complejidad como LedgerPulse, Skybook, FarmFlow, FleetOps, GateSight y ParkMesh, explorando AWS S3/SQS con Terraform OIDC, interfaces 3D en React 19/Three.js, mensajería con RabbitMQ/MQTT, inferencia ONNX Edge Offline-First, coordinación distribuida con Redis Lua y motores transaccionales en Java 21 y .NET 10.',
         tag: 'FREELANCE & INGENIERÍA AUTORAL',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senai-faetec-instructor',
@@ -316,6 +362,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Docencia en programación abarcando lógica de programación (JavaScript), bases de datos relacionales (PostgreSQL/DBeaver), POO en Java y desarrollo de APIs RESTful con Spring Boot, junto con la elaboración de material didáctico y mentoría técnica.',
         tag: 'DOCENCIA TÉCNICA',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'serratec-residency',
@@ -326,6 +373,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Residencia inmersiva de 790 horas en desarrollo de software abarcando Lógica, Bases de Datos, POO Java, APIs RESTful con Spring Boot, React, React Native, prácticas ágiles y entrega de proyecto final corporativo junto a Carl Zeiss Vision.',
         tag: 'RESIDENCIA INMERSIVA (790H) & ZEISS',
         highlighted: true,
+        categoryType: 'career',
       },
       {
         id: 'senac-python-fullstack',
@@ -335,6 +383,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitación práctica cubriendo Lógica de Programación, Python (Django) y Frontend Esencial (HTML5, CSS3, JavaScript) enfocada en la construcción de aplicaciones web funcionales.',
         tag: 'CAPACITACIÓN TÉCNICA (168H)',
+        categoryType: 'training',
       },
       {
         id: 'uece-tic-residency',
@@ -344,6 +393,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitación práctica en pistas de conocimiento enfocadas en Programación Orientada a Objetos (POO) en Java, Bases de Datos MySQL y Estructuras de Datos.',
         tag: 'RESIDENCIA TÉCNICA (120H)',
+        categoryType: 'training',
       },
       {
         id: 'dio-tech-bootcamp',
@@ -353,6 +403,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Pistas intensivas de aceleración cubriendo HTML, CSS, JavaScript, TypeScript, Angular, Java, Spring Boot y Bases de Datos (modelado relacional & SQL).',
         tag: 'BOOTCAMP PRÁCTICO (132H)',
+        categoryType: 'training',
       },
       {
         id: 'senac-frontend-dev',
@@ -362,6 +413,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         description:
           'Capacitación práctica en HTML, CSS, JavaScript y React para construcción de interfaces modernas, responsivas y accesibles, aprovechando herramientas de IA para acelerar flujos de desarrollo.',
         tag: 'CAPACITACIÓN TÉCNICA (80H)',
+        categoryType: 'training',
       },
       {
         id: 'software-engineering-postgrad',
@@ -372,6 +424,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Profundización en arquitectura de software, patrones de diseño, desarrollo web moderno, calidad de código y ciclo de vida completo de aplicaciones.',
         tag: 'POSGRADO',
         highlighted: true,
+        categoryType: 'academic',
       },
       {
         id: 'production-engineering-degree',
@@ -382,7 +435,17 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
           'Desarrollo de pensamiento sistémico, optimización de procesos, análisis de causa raíz, metodología Lean y ciclo PDCA para la resolución de problemas complejos.',
         tag: 'GRADUACIÓN',
         highlighted: true,
+        categoryType: 'academic',
       },
+    ],
+    certifications: [
+      { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Pruebas de Software (24h)', issuer: 'Instituto Eldorado' },
+      { id: 'senac-python', title: 'Python & Django (168h)', issuer: 'Senac' },
+      { id: 'dio-philips', title: 'Bootcamp Full-Stack (132h)', issuer: 'DIO & Philips' },
+      { id: 'senac-fe', title: 'Front-End con IA (80h)', issuer: 'Senac' },
+      { id: 'matera-sql', title: 'SQL Avanzado', issuer: 'Instituto Matera' },
+      { id: 'wizard-en', title: 'Inglés Completo', issuer: 'Wizard by Pearson' },
     ],
     currentFocus: {
       statusBadge: 'ESPECIALIZACIÓN CONTINUA & ESCALA',

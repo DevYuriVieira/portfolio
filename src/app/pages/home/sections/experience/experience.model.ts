@@ -12,6 +12,8 @@ export interface CurrentFocusData {
   readonly items: readonly ActiveFocusItem[];
 }
 
+export type MilestoneCategoryType = 'career' | 'academic' | 'training';
+
 export interface TimelineMilestone {
   readonly id: string;
   readonly year: string;
@@ -20,6 +22,14 @@ export interface TimelineMilestone {
   readonly description: string;
   readonly tag?: string;
   readonly highlighted?: boolean;
+  readonly categoryType: MilestoneCategoryType;
+}
+
+export interface CertificationBadge {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  readonly badge?: string;
 }
 
 export interface ExperienceSectionData {
@@ -27,4 +37,5 @@ export interface ExperienceSectionData {
   readonly title: string;
   readonly description: string;
   readonly ariaLabel: string;
+  readonly certsEyebrow: string;
 }
