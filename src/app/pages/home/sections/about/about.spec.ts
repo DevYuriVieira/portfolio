@@ -41,4 +41,13 @@ describe('AboutSection', () => {
     expect(component.principles()[0].title).toBe('Contrato de API e DTOs');
     expect(component.principles()[1].title).toBe('Integridade Transacional');
   });
+
+  it('should render identity card with lazy portrait and live UTC-3 clock formatted by language', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const avatar = compiled.querySelector('.about__avatar') as HTMLImageElement;
+    expect(avatar).toBeTruthy();
+    expect(avatar.getAttribute('src')).toBe('assets/profile/yuri-vieira.webp');
+    expect(avatar.getAttribute('loading')).toBe('lazy');
+    expect(compiled.querySelector('.about__identity-clock-value')?.textContent).toContain('UTC-3');
+  });
 });

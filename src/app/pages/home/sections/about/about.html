@@ -1,17 +1,63 @@
 <app-section id="about" spacing="lg" [ariaLabel]="data().eyebrow">
   <app-container size="xl">
     <div class="about">
-      <header class="about__header">
-        <app-text variant="caption" element="span" class="about__eyebrow">
-          {{ data().eyebrow }}
-        </app-text>
-        <app-heading level="h2" size="h1" class="about__title">
-          {{ data().title }}
-        </app-heading>
-        <app-text variant="lead" class="about__intro">
-          {{ data().intro }}
-        </app-text>
-      </header>
+      <div class="about__top-grid">
+        <header class="about__header">
+          <app-text variant="caption" element="span" class="about__eyebrow">
+            {{ data().eyebrow }}
+          </app-text>
+          <app-heading level="h2" size="h1" class="about__title">
+            {{ data().title }}
+          </app-heading>
+          <app-text variant="lead" class="about__intro">
+            {{ data().intro }}
+          </app-text>
+        </header>
+
+        <aside class="about__identity-card has-border-beam" appTilt [tiltMax]="3">
+          <div class="about__identity-top">
+            <div class="about__avatar-frame">
+              <img
+                [src]="profile().imageSrc"
+                [alt]="profile().imageAlt"
+                width="480"
+                height="480"
+                loading="lazy"
+                decoding="async"
+                class="about__avatar" />
+            </div>
+
+            <div class="about__identity-meta">
+              <span class="about__identity-status">
+                <span class="about__identity-dot" aria-hidden="true"></span>
+                <span>{{ profile().status }}</span>
+              </span>
+              <span class="about__identity-name">{{ profile().name }}</span>
+              <span class="about__identity-role">{{ profile().role }}</span>
+            </div>
+          </div>
+
+          <div class="about__identity-tags">
+            <span class="about__identity-pill">{{ profile().contractTag }}</span>
+            <span class="about__identity-pill">{{ profile().residencyTag }}</span>
+          </div>
+
+          <div class="about__identity-footer">
+            <div class="about__identity-clock">
+              <span class="about__identity-clock-label">{{ profile().localTimeLabel }} · {{ profile().locationShort }}</span>
+              <span class="about__identity-clock-value">{{ localTimeDisplay() }}</span>
+            </div>
+
+            <a
+              [href]="profile().cvUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="about__identity-cv">
+              {{ profile().cvCta }}
+            </a>
+          </div>
+        </aside>
+      </div>
 
       <section class="about__journey" aria-labelledby="journey-heading">
         <app-heading id="journey-heading" level="h3" size="h2" class="about__section-title">
@@ -19,7 +65,7 @@
         </app-heading>
         <div class="about__journey-content">
           @for (block of blocks(); track block.id; let i = $index) {
-          <article class="about__journey-card">
+          <article class="about__journey-card" appSpotlight>
             <div class="about__journey-card-header">
               <span class="about__journey-badge">{{ block.label }}</span>
               <span class="about__journey-index">0{{ i + 1 }}</span>
@@ -44,7 +90,7 @@
 
         <ul class="about__principles-grid" [attr.aria-label]="data().howIWorkTitle">
           @for (principle of principles(); track principle.id) {
-          <li class="about__principle-card">
+          <li class="about__principle-card" appSpotlight>
             <app-heading level="h4" size="h4" class="about__principle-title">
               {{ principle.title }}
             </app-heading>

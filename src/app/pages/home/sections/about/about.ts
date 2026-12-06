@@ -9,28 +9,68 @@ import {
   computed,
   effect,
   inject,
+  signal,
 } from '@angular/core';
-import { I18nService } from '@core';
+import { I18nService, SupportedLang } from '@core';
+import { SpotlightDirective, TiltDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getAboutData } from './about.data';
 
+export function formatBrazilLocalTime(date: Date, lang: SupportedLang): string {
+  try {
+    if (lang === 'en') {
+      const time = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Sao_Paulo',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      }).format(date);
+      return `${time} (UTC-3)`;
+    }
+    if (lang === 'es') {
+      const time = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'America/Sao_Paulo',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(date);
+      return `${time} (UTC-3)`;
+    }
+    const time = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(date);
+    return `${time} BRT (UTC-3)`;
+  } catch {
+    return 'UTC-3';
+  }
+}
+
 @Component({
   selector: 'app-about',
-  imports: [Section, Container, Heading, Text],
+  imports: [Section, Container, Heading, Text, SpotlightDirective, TiltDirective],
   templateUrl: './about.html',
   styleUrl: './about.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AboutSection implements AfterViewInit, OnDestroy {
   private readonly i18n = inject(I18nService);
-
-  readonly data = computed(() => getAboutData(this.i18n.currentLang()));
-  readonly blocks = computed(() => this.data().blocks);
-  readonly principles = computed(() => this.data().principles);
-
   private readonly elementRef = inject(ElementRef);
   private readonly platformId = inject(PLATFORM_ID);
   private observer: IntersectionObserver | null = null;
+  private clockIntervalId: ReturnType<typeof setInterval> | null = null;
+
+  private readonly now = signal<Date>(new Date());
+
+  readonly data = computed(() => getAboutData(this.i18n.currentLang()));
+  readonly profile = computed(() => this.data().profile);
+  readonly blocks = computed(() => this.data().blocks);
+  readonly principles = computed(() => this.data().principles);
+  readonly localTimeDisplay = computed(() =>
+    formatBrazilLocalTime(this.now(), this.i18n.currentLang()),
+  );
 
   constructor() {
     effect(() => {
@@ -46,6 +86,10 @@ export class AboutSection implements AfterViewInit, OnDestroy {
       return;
     }
 
+    this.clockIntervalId = setInterval(() => {
+      this.now.set(new Date());
+    }, 30_000);
+
     if ('IntersectionObserver' in window) {
       this.observer = new IntersectionObserver(
         (entries) => {
@@ -59,7 +103,7 @@ export class AboutSection implements AfterViewInit, OnDestroy {
         {
           threshold: 0.12,
           rootMargin: '0px 0px -20px 0px',
-        }
+        },
       );
 
       this.observeCards();
@@ -83,5 +127,9 @@ export class AboutSection implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    if (this.clockIntervalId !== null) {
+      clearInterval(this.clockIntervalId);
+      this.clockIntervalId = null;
+    }
   }
 }

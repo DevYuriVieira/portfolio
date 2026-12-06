@@ -1,5 +1,5 @@
 import { SupportedLang } from '@core';
-import { AboutBlock, EngineeringPrinciple } from './about.model';
+import { AboutBlock, AboutProfileCard, EngineeringPrinciple } from './about.model';
 
 interface AboutI18n {
   eyebrow: string;
@@ -8,6 +8,7 @@ interface AboutI18n {
   journeyTitle: string;
   howIWorkTitle: string;
   howIWorkDescription: string;
+  profile: AboutProfileCard;
   blocks: readonly AboutBlock[];
   principles: readonly EngineeringPrinciple[];
 }
@@ -22,6 +23,19 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     howIWorkTitle: 'Como Trabalho',
     howIWorkDescription:
       'Decisões e práticas de engenharia que guiam meu desenvolvimento no dia a dia.',
+    profile: {
+      name: 'Yuri Vieira Teixeira',
+      imageSrc: 'assets/profile/yuri-vieira.webp',
+      imageAlt: 'Retrato profissional de Yuri Vieira Teixeira',
+      status: 'Disponível · Remoto BR & Exterior',
+      role: 'Eng. de Produção · Pós Eng. Software',
+      contractTag: 'PJ (CNPJ Ativo) · CLT',
+      residencyTag: '910h+ Residência · SENAI/FAETEC',
+      localTimeLabel: 'Horário Local',
+      locationShort: 'Nova Friburgo · RJ',
+      cvUrl: 'assets/cv-yuri-vieira-teixeira-pt.pdf',
+      cvCta: 'Currículo (PT) ↗',
+    },
     blocks: [
       {
         id: 'how-i-build',
@@ -87,6 +101,19 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     howIWorkTitle: 'How I Work',
     howIWorkDescription:
       'Engineering practices and principles that guide my daily software development.',
+    profile: {
+      name: 'Yuri Vieira Teixeira',
+      imageSrc: 'assets/profile/yuri-vieira.webp',
+      imageAlt: 'Portrait of Yuri Vieira Teixeira, Software Engineer',
+      status: 'Available · Remote US · CA · EU · BR',
+      role: 'B.S. Industrial Eng. · Postgrad SWE',
+      contractTag: 'B2B Contractor · Deel / EOR Ready',
+      residencyTag: '910h+ Tech Residency · Former Instructor',
+      localTimeLabel: 'Local Time',
+      locationShort: 'Rio · Brazil (UTC-3)',
+      cvUrl: 'assets/cv-yuri-vieira-teixeira-en.pdf',
+      cvCta: 'Resume (EN) ↗',
+    },
     blocks: [
       {
         id: 'how-i-build',
@@ -152,6 +179,19 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     howIWorkTitle: 'Cómo Trabajo',
     howIWorkDescription:
       'Decisiones y prácticas de ingeniería que guían mi desarrollo en el día a día.',
+    profile: {
+      name: 'Yuri Vieira Teixeira',
+      imageSrc: 'assets/profile/yuri-vieira.webp',
+      imageAlt: 'Retrato profesional de Yuri Vieira Teixeira',
+      status: 'Disponible · Remoto UE · LATAM · EE.UU.',
+      role: 'Ing. Producción · Posgrado Ing. Software',
+      contractTag: 'Contractor B2B · Deel / Remoto',
+      residencyTag: '910h+ Residencia · Ex-Instructor',
+      localTimeLabel: 'Hora Local',
+      locationShort: 'Rio · Brasil (UTC-3)',
+      cvUrl: 'assets/cv-yuri-vieira-teixeira-en.pdf',
+      cvCta: 'Currículum (EN) ↗',
+    },
     blocks: [
       {
         id: 'how-i-build',
