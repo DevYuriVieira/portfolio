@@ -17,15 +17,19 @@ describe('TechMarquee', () => {
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('TECNOLOGIAS PRINCIPAIS');
+    expect(el.textContent).toContain('PostgreSQL 16/17/18 (RLS)');
+    expect(el.textContent).toContain('AWS (S3 · SQS · ECS) · Terraform');
     expect(el.textContent).toContain('2.100+ Testes Automatizados');
-    expect(el.textContent).toContain('AWS S3 · SQS · Terraform OIDC');
 
     i18n.setLang('en');
     fixture.detectChanges();
+    expect(el.textContent).toContain('CORE TECHNOLOGIES');
     expect(el.textContent).toContain('2,100+ Automated Tests');
 
     i18n.setLang('es');
     fixture.detectChanges();
+    expect(el.textContent).toContain('TECNOLOGÍAS PRINCIPALES');
     expect(el.textContent).toContain('2.100+ Pruebas Automatizadas');
   });
 });
