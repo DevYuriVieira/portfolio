@@ -42,16 +42,19 @@ describe('AboutSection', () => {
     expect(component.principles()[1].title).toBe('Integridade Transacional');
   });
 
-  it('should render editorial portrait showcase with lazy loading and Remote/Hybrid/On-site status', () => {
+  it('should render editorial portrait with lazy loading, status line, and 3 metadata columns', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    const card = compiled.querySelector('.about__portrait-card');
+    const portrait = compiled.querySelector('.about__portrait');
     const avatar = compiled.querySelector('.about__avatar') as HTMLImageElement;
-    expect(card).toBeTruthy();
+    const metaItems = compiled.querySelectorAll('.about__meta-item');
+    expect(portrait).toBeTruthy();
+    expect(compiled.querySelector('.about__portrait-card')).toBeNull();
     expect(avatar).toBeTruthy();
     expect(avatar.getAttribute('src')).toBe('/assets/profile/yuri-vieira.webp');
     expect(avatar.getAttribute('loading')).toBe('lazy');
-    expect(compiled.querySelector('.about__identity-status')?.textContent).toContain(
-      '100% Remoto · Híbrido · Presencial',
+    expect(compiled.querySelector('.about__status-line')?.textContent).toContain(
+      'Remoto · Híbrido · Presencial · Nova Friburgo, RJ',
     );
+    expect(metaItems.length).toBe(3);
   });
 });

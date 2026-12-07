@@ -1,11 +1,11 @@
 import { SupportedLang } from '@core';
-import { AboutBlock, AboutProfileCard, EngineeringPrinciple } from './about.model';
+import { AboutBlock, AboutHighlightItem, AboutProfileCard, EngineeringPrinciple } from './about.model';
 
 interface AboutI18n {
   eyebrow: string;
   title: string;
   intro: string;
-  highlights: readonly string[];
+  highlights: readonly AboutHighlightItem[];
   journeyTitle: string;
   howIWorkTitle: string;
   howIWorkDescription: string;
@@ -21,21 +21,18 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     intro:
       'Minha trajetória na tecnologia une a visão analítica da Engenharia de Produção ao rigor prático do desenvolvimento de software full-stack.',
     highlights: [
-      'Eng. de Produção · Pós Eng. Software',
-      '910h+ Residência · Ex-Instrutor SENAI',
-      'Java · .NET · TypeScript · AWS',
+      { label: 'Formação', value: 'Eng. de Produção · Pós Eng. Software' },
+      { label: 'Trajetória', value: '910h+ Residência · Instrutor SENAI' },
+      { label: 'Stack Core', value: 'Java · .NET · TypeScript · AWS' },
     ],
     journeyTitle: 'Trajetória & Foco',
     howIWorkTitle: 'Como Trabalho',
     howIWorkDescription:
       'Decisões e práticas de engenharia que guiam meu desenvolvimento no dia a dia.',
     profile: {
-      name: 'Yuri Vieira Teixeira',
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Retrato profissional de Yuri Vieira Teixeira',
-      status: '100% Remoto · Híbrido · Presencial',
-      role: 'Engenheiro de Software Full-Stack',
-      locationBadge: 'Nova Friburgo, RJ · Brasil',
+      statusLine: 'Remoto · Híbrido · Presencial · Nova Friburgo, RJ',
     },
     blocks: [
       {
@@ -99,21 +96,18 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     intro:
       'My journey in technology combines the analytical mindset of Production Engineering with the practical rigor of full-stack software development.',
     highlights: [
-      'B.S. Industrial Eng. · Postgrad SWE',
-      '910h+ Tech Residency · Former Instructor',
-      'Java · .NET · TypeScript · AWS',
+      { label: 'Education', value: 'B.S. Industrial Eng. · Postgrad SWE' },
+      { label: 'Background', value: '910h+ Tech Residency · SENAI Instructor' },
+      { label: 'Core Stack', value: 'Java · .NET · TypeScript · AWS' },
     ],
     journeyTitle: 'Journey & Focus',
     howIWorkTitle: 'How I Work',
     howIWorkDescription:
       'Engineering practices and principles that guide my daily software development.',
     profile: {
-      name: 'Yuri Vieira Teixeira',
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Portrait of Yuri Vieira Teixeira, Software Engineer',
-      status: '100% Remote · Hybrid · On-site',
-      role: 'Full-Stack Software Engineer',
-      locationBadge: 'Rio de Janeiro, Brazil · UTC-3',
+      statusLine: 'Remote · Hybrid · On-site · Rio de Janeiro, Brazil (UTC-3)',
     },
     blocks: [
       {
@@ -177,21 +171,18 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     intro:
       'Mi trayectoria en tecnología une la visión analítica de la Ingeniería de Producción con el rigor práctico del desarrollo de software full-stack.',
     highlights: [
-      'Ing. Producción · Posgrado Ing. Software',
-      '910h+ Residencia · Ex-Instructor SENAI',
-      'Java · .NET · TypeScript · AWS',
+      { label: 'Formación', value: 'Ing. Producción · Posgrado Ing. Software' },
+      { label: 'Trayectoria', value: '910h+ Residencia · Instructor SENAI' },
+      { label: 'Stack Core', value: 'Java · .NET · TypeScript · AWS' },
     ],
     journeyTitle: 'Trayectoria & Enfoque',
     howIWorkTitle: 'Cómo Trabajo',
     howIWorkDescription:
       'Decisiones y prácticas de ingeniería que guían mi desarrollo en el día a día.',
     profile: {
-      name: 'Yuri Vieira Teixeira',
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Retrato profesional de Yuri Vieira Teixeira',
-      status: '100% Remoto · Híbrido · Presencial',
-      role: 'Ingeniero de Software Full-Stack',
-      locationBadge: 'Río de Janeiro, Brasil · UTC-3',
+      statusLine: 'Remoto · Híbrido · Presencial · Río de Janeiro, Brasil (UTC-3)',
     },
     blocks: [
       {

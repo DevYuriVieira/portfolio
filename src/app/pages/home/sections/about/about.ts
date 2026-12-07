@@ -11,13 +11,13 @@ import {
   inject,
 } from '@angular/core';
 import { I18nService } from '@core';
-import { SpotlightDirective, TiltDirective } from '@shared';
+import { SpotlightDirective } from '@shared';
 import { Container, Heading, Section, Text } from '@ui';
 import { getAboutData } from './about.data';
 
 @Component({
   selector: 'app-about',
-  imports: [Section, Container, Heading, Text, SpotlightDirective, TiltDirective],
+  imports: [Section, Container, Heading, Text, SpotlightDirective],
   templateUrl: './about.html',
   styleUrl: './about.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -10,11 +10,13 @@ export interface AboutBlock {
   readonly text: string;
 }
 
+export interface AboutHighlightItem {
+  readonly label: string;
+  readonly value: string;
+}
+
 export interface AboutProfileCard {
-  readonly name: string;
   readonly imageSrc: string;
   readonly imageAlt: string;
-  readonly status: string;
-  readonly role: string;
-  readonly locationBadge: string;
+  readonly statusLine: string;
 }
