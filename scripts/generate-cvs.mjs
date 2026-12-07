@@ -107,6 +107,8 @@ const EXACT_ORIGINAL_STYLES = `
   }
   .entry {
     margin-bottom: 6px;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .entry:last-child {
     margin-bottom: 0;
@@ -209,8 +211,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Plataforma Comercial em Produção) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Cliente precisava de avaliação corporal sem dependência de backend pesado; isolei fórmulas clínicas (IMC OMS, Deurenberg e Mifflin-St Jeor) em <strong>Clean Architecture (TypeScript/Vite)</strong> com funil WhatsApp + UTM/GA4/GTM/Meta Pixel e deploy Docker + Nginx.</li>
-          <li><strong>Impacto:</strong> Bundle final de <strong>32 kB</strong>, nota <strong>100/100 nas 4 métricas do Google Lighthouse</strong>, suíte assistiva <strong>WCAG 2.1 AA + VLibras</strong> e <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright em 26 viewports).</li>
+          <li>Cliente precisava de avaliação corporal sem dependência de backend pesado; isolei fórmulas clínicas (IMC OMS, Deurenberg e Mifflin-St Jeor) em <strong>Clean Architecture (TypeScript/Vite)</strong> com funil WhatsApp + UTM/GA4/GTM/Meta Pixel e deploy Docker + Nginx.</li>
+          <li>Bundle final de <strong>32 kB</strong>, nota <strong>100/100 nas 4 métricas do Google Lighthouse</strong>, suíte assistiva <strong>WCAG 2.1 AA + VLibras</strong> e <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright em 26 viewports).</li>
         </ul>
       </div>
 
@@ -218,8 +220,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Instrutor de Programação Back-End - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li><strong>Entrega:</strong> Ministrei programação em <strong>JavaScript</strong>, modelagem relacional com PostgreSQL/DBeaver, POO em Java e APIs RESTful com <strong>Spring Boot</strong> para turma técnica de 10 alunos até o projeto integrador final.</li>
-          <li><strong>Impacto:</strong> Elaborei 100% do material didático (apostilas, roteiros práticos e revisões de código) alinhado à ementa oficial com mentoria individualizada.</li>
+          <li>Ministrei programação em <strong>JavaScript</strong>, modelagem relacional com PostgreSQL/DBeaver, POO em Java e APIs RESTful com <strong>Spring Boot</strong> para turma técnica de 10 alunos até o projeto integrador final.</li>
+          <li>Elaborei 100% do material didático (apostilas, roteiros práticos e revisões de código) alinhado à ementa oficial com mentoria individualizada.</li>
         </ul>
       </div>
 
@@ -227,21 +229,21 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Desenvolvedor Front-End &amp; Full-Stack - MVP Corporativo ZEISS</div>
         <div class="entry-meta">Serratec (Residência TIC/Software - 790 h) | Fev 2026 - Jul 2026 | Petrópolis, RJ</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Equipe de vendas perdia tempo digitando receitas oftálmicas manualmente; em squad ágil de 11 devs sob contrato para a <strong>ZEISS</strong>, construí interface web em <strong>React 19, TypeScript e Styled Components</strong> com revisão assistida Human-in-the-Loop ligada a pipeline OCR/RAG (n8n) e dashboards ApexCharts.</li>
-          <li><strong>Impacto:</strong> MVP corporativo entregue em produção com proteção RBAC JWT em 3 níveis, máquina de estados comercial e fluxo completo em Scrum/Git Flow.</li>
+          <li>Equipe de vendas perdia tempo digitando receitas oftálmicas manualmente; em squad ágil de 11 devs sob contrato para a <strong>ZEISS</strong>, construí interface web em <strong>React 19, TypeScript e Styled Components</strong> com revisão assistida Human-in-the-Loop ligada a pipeline OCR/RAG (n8n) e dashboards ApexCharts.</li>
+          <li>MVP corporativo entregue em produção com proteção RBAC JWT em 3 níveis, máquina de estados comercial e fluxo completo em Scrum/Git Flow.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">PROJETOS SELECIONADOS</h2>
 
       <div class="entry">
         <div class="entry-title">Skybook 3D - Exploração de Cabines &amp; Reserva Aérea - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Mapas estáticos de assentos não traduziam cabines complexas; implementei SPA bilíngue (EN/PT-BR) com cabines <strong>3D procedurais (A380-800 e B777-300ER)</strong> em Three.js/R3F, mapa 2D acessível via teclado (WCAG 2.1 AA) e stream em tempo real via <strong>SSE</strong>.</li>
-          <li><strong>Impacto:</strong> Chunk principal enxuto de <strong>98,7 kB gzip</strong> via code-splitting dos modelos 3D, estado previsível com TanStack Query/Zustand e <strong>74 testes Vitest</strong> + Playwright em 5 viewports.</li>
+          <li>Mapas estáticos de assentos não traduziam cabines complexas; implementei SPA bilíngue (EN/PT-BR) com cabines <strong>3D procedurais (A380-800 e B777-300ER)</strong> em Three.js/R3F, mapa 2D acessível via teclado (WCAG 2.1 AA) e stream em tempo real via <strong>SSE</strong>.</li>
+          <li>Chunk principal enxuto de <strong>98,7 kB gzip</strong> via code-splitting dos modelos 3D, estado previsível com TanStack Query/Zustand e <strong>74 testes Vitest</strong> + Playwright em 5 viewports.</li>
         </ul>
       </div>
 
@@ -249,8 +251,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow Mobile - Aplicativo Agro Offline-First - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
         <div class="entry-meta">React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | Spring Boot</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Operação agrícola em área sem sinal exige zero perda de dados; projetei fila transacional FIFO em AsyncStorage com reconciliação determinística e caderno MAPA assinado em canvas com hash <strong>SHA-256</strong> + biometria Keycloak OIDC.</li>
-          <li><strong>Impacto:</strong> Sincronia confiável em campo offline e <strong>138 testes automatizados em 26 suítes Jest</strong> (593 testes ponta a ponta na plataforma).</li>
+          <li>Operação agrícola em área sem sinal exige zero perda de dados; projetei fila transacional FIFO em AsyncStorage com reconciliação determinística e caderno MAPA assinado em canvas com hash <strong>SHA-256</strong> + biometria Keycloak OIDC.</li>
+          <li>Sincronia confiável em campo offline e <strong>138 testes automatizados em 26 suítes Jest</strong> (593 testes ponta a ponta na plataforma).</li>
         </ul>
       </div>
 
@@ -258,8 +260,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Portfólio de Engenharia - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a></div>
         <div class="entry-meta">Angular 22 (Zoneless) | Signals | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Unir WebGL interativo e 21 ferramentas assistivas sem degradar Core Web Vitals; adotei <strong>Angular 22 zoneless com Signals</strong>, blocos <code>@defer</code>, chunks i18n sob demanda (-45% no catálogo) e HTML Open Graph pré-renderizado por rota no build.</li>
-          <li><strong>Impacto:</strong> Bundle inicial de <strong>90 kB transfer</strong>, 100/100 no Lighthouse, telemetria RUM via <code>PerformanceObserver</code> e <strong>254 testes automatizados</strong> (200 Vitest, 37 Playwright/Axe e 17 Cypress).</li>
+          <li>Unir WebGL interativo e 21 ferramentas assistivas sem degradar Core Web Vitals; adotei <strong>Angular 22 zoneless com Signals</strong>, blocos <code>@defer</code>, chunks i18n sob demanda (-45% no catálogo) e HTML Open Graph pré-renderizado por rota no build.</li>
+          <li>Bundle inicial de <strong>90 kB transfer</strong>, 100/100 no Lighthouse, telemetria RUM via <code>PerformanceObserver</code> e <strong>254 testes automatizados</strong> (200 Vitest, 37 Playwright/Axe e 17 Cypress).</li>
         </ul>
       </div>
 
@@ -267,7 +269,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> | <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
         <div class="entry-meta">React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> Substituí listeners pesados de scroll pela <strong>Intersection Observer API</strong> e animações Framer Motion em CSS Modules estrito, garantindo rolagem fluida a 60 FPS e deploy contínuo na Vercel.</li>
+          <li>Substituí listeners pesados de scroll pela <strong>Intersection Observer API</strong> e animações Framer Motion em CSS Modules estrito, garantindo rolagem fluida a 60 FPS e deploy contínuo na Vercel.</li>
         </ul>
       </div>
     </section>
@@ -302,7 +304,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
+        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -344,8 +346,8 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Full-Stack Software Engineer (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Live Commercial Platform) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Needed fast client-side biomechanical assessment without backend latency; decoupled clinical calculations (WHO BMI, Deurenberg, Mifflin-St Jeor) using <strong>Clean Architecture (TypeScript/Vite)</strong>, UTM WhatsApp funnel, GA4/GTM/Meta Pixel telemetry, and Docker + Nginx hosting.</li>
-          <li><strong>Impact:</strong> Shipped a <strong>32 kB</strong> bundle scoring <strong>100/100 across all 4 Google Lighthouse categories</strong>, accessible under <strong>WCAG 2.1 AA + VLibras</strong> and backed by <strong>217 automated tests</strong> (170 Vitest, 47 Playwright across 26 viewports).</li>
+          <li>Needed fast client-side biomechanical assessment without backend latency; decoupled clinical calculations (WHO BMI, Deurenberg, Mifflin-St Jeor) using <strong>Clean Architecture (TypeScript/Vite)</strong>, UTM WhatsApp funnel, GA4/GTM/Meta Pixel telemetry, and Docker + Nginx hosting.</li>
+          <li>Shipped a <strong>32 kB</strong> bundle scoring <strong>100/100 across all 4 Google Lighthouse categories</strong>, accessible under <strong>WCAG 2.1 AA + VLibras</strong> and backed by <strong>217 automated tests</strong> (170 Vitest, 47 Playwright across 26 viewports).</li>
         </ul>
       </div>
 
@@ -353,8 +355,8 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Back-End Programming Instructor - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li><strong>Delivery:</strong> Taught programming logic (<strong>JavaScript</strong>), relational modeling with PostgreSQL/DBeaver, Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through their capstone integration project.</li>
-          <li><strong>Impact:</strong> Authored all official courseware, lab exercises, and technical code reviews tailored to production standards.</li>
+          <li>Taught programming logic (<strong>JavaScript</strong>), relational modeling with PostgreSQL/DBeaver, Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through their capstone integration project.</li>
+          <li>Authored all official courseware, lab exercises, and technical code reviews tailored to production standards.</li>
         </ul>
       </div>
 
@@ -362,21 +364,21 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Front-End &amp; Full-Stack Developer - ZEISS Enterprise MVP</div>
         <div class="entry-meta">Serratec (ICT/Software Residency - 790 h) | Feb 2026 - Jul 2026 | Petrópolis, Brazil</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Manual optical prescription intake slowed ZEISS sales workflows; within an 11-developer agile squad under contract for <strong>Carl Zeiss Vision</strong>, engineered the <strong>React 19 + TypeScript</strong> UI with Human-in-the-Loop review fed by an n8n OCR/RAG pipeline and ApexCharts dashboards.</li>
-          <li><strong>Impact:</strong> Delivered a contracted corporate MVP featuring 3-tier RBAC JWT routing, order state machine, and Scrum/Git Flow code reviews.</li>
+          <li>Manual optical prescription intake slowed ZEISS sales workflows; within an 11-developer agile squad under contract for <strong>Carl Zeiss Vision</strong>, engineered the <strong>React 19 + TypeScript</strong> UI with Human-in-the-Loop review fed by an n8n OCR/RAG pipeline and ApexCharts dashboards.</li>
+          <li>Delivered a contracted corporate MVP featuring 3-tier RBAC JWT routing, order state machine, and Scrum/Git Flow code reviews.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">SELECTED PROJECTS</h2>
 
       <div class="entry">
         <div class="entry-title">Skybook 3D - Cabin Explorer &amp; Airline Reservation UI - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">React 19 | TypeScript Strict | Three.js / R3F | TanStack Query | Zustand | SSE | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Static seat maps failed to convey multi-deck cabins; engineered a bilingual (EN/PT-BR) SPA with procedural <strong>Three.js/R3F 3D cabins (A380-800 &amp; B777-300ER)</strong>, a keyboard-accessible WCAG 2.1 AA 2D seat map, and live <strong>SSE</strong> seat synchronization.</li>
-          <li><strong>Impact:</strong> Maintained a <strong>98.7 kB gzip</strong> main bundle via lazy 3D chunking, predictable state in TanStack Query/Zustand, and <strong>74 Vitest tests</strong> plus 5-viewport Playwright E2E coverage.</li>
+          <li>Static seat maps failed to convey multi-deck cabins; engineered a bilingual (EN/PT-BR) SPA with procedural <strong>Three.js/R3F 3D cabins (A380-800 &amp; B777-300ER)</strong>, a keyboard-accessible WCAG 2.1 AA 2D seat map, and live <strong>SSE</strong> seat synchronization.</li>
+          <li>Maintained a <strong>98.7 kB gzip</strong> main bundle via lazy 3D chunking, predictable state in TanStack Query/Zustand, and <strong>74 Vitest tests</strong> plus 5-viewport Playwright E2E coverage.</li>
         </ul>
       </div>
 
@@ -384,8 +386,8 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow Mobile - Offline-First Agritech App - <a href="https://github.com/DevYuriVieira/farmflow-mobile">github.com/DevYuriVieira/farmflow-mobile</a></div>
         <div class="entry-meta">React Native | Expo SDK 54 | TypeScript | Offline-First | Keycloak OIDC | Jest | Spring Boot</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Zero-connectivity fields risked data loss; designed an <strong>AsyncStorage FIFO transactional queue</strong> with deterministic sync, canvas chemical sign-off hashed via <strong>SHA-256</strong>, and biometric Keycloak OIDC auth.</li>
-          <li><strong>Impact:</strong> Reliable field operations offline and <strong>138 automated Jest tests across 26 suites</strong> (part of 593 end-to-end platform tests).</li>
+          <li>Zero-connectivity fields risked data loss; designed an <strong>AsyncStorage FIFO transactional queue</strong> with deterministic sync, canvas chemical sign-off hashed via <strong>SHA-256</strong>, and biometric Keycloak OIDC auth.</li>
+          <li>Reliable field operations offline and <strong>138 automated Jest tests across 26 suites</strong> (part of 593 end-to-end platform tests).</li>
         </ul>
       </div>
 
@@ -393,8 +395,8 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Interactive Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a></div>
         <div class="entry-meta">Angular 22 (Zoneless) | Signals | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Combine interactive WebGL and 21 assistive tools without hurting Core Web Vitals; built on <strong>zoneless Angular 22 Signals</strong>, <code>@defer</code> hydration, on-demand locale chunk splitting (-45% catalog payload), and static per-route Open Graph pre-rendering.</li>
-          <li><strong>Impact:</strong> <strong>90 kB initial transfer</strong>, 100/100 Lighthouse score, browser-native <code>PerformanceObserver</code> RUM telemetry, and <strong>254 automated tests</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
+          <li>Combine interactive WebGL and 21 assistive tools without hurting Core Web Vitals; built on <strong>zoneless Angular 22 Signals</strong>, <code>@defer</code> hydration, on-demand locale chunk splitting (-45% catalog payload), and static per-route Open Graph pre-rendering.</li>
+          <li><strong>90 kB initial transfer</strong>, 100/100 Lighthouse score, browser-native <code>PerformanceObserver</code> RUM telemetry, and <strong>254 automated tests</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
         </ul>
       </div>
 
@@ -402,7 +404,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-title">PlayStation Evolution Timeline - <a href="https://playstation-evolution-timeline.vercel.app">playstation-evolution-timeline.vercel.app</a> | <a href="https://github.com/DevYuriVieira/playstation-evolution-timeline">GitHub</a></div>
         <div class="entry-meta">React | TypeScript | Vite | Framer Motion | CSS Modules | Intersection Observer</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Replaced blocking scroll listeners with the <strong>Intersection Observer API</strong> and strictly scoped CSS Modules + Framer Motion, delivering 60 FPS timeline transitions on Vercel.</li>
+          <li>Replaced blocking scroll listeners with the <strong>Intersection Observer API</strong> and strictly scoped CSS Modules + Framer Motion, delivering 60 FPS timeline transitions on Vercel.</li>
         </ul>
       </div>
     </section>
@@ -479,8 +481,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Instrutor de Programação Back-End (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li><strong>Entrega:</strong> Lecionei lógica (JavaScript), modelagem relacional com <strong>PostgreSQL/DBeaver</strong>, POO em Java e desenvolvimento de <strong>APIs RESTful com Spring Boot</strong> para turma técnica de 10 alunos até a entrega do projeto integrador.</li>
-          <li><strong>Impacto:</strong> Produzi todo o material didático oficial (apostilas, exercícios práticos e code reviews individuais) com foco em boas práticas e arquitetura limpa.</li>
+          <li>Lecionei lógica (JavaScript), modelagem relacional com <strong>PostgreSQL/DBeaver</strong>, POO em Java e desenvolvimento de <strong>APIs RESTful com Spring Boot</strong> para turma técnica de 10 alunos até a entrega do projeto integrador.</li>
+          <li>Produzi todo o material didático oficial (apostilas, exercícios práticos e code reviews individuais) com foco em boas práticas e arquitetura limpa.</li>
         </ul>
       </div>
 
@@ -488,8 +490,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Desenvolvedor Back-End &amp; Full-Stack - MVP Corporativo ZEISS</div>
         <div class="entry-meta">Serratec (Residência TIC/Software - 790 h) | Fev 2026 - Jul 2026 | Petrópolis, RJ</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Processamento manual de receitas oftálmicas travava a operação da <strong>ZEISS</strong>; em squad ágil de 11 devs sob contrato, desenvolvi API REST em <strong>Java 17, Spring Boot 4.1 e PostgreSQL 18</strong> usando <strong>Spring WebFlux <code>WebClient</code></strong> para streaming assíncrono ao pipeline OCR/RAG (n8n).</li>
-          <li><strong>Impacto:</strong> MVP entregue em produção com autenticação stateless JWT e RBAC em 3 níveis, auditoria de sessões por IP, máquina de estados comercial e contratos OpenAPI/Swagger.</li>
+          <li>Processamento manual de receitas oftálmicas travava a operação da <strong>ZEISS</strong>; em squad ágil de 11 devs sob contrato, desenvolvi API REST em <strong>Java 17, Spring Boot 4.1 e PostgreSQL 18</strong> usando <strong>Spring WebFlux <code>WebClient</code></strong> para streaming assíncrono ao pipeline OCR/RAG (n8n).</li>
+          <li>MVP entregue em produção com autenticação stateless JWT e RBAC em 3 níveis, auditoria de sessões por IP, máquina de estados comercial e contratos OpenAPI/Swagger.</li>
         </ul>
       </div>
 
@@ -497,20 +499,20 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Plataforma Comercial em Produção) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> Desenvolvi o domínio de cálculo clínico sob <strong>Clean Architecture (TypeScript)</strong> desacoplada da UI, com deploy em contêiner <strong>Docker multi-stage + Nginx</strong>, esteira CI/CD, <strong>217 testes automatizados</strong> e nota 100/100 no Google Lighthouse.</li>
+          <li>Desenvolvi o domínio de cálculo clínico sob <strong>Clean Architecture (TypeScript)</strong> desacoplada da UI, com deploy em contêiner <strong>Docker multi-stage + Nginx</strong>, esteira CI/CD, <strong>217 testes automatizados</strong> e nota 100/100 no Google Lighthouse.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">PROJETOS SELECIONADOS</h2>
 
       <div class="entry">
         <div class="entry-title">LedgerPulse - Motor Cloud-Native de Conciliação Financeira - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
         <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | PostgreSQL 16 | Testcontainers | OpenTelemetry</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Uploads financeiros pesados sobrecarregavam a API e geravam conciliações duplicadas; implementei padrão <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ), parser CSV streaming O(1) com hash <strong>SHA-256</strong> idempotente e arquitetura Clean/Hexagonal com 10 regras ArchUnit.</li>
-          <li><strong>Impacto:</strong> Provisionamento completo em <strong>5 módulos Terraform AWS</strong> com GitHub OIDC keyless, relatórios assinados OpenPDF/CSV, <strong>92,8% JaCoCo</strong> e <strong>47 testes</strong> em LocalStack 4.0 + PG16 Testcontainers.</li>
+          <li>Uploads financeiros pesados sobrecarregavam a API e geravam conciliações duplicadas; implementei padrão <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ), parser CSV streaming O(1) com hash <strong>SHA-256</strong> idempotente e arquitetura Clean/Hexagonal com 10 regras ArchUnit.</li>
+          <li>Provisionamento completo em <strong>5 módulos Terraform AWS</strong> com GitHub OIDC keyless, relatórios assinados OpenPDF/CSV, <strong>92,8% JaCoCo</strong> e <strong>47 testes</strong> em LocalStack 4.0 + PG16 Testcontainers.</li>
         </ul>
       </div>
 
@@ -518,8 +520,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">Skybook - Motor de Reservas Aéreas &amp; Saga de Pagamentos - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot 4.1 | Hexagonal (ArchUnit) | Redis 7 Lua | PostgreSQL 16 | PITest | JaCoCo</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Evitar double-booking e transações JDBC presas durante chamadas externas; estruturei 13 módulos Hexagonais (14 regras ArchUnit) com locks ordenados em <strong>Redis 7 Lua + <code>FOR UPDATE</code></strong> e <strong>Saga em 3 fases</strong> isolando I/O externo + Outbox CloudEvents v1.0.</li>
-          <li><strong>Impacto:</strong> Criptografia PII AES-256-GCM, embarque HMAC-SHA256, <strong>95,5% JaCoCo</strong> e <strong>92% de mutação no PITest</strong> (258+ testes).</li>
+          <li>Evitar double-booking e transações JDBC presas durante chamadas externas; estruturei 13 módulos Hexagonais (14 regras ArchUnit) com locks ordenados em <strong>Redis 7 Lua + <code>FOR UPDATE</code></strong> e <strong>Saga em 3 fases</strong> isolando I/O externo + Outbox CloudEvents v1.0.</li>
+          <li>Criptografia PII AES-256-GCM, embarque HMAC-SHA256, <strong>95,5% JaCoCo</strong> e <strong>92% de mutação no PITest</strong> (258+ testes).</li>
         </ul>
       </div>
 
@@ -527,8 +529,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API - Logística Distribuída &amp; Outbox - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | xUnit | k6</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Eliminar inconsistências dual-write entre PostgreSQL e mensageria; construí 28 endpoints DDD com <strong>Transactional Outbox</strong> em RabbitMQ (Publisher Confirms, retry TTL, DLQ), consumidor idempotente, concorrência <code>xmin</code> + <code>FOR UPDATE SKIP LOCKED</code> e Keycloak OIDC RS256.</li>
-          <li><strong>Impacto:</strong> Cobertura de <strong>300 testes xUnit</strong> (166 unitários + 134 integração) e <strong>278 req/s sustentados</strong> em escritas ACID no k6 com tracing Jaeger W3C.</li>
+          <li>Eliminar inconsistências dual-write entre PostgreSQL e mensageria; construí 28 endpoints DDD com <strong>Transactional Outbox</strong> em RabbitMQ (Publisher Confirms, retry TTL, DLQ), consumidor idempotente, concorrência <code>xmin</code> + <code>FOR UPDATE SKIP LOCKED</code> e Keycloak OIDC RS256.</li>
+          <li>Cobertura de <strong>300 testes xUnit</strong> (166 unitários + 134 integração) e <strong>278 req/s sustentados</strong> em escritas ACID no k6 com tracing Jaeger W3C.</li>
         </ul>
       </div>
 
@@ -536,8 +538,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">GateSight - Motor Edge ANPR/LPR Offline-First - <a href="https://github.com/DevYuriVieira/GateSight">github.com/DevYuriVieira/GateSight</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ONNX Runtime | SQLite WAL | FrozenDictionary | Span&lt;T&gt; | BenchmarkDotNet | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Portarias veiculares exigem latência sub-milissegundo mesmo offline; implementei <strong>ONNX Runtime</strong> embarcado com hot-path zero-allocation (<code>Span&lt;Detection&gt;</code>, <code>ReadOnlySpan&lt;char&gt;</code>), cache L1 lock-free via <code>FrozenDictionary</code> e <strong>SQLite WAL + Outbox</strong>.</li>
-          <li><strong>Impacto:</strong> Normalização a <strong>22,05 ns | 0 B</strong> no BenchmarkDotNet, P95 end-to-end de <strong>1,135 ms</strong> e <strong>180 testes automatizados</strong>.</li>
+          <li>Portarias veiculares exigem latência sub-milissegundo mesmo offline; implementei <strong>ONNX Runtime</strong> embarcado com hot-path zero-allocation (<code>Span&lt;Detection&gt;</code>, <code>ReadOnlySpan&lt;char&gt;</code>), cache L1 lock-free via <code>FrozenDictionary</code> e <strong>SQLite WAL + Outbox</strong>.</li>
+          <li>Normalização a <strong>22,05 ns | 0 B</strong> no BenchmarkDotNet, P95 end-to-end de <strong>1,135 ms</strong> e <strong>180 testes automatizados</strong>.</li>
         </ul>
       </div>
 
@@ -545,7 +547,7 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="entry-title">ParkMesh - Coordenação Distribuída &amp; Multi-Tenancy - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 FORCE RLS | MQTT | SignalR | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> Resolvi corrida de alocação de vagas com grafo A* (120 vagas/3 pisos), <strong>leases atômicos Redis 7.4 Lua com fencing tokens</strong>, MQTT e <strong>PG17 FORCE RLS</strong>, atingindo <strong>6.847 req/s (P95 5,33 ms)</strong> e 106 testes com Testcontainers.</li>
+          <li>Resolvi corrida de alocação de vagas com grafo A* (120 vagas/3 pisos), <strong>leases atômicos Redis 7.4 Lua com fencing tokens</strong>, MQTT e <strong>PG17 FORCE RLS</strong>, atingindo <strong>6.847 req/s (P95 5,33 ms)</strong> e 106 testes com Testcontainers.</li>
         </ul>
       </div>
     </section>
@@ -579,7 +581,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
+        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -621,8 +623,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Back-End Programming Instructor (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li><strong>Delivery:</strong> Taught programming logic (JavaScript), relational database design with <strong>PostgreSQL/DBeaver</strong>, Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through capstone completion.</li>
-          <li><strong>Impact:</strong> Authored custom technical courseware, hands-on labs, and individual code reviews aligned with clean layered architecture.</li>
+          <li>Taught programming logic (JavaScript), relational database design with <strong>PostgreSQL/DBeaver</strong>, Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through capstone completion.</li>
+          <li>Authored custom technical courseware, hands-on labs, and individual code reviews aligned with clean layered architecture.</li>
         </ul>
       </div>
 
@@ -630,8 +632,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Back-End &amp; Full-Stack Developer - ZEISS Enterprise MVP</div>
         <div class="entry-meta">Serratec (ICT/Software Residency - 790 h) | Feb 2026 - Jul 2026 | Petrópolis, Brazil</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Manual optical prescription handling created sales bottlenecks at <strong>Carl Zeiss Vision</strong>; inside an 11-developer agile squad under corporate contract, built a <strong>Java 17, Spring Boot 4.1, and PostgreSQL 18</strong> REST API streaming via <strong>Spring WebFlux <code>WebClient</code></strong> to an OCR/RAG (n8n) pipeline.</li>
-          <li><strong>Impact:</strong> Delivered a contracted corporate MVP featuring 3-tier stateless JWT RBAC, IP session auditing, commercial state machine, and OpenAPI/Swagger specs.</li>
+          <li>Manual optical prescription handling created sales bottlenecks at <strong>Carl Zeiss Vision</strong>; inside an 11-developer agile squad under corporate contract, built a <strong>Java 17, Spring Boot 4.1, and PostgreSQL 18</strong> REST API streaming via <strong>Spring WebFlux <code>WebClient</code></strong> to an OCR/RAG (n8n) pipeline.</li>
+          <li>Delivered a contracted corporate MVP featuring 3-tier stateless JWT RBAC, IP session auditing, commercial state machine, and OpenAPI/Swagger specs.</li>
         </ul>
       </div>
 
@@ -639,20 +641,20 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Full-Stack Software Engineer (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Live Commercial Platform) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Engineered a DOM-free <strong>Clean Architecture (TypeScript)</strong> domain engine packaged in multi-stage <strong>Docker + Nginx</strong> with CI/CD, <strong>217 automated tests</strong>, and a 100/100 Google Lighthouse score.</li>
+          <li>Engineered a DOM-free <strong>Clean Architecture (TypeScript)</strong> domain engine packaged in multi-stage <strong>Docker + Nginx</strong> with CI/CD, <strong>217 automated tests</strong>, and a 100/100 Google Lighthouse score.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">SELECTED PROJECTS</h2>
 
       <div class="entry">
         <div class="entry-title">LedgerPulse - Cloud-Native Financial Reconciliation Engine - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
         <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | PostgreSQL 16 | Testcontainers | OpenTelemetry</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Heavy CSV financial batches overloaded API servers and risked duplicate processing; designed a <strong>Claim-Check</strong> pipeline (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ), O(1) streaming parser with <strong>SHA-256 idempotency</strong>, and Clean/Hexagonal modules guarded by 10 ArchUnit rules.</li>
-          <li><strong>Impact:</strong> Automated provisioning via <strong>5 AWS Terraform modules</strong> with keyless GitHub OIDC, signed OpenPDF/CSV reports, <strong>92.8% JaCoCo coverage</strong>, and <strong>47 tests</strong> across LocalStack 4.0 + PG16 Testcontainers.</li>
+          <li>Heavy CSV financial batches overloaded API servers and risked duplicate processing; designed a <strong>Claim-Check</strong> pipeline (S3 Presigned PUT -&gt; <code>s3:ObjectCreated:*</code> -&gt; SQS/DLQ), O(1) streaming parser with <strong>SHA-256 idempotency</strong>, and Clean/Hexagonal modules guarded by 10 ArchUnit rules.</li>
+          <li>Automated provisioning via <strong>5 AWS Terraform modules</strong> with keyless GitHub OIDC, signed OpenPDF/CSV reports, <strong>92.8% JaCoCo coverage</strong>, and <strong>47 tests</strong> across LocalStack 4.0 + PG16 Testcontainers.</li>
         </ul>
       </div>
 
@@ -660,8 +662,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">Skybook - Distributed Airline Reservation &amp; Payment Saga - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot 4.1 | Hexagonal (ArchUnit) | Redis 7 Lua | PostgreSQL 16 | PITest | JaCoCo</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Prevent seat double-booking and held JDBC locks during payment I/O; built 13 Hexagonal modules (14 ArchUnit rules) with ordered <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> locks and a <strong>3-phase Payment Saga</strong> + CloudEvents v1.0 Outbox.</li>
-          <li><strong>Impact:</strong> AES-256-GCM PII encryption, HMAC-SHA256 boarding passes, <strong>95.5% JaCoCo</strong>, and <strong>92% PITest mutation score</strong> across 258+ tests.</li>
+          <li>Prevent seat double-booking and held JDBC locks during payment I/O; built 13 Hexagonal modules (14 ArchUnit rules) with ordered <strong>Redis 7 Lua + PostgreSQL <code>FOR UPDATE</code></strong> locks and a <strong>3-phase Payment Saga</strong> + CloudEvents v1.0 Outbox.</li>
+          <li>AES-256-GCM PII encryption, HMAC-SHA256 boarding passes, <strong>95.5% JaCoCo</strong>, and <strong>92% PITest mutation score</strong> across 258+ tests.</li>
         </ul>
       </div>
 
@@ -669,8 +671,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API - Distributed Logistics &amp; Outbox Engine - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | xUnit | k6</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Eliminate dual-write drift between PostgreSQL and message brokers; implemented 28 DDD endpoints using <strong>Transactional Outbox</strong> on RabbitMQ (Publisher Confirms, TTL retries, DLQ), idempotent consumers, <code>xmin</code> + <code>FOR UPDATE SKIP LOCKED</code>, and Keycloak OIDC RS256.</li>
-          <li><strong>Impact:</strong> Verified by <strong>300 xUnit tests</strong> (166 unit, 134 integration) and <strong>278 sustained ACID req/s</strong> under k6 load with W3C Jaeger tracing.</li>
+          <li>Eliminate dual-write drift between PostgreSQL and message brokers; implemented 28 DDD endpoints using <strong>Transactional Outbox</strong> on RabbitMQ (Publisher Confirms, TTL retries, DLQ), idempotent consumers, <code>xmin</code> + <code>FOR UPDATE SKIP LOCKED</code>, and Keycloak OIDC RS256.</li>
+          <li>Verified by <strong>300 xUnit tests</strong> (166 unit, 134 integration) and <strong>278 sustained ACID req/s</strong> under k6 load with W3C Jaeger tracing.</li>
         </ul>
       </div>
 
@@ -678,8 +680,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">GateSight - Offline-First Edge ANPR/LPR Engine - <a href="https://github.com/DevYuriVieira/GateSight">github.com/DevYuriVieira/GateSight</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ONNX Runtime | SQLite WAL | FrozenDictionary | Span&lt;T&gt; | BenchmarkDotNet | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Vehicle gates demand sub-millisecond inference during WAN outages; embedded <strong>ONNX Runtime</strong> with zero-allocation hot paths (<code>Span&lt;Detection&gt;</code>, <code>ReadOnlySpan&lt;char&gt;</code>), lock-free <code>FrozenDictionary</code> policy cache, and <strong>SQLite WAL + Outbox</strong>.</li>
-          <li><strong>Impact:</strong> <strong>22.05 ns | 0 B</strong> normalization in BenchmarkDotNet, <strong>1.135 ms P95</strong> end-to-end latency, and <strong>180 automated tests</strong>.</li>
+          <li>Vehicle gates demand sub-millisecond inference during WAN outages; embedded <strong>ONNX Runtime</strong> with zero-allocation hot paths (<code>Span&lt;Detection&gt;</code>, <code>ReadOnlySpan&lt;char&gt;</code>), lock-free <code>FrozenDictionary</code> policy cache, and <strong>SQLite WAL + Outbox</strong>.</li>
+          <li><strong>22.05 ns | 0 B</strong> normalization in BenchmarkDotNet, <strong>1.135 ms P95</strong> end-to-end latency, and <strong>180 automated tests</strong>.</li>
         </ul>
       </div>
 
@@ -687,7 +689,7 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="entry-title">ParkMesh - Distributed Lease &amp; Multi-Tenant Routing - <a href="https://github.com/DevYuriVieira/parkmesh">github.com/DevYuriVieira/parkmesh</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | Redis 7.4 Lua | PostgreSQL 17 FORCE RLS | MQTT | SignalR | Testcontainers | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Solved concurrent bay contention via a 3-floor A* spatial graph, atomic <strong>Redis 7.4 Lua fencing-token leases</strong>, MQTT debounce, and <strong>PG17 FORCE RLS</strong>, achieving <strong>6,847 req/s (5.33 ms P95)</strong> and 106 Testcontainers tests.</li>
+          <li>Solved concurrent bay contention via a 3-floor A* spatial graph, atomic <strong>Redis 7.4 Lua fencing-token leases</strong>, MQTT debounce, and <strong>PG17 FORCE RLS</strong>, achieving <strong>6,847 req/s (5.33 ms P95)</strong> and 106 Testcontainers tests.</li>
         </ul>
       </div>
     </section>
@@ -763,8 +765,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Engenheiro de Software Full-Stack (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Plataforma Comercial em Produção) | 2026 - Atual | Remoto</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Cliente precisava de plataforma rápida de avaliação biomecânica com captação de leads; isolei cálculos clínicos (OMS/Deurenberg/Mifflin) em <strong>Clean Architecture (TypeScript/Vite)</strong> integrada a WhatsApp/UTM, GA4/GTM/Meta Pixel e Docker + Nginx.</li>
-          <li><strong>Impacto:</strong> Bundle de <strong>32 kB</strong>, nota <strong>100/100 no Google Lighthouse</strong>, conformidade <strong>WCAG 2.1 AA + VLibras</strong> e <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright).</li>
+          <li>Cliente precisava de plataforma rápida de avaliação biomecânica com captação de leads; isolei cálculos clínicos (OMS/Deurenberg/Mifflin) em <strong>Clean Architecture (TypeScript/Vite)</strong> integrada a WhatsApp/UTM, GA4/GTM/Meta Pixel e Docker + Nginx.</li>
+          <li>Bundle de <strong>32 kB</strong>, nota <strong>100/100 no Google Lighthouse</strong>, conformidade <strong>WCAG 2.1 AA + VLibras</strong> e <strong>217 testes automatizados</strong> (170 Vitest e 47 Playwright).</li>
         </ul>
       </div>
 
@@ -772,8 +774,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Instrutor de Programação Back-End (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Ago 2026 - Out 2026 (Contrato) | Nova Friburgo, RJ</div>
         <ul class="bullets">
-          <li><strong>Entrega:</strong> Ministrei lógica (JavaScript), bancos relacionais (PostgreSQL/DBeaver), POO em Java e <strong>APIs RESTful com Spring Boot</strong> para turma de 10 alunos até a entrega de projeto integrador.</li>
-          <li><strong>Impacto:</strong> Autoria completa do material didático oficial (apostilas, labs práticos e code reviews individuais).</li>
+          <li>Ministrei lógica (JavaScript), bancos relacionais (PostgreSQL/DBeaver), POO em Java e <strong>APIs RESTful com Spring Boot</strong> para turma de 10 alunos até a entrega de projeto integrador.</li>
+          <li>Autoria completa do material didático oficial (apostilas, labs práticos e code reviews individuais).</li>
         </ul>
       </div>
 
@@ -781,21 +783,21 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Desenvolvedor Full-Stack - MVP Corporativo ZEISS</div>
         <div class="entry-meta">Serratec (Residência TIC/Software - 790 h) | Fev 2026 - Jul 2026 | Petrópolis, RJ</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Automatizar leitura e recomendação de lentes sobre receitas oftálmicas para a <strong>ZEISS</strong>; em squad ágil de 11 devs, construí SPA <strong>React 19 + TypeScript (ApexCharts)</strong> e API <strong>Java/Spring Boot 4.1 + PostgreSQL 18</strong> conectada a OCR/RAG (n8n) via WebFlux.</li>
-          <li><strong>Impacto:</strong> MVP corporativo entregue sob contrato com revisão clínica Human-in-the-Loop, RBAC JWT em 3 níveis e auditoria por IP.</li>
+          <li>Automatizar leitura e recomendação de lentes sobre receitas oftálmicas para a <strong>ZEISS</strong>; em squad ágil de 11 devs, construí SPA <strong>React 19 + TypeScript (ApexCharts)</strong> e API <strong>Java/Spring Boot 4.1 + PostgreSQL 18</strong> conectada a OCR/RAG (n8n) via WebFlux.</li>
+          <li>MVP corporativo entregue sob contrato com revisão clínica Human-in-the-Loop, RBAC JWT em 3 níveis e auditoria por IP.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">PROJETOS SELECIONADOS</h2>
 
       <div class="entry">
         <div class="entry-title">Skybook - Plataforma 3D &amp; Reservas Aéreas - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Unir visualização 3D interativa com reservas livres de double-booking; criei SPA bilíngue em <strong>React 19 + Three.js</strong> (98,7 kB gzip + SSE + mapa 2D WCAG) ligada a backend de 13 módulos Hexagonais (14 regras ArchUnit) com <strong>Redis 7 Lua + PG16 <code>FOR UPDATE</code></strong> e Saga de Pagamento em 3 fases.</li>
-          <li><strong>Impacto:</strong> Criptografia PII AES-256-GCM, <strong>95,5% JaCoCo</strong> e <strong>92% de mutação no PITest</strong> em 258+ testes automatizados.</li>
+          <li>Unir visualização 3D interativa com reservas livres de double-booking; criei SPA bilíngue em <strong>React 19 + Three.js</strong> (98,7 kB gzip + SSE + mapa 2D WCAG) ligada a backend de 13 módulos Hexagonais (14 regras ArchUnit) com <strong>Redis 7 Lua + PG16 <code>FOR UPDATE</code></strong> e Saga de Pagamento em 3 fases.</li>
+          <li>Criptografia PII AES-256-GCM, <strong>95,5% JaCoCo</strong> e <strong>92% de mutação no PITest</strong> em 258+ testes automatizados.</li>
         </ul>
       </div>
 
@@ -803,8 +805,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow - Mobile Offline-First &amp; Backend Agro - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> | <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
         <div class="entry-meta">React Native | Expo SDK 54 | Java 21 (Virtual Threads) | Spring Boot 4 | PostgreSQL 17 RLS | RabbitMQ | Keycloak</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão:</strong> Garantir operação agrícola sem internet com rastreabilidade legal MAPA; desenvolvi app mobile offline-first (fila FIFO + assinatura canvas <strong>SHA-256</strong>) conectado a backend Java 21 com Outbox RabbitMQ e <strong>PG17 particionado + RLS fail-closed</strong>.</li>
-          <li><strong>Impacto:</strong> Sustenta <strong>~845 req/s in-memory / ~293 req/s ACID</strong> no k6 (zero 5xx) com <strong>593 testes</strong> (455 backend + 138 mobile).</li>
+          <li>Garantir operação agrícola sem internet com rastreabilidade legal MAPA; desenvolvi app mobile offline-first (fila FIFO + assinatura canvas <strong>SHA-256</strong>) conectado a backend Java 21 com Outbox RabbitMQ e <strong>PG17 particionado + RLS fail-closed</strong>.</li>
+          <li>Sustenta <strong>~845 req/s in-memory / ~293 req/s ACID</strong> no k6 (zero 5xx) com <strong>593 testes</strong> (455 backend + 138 mobile).</li>
         </ul>
       </div>
 
@@ -812,7 +814,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">LedgerPulse - Conciliação Financeira AWS - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
         <div class="entry-meta">Java 21 | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | GitHub OIDC | PostgreSQL 16 | Testcontainers</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> Evitei gargalos e duplicidade em conciliações com padrão <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ), streaming CSV O(1) + SHA-256 e <strong>5 módulos Terraform AWS</strong> + OIDC keyless (<strong>92,8% JaCoCo</strong>, 47 testes em LocalStack + PG16).</li>
+          <li>Evitei gargalos e duplicidade em conciliações com padrão <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ), streaming CSV O(1) + SHA-256 e <strong>5 módulos Terraform AWS</strong> + OIDC keyless (<strong>92,8% JaCoCo</strong>, 47 testes em LocalStack + PG16).</li>
         </ul>
       </div>
 
@@ -820,7 +822,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API - Motor Distribuído em .NET 10 - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> Eliminei dual-write em frotas (5 contextos DDD) via <strong>RabbitMQ Outbox</strong>, concorrência <code>xmin</code> + <code>SKIP LOCKED</code> e Keycloak OIDC RS256, atingindo <strong>300 testes xUnit</strong> e <strong>278 req/s ACID</strong> no k6.</li>
+          <li>Eliminei dual-write em frotas (5 contextos DDD) via <strong>RabbitMQ Outbox</strong>, concorrência <code>xmin</code> + <code>SKIP LOCKED</code> e Keycloak OIDC RS256, atingindo <strong>300 testes xUnit</strong> e <strong>278 req/s ACID</strong> no k6.</li>
         </ul>
       </div>
 
@@ -828,7 +830,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Portfólio de Engenharia Angular 22 - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
         <div class="entry-meta">Angular 22 (Zoneless) | Signals | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problema -> Decisão -> Impacto:</strong> SPA zoneless com lazy chunks i18n, WebGL sem alocação por frame, OG estático por rota e telemetria RUM nativa atingindo <strong>100/100 Lighthouse</strong> e <strong>254 testes</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
+          <li>SPA zoneless com lazy chunks i18n, WebGL sem alocação por frame, OG estático por rota e telemetria RUM nativa atingindo <strong>100/100 Lighthouse</strong> e <strong>254 testes</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
         </ul>
       </div>
     </section>
@@ -862,7 +864,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section" style="margin-bottom: 0;">
       <h2 class="section-title">IDIOMAS</h2>
       <div class="languages">
-        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional Avançado (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
+        <strong>Português:</strong> Nativo &nbsp;|&nbsp; <strong>Inglês:</strong> Profissional (B2+) &nbsp;|&nbsp; <strong>Espanhol:</strong> Intermediário Avançado (B2+)
       </div>
     </section>
   </div>
@@ -904,8 +906,8 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Full-Stack Software Engineer (Freelance) - <a href="https://viniciusantos.vercel.app">Work-Fitness</a></div>
         <div class="entry-meta">Work-Fitness (Live Commercial Platform) | 2026 - Present | Remote</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Needed fast client-side biomechanical assessment and conversion tracking; decoupled clinical logic (WHO/Deurenberg/Mifflin) in <strong>Clean Architecture (TypeScript/Vite)</strong> with UTM WhatsApp lead capture, GA4/GTM/Meta Pixel telemetry, and Docker + Nginx hosting.</li>
-          <li><strong>Impact:</strong> Delivered a <strong>32 kB</strong> bundle scoring <strong>100/100 on Google Lighthouse</strong>, WCAG 2.1 AA + VLibras accessibility, and <strong>217 automated tests</strong> (170 Vitest, 47 Playwright).</li>
+          <li>Needed fast client-side biomechanical assessment and conversion tracking; decoupled clinical logic (WHO/Deurenberg/Mifflin) in <strong>Clean Architecture (TypeScript/Vite)</strong> with UTM WhatsApp lead capture, GA4/GTM/Meta Pixel telemetry, and Docker + Nginx hosting.</li>
+          <li>Delivered a <strong>32 kB</strong> bundle scoring <strong>100/100 on Google Lighthouse</strong>, WCAG 2.1 AA + VLibras accessibility, and <strong>217 automated tests</strong> (170 Vitest, 47 Playwright).</li>
         </ul>
       </div>
 
@@ -913,8 +915,8 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Back-End Programming Instructor (Java) - SENAI / FAETEC</div>
         <div class="entry-meta">SENAI / FAETEC | Aug 2026 - Oct 2026 (Contract) | Nova Friburgo, Brazil</div>
         <ul class="bullets">
-          <li><strong>Delivery:</strong> Taught programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through capstone completion.</li>
-          <li><strong>Impact:</strong> Authored custom technical courseware, hands-on labs, and individual code reviews.</li>
+          <li>Taught programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), Java OOP, and <strong>Spring Boot REST APIs</strong> to a 10-student technical cohort through capstone completion.</li>
+          <li>Authored custom technical courseware, hands-on labs, and individual code reviews.</li>
         </ul>
       </div>
 
@@ -922,21 +924,21 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Full-Stack Software Developer - ZEISS Enterprise MVP</div>
         <div class="entry-meta">Serratec (ICT/Software Residency - 790 h) | Feb 2026 - Jul 2026 | Petrópolis, Brazil</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Streamlined optical prescription reading and lens recommendations for <strong>Carl Zeiss Vision</strong>; within an 11-developer agile squad, built the <strong>React 19 + TypeScript (ApexCharts)</strong> client and <strong>Java/Spring Boot 4.1 + PostgreSQL 18</strong> API streaming via WebFlux to OCR/RAG (n8n).</li>
-          <li><strong>Impact:</strong> Delivered a contracted corporate MVP featuring Human-in-the-Loop clinical review, 3-tier JWT RBAC, and IP session auditing.</li>
+          <li>Streamlined optical prescription reading and lens recommendations for <strong>Carl Zeiss Vision</strong>; within an 11-developer agile squad, built the <strong>React 19 + TypeScript (ApexCharts)</strong> client and <strong>Java/Spring Boot 4.1 + PostgreSQL 18</strong> API streaming via WebFlux to OCR/RAG (n8n).</li>
+          <li>Delivered a contracted corporate MVP featuring Human-in-the-Loop clinical review, 3-tier JWT RBAC, and IP session auditing.</li>
         </ul>
       </div>
     </section>
 
-    <section class="section page-break">
+    <section class="section">
       <h2 class="section-title">SELECTED PROJECTS</h2>
 
       <div class="entry">
         <div class="entry-title">Skybook - Full-Stack 3D Aviation &amp; Reservation Platform - <a href="https://devyurivieira.vercel.app/projects/skybook">devyurivieira.vercel.app/projects/skybook</a></div>
         <div class="entry-meta">React 19 | TypeScript Strict | Three.js / R3F | Java 21 | Spring Boot 4.1 | Redis 7 Lua | PostgreSQL 16 | PITest</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Pair immersive 3D cabins with zero double-booking guarantees; built a bilingual <strong>React 19 + Three.js</strong> SPA (98.7 kB gzip + SSE + WCAG 2D fallback) backed by 13 Hexagonal Java 21 modules (14 ArchUnit rules), <strong>Redis 7 Lua + PG16 <code>FOR UPDATE</code></strong>, and a 3-phase Payment Saga.</li>
-          <li><strong>Impact:</strong> AES-256-GCM PII encryption, <strong>95.5% JaCoCo coverage</strong>, and <strong>92% PITest mutation score</strong> across 258+ automated tests.</li>
+          <li>Pair immersive 3D cabins with zero double-booking guarantees; built a bilingual <strong>React 19 + Three.js</strong> SPA (98.7 kB gzip + SSE + WCAG 2D fallback) backed by 13 Hexagonal Java 21 modules (14 ArchUnit rules), <strong>Redis 7 Lua + PG16 <code>FOR UPDATE</code></strong>, and a 3-phase Payment Saga.</li>
+          <li>AES-256-GCM PII encryption, <strong>95.5% JaCoCo coverage</strong>, and <strong>92% PITest mutation score</strong> across 258+ automated tests.</li>
         </ul>
       </div>
 
@@ -944,8 +946,8 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">FarmFlow - Offline-First Agritech Platform - <a href="https://github.com/DevYuriVieira/farmflow-mobile">Mobile</a> | <a href="https://github.com/DevYuriVieira/farmflow-backend">Backend</a></div>
         <div class="entry-meta">React Native | Expo SDK 54 | Java 21 (Virtual Threads) | Spring Boot 4 | PostgreSQL 17 RLS | RabbitMQ | Keycloak</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision:</strong> Enable offline field logging with cryptographic regulatory compliance; built a React Native FIFO queue app with <strong>SHA-256 canvas signatures</strong> synced to a Java 21 backend with RabbitMQ Outbox and <strong>partitioned PG17 + fail-closed RLS</strong>.</li>
-          <li><strong>Impact:</strong> Sustained <strong>~845 in-memory / ~293 ACID req/s</strong> in k6 (zero 5xx) with <strong>593 tests</strong> (455 backend, 138 mobile).</li>
+          <li>Enable offline field logging with cryptographic regulatory compliance; built a React Native FIFO queue app with <strong>SHA-256 canvas signatures</strong> synced to a Java 21 backend with RabbitMQ Outbox and <strong>partitioned PG17 + fail-closed RLS</strong>.</li>
+          <li>Sustained <strong>~845 in-memory / ~293 ACID req/s</strong> in k6 (zero 5xx) with <strong>593 tests</strong> (455 backend, 138 mobile).</li>
         </ul>
       </div>
 
@@ -953,7 +955,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">LedgerPulse - Cloud-Native AWS Reconciliation Engine - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
         <div class="entry-meta">Java 21 | Spring Boot 4.2 | AWS S3 &amp; SQS/DLQ | Terraform (IaC) | GitHub OIDC | PostgreSQL 16 | Testcontainers</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Prevented API timeouts and duplicate financial imports using <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ), O(1) CSV streaming + SHA-256 idempotency, and <strong>5 AWS Terraform modules</strong> + keyless OIDC (<strong>92.8% JaCoCo</strong>, 47 LocalStack + PG16 tests).</li>
+          <li>Prevented API timeouts and duplicate financial imports using <strong>Claim-Check</strong> (S3 Presigned PUT -&gt; SQS/DLQ), O(1) CSV streaming + SHA-256 idempotency, and <strong>5 AWS Terraform modules</strong> + keyless OIDC (<strong>92.8% JaCoCo</strong>, 47 LocalStack + PG16 tests).</li>
         </ul>
       </div>
 
@@ -961,7 +963,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">FleetOps API - Distributed .NET 10 Logistics Engine - <a href="https://github.com/DevYuriVieira/fleetops-api">github.com/DevYuriVieira/fleetops-api</a></div>
         <div class="entry-meta">C# 14 | .NET 10 | ASP.NET Core | PostgreSQL 18 | EF Core | RabbitMQ | Keycloak OIDC | OpenTelemetry | xUnit</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Eliminated dual-write drift across 5 DDD contexts via <strong>RabbitMQ Outbox</strong>, <code>xmin</code> + <code>SKIP LOCKED</code> concurrency, and Keycloak OIDC RS256, verified by <strong>300 xUnit tests</strong> and <strong>278 ACID req/s</strong> in k6.</li>
+          <li>Eliminated dual-write drift across 5 DDD contexts via <strong>RabbitMQ Outbox</strong>, <code>xmin</code> + <code>SKIP LOCKED</code> concurrency, and Keycloak OIDC RS256, verified by <strong>300 xUnit tests</strong> and <strong>278 ACID req/s</strong> in k6.</li>
         </ul>
       </div>
 
@@ -969,7 +971,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Interactive Angular 22 Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">GitHub</a></div>
         <div class="entry-meta">Angular 22 (Zoneless) | Signals | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li><strong>Problem -> Decision -> Impact:</strong> Zoneless SPA with on-demand locale chunks, zero-alloc WebGL raycasting, static route Open Graph pre-rendering, and native RUM achieving <strong>100/100 Lighthouse</strong> and <strong>254 automated tests</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
+          <li>Zoneless SPA with on-demand locale chunks, zero-alloc WebGL raycasting, static route Open Graph pre-rendering, and native RUM achieving <strong>100/100 Lighthouse</strong> and <strong>254 automated tests</strong> (200 Vitest, 37 Playwright/Axe, 17 Cypress).</li>
         </ul>
       </div>
     </section>
