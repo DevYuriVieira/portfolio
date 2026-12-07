@@ -7,16 +7,16 @@
 ![Three.js](https://img.shields.io/badge/Three.js-0.185-000000?style=for-the-badge&logo=three.js&logoColor=white)
 ![A11y](https://img.shields.io/badge/A11y-WCAG_AAA-00E5FF?style=for-the-badge&logo=w3c&logoColor=black)
 ![SCSS](https://img.shields.io/badge/SCSS-Design_System-CC6699?style=for-the-badge&logo=sass&logoColor=white)
-![Tests](https://img.shields.io/badge/Tests-227_Passed-10B981?style=for-the-badge&logo=vitest&logoColor=white)
-![Vitest](https://img.shields.io/badge/Vitest-174_Unit_Specs-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-254_Passed-10B981?style=for-the-badge&logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-200_Unit_Specs-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-1.62-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
 ![Cypress](https://img.shields.io/badge/Cypress-15.20-17202C?style=for-the-badge&logo=cypress&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-**PT-BR:** Aplicação web frontend desenvolvida em Angular 22 com Signals, Command Palette (`Ctrl+K`), gráficos interativos Three.js (WebGL), Registros de Decisão de Arquitetura (ADRs), inspetor de métricas RUM e Core Web Vitals, motor avançado de acessibilidade (WCAG 2.2 AAA & VLibras com 21 ferramentas assistivas), suporte trilíngue com auto-detecção de idioma (PT-BR, EN, ES), 19 estudos de caso com deep links `/projects/:projectId`, SEO canônico dinâmico e suíte de 227 testes automatizados (174 Vitest + 36 Playwright + 17 Cypress).  
-*Slogan: Design system proprietário, acessibilidade universal com VLibras e 21 recursos assistivos, arquitetura documentada com ADRs, Command Palette `Ctrl+K`, telemetria RUM nativa e suíte de testes automatizados.*
+**PT-BR:** Aplicação web frontend desenvolvida em Angular 22 com Signals, Command Palette (`Ctrl+K`), gráficos interativos Three.js (WebGL), Registros de Decisão de Arquitetura (ADRs), inspetor de métricas RUM e Core Web Vitals, motor avançado de acessibilidade (WCAG 2.2 AAA & VLibras com 21 ferramentas assistivas), suporte trilíngue com auto-detecção de idioma (PT-BR, EN, ES) e chunk splitting sob demanda, 20 estudos de caso (incluindo **LedgerPulse** AWS/Terraform, **Skybook** 3D, **GateSight** ONNX, **ParkMesh** Redis Lua, **FleetOps**, **FarmFlow** e **ZEISS** NDA) com deep links `/projects/:projectId` pré-renderizados em Open Graph e suíte de 254 testes automatizados (200 Vitest + 37 Playwright + 17 Cypress).  
+*Slogan: Design system proprietário, acessibilidade universal com VLibras e 21 recursos assistivos, arquitetura documentada com 6 ADRs, Command Palette `Ctrl+K`, telemetria RUM nativa e suíte de testes automatizados.*
 
-**EN:** Frontend web application built with Angular 22 Signals, Command Palette (`Ctrl+K`), Three.js (WebGL) interactive visuals, Architectural Decision Records (ADRs), live RUM & Core Web Vitals inspector, universal accessibility engine (WCAG 2.2 AAA & VLibras with 21 assistive features), auto-detected tri-lingual i18n (PT-BR, EN, ES), 19 engineering case studies with shareable `/projects/:projectId` deep links, dynamic canonical SEO engine, and 227 automated tests (174 Vitest + 36 Playwright + 17 Cypress).  
+**EN:** Frontend web application built with Angular 22 Signals, Command Palette (`Ctrl+K`), Three.js (WebGL) interactive visuals, Architectural Decision Records (ADRs), live RUM & Core Web Vitals inspector, universal accessibility engine (WCAG 2.2 AAA & VLibras with 21 assistive features), auto-detected tri-lingual i18n (PT-BR, EN, ES) with on-demand chunk splitting, 20 engineering case studies (including **LedgerPulse** AWS/Terraform, **Skybook** 3D, **GateSight** ONNX, **ParkMesh** Redis Lua, **FleetOps**, **FarmFlow**, and **ZEISS** NDA) with static Open Graph `/projects/:projectId` deep links, and 254 automated tests (200 Vitest + 37 Playwright + 17 Cypress).  
 *Slogan: Custom design system, universal accessibility with VLibras and 21 assistive features, documented architecture with ADRs, `Ctrl+K` Command Palette, native RUM telemetry, and automated testing pipeline.*
 
 ---
@@ -76,9 +76,9 @@ Key Engineering Highlights:
 1. **Modern Angular Architecture**: Uses Angular Standalone Components, native Signals (`signal`, `computed`), and `ChangeDetectionStrategy.OnPush` across 100% of components for low memory footprint and fast rendering.
 2. **Zero-Allocation GPU Visual FX**: Interactive 3D particle visuals powered by **Three.js** (`NeuralCanvasComponent`, `HeroParticlesVisual`, and `InteractiveParticles`), reusing pre-allocated vector/raycaster buffers per frame with automatic `IntersectionObserver` viewport pausing, `portfolio:a11y-motion` synchronization, and responsive fallbacks on mobile screens (<768px).
 3. **Universal Accessibility (WCAG 2.2 AAA & VLibras)**: Built-in assistive features drawer with 21 assistive tools across 5 domains: Text-to-Speech (TTS), on-demand Brazilian Sign Language (VLibras v7), font scaling (+15%, +30%), dyslexia typography (OpenDyslexic), line height (2.2x), text spacing, left-alignment, reversible `TreeWalker` bionic reading, high contrast (WCAG AAA), composable root CSS visual filters (monochrome, color inversion, low saturation, and Protanopia/Deuteranopia/Tritanopia SVG matrices), media hiding, animation pausing, cursor reading guide, large cursor (36px), link highlighting, and heading highlighting.
-4. **19 Engineering Case Studies with Flagship Priority & Track Filters**: Showcases 19 engineering projects prioritized by impact (**ZEISS** NDA 🔒, **FleetOps API** in .NET 10, **FarmFlow** Java 21 + Expo Offline-First, **Work-Fitness** 100/100 Lighthouse, **GateSight** .NET 10 Edge ANPR/ONNX, **ParkMesh** .NET 10 Redis Lua + A* Smart Parking, and **Skybook** Full-Stack React 19 3D + Java 21 Spring Boot 4.1) with SVG architecture previews, track filters (`All`, `Full-Stack`, `Back-End`, `Front-End & Mobile`), progressive expansion (`5 → 7 → 19 → 5`), and shareable `/projects/:projectId` deep links.
-5. **Triple-Layer QA Architecture**: 227 automated tests (100% pass rate) combining unit & property-based tests (**Vitest** - 174 specs across 32 test suites), multi-browser/mobile E2E, performance, PWA, security, visual regression, and WCAG 2.1 AA accessibility tests (**Playwright + Axe-Core** - 36 specs across 5 suites), and user journey E2E verification (**Cypress** - 17 specs).
-6. **Command Palette (`Ctrl+K`), ADRs & Native RUM Telemetry**: Keyboard-driven `Ctrl+K` / `⌘K` quick navigation palette with stacked modal focus management (`appModalA11y`), 5 formal engineering records (ADR-001 through ADR-005) in PT-BR/EN/ES, browser-native Core Web Vitals inspector (`PerformanceObserver`), and enterprise HTTP security hardening (`vercel.json`).
+4. **20 Engineering Case Studies with Flagship Priority & Track Filters**: Showcases 20 engineering projects prioritized by impact (**ZEISS** NDA 🔒, **FleetOps API** in .NET 10, **FarmFlow** Java 21 + Expo Offline-First, **Work-Fitness** 100/100 Lighthouse, **GateSight** .NET 10 Edge ANPR/ONNX, **ParkMesh** .NET 10 Redis Lua + A* Smart Parking, **Skybook** Full-Stack React 19 3D + Java 21 Spring Boot 4.1, and **LedgerPulse** Java 21 + Spring Boot 4.2 + AWS S3/SQS + Terraform OIDC) with WebP UI previews, track filters (`All`, `Full-Stack`, `Back-End`, `Front-End & Mobile`), progressive expansion (`5 → 8 → 20 → 5`), prev/next keyboard navigation, and shareable pre-rendered `/projects/:projectId` Open Graph deep links.
+5. **Triple-Layer QA Architecture**: 254 automated tests (100% pass rate) combining unit & property-based tests (**Vitest** - 200 specs across 38 test suites), multi-browser/mobile E2E, performance, PWA, security, visual regression, static OG verification, and tri-lingual WCAG 2.1 AA accessibility tests (**Playwright + Axe-Core** - 37 specs across 5 suites), and user journey E2E verification (**Cypress** - 17 specs).
+6. **Command Palette (`Ctrl+K`), 6 ADRs & Native RUM Telemetry**: Keyboard-driven `Ctrl+K` / `⌘K` quick navigation palette with LIFO stacked modal focus management (`appModalA11y`), 6 formal engineering records (ADR-001 through ADR-006) in PT-BR/EN/ES, browser-native Core Web Vitals & recruiter funnel inspector (`PerformanceObserver`), and hardened CSP security (`vercel.json`).
 
 ---
 
@@ -96,8 +96,8 @@ Key Engineering Highlights:
 - **Mobile & Motion Fallbacks**: WebGL canvases pause automatically when scrolled out of view, when `Pause Animations` is toggled, or on viewports under `768px`.
 
 ### 3. Case Studies, Track Filters & Shareable Deep Links
-- **19 Engineering Case Studies**: Prioritized by real-world impact, featuring custom SVG architectural previews, Challenge, Solution, Architecture Decisions, Results, interactive technical dossiers (ZEISS, FleetOps API, FarmFlow), and one-click shareable `/projects/:projectId` URLs.
-- **Track Filters & Progressive Expansion**: Filter directly by `All`, `Full-Stack` (4 systems including ZEISS, FarmFlow, and Skybook), `Back-End` (6 systems including FleetOps, GateSight, and ParkMesh), or `Front-End & Mobile`, plus progressive expansion (`5 → 7 → 19 → 5`) with smooth scroll collapse.
+- **20 Engineering Case Studies**: Prioritized by real-world impact, featuring custom WebP production previews + lightbox zoom, top impact metric pills, Challenge, Solution, Architecture Decisions, Results, interactive technical dossiers (ZEISS, FleetOps API, FarmFlow), prev/next modal navigation, and static Open Graph pre-rendered `/projects/:projectId` URLs.
+- **Track Filters, On-Demand Locale Chunks & Progressive Expansion**: Filter directly by `All`, `Full-Stack` (including ZEISS, FarmFlow, and Skybook), `Back-End` (7 systems including FleetOps, GateSight, ParkMesh, and LedgerPulse), or `Front-End & Mobile`, with dynamic on-demand chunk splitting for English/Spanish catalogs and progressive expansion (`5 → 8 → 20 → 5`) with smooth scroll collapse.
 
 ### 4. ZEISS Confidential Project Card & Legal NDA Disclaimer
 - **Residency Project Presentation**: Highlights enterprise software developed for **ZEISS** during the Serratec TIC Residency.
@@ -150,24 +150,25 @@ Key Engineering Highlights:
 | **Destacar Títulos (Highlight Headings)** | High-contrast cyan dashed outline (`outline: 2px dashed #00e5ff`) on all H1-H6 tags | Screen scanning, reading comprehension, cognitive navigation | **2.4.6 Headings & Labels** |
 
 ### 8. Triple Testing Pipeline (Vitest + Playwright + Cypress)
-- **Unit, Component & Property-Based Testing (Vitest)**: 174 automated tests across 32 test suites validating components, modal focus-trapping directives, storage guards, and services with 100% pass rate.
-- **End-to-End, NFR & WCAG 2.1 AA Accessibility Testing (Playwright + Axe-Core)**: 36 E2E specs across 5 suites (`portfolio`, `performance`, `pwa-offline`, `security`, `visual-regression`), including automated zero-violation WCAG 2.1 Level A & AA accessibility audits across all 3 languages.
+- **Unit, Component & Property-Based Testing (Vitest)**: 200 automated tests across 38 test suites validating components, LIFO stacked modal focus-trapping directives, visibility-aware clock timers, storage guards, and lazy dictionary loading with 100% pass rate.
+- **End-to-End, NFR & WCAG 2.1 AA Accessibility Testing (Playwright + Axe-Core)**: 37 E2E specs across 5 suites (`portfolio`, `performance`, `pwa-offline`, `security`, `visual-regression`), including automated zero-violation WCAG 2.1 Level A & AA audits across PT-BR, EN, and ES plus pre-rendered route Open Graph checks.
 - **End-to-End User Journey Verification (Cypress)**: 17 E2E specs validating user journeys in the headless Cypress Test Runner.
 
 ### 9. Architectural Decision Records (ADRs) & Engineering Governance
 - **Formal Decision Dossier**: Interactive accessible modal documenting technical trade-offs, architecture invariants, and non-negotiable design principles of the portfolio.
-- **5 Standardized Records (PT-BR / EN / ES)**:
+- **6 Standardized Records (PT-BR / EN / ES)**:
   - **ADR-001**: Pure Reactive State Architecture via Angular Signals and OnPush Strategy.
   - **ADR-002**: Zero-Runtime CSS Design Tokens and BEM Modular Encapsulation.
   - **ADR-003**: Deterministic Quality Engineering with Vitest and Property-Based Regressions.
   - **ADR-004**: Decoupled WebGL Render Pipeline with IntersectionObserver Gating and Frame Budgeting.
   - **ADR-005**: Offline-First Progressive Web Architecture with Byte-Budget and Silent Updates.
+  - **ADR-006**: On-Demand i18n Chunk Splitting, LIFO Modal Focus Stack, and Static Open Graph Pre-Rendering.
 - **Governance & Verification**: Standardized RFC format (Context, Decision, Positive Invariants, Trade-offs & Constraints, Alternatives Considered), keyboard navigable with instant Markdown export.
 
 ### 10. Native Real User Monitoring (RUM) & Enterprise Security Headers
-- **Browser-Native RUM & Event Telemetry Engine (`TelemetryService`)**: Zero-dependency, privacy-first performance and conversion observability utilizing browser-native `PerformanceObserver` API. Tracks Core Web Vitals in real-time (LCP, CLS, INP, TTFB, JS Heap Memory, and Long Tasks >50ms) paired with reactive event tracking for role-tailored resume downloads (Full-Stack, Back-End, Front-End) and direct WhatsApp outreach with 0 KB external bundle tax.
+- **Browser-Native RUM & Event Telemetry Engine (`TelemetryService`)**: Zero-dependency, privacy-first performance and conversion observability utilizing browser-native `PerformanceObserver` API. Tracks Core Web Vitals in real-time (LCP, CLS, INP, TTFB, JS Heap Memory, and Long Tasks >50ms) paired with reactive conversion tracking for role-tailored resume downloads (Full-Stack, Back-End, Front-End), direct WhatsApp outreach, LinkedIn fast-track clicks, and Case Study opens with 0 KB external bundle tax.
 - **Interactive Live Telemetry & Observability HUD Modal**: Accessible from both the Header action bar and Footer interactive pills. Features a 4-tab glassmorphic HUD (`Overview`, `Core Web Vitals`, `Event Tracking`, `Console & Simulator`).
-- **Enterprise HTTP Security Hardening (`vercel.json`)**: Configured with Strict Transport Security (`HSTS` max-age 63072000 with preload), scoped Content-Security-Policy (self-hosted Geist fonts + VLibras & jsDelivr allowlist), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
+- **Enterprise HTTP Security Hardening (`vercel.json`)**: Configured with Strict Transport Security (`HSTS` max-age 63072000 with preload), hardened Content-Security-Policy (`'wasm-unsafe-eval'` replacing `'unsafe-eval'`, self-hosted Geist fonts + VLibras & jsDelivr allowlist), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy`.
 
 ---
 
@@ -181,7 +182,7 @@ flowchart TD
     B --> D["Page Shell: Home Container (@defer viewport)"]
     
     C --> C1["TelemetryModal (Live RUM & Events HUD)"]
-    C --> C2["AdrModal (5 Engineering RFC Records)"]
+    C --> C2["AdrModal (6 Engineering RFC Records)"]
     C --> C3["CommandPalette (Ctrl+K Quick Navigation)"]
     C --> E["I18nService - Reactive Signal State"]
     E -- "Lang Change (PT / EN / ES)" --> F["SeoService - Canonical, Meta & JSON-LD"]
@@ -196,15 +197,15 @@ flowchart TD
     D --> H7["ContactSection & Clipboard Flow"]
     
     H5 --> I["Three.js WebGL Particle Engine"]
-    H6 --> H6A["CaseStudyModal (19 Project Deep Dives)"]
+    H6 --> H6A["CaseStudyModal (20 Project Deep Dives)"]
     H6 --> H6B["Dossier Modals: FleetOps, FarmFlow & Zeiss Arch"]
     H6 --> J["ZEISS NDA Confidential Project Card"]
     B --> A11y["AccessibilityWidget & ReadingGuide"]
     A11y --> VLibras["VLibras Official Service & SDK"]
     
-    subgraph "QA & Test Execution Pipeline (227 Total)"
-        K1["Vitest (174 Unit Specs across 32 Suites)"]
-        K2["Playwright (36 E2E, Perf, PWA, Sec & Visual Specs)"]
+    subgraph "QA & Test Execution Pipeline (254 Total)"
+        K1["Vitest (200 Unit Specs across 38 Suites)"]
+        K2["Playwright (37 E2E, Perf, PWA, Sec & Visual Specs)"]
         K3["Cypress (17 E2E Specs)"]
     end
 ```
@@ -222,8 +223,8 @@ flowchart TD
 | **Design System** | SCSS / SASS | Custom CSS variables, glassmorphism, and responsive mixins (No UI Libraries) |
 | **Telemetry & RUM** | Browser Native | Native `PerformanceObserver` tracking Core Web Vitals (LCP, CLS, INP, TTFB) |
 | **Security Hardening** | Enterprise Headers | Scoped CSP, HSTS Preload, Permissions-Policy, X-Frame-Options |
-| **Unit Testing** | Vitest `^4.1.12` | Component, directive, and property-based test engine (174 specs across 32 suites) |
-| **E2E Testing (Multi-Browser)**| Playwright `^1.62.1` | E2E, Axe-Core WCAG AA, Performance, PWA, Security & Visual Regression (36 specs) |
+| **Unit Testing** | Vitest `^4.1.12` | Component, directive, and property-based test engine (200 specs across 38 suites) |
+| **E2E Testing (Multi-Browser)**| Playwright `^1.62.1` | E2E, Axe-Core WCAG AA, Performance, PWA, Security & Visual Regression (37 specs) |
 | **E2E Testing (Visual Runner)** | Cypress `^15.20.0` | Interactive E2E assertions and headless journey runner (17 specs) |
 | **Code Formatter** | Prettier `^3.8.1` | Automated code formatting and style consistency |
 
@@ -237,7 +238,7 @@ src/
 │   ├── core/                  # Core services, SEO engine, i18n, clipboard util, and accessibility state
 │   │   ├── accessibility/     # AccessibilityService, VlibrasService, models, and i18n data
 │   │   ├── i18n/              # I18nService, supported languages, and dictionary loaders
-│   │   ├── services/          # SeoService, TelemetryService (RUM), PwaUpdateService
+│   │   ├── services/          # SeoService, TelemetryService (RUM), PwaUpdateService, LocalClockService
 │   │   └── utils/             # Resilient copyTextToClipboard utility
 │   ├── layout/                # Global layout shell components
 │   │   ├── components/        # CommandPalette, AdrModal & TelemetryModal
@@ -253,7 +254,8 @@ src/
 │   │           ├── contact/       # Contact card, email composer, and clipboard copy action
 │   │           ├── experience/    # Career timeline milestones and focus cards
 │   │           ├── hero/          # Hero section, CTA actions, and particle visual background
-│   │           ├── projects/      # 19 case studies, CaseStudyModal, FleetOpsModal, FarmFlowModal & ArchModal
+│   │           ├── projects/      # 20 projects, CaseStudyModal, FleetOpsModal, FarmFlowModal & ArchModal
+│   │           ├── tech-marquee/  # Production stack marquee ribbon
 │   │           └── skills/        # 4 technical clusters & tag cloud badges
 │   ├── shared/                # Shared directives and components
 │   │   ├── components/        # AccessibilityWidget, ReadingGuide & InteractiveParticles
@@ -385,11 +387,11 @@ Access in your browser at `http://localhost:4200`.
 | Script | Tool | Action Description |
 | :--- | :--- | :--- |
 | `npm start` | **Angular CLI** | Starts local dev server at `http://localhost:4200` |
-| `npm run build` | **Angular Build** | Compiles production bundle into `/dist/portfolio` |
-| `npm test` | **Vitest** | Executes 174 unit, component & property-based tests in watch mode |
-| `npm run test:run` | **Vitest** | Single-run headless execution of all 32 Vitest suites |
+| `npm run build` | **Angular Build + OG Pre-Render** | Compiles production bundle into `/dist/portfolio` and generates static Open Graph HTML for all 20 `/projects/<id>` routes |
+| `npm test` | **Vitest** | Executes 200 unit, component & property-based tests in watch mode |
+| `npm run test:run` | **Vitest** | Single-run headless execution of all 38 Vitest suites |
 | `npm run test:coverage` | **Vitest + V8** | Generates detailed code coverage report with branch, statement & line metrics |
-| `npm run test:e2e` | **Playwright + Axe-Core** | Executes full 36-spec E2E & WCAG 2.1 AA accessibility suite across configured browsers/viewports |
+| `npm run test:e2e` | **Playwright + Axe-Core** | Executes full 37-spec E2E, static OG & tri-lingual WCAG 2.1 AA accessibility suite across configured browsers/viewports |
 | `npm run test:perf` | **Playwright** | Non-functional testing: Core Web Vitals (FCP, CLS), TTFB & DOM complexity benchmarks |
 | `npm run test:pwa` | **Playwright** | Resilience testing: PWA manifest, icons, offline navigation & network reconnection |
 | `npm run test:security` | **Playwright** | Security testing: Reverse tabnabbing defense (`target="_blank"`), XSS reflection & secret leak audit |
@@ -399,6 +401,7 @@ Access in your browser at `http://localhost:4200`.
 | `npm run cypress:open` | **Cypress UI** | Opens interactive Cypress Test Runner GUI |
 | `npm run test:all` | **Vitest + Playwright** | Runs complete test pipeline across unit and E2E |
 | `npm run generate:cv` | **Playwright Chromium** | Generates 6 official PDF resumes (Full-Stack, Backend, Frontend in PT/EN) into `/src/assets` |
+| `npm run generate:og` | **Playwright Chromium** | Generates the `1200x630` studio portrait Open Graph social card into `/public/og-image.png` |
 
 ---
 
@@ -462,9 +465,9 @@ Destaques de Engenharia:
 1. **Arquitetura Angular Moderna**: Componentes Standalone, Signals nativos (`signal`, `computed`) e `ChangeDetectionStrategy.OnPush` em 100% dos componentes para alta velocidade de renderização e baixo uso de memória.
 2. **Efeitos Visuais GPU com Alocação Zero**: Shaders de partículas WebGL 3D em **Three.js** (`NeuralCanvasComponent`, `HeroParticlesVisual` e `InteractiveParticles`), reutilizando vetores pré-alocados por frame com pausa automática via `IntersectionObserver`, sincronia com `portfolio:a11y-motion` e fallback automático para telas móveis (<768px).
 3. **Acessibilidade Universal (WCAG 2.2 AAA & VLibras)**: Gaveta modal assistiva nativa com 21 ferramentas em 5 domínios: Leitura em Voz Alta (TTS), tradução oficial em Libras (VLibras v7), escala de fonte (+15%, +30%), fonte sob demanda para dislexia (OpenDyslexic), espaçamento de linhas (2.2x), espaçamento de texto, alinhamento à esquerda, leitura biônica reversível via `TreeWalker`, alto contraste (WCAG AAA), filtros visuais componíveis na raiz `<html>` (monocromático, inversão de cores, baixa saturação e Protanopia/Deuteranopia/Tritanopia), ocultar mídias, pausa de animações, régua de leitura, cursor ampliado (36px), destaque de links e títulos.
-4. **19 Casos de Estudo Priorizados & Filtros por Trilha**: Apresentação dos 19 projetos ordenados por impacto (**ZEISS** NDA 🔒, **FleetOps API** .NET 10, **FarmFlow** Java 21 + Mobile Offline-First, **Work-Fitness** 100/100 Lighthouse, **GateSight** .NET 10 Edge ANPR/ONNX, **ParkMesh** .NET 10 Redis Lua + A* Smart Parking e **Skybook** Full-Stack React 19 3D + Java 21 Spring Boot 4.1) com previews visuais SVG, filtros por especialidade (`Todos`, `Full-Stack`, `Back-End`, `Front-End & Mobile`), expansão progressiva (`5 → 7 → 19 → 5`) e links diretos compartilháveis `/projects/:projectId`.
-5. **Garantia de Qualidade em 3 Camadas**: 227 testes automatizados (100% de aprovação) unindo testes unitários e baseados em propriedades (**Vitest** - 174 specs em 32 suítes), testes E2E, performance, PWA, segurança, regressão visual e acessibilidade WCAG 2.1 AA (**Playwright + Axe-Core** - 36 specs em 5 suítes) e validação de fluxos E2E (**Cypress** - 17 specs).
-6. **Command Palette (`Ctrl+K`), ADRs & Telemetria RUM**: Paleta rápida `Ctrl+K` / `⌘K` com gerenciamento de foco em modais empilhados (`appModalA11y`), 5 registros formais (ADR-001 a ADR-005) em PT-BR/EN/ES, inspetor nativo de Core Web Vitals (`PerformanceObserver`) e segurança HTTP enterprise (`vercel.json`).
+4. **20 Casos de Estudo Priorizados & Filtros por Trilha**: Apresentação dos 20 projetos ordenados por impacto (**ZEISS** NDA 🔒, **FleetOps API** .NET 10, **FarmFlow** Java 21 + Mobile Offline-First, **Work-Fitness** 100/100 Lighthouse, **GateSight** .NET 10 Edge ANPR/ONNX, **ParkMesh** .NET 10 Redis Lua + A* Smart Parking, **Skybook** Full-Stack React 19 3D + Java 21 Spring Boot 4.1 e **LedgerPulse** Java 21 + Spring Boot 4.2 + AWS S3/SQS + Terraform OIDC) com previews WebP em produção + lightbox, filtros por especialidade (`Todos`, `Full-Stack`, `Back-End`, `Front-End & Mobile`), expansão progressiva (`5 → 8 → 20 → 5`), navegação anterior/próximo por teclado e links diretos `/projects/:projectId` pré-renderizados em Open Graph.
+5. **Garantia de Qualidade em 3 Camadas**: 254 testes automatizados (100% de aprovação) unindo testes unitários e baseados em propriedades (**Vitest** - 200 specs em 38 suítes), testes E2E, performance, PWA, segurança, regressão visual, validação de OG estático e acessibilidade WCAG 2.1 AA nos 3 idiomas (**Playwright + Axe-Core** - 37 specs em 5 suítes) e validação de fluxos E2E (**Cypress** - 17 specs).
+6. **Command Palette (`Ctrl+K`), 6 ADRs & Telemetria RUM**: Paleta rápida `Ctrl+K` / `⌘K` com gerenciamento de foco LIFO em modais empilhados (`appModalA11y`), 6 registros formais (ADR-001 a ADR-006) em PT-BR/EN/ES, inspetor nativo de Core Web Vitals & funil de recrutamento (`PerformanceObserver`) e CSP endurecido (`'wasm-unsafe-eval'` em `vercel.json`).
 
 ---
 
@@ -482,8 +485,8 @@ Destaques de Engenharia:
 - **Desempenho Adaptativo**: Os loops WebGL pausam automaticamente fora da viewport, ao ativar *Pausar Animações* ou em telas menores que `768px`.
 
 ### 3. Casos de Estudo, Filtros & Deep Links
-- **19 Casos de Estudo de Engenharia**: Priorizados por impacto real, com previews arquiteturais customizados em SVG, Desafio, Solução, Decisões de Arquitetura, Resultados, dossiês técnicos interativos (ZEISS, FleetOps API, FarmFlow) e links diretos compartilháveis `/projects/:projectId`.
-- **Filtros por Trilha & Grade Progressiva**: Filtre por `Todos`, `Full-Stack` (4 sistemas incluindo ZEISS, FarmFlow e Skybook), `Back-End` (6 sistemas incluindo FleetOps, GateSight e ParkMesh) ou `Front-End & Mobile`, além de expansão progressiva (`5 → 7 → 19 → 5`) com recolhimento suave.
+- **20 Casos de Estudo de Engenharia**: Priorizados por impacto real, com previews WebP em produção + zoom em lightbox, pílulas de métricas de impacto no topo do modal, Desafio, Solução, Decisões de Arquitetura, Resultados, dossiês técnicos interativos (ZEISS, FleetOps API, FarmFlow), navegação Anterior/Próximo e links diretos `/projects/:projectId` pré-renderizados em Open Graph.
+- **Filtros por Trilha, Chunks i18n Sob Demanda & Grade Progressiva**: Filtre por `Todos`, `Full-Stack` (incluindo ZEISS, FarmFlow e Skybook), `Back-End` (7 sistemas incluindo FleetOps, GateSight, ParkMesh e LedgerPulse) ou `Front-End & Mobile`, com carregamento dinâmico sob demanda dos catálogos em inglês/espanhol e expansão progressiva (`5 → 8 → 20 → 5`) com recolhimento suave.
 
 ### 4. Card de Projeto Confidencial ZEISS & Tratamento de NDA
 - **Apresentação de Projeto de Residência**: Exibe a aplicação desenvolvida para a **ZEISS** dentro do programa de Residência Tecnológica Serratec TIC.
@@ -535,24 +538,25 @@ Destaques de Engenharia:
 | **Destacar Títulos (Highlight Headings)** | Contorno pontilhado ciano (`outline: 2px dashed #00e5ff`) em todas as tags H1-H6 | Escaneabilidade, compreensão textual e navegação estrutural | **2.4.6 Cabeçalhos e Rótulos** |
 
 ### 8. Suíte Tripla de Testes (Vitest + Playwright + Cypress)
-- **Testes Unitários, de Componente & Propriedades (Vitest)**: 174 testes automatizados em 32 suítes validando componentes, diretivas de acessibilidade em modais, guardas de armazenamento e serviços com 100% de aprovação.
-- **Testes Ponta a Ponta, NFR & Acessibilidade WCAG 2.1 AA (Playwright + Axe-Core)**: 36 especificações E2E distribuídas em 5 suítes (`portfolio`, `performance`, `pwa-offline`, `security`, `visual-regression`), incluindo auditoria automatizada WCAG 2.1 Nível A e AA nos 3 idiomas.
+- **Testes Unitários, de Componente & Propriedades (Vitest)**: 200 testes automatizados em 38 suítes validando componentes, diretivas de trap de foco LIFO em modais, relógio ciente de visibilidade, guardas de armazenamento e carregamento lazy de dicionários com 100% de aprovação.
+- **Testes Ponta a Ponta, NFR & Acessibilidade WCAG 2.1 AA (Playwright + Axe-Core)**: 37 especificações E2E distribuídas em 5 suítes (`portfolio`, `performance`, `pwa-offline`, `security`, `visual-regression`), incluindo auditoria automatizada WCAG 2.1 Nível A e AA em PT-BR, EN e ES e verificação de HTML Open Graph pré-renderizado.
 - **Validação Visual & Fluxos E2E (Cypress)**: 17 especificações E2E validando os fluxos completos no Cypress Test Runner.
 
 ### 9. Registros de Decisão de Arquitetura (ADRs) & Governança Técnica
 - **Dossiê Formal de Decisões**: Modal interativo e acessível documentando trade-offs técnicos, invariantes e princípios de design do portfólio.
-- **5 Registros Padronizados (PT-BR / EN / ES)**:
+- **6 Registros Padronizados (PT-BR / EN / ES)**:
   - **ADR-001**: Pure Reactive State Architecture via Angular Signals and OnPush Strategy.
   - **ADR-002**: Zero-Runtime CSS Design Tokens and BEM Modular Encapsulation.
   - **ADR-003**: Deterministic Quality Engineering with Vitest and Property-Based Regressions.
   - **ADR-004**: Decoupled WebGL Render Pipeline with IntersectionObserver Gating and Frame Budgeting.
   - **ADR-005**: Offline-First Progressive Web Architecture with Byte-Budget and Silent Updates.
+  - **ADR-006**: Code-Splitting de Dicionários i18n Sob Demanda, Pilha de Foco LIFO e Pré-Renderização Estática de Open Graph.
 - **Governança & Rigor**: Formato padrão RFC (Contexto, Decisão, Invariantes Positivas, Trade-offs & Restrições, Alternativas Consideradas), navegável por teclado com cópia instantânea para Markdown.
 
 ### 10. Telemetria RUM Nativa & Cabeçalhos de Segurança HTTP Enterprise
-- **Motor Nativo de Telemetria RUM & Rastreamento de Eventos (`TelemetryService`)**: Monitoramento de performance em tempo real com foco em privacidade sem dependências externas via API `PerformanceObserver` do navegador. Rastreia Core Web Vitals (LCP, CLS, INP, TTFB, Heap de Memória e Tarefas Longas >50ms) integrado a rastreamento reativo de downloads de currículo por especialidade e contatos no WhatsApp com 0 KB de impacto no bundle.
+- **Motor Nativo de Telemetria RUM & Rastreamento de Eventos (`TelemetryService`)**: Monitoramento de performance em tempo real com foco em privacidade sem dependências externas via API `PerformanceObserver` do navegador. Rastreia Core Web Vitals (LCP, CLS, INP, TTFB, Heap de Memória e Tarefas Longas >50ms) integrado a rastreamento reativo de downloads de currículo por especialidade, contatos no WhatsApp, cliques Fast-Track no LinkedIn e visualizações de Case Studies com 0 KB de impacto no bundle.
 - **Console HUD Interativo de Telemetria & Observabilidade**: Acessível tanto no cabeçalho de navegação quanto nas pílulas interativas do rodapé, com 4 abas (`Visão Geral`, `Core Web Vitals`, `Rastreamento de Eventos`, `Console & Simulador`).
-- **Segurança HTTP Enterprise (`vercel.json`)**: Configurado com Strict Transport Security (`HSTS` max-age 63072000 com preload), Content-Security-Policy enxuto (fontes Geist self-hosted + allowlist estrita para VLibras e jsDelivr), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `Permissions-Policy`.
+- **Segurança HTTP Enterprise (`vercel.json`)**: Configurado com Strict Transport Security (`HSTS` max-age 63072000 com preload), Content-Security-Policy endurecido (`'wasm-unsafe-eval'` substituindo `'unsafe-eval'`, fontes Geist self-hosted + allowlist estrita para VLibras e jsDelivr), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` e `Permissions-Policy`.
 
 ---
 
@@ -566,7 +570,7 @@ flowchart TD
     B --> D["Estrutura de Página: Home Container (@defer viewport)"]
     
     C --> C1["TelemetryModal (Console HUD de RUM & Eventos)"]
-    C --> C2["AdrModal (5 Registros RFC de Engenharia)"]
+    C --> C2["AdrModal (6 Registros RFC de Engenharia)"]
     C --> C3["CommandPalette (Navegação Rápida Ctrl+K)"]
     C --> E["I18nService - Estado Reativo por Signals"]
     E -- "Troca de Idioma (PT / EN / ES)" --> F["SeoService - Canonical, Meta Tags & JSON-LD"]
@@ -581,15 +585,15 @@ flowchart TD
     D --> H7["ContactSection & Cópia de E-mail"]
     
     H5 --> I["Motor de Partículas Three.js WebGL"]
-    H6 --> H6A["CaseStudyModal (19 Estudos de Caso Detalhados)"]
+    H6 --> H6A["CaseStudyModal (20 Estudos de Caso Detalhados)"]
     H6 --> H6B["Modais de Dossiê: FleetOps, FarmFlow & Arquitetura Zeiss"]
     H6 --> J["Card Confidencial ZEISS (NDA)"]
     B --> A11y["AccessibilityWidget & ReadingGuide"]
     A11y --> VLibras["Serviço & SDK Oficial VLibras"]
     
-    subgraph "Pipeline de Garantia de Qualidade e Testes (227 Total)"
-        K1["Vitest (174 Testes Unitários em 32 Suítes)"]
-        K2["Playwright (36 Specs E2E, Perf, PWA, Sec & Visual)"]
+    subgraph "Pipeline de Garantia de Qualidade e Testes (254 Total)"
+        K1["Vitest (200 Testes Unitários em 38 Suítes)"]
+        K2["Playwright (37 Specs E2E, Perf, PWA, Sec & Visual)"]
         K3["Cypress (17 Especificações E2E)"]
     end
 ```
@@ -607,8 +611,8 @@ flowchart TD
 | **Design System** | SCSS / SASS | Variáveis CSS nativas, glassmorphism e utilitários (Sem bibliotecas de UI) |
 | **Telemetria & RUM** | Nativo do Navegador | `PerformanceObserver` nativo rastreando Core Web Vitals (LCP, CLS, INP, TTFB) |
 | **Segurança & Hardening** | Headers Enterprise | CSP enxuto, HSTS Preload, Permissions-Policy, X-Frame-Options |
-| **Testes Unitários** | Vitest `^4.1.12` | Motor de testes unitários e de propriedades (174 specs em 32 suítes) |
-| **Testes E2E (Multi-Browser)**| Playwright `^1.62.1` | Testes E2E, Axe-Core WCAG AA, Performance, PWA, Segurança & Visual (36 specs) |
+| **Testes Unitários** | Vitest `^4.1.12` | Motor de testes unitários e de propriedades (200 specs em 38 suítes) |
+| **Testes E2E (Multi-Browser)**| Playwright `^1.62.1` | Testes E2E, Axe-Core WCAG AA, Performance, PWA, Segurança & Visual (37 specs) |
 | **Testes E2E (Visual Runner)** | Cypress `^15.20.0` | Execução interativa e validação headless de fluxos E2E (17 specs) |
 | **Formatador de Código** | Prettier `^3.8.1` | Padronização e formatação de estilo de código |
 
@@ -622,7 +626,7 @@ src/
 │   ├── core/                  # Serviços centrais, motor de SEO, i18n, clipboard e acessibilidade
 │   │   ├── accessibility/     # AccessibilityService, VlibrasService, modelos e dicionários i18n
 │   │   ├── i18n/              # I18nService, idiomas suportados e dicionários
-│   │   ├── services/          # SeoService, TelemetryService (RUM), PwaUpdateService
+│   │   ├── services/          # SeoService, TelemetryService (RUM), PwaUpdateService, LocalClockService
 │   │   └── utils/             # Utilitário resiliente copyTextToClipboard
 │   ├── layout/                # Componentes da estrutura global de layout
 │   │   ├── components/        # CommandPalette, AdrModal & TelemetryModal
@@ -638,7 +642,8 @@ src/
 │   │           ├── contact/       # Card de contato, compositor de e-mail e cópia
 │   │           ├── experience/    # Linha do tempo profissional e cards de foco
 │   │           ├── hero/          # Seção Hero, botões de ação e partículas de fundo
-│   │           ├── projects/      # 19 projetos, CaseStudyModal, FleetOpsModal, FarmFlowModal & ArchModal
+│   │           ├── projects/      # 20 projetos, CaseStudyModal, FleetOpsModal, FarmFlowModal & ArchModal
+│   │           ├── tech-marquee/  # Faixa animada com a stack de produção
 │   │           └── skills/        # 4 grupos de habilidades e badges em nuvem
 │   ├── shared/                # Diretivas e componentes compartilhados
 │   │   ├── components/        # AccessibilityWidget, ReadingGuide & InteractiveParticles
@@ -770,11 +775,11 @@ Acesse no navegador pelo endereço `http://localhost:4200`.
 | Script | Ferramenta | Descrição da Ação |
 | :--- | :--- | :--- |
 | `npm start` | **Angular CLI** | Inicia o servidor de desenvolvimento em `http://localhost:4200` |
-| `npm run build` | **Angular Build** | Compila os arquivos de produção na pasta `/dist/portfolio` |
-| `npm test` | **Vitest** | Executa 174 testes unitários, de componente e baseados em propriedades em modo watch |
-| `npm run test:run` | **Vitest** | Execução única headless de todas as 32 suítes do Vitest |
+| `npm run build` | **Angular Build + OG Pre-Render** | Compila os arquivos de produção em `/dist/portfolio` e gera HTML Open Graph estático para as 20 rotas `/projects/<id>` |
+| `npm test` | **Vitest** | Executa 200 testes unitários, de componente e baseados em propriedades em modo watch |
+| `npm run test:run` | **Vitest** | Execução única headless de todas as 38 suítes do Vitest |
 | `npm run test:coverage` | **Vitest + V8** | Gera relatório completo de cobertura de código com métricas de statements, branches e funções |
-| `npm run test:e2e` | **Playwright + Axe-Core** | Executa suíte completa de 36 specs E2E e acessibilidade WCAG 2.1 AA nos navegadores/viewports configurados |
+| `npm run test:e2e` | **Playwright + Axe-Core** | Executa suíte completa de 37 specs E2E, OG estático e acessibilidade WCAG 2.1 AA nos 3 idiomas |
 | `npm run test:perf` | **Playwright** | Testes não-funcionais: Core Web Vitals (FCP, CLS), TTFB e complexidade da árvore DOM |
 | `npm run test:pwa` | **Playwright** | Testes de resiliência: Manifesto PWA, ícones, navegação offline e reconexão de rede |
 | `npm run test:security` | **Playwright** | Testes de segurança: Proteção contra Reverse Tabnabbing (`target="_blank"`), injeção XSS e auditoria de segredos |
@@ -784,6 +789,7 @@ Acesse no navegador pelo endereço `http://localhost:4200`.
 | `npm run cypress:open` | **Cypress UI** | Abre a interface gráfica interativa do Cypress Test Runner |
 | `npm run test:all` | **Vitest + Playwright** | Executa o pipeline completo de testes (unidade + E2E) |
 | `npm run generate:cv` | **Playwright Chromium** | Compila e gera os 6 currículos oficiais em PDF (Full-Stack, Backend, Frontend em PT/EN) em `/src/assets` |
+| `npm run generate:og` | **Playwright Chromium** | Gera o card social Open Graph `1200x630` com retrato de estúdio em `/public/og-image.png` |
 
 ---
 
