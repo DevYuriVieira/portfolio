@@ -35,6 +35,11 @@
           <app-text variant="lead" class="about__intro">
             {{ data().intro }}
           </app-text>
+          <ul class="about__highlights">
+            @for (item of data().highlights; track $index) {
+              <li class="about__highlight-pill">{{ item }}</li>
+            }
+          </ul>
         </header>
       </div>
 

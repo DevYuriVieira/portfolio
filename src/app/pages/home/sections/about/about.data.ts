@@ -5,6 +5,7 @@ interface AboutI18n {
   eyebrow: string;
   title: string;
   intro: string;
+  highlights: readonly string[];
   journeyTitle: string;
   howIWorkTitle: string;
   howIWorkDescription: string;
@@ -19,6 +20,11 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     title: 'Engenharia de Software & Visão Sistêmica',
     intro:
       'Minha trajetória na tecnologia une a visão analítica da Engenharia de Produção ao rigor prático do desenvolvimento de software full-stack.',
+    highlights: [
+      'Eng. de Produção · Pós Eng. Software',
+      '910h+ Residência · Ex-Instrutor SENAI',
+      'Java · .NET · TypeScript · AWS',
+    ],
     journeyTitle: 'Trajetória & Foco',
     howIWorkTitle: 'Como Trabalho',
     howIWorkDescription:
@@ -92,6 +98,11 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     title: 'Software Engineering & Systems Thinking',
     intro:
       'My journey in technology combines the analytical mindset of Production Engineering with the practical rigor of full-stack software development.',
+    highlights: [
+      'B.S. Industrial Eng. · Postgrad SWE',
+      '910h+ Tech Residency · Former Instructor',
+      'Java · .NET · TypeScript · AWS',
+    ],
     journeyTitle: 'Journey & Focus',
     howIWorkTitle: 'How I Work',
     howIWorkDescription:
@@ -165,6 +176,11 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     title: 'Ingeniería de Software & Visión Sistémica',
     intro:
       'Mi trayectoria en tecnología une la visión analítica de la Ingeniería de Producción con el rigor práctico del desarrollo de software full-stack.',
+    highlights: [
+      'Ing. Producción · Posgrado Ing. Software',
+      '910h+ Residencia · Ex-Instructor SENAI',
+      'Java · .NET · TypeScript · AWS',
+    ],
     journeyTitle: 'Trayectoria & Enfoque',
     howIWorkTitle: 'Cómo Trabajo',
     howIWorkDescription:
