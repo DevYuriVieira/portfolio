@@ -242,12 +242,6 @@ export class ProjectsSection implements OnInit {
       confidential: t('Confidential', 'Confidencial', 'Confidencial'),
       caseStudyTitle: t('Case Study', 'Estudo de Caso', 'Estudio de Caso'),
       openCaseStudy: t('View Full Case', 'Ver Estudo Completo', 'Ver Caso Completo'),
-      viewCaseStudyAria: (title: string) =>
-        t(
-          `View technical details, challenge, and solution for ${title}`,
-          `Ver detalhes técnicos, desafio e solução de ${title}`,
-          `Ver detalles técnicos, desafío y solución de ${title}`,
-        ),
       ndaFooter: t(
         'Serratec TIC/Software Residency • Source code restricted by NDA',
         'Residência Serratec TIC/Software • Código fonte restrito por NDA',
