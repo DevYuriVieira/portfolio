@@ -105,21 +105,21 @@ export class HeroSection implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+    if (window.innerWidth < 768) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    if (window.innerWidth >= 768) {
-      const scheduleVisual = () => {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(() => this.isDesktop.set(true), { timeout: 2500 });
-        } else {
-          setTimeout(() => this.isDesktop.set(true), 200);
-        }
-      };
-
-      if (document.readyState === 'complete') {
-        setTimeout(scheduleVisual, 250);
+    const scheduleVisual = () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => this.isDesktop.set(true), { timeout: 2000 });
       } else {
-        window.addEventListener('load', () => setTimeout(scheduleVisual, 250), { once: true });
+        setTimeout(() => this.isDesktop.set(true), 200);
       }
+    };
+
+    if (document.readyState === 'complete') {
+      setTimeout(scheduleVisual, 250);
+    } else {
+      window.addEventListener('load', () => setTimeout(scheduleVisual, 250), { once: true });
     }
   }
 

@@ -17,40 +17,29 @@ import {
   inject,
 } from '@angular/core';
 import { SupportedLang } from '@core';
-import {
-  AdditiveBlending,
-  AmbientLight,
-  BoxGeometry,
+import type {
   BufferGeometry,
   CanvasTexture,
   Color,
-  DirectionalLight,
-  EdgesGeometry,
-  Float32BufferAttribute,
   Group,
   LineBasicMaterial,
-  LinearFilter,
   LineSegments,
   Material,
-  Mesh,
   MeshBasicMaterial,
-  MeshPhysicalMaterial,
-  PCFSoftShadowMap,
   PerspectiveCamera,
   PointLight,
   QuadraticBezierCurve3,
   Raycaster,
-  RingGeometry,
   Scene,
   SphereGeometry,
   Sprite,
   SpriteMaterial,
   Texture,
-  TubeGeometry,
   Vector2,
-  Vector3,
   WebGLRenderer,
 } from 'three';
+
+type ThreeModule = typeof import('three');
 import {
   CAPABILITY_NODES,
   CORE_LOOP_NODES,
@@ -185,9 +174,10 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   private isVisible = true;
   private isMotionPaused = false;
 
+  private three: ThreeModule | null = null;
   private mouse = { x: 0, y: 0 };
-  private mouseVec2 = new Vector2();
-  private raycaster = new Raycaster();
+  private mouseVec2: Vector2 | null = null;
+  private raycaster: Raycaster | null = null;
   private hoveredNodeIndex = -1;
 
   public isHoveringNode = false;
@@ -221,15 +211,18 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   private sharedGlowTexture: CanvasTexture | null = null;
   private readonly pendingTimers = new Set<ReturnType<typeof setTimeout>>();
 
-  private readonly COLOR_CHASSIS_CORE = new Color(0x23293a);
-  private readonly COLOR_CHASSIS_SUPPORT = new Color(0x1b2030);
-  private readonly COLOR_EDGE_BASE = new Color(0x64748b);
-  private readonly COLOR_EDGE_SUPPORT = new Color(0x475569);
-  private readonly COLOR_ACCENT_IDLE = new Color(0x3b82f6);
-  private readonly COLOR_BRIGHT_GLOW = new Color(0x60a5fa);
-  private readonly COLOR_WHITE = new Color(0xffffff);
+  private colorChassisCore: Color | null = null;
+  private colorChassisSupport: Color | null = null;
+  private colorEdgeBase: Color | null = null;
+  private colorEdgeSupport: Color | null = null;
+  private colorAccentIdle: Color | null = null;
+  private colorBrightGlow: Color | null = null;
+  private colorWhite: Color | null = null;
 
   private disposables: (BufferGeometry | Material | Texture)[] = [];
+  private destroyed = false;
+  private idleCallbackId: number | null = null;
+  private initFallbackTimerId: ReturnType<typeof setTimeout> | null = null;
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['lang']) {
@@ -242,40 +235,71 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
 
     this.updateLocalizedHints();
     if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    if (this.prefersReducedMotion()) return;
 
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return;
-    }
-
-    const reducedMotion = this.prefersReducedMotion();
     this.isMotionPaused =
       typeof document !== 'undefined' &&
       document.documentElement.classList.contains('a11y-pause-animations');
 
     this.zone.runOutsideAngular(() => {
-      try {
-        this.initScene();
-        if (!this.renderer) return;
+      const start = () => {
+        if (this.destroyed) return;
+        void this.loadAndInitScene();
+      };
 
-        this.initSharedPacketResources();
-        this.createRadialGrid();
-        this.createOrbitalRings();
-        this.createArchitectureTopology();
-        this.setupResizeObserver();
-
-        if (reducedMotion) {
-          this.renderFrame();
-        } else {
-          this.setupPointerEvents();
-          this.setupVisibilityObserver();
-          this.animate();
-        }
-      } catch {
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        this.idleCallbackId = window.requestIdleCallback(start, { timeout: 2000 });
+      } else {
+        this.initFallbackTimerId = setTimeout(start, 0);
       }
     });
   }
 
+  private async loadAndInitScene(): Promise<void> {
+    try {
+      const three = await import('three');
+      if (this.destroyed) return;
+
+      this.three = three;
+      this.initThreeState(three);
+      this.initScene(three);
+      if (!this.renderer) return;
+
+      this.initSharedPacketResources(three);
+      this.createRadialGrid(three);
+      this.createOrbitalRings(three);
+      this.createArchitectureTopology(three);
+      this.setupResizeObserver();
+      this.setupPointerEvents();
+      this.setupVisibilityObserver();
+      this.animate();
+    } catch {}
+  }
+
+  private initThreeState(three: ThreeModule): void {
+    this.mouseVec2 = new three.Vector2();
+    this.raycaster = new three.Raycaster();
+    this.colorChassisCore = new three.Color(0x23293a);
+    this.colorChassisSupport = new three.Color(0x1b2030);
+    this.colorEdgeBase = new three.Color(0x64748b);
+    this.colorEdgeSupport = new three.Color(0x475569);
+    this.colorAccentIdle = new three.Color(0x3b82f6);
+    this.colorBrightGlow = new three.Color(0x60a5fa);
+    this.colorWhite = new three.Color(0xffffff);
+  }
+
   ngOnDestroy(): void {
+    this.destroyed = true;
+
+    if (this.idleCallbackId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+      window.cancelIdleCallback(this.idleCallbackId);
+      this.idleCallbackId = null;
+    }
+    if (this.initFallbackTimerId !== null) {
+      clearTimeout(this.initFallbackTimerId);
+      this.initFallbackTimerId = null;
+    }
     if (this.animationId !== null) {
       cancelAnimationFrame(this.animationId);
     }
@@ -306,6 +330,9 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     this.mainGroup = null;
     this.sharedPacketGeo = null;
     this.sharedGlowTexture = null;
+    this.three = null;
+    this.mouseVec2 = null;
+    this.raycaster = null;
     this.causalNodes = [];
     this.connections = [];
   }
@@ -347,20 +374,20 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     this.pendingTimers.add(id);
   }
 
-  private initScene(): void {
+  private initScene(three: ThreeModule): void {
     const canvas = this.canvasRef.nativeElement;
     const width = canvas.clientWidth || 800;
     const height = canvas.clientHeight || 500;
 
     this.startTime = performance.now();
 
-    this.scene = new Scene();
+    this.scene = new three.Scene();
 
-    this.camera = new PerspectiveCamera(28, width / height, 0.1, 100);
+    this.camera = new three.PerspectiveCamera(28, width / height, 0.1, 100);
     this.camera.position.set(0, 6.0, this.targetZoomZ);
     this.camera.lookAt(0, -0.15, 0);
 
-    this.renderer = new WebGLRenderer({
+    this.renderer = new three.WebGLRenderer({
       canvas,
       antialias: true,
       alpha: true,
@@ -370,15 +397,15 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(width, height);
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = PCFSoftShadowMap;
+    this.renderer.shadowMap.type = three.PCFShadowMap;
 
-    this.mainGroup = new Group();
+    this.mainGroup = new three.Group();
     this.scene.add(this.mainGroup);
 
-    const ambientLight = new AmbientLight(0xe2e8f0, 0.75);
+    const ambientLight = new three.AmbientLight(0xe2e8f0, 0.75);
     this.scene.add(ambientLight);
 
-    const keyLight = new DirectionalLight(0xffffff, 2.4);
+    const keyLight = new three.DirectionalLight(0xffffff, 2.4);
     keyLight.position.set(6, 14, 6);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
@@ -386,27 +413,27 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     keyLight.shadow.bias = -0.0002;
     this.scene.add(keyLight);
 
-    const fillLight = new DirectionalLight(0xc7d2fe, 1.3);
+    const fillLight = new three.DirectionalLight(0xc7d2fe, 1.3);
     fillLight.position.set(-6, 8, -4);
     this.scene.add(fillLight);
 
-    const rimLight = new DirectionalLight(0x60a5fa, 1.8);
+    const rimLight = new three.DirectionalLight(0x60a5fa, 1.8);
     rimLight.position.set(-8, 4, -6);
     this.scene.add(rimLight);
 
-    const topLight = new DirectionalLight(0xf8fafc, 1.2);
+    const topLight = new three.DirectionalLight(0xf8fafc, 1.2);
     topLight.position.set(0, 11, 2);
     this.scene.add(topLight);
 
     for (let i = 0; i < 2; i++) {
-      const pulseLight = new PointLight(0x60a5fa, 0, 3.8);
+      const pulseLight = new three.PointLight(0x60a5fa, 0, 3.8);
       this.mainGroup.add(pulseLight);
       this.pooledPulseLights.push(pulseLight);
     }
   }
 
-  private initSharedPacketResources(): void {
-    this.sharedPacketGeo = new SphereGeometry(0.065, 14, 14);
+  private initSharedPacketResources(three: ThreeModule): void {
+    this.sharedPacketGeo = new three.SphereGeometry(0.065, 14, 14);
     this.disposables.push(this.sharedPacketGeo);
 
     const canvas = document.createElement('canvas');
@@ -422,13 +449,13 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
       ctx.fillRect(0, 0, 64, 64);
     }
 
-    this.sharedGlowTexture = new CanvasTexture(canvas);
-    this.sharedGlowTexture.minFilter = LinearFilter;
-    this.sharedGlowTexture.magFilter = LinearFilter;
+    this.sharedGlowTexture = new three.CanvasTexture(canvas);
+    this.sharedGlowTexture.minFilter = three.LinearFilter;
+    this.sharedGlowTexture.magFilter = three.LinearFilter;
     this.disposables.push(this.sharedGlowTexture);
   }
 
-  private createRadialGrid(): void {
+  private createRadialGrid(three: ThreeModule): void {
     if (!this.mainGroup) return;
 
     const size = 18;
@@ -462,50 +489,50 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
       }
     }
 
-    const gridGeo = new BufferGeometry();
-    gridGeo.setAttribute('position', new Float32BufferAttribute(positions, 3));
-    gridGeo.setAttribute('color', new Float32BufferAttribute(colors, 3));
+    const gridGeo = new three.BufferGeometry();
+    gridGeo.setAttribute('position', new three.Float32BufferAttribute(positions, 3));
+    gridGeo.setAttribute('color', new three.Float32BufferAttribute(colors, 3));
 
-    const gridMat = new LineBasicMaterial({
+    const gridMat = new three.LineBasicMaterial({
       vertexColors: true,
       transparent: true,
       opacity: 0.72,
     });
 
-    this.gridMesh = new LineSegments(gridGeo, gridMat);
+    this.gridMesh = new three.LineSegments(gridGeo, gridMat);
     this.mainGroup.add(this.gridMesh);
     this.disposables.push(gridGeo, gridMat);
   }
 
-  private createOrbitalRings(): void {
+  private createOrbitalRings(three: ThreeModule): void {
     if (!this.mainGroup) return;
 
-    const outerRingGeo = new RingGeometry(4.56, 4.61, 96);
+    const outerRingGeo = new three.RingGeometry(4.56, 4.61, 96);
     outerRingGeo.rotateX(-Math.PI / 2);
     outerRingGeo.scale(1, 1, 2.6 / 4.6);
 
-    const outerRingMat = new MeshBasicMaterial({
+    const outerRingMat = new three.MeshBasicMaterial({
       color: 0x3b82f6,
       transparent: true,
       opacity: 0.16,
       depthWrite: false,
     });
 
-    const outerRing = new Mesh(outerRingGeo, outerRingMat);
+    const outerRing = new three.Mesh(outerRingGeo, outerRingMat);
     outerRing.position.y = -0.44;
     this.mainGroup.add(outerRing);
     this.disposables.push(outerRingGeo, outerRingMat);
   }
 
-  private createArchitectureTopology(): void {
+  private createArchitectureTopology(three: ThreeModule): void {
     if (!this.mainGroup) return;
 
-    const coreBoxGeo = new BoxGeometry(0.98, 0.22, 0.5);
-    const coreAccentGeo = new BoxGeometry(0.74, 0.03, 0.06);
-    const supportBoxGeo = new BoxGeometry(1.48, 0.18, 0.56);
-    const supportAccentGeo = new BoxGeometry(1.1, 0.028, 0.055);
-    const coreEdges = new EdgesGeometry(coreBoxGeo);
-    const supportEdges = new EdgesGeometry(supportBoxGeo);
+    const coreBoxGeo = new three.BoxGeometry(0.98, 0.22, 0.5);
+    const coreAccentGeo = new three.BoxGeometry(0.74, 0.03, 0.06);
+    const supportBoxGeo = new three.BoxGeometry(1.48, 0.18, 0.56);
+    const supportAccentGeo = new three.BoxGeometry(1.1, 0.028, 0.055);
+    const coreEdges = new three.EdgesGeometry(coreBoxGeo);
+    const supportEdges = new three.EdgesGeometry(supportBoxGeo);
 
     this.disposables.push(
       coreBoxGeo,
@@ -520,31 +547,31 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     const rz = 2.6;
 
     CORE_LOOP_NODES.forEach((name, i) => {
-      const nodeGroup = new Group();
+      const nodeGroup = new three.Group();
       const theta = (i / CORE_LOOP_NODES.length) * Math.PI * 2 + Math.PI / 6;
       const posX = Math.cos(theta) * rx;
       const posZ = Math.sin(theta) * rz;
 
-      const chassisMat = new MeshPhysicalMaterial({
-        color: this.COLOR_CHASSIS_CORE,
+      const chassisMat = new three.MeshPhysicalMaterial({
+        color: this.colorChassisCore!,
         metalness: 0.72,
         roughness: 0.22,
         clearcoat: 0.45,
         clearcoatRoughness: 0.2,
       });
 
-      const accentMat = new MeshBasicMaterial({
-        color: this.COLOR_ACCENT_IDLE.clone(),
+      const accentMat = new three.MeshBasicMaterial({
+        color: this.colorAccentIdle!.clone(),
         transparent: true,
         opacity: 0.9,
       });
 
-      const edgeMat = new LineBasicMaterial({
-        color: this.COLOR_EDGE_BASE.getHex(),
+      const edgeMat = new three.LineBasicMaterial({
+        color: this.colorEdgeBase!.getHex(),
         transparent: true,
         opacity: 0.9,
       });
-      const glowMat = new LineBasicMaterial({
+      const glowMat = new three.LineBasicMaterial({
         color: 0x60a5fa,
         transparent: true,
         opacity: 0.0,
@@ -552,27 +579,27 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
 
       this.disposables.push(chassisMat, accentMat, edgeMat, glowMat);
 
-      const baseChassis = new Mesh(coreBoxGeo, chassisMat);
+      const baseChassis = new three.Mesh(coreBoxGeo, chassisMat);
       baseChassis.castShadow = true;
       baseChassis.receiveShadow = true;
       nodeGroup.add(baseChassis);
 
-      const accentBar = new Mesh(coreAccentGeo, accentMat);
+      const accentBar = new three.Mesh(coreAccentGeo, accentMat);
       accentBar.position.set(0, 0.125, 0.14);
       nodeGroup.add(accentBar);
 
-      const borderLines = new LineSegments(coreEdges, edgeMat);
+      const borderLines = new three.LineSegments(coreEdges, edgeMat);
       nodeGroup.add(borderLines);
 
-      const pulseGlowLines = new LineSegments(coreEdges, glowMat);
+      const pulseGlowLines = new three.LineSegments(coreEdges, glowMat);
       pulseGlowLines.scale.set(1.045, 1.045, 1.045);
       nodeGroup.add(pulseGlowLines);
 
-      const labelSprite = this.createLabelSprite(name, `CORE LOOP // 0${i + 1}`, false);
+      const labelSprite = this.createLabelSprite(three, name, `CORE LOOP // 0${i + 1}`, false);
       labelSprite.position.set(0, 0.36, 0);
       nodeGroup.add(labelSprite);
 
-      const metaSprite = this.createMetaSprite('INTERACTIVE NODE');
+      const metaSprite = this.createMetaSprite(three, 'INTERACTIVE NODE');
       metaSprite.position.set(0, -0.27, 0);
       nodeGroup.add(metaSprite);
 
@@ -590,7 +617,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
         metaSprite,
         borderLines,
         pulseGlowLines,
-        basePosition: new Vector3(posX, 0, posZ),
+        basePosition: new three.Vector3(posX, 0, posZ),
         targetY: 0,
         currentY: 0,
         velocityY: 0,
@@ -599,59 +626,59 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     });
 
     const supportingCoords = [
-      { name: 'KNOWLEDGE' as const, tag: 'DATA LAYER', pos: new Vector3(-1.8, -0.2, 0) },
-      { name: 'HUMAN JUDGMENT' as const, tag: 'GOVERNANCE', pos: new Vector3(1.8, -0.2, 0) },
+      { name: 'KNOWLEDGE' as const, tag: 'DATA LAYER', pos: new three.Vector3(-1.8, -0.2, 0) },
+      { name: 'HUMAN JUDGMENT' as const, tag: 'GOVERNANCE', pos: new three.Vector3(1.8, -0.2, 0) },
     ];
 
     supportingCoords.forEach((sup, idx) => {
-      const nodeGroup = new Group();
+      const nodeGroup = new three.Group();
 
-      const chassisMat = new MeshPhysicalMaterial({
-        color: this.COLOR_CHASSIS_SUPPORT,
+      const chassisMat = new three.MeshPhysicalMaterial({
+        color: this.colorChassisSupport!,
         metalness: 0.68,
         roughness: 0.25,
         clearcoat: 0.35,
       });
 
-      const accentMat = new MeshBasicMaterial({
-        color: new Color(0x38bdf8),
+      const accentMat = new three.MeshBasicMaterial({
+        color: new three.Color(0x38bdf8),
         transparent: true,
         opacity: 0.85,
       });
 
-      const edgeMat = new LineBasicMaterial({
-        color: this.COLOR_EDGE_SUPPORT.getHex(),
+      const edgeMat = new three.LineBasicMaterial({
+        color: this.colorEdgeSupport!.getHex(),
         transparent: true,
         opacity: 0.9,
       });
-      const glowMat = new LineBasicMaterial({
+      const glowMat = new three.LineBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
         opacity: 0.0,
       });
       this.disposables.push(chassisMat, accentMat, edgeMat, glowMat);
 
-      const baseChassis = new Mesh(supportBoxGeo, chassisMat);
+      const baseChassis = new three.Mesh(supportBoxGeo, chassisMat);
       baseChassis.castShadow = true;
       baseChassis.receiveShadow = true;
       nodeGroup.add(baseChassis);
 
-      const accentBar = new Mesh(supportAccentGeo, accentMat);
+      const accentBar = new three.Mesh(supportAccentGeo, accentMat);
       accentBar.position.set(0, 0.104, 0.16);
       nodeGroup.add(accentBar);
 
-      const borderLines = new LineSegments(supportEdges, edgeMat);
+      const borderLines = new three.LineSegments(supportEdges, edgeMat);
       nodeGroup.add(borderLines);
 
-      const pulseGlowLines = new LineSegments(supportEdges, glowMat);
+      const pulseGlowLines = new three.LineSegments(supportEdges, glowMat);
       pulseGlowLines.scale.set(1.045, 1.045, 1.045);
       nodeGroup.add(pulseGlowLines);
 
-      const labelSprite = this.createLabelSprite(sup.name, sup.tag, true);
+      const labelSprite = this.createLabelSprite(three, sup.name, sup.tag, true);
       labelSprite.position.set(0, 0.33, 0);
       nodeGroup.add(labelSprite);
 
-      const metaSprite = this.createMetaSprite('BASE LAYER');
+      const metaSprite = this.createMetaSprite(three, 'BASE LAYER');
       metaSprite.position.set(0, -0.25, 0);
       nodeGroup.add(metaSprite);
 
@@ -677,37 +704,37 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
       });
     });
 
-    this.createCausalConnections();
+    this.createCausalConnections(three);
   }
 
-  private createCausalConnections(): void {
+  private createCausalConnections(three: ThreeModule): void {
     if (!this.mainGroup) return;
 
     for (let i = 0; i < CORE_LOOP_NODES.length; i++) {
       const nextIdx = (i + 1) % CORE_LOOP_NODES.length;
-      this.addBezierConnection(i, nextIdx);
+      this.addBezierConnection(three, i, nextIdx);
     }
 
-    this.addBezierConnection(6, 1);
-    this.addBezierConnection(7, 3);
+    this.addBezierConnection(three, 6, 1);
+    this.addBezierConnection(three, 7, 3);
   }
 
-  private addBezierConnection(fromIdx: number, toIdx: number): void {
+  private addBezierConnection(three: ThreeModule, fromIdx: number, toIdx: number): void {
     const start = this.causalNodes[fromIdx].basePosition;
     const end = this.causalNodes[toIdx].basePosition;
 
-    const mid = new Vector3().addVectors(start, end).multiplyScalar(0.5);
+    const mid = new three.Vector3().addVectors(start, end).multiplyScalar(0.5);
     mid.y += 0.42;
 
-    const curve = new QuadraticBezierCurve3(start, mid, end);
-    const tubeGeo = new TubeGeometry(curve, 32, 0.014, 8, false);
-    const tubeMat = new MeshBasicMaterial({
+    const curve = new three.QuadraticBezierCurve3(start, mid, end);
+    const tubeGeo = new three.TubeGeometry(curve, 32, 0.014, 8, false);
+    const tubeMat = new three.MeshBasicMaterial({
       color: 0x475569,
       transparent: true,
       opacity: 0.65,
     });
 
-    const tubeMesh = new Mesh(tubeGeo, tubeMat);
+    const tubeMesh = new three.Mesh(tubeGeo, tubeMat);
     this.mainGroup!.add(tubeMesh);
     this.disposables.push(tubeGeo, tubeMat);
 
@@ -719,7 +746,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     });
   }
 
-  private createLabelSprite(title: string, indexTag: string, isSupporting: boolean): Sprite {
+  private createLabelSprite(three: ThreeModule, title: string, indexTag: string, isSupporting: boolean): Sprite {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d')!;
     const dpr = Math.min(window.devicePixelRatio, 2);
@@ -741,12 +768,12 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     ctx.letterSpacing = '0.09em';
     ctx.fillText(title, 210, 25);
 
-    const texture = new CanvasTexture(canvas);
-    texture.minFilter = LinearFilter;
-    texture.magFilter = LinearFilter;
+    const texture = new three.CanvasTexture(canvas);
+    texture.minFilter = three.LinearFilter;
+    texture.magFilter = three.LinearFilter;
     this.disposables.push(texture);
 
-    const mat = new SpriteMaterial({
+    const mat = new three.SpriteMaterial({
       map: texture,
       transparent: true,
       opacity: 0.98,
@@ -754,12 +781,12 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     });
     this.disposables.push(mat);
 
-    const sprite = new Sprite(mat);
+    const sprite = new three.Sprite(mat);
     sprite.scale.set(isSupporting ? 2.5 : 2.15, 0.35, 1);
     return sprite;
   }
 
-  private createMetaSprite(text: string): Sprite {
+  private createMetaSprite(three: ThreeModule, text: string): Sprite {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d')!;
     const dpr = Math.min(window.devicePixelRatio, 2);
@@ -776,12 +803,12 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     ctx.letterSpacing = '0.12em';
     ctx.fillText(text, 128, 18);
 
-    const texture = new CanvasTexture(canvas);
-    texture.minFilter = LinearFilter;
-    texture.magFilter = LinearFilter;
+    const texture = new three.CanvasTexture(canvas);
+    texture.minFilter = three.LinearFilter;
+    texture.magFilter = three.LinearFilter;
     this.disposables.push(texture);
 
-    const mat = new SpriteMaterial({
+    const mat = new three.SpriteMaterial({
       map: texture,
       transparent: true,
       opacity: 0.82,
@@ -789,22 +816,22 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     });
     this.disposables.push(mat);
 
-    const sprite = new Sprite(mat);
+    const sprite = new three.Sprite(mat);
     sprite.scale.set(1.38, 0.2, 1);
     return sprite;
   }
 
   private triggerCausalCascade(sourceIndex: number): void {
     const node = this.causalNodes[sourceIndex];
-    if (!node) return;
+    if (!node || !this.colorWhite || !this.colorBrightGlow) return;
 
     node.velocityY = 0.14;
     node.edgePulseEnergy = 1.0;
 
     this.connections.forEach((conn) => {
       if (conn.fromIndex === sourceIndex) {
-        this.spawnDataPacket(conn.curve, this.COLOR_WHITE, 0.032);
-        this.spawnDataPacket(conn.curve, this.COLOR_BRIGHT_GLOW, 0.023);
+        this.spawnDataPacket(conn.curve, this.colorWhite!, 0.032);
+        this.spawnDataPacket(conn.curve, this.colorBrightGlow!, 0.023);
 
         const destNode = this.causalNodes[conn.toIndex];
         this.scheduleTimer(() => {
@@ -818,25 +845,26 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   }
 
   private spawnDataPacket(curve: QuadraticBezierCurve3, color: Color, speed: number): void {
-    if (!this.mainGroup || !this.sharedPacketGeo || !this.sharedGlowTexture) return;
+    const three = this.three;
+    if (!three || !this.mainGroup || !this.sharedPacketGeo || !this.sharedGlowTexture) return;
     if (this.dataPackets.length >= 24) return;
 
-    const pMat = new MeshBasicMaterial({
+    const pMat = new three.MeshBasicMaterial({
       color,
       transparent: true,
       opacity: 1.0,
     });
-    const mesh = new Mesh(this.sharedPacketGeo, pMat);
+    const mesh = new three.Mesh(this.sharedPacketGeo, pMat);
 
-    const glowMat = new SpriteMaterial({
+    const glowMat = new three.SpriteMaterial({
       map: this.sharedGlowTexture,
       color,
       transparent: true,
       opacity: 0.95,
-      blending: AdditiveBlending,
+      blending: three.AdditiveBlending,
       depthWrite: false,
     });
-    const glowSprite = new Sprite(glowMat);
+    const glowSprite = new three.Sprite(glowMat);
     glowSprite.scale.set(0.46, 0.46, 1);
     mesh.add(glowSprite);
 
@@ -899,11 +927,11 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
       const effectivePulse = Math.max(isHovered ? 1.0 : 0.0, node.edgePulseEnergy);
 
       const borderMat = node.borderLines.material as LineBasicMaterial;
-      const baseColor = node.isSupporting ? this.COLOR_EDGE_SUPPORT : this.COLOR_EDGE_BASE;
-      borderMat.color.lerpColors(baseColor, this.COLOR_BRIGHT_GLOW, effectivePulse);
+      const baseColor = node.isSupporting ? this.colorEdgeSupport! : this.colorEdgeBase!;
+      borderMat.color.lerpColors(baseColor, this.colorBrightGlow!, effectivePulse);
 
       const accentMat = node.accentBar.material as MeshBasicMaterial;
-      accentMat.color.lerpColors(this.COLOR_ACCENT_IDLE, this.COLOR_WHITE, effectivePulse * 0.75);
+      accentMat.color.lerpColors(this.colorAccentIdle!, this.colorWhite!, effectivePulse * 0.75);
 
       const glowMat = node.pulseGlowLines.material as LineBasicMaterial;
       glowMat.opacity = effectivePulse * 0.95;
@@ -1024,11 +1052,11 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
     const rect = canvas.getBoundingClientRect();
     this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     this.mouse.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    this.mouseVec2.set(this.mouse.x, this.mouse.y);
+    this.mouseVec2?.set(this.mouse.x, this.mouse.y);
   }
 
   private checkRaycastHover(): void {
-    if (!this.camera || !this.scene) return;
+    if (!this.camera || !this.scene || !this.raycaster || !this.mouseVec2) return;
 
     this.raycaster.setFromCamera(this.mouseVec2, this.camera);
     let foundIndex = -1;
@@ -1054,7 +1082,7 @@ export class NeuralCanvas implements OnInit, OnChanges, OnDestroy {
   }
 
   private checkRaycastClick(): void {
-    if (!this.camera || !this.scene) return;
+    if (!this.camera || !this.scene || !this.raycaster || !this.mouseVec2) return;
 
     this.raycaster.setFromCamera(this.mouseVec2, this.camera);
 

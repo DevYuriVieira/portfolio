@@ -10,12 +10,9 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import {
-  AdditiveBlending,
+import type {
   BufferAttribute,
   BufferGeometry,
-  CanvasTexture,
-  Color,
   Material,
   PerspectiveCamera,
   Points,
@@ -27,6 +24,8 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three';
+
+type ThreeModule = typeof import('three');
 
 @Component({
   selector: 'app-hero-particles-visual',
@@ -80,52 +79,83 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
 
   private isDragging = false;
   private previousPointer = { x: 0, y: 0 };
-  private pointerPos = new Vector2(9999, 9999);
-  private pointerVel = new Vector2(0, 0);
+  private pointerPos: Vector2 | null = null;
+  private pointerVel: Vector2 | null = null;
   private rotationTarget = { x: 0, y: 0 };
   private rotationCurrent = { x: 0, y: 0 };
 
-  private readonly raycaster = new Raycaster();
-  private readonly scratchParticleVec = new Vector3();
-  private readonly scratchClosestVec = new Vector3();
+  private raycaster: Raycaster | null = null;
+  private scratchParticleVec: Vector3 | null = null;
+  private scratchClosestVec: Vector3 | null = null;
 
   private disposables: (BufferGeometry | Material | Texture)[] = [];
+  private destroyed = false;
+  private idleCallbackId: number | null = null;
+  private initFallbackTimerId: ReturnType<typeof setTimeout> | null = null;
+  private wordIdleCallbackId: number | null = null;
+  private wordFallbackTimerId: ReturnType<typeof setTimeout> | null = null;
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
+    if (this.prefersReducedMotion()) return;
 
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return;
-    }
-
-    const reducedMotion = this.prefersReducedMotion();
     this.isMotionPaused =
       typeof document !== 'undefined' &&
       document.documentElement.classList.contains('a11y-pause-animations');
 
     this.zone.runOutsideAngular(() => {
-      try {
-        this.initScene();
-        if (!this.renderer) return;
+      const start = () => {
+        if (this.destroyed) return;
+        void this.loadAndInitScene();
+      };
 
-        this.generateWordTargets();
-        this.createParticleLattice();
-        this.setupResizeObserver();
-        this.setupVisibilityObserver();
-
-        if (reducedMotion) {
-          this.renderFrame();
-        } else {
-          this.setupPointerEvents();
-          this.renderFrame();
-          this.animate();
-        }
-      } catch {}
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        this.idleCallbackId = window.requestIdleCallback(start, { timeout: 2000 });
+      } else {
+        this.initFallbackTimerId = setTimeout(start, 0);
+      }
     });
   }
 
+  private async loadAndInitScene(): Promise<void> {
+    try {
+      const three = await import('three');
+      if (this.destroyed) return;
+
+      this.initScene(three);
+      if (!this.renderer) return;
+
+      this.generateWordTargets();
+      this.createParticleLattice(three);
+      this.setupResizeObserver();
+      this.setupVisibilityObserver();
+      this.setupPointerEvents();
+      this.renderFrame();
+      this.animate();
+    } catch {}
+  }
+
   ngOnDestroy(): void {
+    this.destroyed = true;
+
+    if (this.idleCallbackId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+      window.cancelIdleCallback(this.idleCallbackId);
+      this.idleCallbackId = null;
+    }
+    if (this.initFallbackTimerId !== null) {
+      clearTimeout(this.initFallbackTimerId);
+      this.initFallbackTimerId = null;
+    }
+    if (this.wordIdleCallbackId !== null && typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+      window.cancelIdleCallback(this.wordIdleCallbackId);
+      this.wordIdleCallbackId = null;
+    }
+    if (this.wordFallbackTimerId !== null) {
+      clearTimeout(this.wordFallbackTimerId);
+      this.wordFallbackTimerId = null;
+    }
     if (this.animationId !== null) {
       cancelAnimationFrame(this.animationId);
     }
@@ -141,20 +171,31 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     this.renderer = null;
     this.scene = null;
     this.camera = null;
+    this.pointerPos = null;
+    this.pointerVel = null;
+    this.raycaster = null;
+    this.scratchParticleVec = null;
+    this.scratchClosestVec = null;
   }
 
-  private initScene(): void {
+  private initScene(three: ThreeModule): void {
     const canvas = this.canvasRef.nativeElement;
     const width = canvas.clientWidth || 500;
     const height = canvas.clientHeight || 450;
 
     this.startTime = performance.now();
 
-    this.scene = new Scene();
-    this.camera = new PerspectiveCamera(45, width / height, 0.1, 100);
+    this.pointerPos = new three.Vector2(9999, 9999);
+    this.pointerVel = new three.Vector2(0, 0);
+    this.raycaster = new three.Raycaster();
+    this.scratchParticleVec = new three.Vector3();
+    this.scratchClosestVec = new three.Vector3();
+
+    this.scene = new three.Scene();
+    this.camera = new three.PerspectiveCamera(45, width / height, 0.1, 100);
     this.camera.position.set(0, 0, 10);
 
-    this.renderer = new WebGLRenderer({
+    this.renderer = new three.WebGLRenderer({
       canvas,
       antialias: true,
       alpha: true,
@@ -210,7 +251,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
     canvas.height = 128;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
     this.wordTargets = new Array(this.morphWords.length);
@@ -218,23 +259,23 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
 
     let nextIdx = 1;
     const scheduleNext = () => {
-      if (nextIdx >= this.morphWords.length) return;
+      if (this.destroyed || nextIdx >= this.morphWords.length) return;
       const work = () => {
-        if (!ctx) return;
+        if (this.destroyed || !ctx) return;
         this.wordTargets[nextIdx] = this.generateSingleWordTarget(this.morphWords[nextIdx], ctx);
         nextIdx++;
         scheduleNext();
       };
       if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-        window.requestIdleCallback(work);
+        this.wordIdleCallbackId = window.requestIdleCallback(work);
       } else {
-        setTimeout(work, 60);
+        this.wordFallbackTimerId = setTimeout(work, 60);
       }
     };
     scheduleNext();
   }
 
-  private createParticleLattice(): void {
+  private createParticleLattice(three: ThreeModule): void {
     if (!this.scene) return;
 
     this.basePositions = new Float32Array(this.count * 3);
@@ -242,8 +283,8 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     this.velocities = new Float32Array(this.count * 3);
 
     const colors = new Float32Array(this.count * 3);
-    const accentColor = new Color(0x0066ff);
-    const secondaryColor = new Color(0xa1a1aa);
+    const accentColor = new three.Color(0x0066ff);
+    const secondaryColor = new three.Color(0xa1a1aa);
 
     const side = Math.floor(Math.sqrt(this.count));
     let idx = 0;
@@ -279,9 +320,9 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
       }
     }
 
-    this.particleGeo = new BufferGeometry();
-    this.particleGeo.setAttribute('position', new BufferAttribute(this.currentPositions, 3));
-    this.particleGeo.setAttribute('color', new BufferAttribute(colors, 3));
+    this.particleGeo = new three.BufferGeometry();
+    this.particleGeo.setAttribute('position', new three.BufferAttribute(this.currentPositions, 3));
+    this.particleGeo.setAttribute('color', new three.BufferAttribute(colors, 3));
 
     const canvas = document.createElement('canvas');
     canvas.width = 64;
@@ -296,22 +337,22 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     ctx.arc(32, 32, 32, 0, Math.PI * 2);
     ctx.fill();
 
-    const texture = new CanvasTexture(canvas);
+    const texture = new three.CanvasTexture(canvas);
     this.disposables.push(texture);
 
-    this.particleMat = new PointsMaterial({
+    this.particleMat = new three.PointsMaterial({
       size: 0.12,
       vertexColors: true,
       map: texture,
       transparent: true,
       opacity: 0.85,
-      blending: AdditiveBlending,
+      blending: three.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true,
     });
     this.disposables.push(this.particleGeo, this.particleMat);
 
-    this.particles = new Points(this.particleGeo, this.particleMat);
+    this.particles = new three.Points(this.particleGeo, this.particleMat);
     this.particles.position.set(0, 0.85, 0);
     this.scene.add(this.particles);
   }
@@ -349,7 +390,20 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   }
 
   private updateParticlePhysics(elapsed: number, isWordActive: boolean): void {
-    if (!this.basePositions || !this.currentPositions || !this.velocities || !this.particleGeo || !this.particles) return;
+    if (
+      !this.basePositions ||
+      !this.currentPositions ||
+      !this.velocities ||
+      !this.particleGeo ||
+      !this.particles ||
+      !this.pointerPos ||
+      !this.pointerVel ||
+      !this.raycaster ||
+      !this.scratchParticleVec ||
+      !this.scratchClosestVec
+    ) {
+      return;
+    }
 
     const posAttr = this.particleGeo.attributes['position'] as BufferAttribute;
     const pointerActive = this.pointerPos.x < 10 && this.pointerPos.y < 10;
@@ -449,7 +503,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
       this.rotationTarget.y += dx * 0.008;
       this.rotationTarget.x += dy * 0.008;
 
-      this.pointerVel.set(dx * 0.02, -dy * 0.02);
+      this.pointerVel?.set(dx * 0.02, -dy * 0.02);
       this.previousPointer = { x: e.clientX, y: e.clientY };
     }
     this.updatePointerCoords(e);
@@ -461,7 +515,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
 
   private readonly onPointerLeave = (): void => {
     this.isDragging = false;
-    this.pointerPos.set(9999, 9999);
+    this.pointerPos?.set(9999, 9999);
   };
 
   private readonly onA11yMotion = (e: Event): void => {
@@ -470,6 +524,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   };
 
   private updatePointerCoords(e: PointerEvent): void {
+    if (!this.pointerPos) return;
     const canvas = this.canvasRef.nativeElement;
     const rect = canvas.getBoundingClientRect();
     this.pointerPos.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
