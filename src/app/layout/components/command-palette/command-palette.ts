@@ -257,7 +257,7 @@ export class CommandPalette {
         label: t('Full-Stack Resume (PDF)', 'Currículo Full-Stack (PDF)', 'CV Full-Stack (PDF)'),
         hint: isPt ? 'PT-BR' : 'EN',
         keywords: 'cv resume curriculo fullstack pdf download',
-        run: () => this.openCv('fullstack', `assets/cv-yuri-vieira-teixeira-${cvSuffix}.pdf`),
+        run: () => this.openCv('fullstack', `/assets/cv-yuri-vieira-teixeira-${cvSuffix}.pdf`),
       },
       {
         id: 'action-cv-be',
@@ -266,7 +266,7 @@ export class CommandPalette {
         label: t('Back-End Resume (PDF)', 'Currículo Back-End (PDF)', 'CV Back-End (PDF)'),
         hint: isPt ? 'PT-BR' : 'EN',
         keywords: 'cv resume curriculo backend java dotnet pdf download',
-        run: () => this.openCv('backend', `assets/cv-yuri-vieira-teixeira-backend-${cvSuffix}.pdf`),
+        run: () => this.openCv('backend', `/assets/cv-yuri-vieira-teixeira-backend-${cvSuffix}.pdf`),
       },
       {
         id: 'action-cv-fe',
@@ -275,7 +275,7 @@ export class CommandPalette {
         label: t('Front-End & Mobile Resume (PDF)', 'Currículo Front-End & Mobile (PDF)', 'CV Front-End & Mobile (PDF)'),
         hint: isPt ? 'PT-BR' : 'EN',
         keywords: 'cv resume curriculo frontend mobile react angular pdf download',
-        run: () => this.openCv('frontend', `assets/cv-yuri-vieira-teixeira-frontend-${cvSuffix}.pdf`),
+        run: () => this.openCv('frontend', `/assets/cv-yuri-vieira-teixeira-frontend-${cvSuffix}.pdf`),
       },
       {
         id: 'action-copy-email',
