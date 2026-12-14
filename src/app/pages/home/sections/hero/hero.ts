@@ -124,9 +124,18 @@ export class HeroSection implements OnInit, OnDestroy {
   }
 
   scrollToProjects(): void {
-    const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+    if (isPlatformBrowser(this.platformId)) {
+      window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections'));
+    }
+    const scrollNow = () => {
+      const el = document.getElementById('projects');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    scrollNow();
+    if (isPlatformBrowser(this.platformId)) {
+      setTimeout(scrollNow, 120);
     }
   }
 }
