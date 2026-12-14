@@ -499,7 +499,7 @@ export const PROJECTS_EN: readonly Project[] = [
     problem:
       'Connectivity dead-zones in remote agricultural areas causing data loss, chemical inventory mismatches, heavy MAPA regulatory fines due to unsigned spray logs, and lack of real-time asset telemetry.',
     solution:
-      'End-to-end integrated architecture: Offline-First mobile frontend with transactional FIFO mutation queue and asynchronous reconciliation; distributed Java 21 backend with Virtual Threads, Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED over RabbitMQ, PostgreSQL 17 with declarative range time-series partitioning and fail-closed RLS, backed by 593 automated tests (455 on backend + 138 on mobile across 26 Jest suites).',
+      'End-to-end integrated architecture: Offline-First mobile frontend with transactional FIFO mutation queue and asynchronous reconciliation; distributed Java 21 backend with Virtual Threads, Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED over RabbitMQ, PostgreSQL 17 with declarative range time-series partitioning and fail-closed RLS, backed by 583 automated tests (445 on backend + 138 on mobile across 26 Jest suites).',
     architectureDecisions: [
       'Offline-First mobile architecture with transactional FIFO mutation queue in AsyncStorage guaranteeing deterministic replay upon reconnection',
       'MAPA regulatory compliance module with technical dossier generation and SHA-256 hashed canvas digital signatures',
@@ -508,10 +508,10 @@ export const PROJECTS_EN: readonly Project[] = [
       'PostgreSQL 17 with Declarative Range Partitioning, BRIN indexes, and Fail-Closed Row Level Security (RLS)',
       'Distributed choreographed sagas with advisory locks (pg_try_advisory_xact_lock) and W3C traceparent OpenTelemetry tracing',
       'Keycloak 26.1 OIDC authentication with IDOR protection (HTTP 404 instead of 403) and mobile biometrics',
-      'Comprehensive 593 automated test suite (455 backend tests under 100 Virtual Threads and 138 mobile tests across 26 Jest suites)',
+      'Comprehensive 583 automated test suite (445 backend tests under 100 Virtual Threads and 138 mobile tests across 26 Jest suites)',
     ],
     highlights: [
-      '593 automated tests (455 Java Backend tests + 138 Mobile tests)',
+      '583 automated tests (445 Java Backend tests + 138 Mobile tests)',
       'Offline-First mobile client in React Native (Expo 54, React 19) with FIFO sync',
       'Java 21 LTS backend with Virtual Threads (~845 req/s in-memory and ~293 req/s transactional in k6)',
       'Transactional Outbox with RabbitMQ and CloudEvents v1.0',
@@ -537,10 +537,10 @@ export const PROJECTS_EN: readonly Project[] = [
     summaryProblem: 'Rural connectivity bottlenecks, lost field logs, and stock/fleet state desynchronization',
     summarySolution: 'Event-driven engine with Java 21 Virtual Threads, Transactional Outbox, RabbitMQ, and PostgreSQL 17',
     summaryArch: 'Choreographed saga, SKIP LOCKED, fail-closed RLS, BRIN indexing, and CloudEvents v1.0',
-    summaryResults: '~845 req/s in-memory and ~293 req/s transactional under k6, 593 automated tests (455 in API + 138 in mobile), and pruning in 0.026ms',
+    summaryResults: '~845 req/s in-memory and ~293 req/s transactional under k6, 583 automated tests (445 in API + 138 in mobile), and pruning in 0.026ms',
     results:
-      '100% resilient data synchronization for field operations in zero-connectivity zones via FIFO queue; strict regulatory compliance with MAPA agrochemical application guidelines; verified backend capacity of ~845 req/s in-memory, 780.5 req/s Rate Limiting, and ~293 req/s in transactional writes with zero 5xx errors; 593 automated tests ensuring end-to-end stability.',
-    impactMetrics: ['593 Tests (API + Mobile)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
+      '100% resilient data synchronization for field operations in zero-connectivity zones via FIFO queue; strict regulatory compliance with MAPA agrochemical application guidelines; verified backend capacity of ~845 req/s in-memory, 780.5 req/s Rate Limiting, and ~293 req/s in transactional writes with zero 5xx errors; 583 automated tests ensuring end-to-end stability.',
+    impactMetrics: ['583 Tests (API + Mobile)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
     previewImage: '/assets/projects/farmflow-dashboard.webp',
     previewCaption: 'FarmFlow — End-to-end operational dashboard paired with Offline-First mobile sync',
     links: {

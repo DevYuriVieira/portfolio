@@ -497,7 +497,7 @@ export const PROJECTS_ES: readonly Project[] = [
     problem:
       'Operaciones agrícolas críticas en zonas sin señal provocando pérdida de datos de pulverización, desajustes de inventario, multas del MAPA por falta de cuadernos firmados y falta de telemetría de activos.',
     solution:
-      'Arquitectura integrada de extremo a extremo: frontend móvil Offline-First con cola transaccional FIFO y sincronización determinista; backend distribuido en Java 21 con Virtual Threads, Transactional Outbox Pattern y FOR UPDATE SKIP LOCKED sobre RabbitMQ, PostgreSQL 17 con particionamiento temporal y RLS fail-closed, respaldado por 593 pruebas automatizadas (455 en backend + 138 en móvil en 26 suites Jest).',
+      'Arquitectura integrada de extremo a extremo: frontend móvil Offline-First con cola transaccional FIFO y sincronización determinista; backend distribuido en Java 21 con Virtual Threads, Transactional Outbox Pattern y FOR UPDATE SKIP LOCKED sobre RabbitMQ, PostgreSQL 17 con particionamiento temporal y RLS fail-closed, respaldado por 583 pruebas automatizadas (445 en backend + 138 en móvil en 26 suites Jest).',
     architectureDecisions: [
       'Frontend móvil Offline-First con cola FIFO transaccional en AsyncStorage y reconciliación determinista con netinfo',
       'Módulo regulatorio del MAPA con generación de cuaderno técnico y firma digital en Canvas con hash SHA-256',
@@ -506,10 +506,10 @@ export const PROJECTS_ES: readonly Project[] = [
       'PostgreSQL 17 con Particionamiento Temporal Declarativo, índices BRIN y Fail-Closed Row Level Security (RLS)',
       'Sagas distribuidas orquestadas con locks consultivos (pg_try_advisory_xact_lock) y trazabilidad W3C traceparent OpenTelemetry',
       'Autenticación Keycloak 26.1 OIDC con protección contra enumeración IDOR (HTTP 404 en vez de 403) y biometría móvil',
-      'Suite de 593 pruebas automatizadas (455 en backend con 100 Virtual Threads y 138 en móvil en 26 suites Jest)',
+      'Suite de 583 pruebas automatizadas (445 en backend con 100 Virtual Threads y 138 en móvil en 26 suites Jest)',
     ],
     highlights: [
-      '593 pruebas automatizadas (455 pruebas en Backend Java + 138 pruebas en Móvil)',
+      '583 pruebas automatizadas (445 pruebas en Backend Java + 138 pruebas en Móvil)',
       'Cliente móvil Offline-First en React Native (Expo 54, React 19) con sincronización FIFO',
       'Backend Java 21 LTS con Virtual Threads (~845 req/s in-memory y ~293 req/s transaccional en k6)',
       'Transactional Outbox con RabbitMQ y CloudEvents v1.0',
@@ -535,10 +535,10 @@ export const PROJECTS_ES: readonly Project[] = [
     summaryProblem: 'Cuellos de botella de conectividad rural, pérdidas de registros y desfasaje de inventario y maquinaria',
     summarySolution: 'Motor event-driven con Java 21 Virtual Threads, Transactional Outbox, RabbitMQ y PostgreSQL 17',
     summaryArch: 'Saga coreografiada, SKIP LOCKED, RLS fail-closed, índices BRIN y CloudEvents v1.0',
-    summaryResults: '~845 req/s in-memory y ~293 req/s transaccional bajo k6, 593 tests automatizados (455 en API + 138 en móvil) y poda en 0,026ms',
+    summaryResults: '~845 req/s in-memory y ~293 req/s transaccional bajo k6, 583 tests automatizados (445 en API + 138 en móvil) y poda en 0,026ms',
     results:
-      'Sincronización 100% íntegra de datos de campo en zonas sin señal vía cola FIFO; cumplimiento normativo estricto con exigencias del MAPA; capacidad verificada en backend de ~845 req/s in-memory, 780,5 req/s en Rate Limiting y ~293 req/s en escritura transaccional con cero errores 5xx; 593 pruebas automatizadas garantizando estabilidad total.',
-    impactMetrics: ['593 Pruebas (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
+      'Sincronización 100% íntegra de datos de campo en zonas sin señal vía cola FIFO; cumplimiento normativo estricto con exigencias del MAPA; capacidad verificada en backend de ~845 req/s in-memory, 780,5 req/s en Rate Limiting y ~293 req/s en escritura transaccional con cero errores 5xx; 583 pruebas automatizadas garantizando estabilidad total.',
+    impactMetrics: ['583 Pruebas (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
     previewImage: '/assets/projects/farmflow-dashboard.webp',
     previewCaption: 'FarmFlow — Panel operativo E2E integrado a cola Offline-First y backend Java 21',
     links: {

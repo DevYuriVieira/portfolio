@@ -499,7 +499,7 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     problem:
       'Gargalo de conexão em áreas rurais remotas provocando perda de apontamentos de pulverização, divergência de estoques químicos, multas pelo MAPA por falha em dossiês e falta de visibilidade em tempo real sobre maquinário e sensores de silos.',
     solution:
-      'Arquitetura integrada ponta a ponta: frontend mobile Offline-First com fila transacional FIFO de mutações e reconciliação assíncrona; backend distribuído em Java 21 com Virtual Threads, Transactional Outbox Pattern e FOR UPDATE SKIP LOCKED no RabbitMQ, PostgreSQL 17 com particionamento temporal declarativo e RLS fail-closed, além de 593 testes automatizados (455 no backend + 138 no mobile em 26 suítes Jest).',
+      'Arquitetura integrada ponta a ponta: frontend mobile Offline-First com fila transacional FIFO de mutações e reconciliação assíncrona; backend distribuído em Java 21 com Virtual Threads, Transactional Outbox Pattern e FOR UPDATE SKIP LOCKED no RabbitMQ, PostgreSQL 17 com particionamento temporal declarativo e RLS fail-closed, além de 583 testes automatizados (445 no backend + 138 no mobile em 26 suítes Jest).',
     architectureDecisions: [
       'Frontend Mobile Offline-First com fila FIFO transacional em AsyncStorage e reconciliação determinística com netinfo',
       'Módulo regulatório do MAPA com geração de caderno de aplicação e assinatura digital em Canvas com hash SHA-256',
@@ -508,10 +508,10 @@ export const PROJECTS_PT_BR: readonly Project[] = [
       'PostgreSQL 17 com Particionamento Temporal Declarativo, índices BRIN e Fail-Closed Row Level Security (RLS)',
       'Sagas distribuídas orquestradas com locks consultivos (pg_try_advisory_xact_lock) e rastreamento W3C traceparent OpenTelemetry',
       'Autenticação Keycloak 26.1 OIDC com proteção contra enumeração IDOR (HTTP 404 em vez de 403) e biometria mobile',
-      'Suíte de 593 testes automatizados (455 no backend com 100 Virtual Threads e 138 no mobile em 26 suítes Jest)',
+      'Suíte de 583 testes automatizados (445 no backend com 100 Virtual Threads e 138 no mobile em 26 suítes Jest)',
     ],
     highlights: [
-      '593 testes automatizados (455 testes no Backend Java + 138 testes no Mobile)',
+      '583 testes automatizados (445 testes no Backend Java + 138 testes no Mobile)',
       'Mobile Offline-First em React Native (Expo 54, React 19) com fila FIFO',
       'Backend Java 21 LTS com Virtual Threads (~845 req/s in-memory e ~293 req/s transacional em k6)',
       'Transactional Outbox com RabbitMQ e CloudEvents v1.0',
@@ -537,10 +537,10 @@ export const PROJECTS_PT_BR: readonly Project[] = [
     summaryProblem: 'Gargalos de conectividade rural, perdas de apontamento e descompasso de estoque e maquinário',
     summarySolution: 'Arquitetura com Virtual Threads (Java 21), Transactional Outbox, RabbitMQ e PostgreSQL 17',
     summaryArch: 'Saga coreografada, SKIP LOCKED, RLS fail-closed, índices BRIN e CloudEvents v1.0',
-    summaryResults: '~845 req/s in-memory e ~293 req/s transacional em k6, 593 testes automatizados (455 na API + 138 no mobile) e poda em 0,026ms',
+    summaryResults: '~845 req/s in-memory e ~293 req/s transacional em k6, 583 testes automatizados (445 na API + 138 no mobile) e poda em 0,026ms',
     results:
-      'Sincronização 100% resiliente de dados de campo em áreas sem conectividade via fila FIFO; conformidade regulatória estrita com exigências de defensivos do MAPA; capacidade aferida no backend de ~845 req/s in-memory, 780,5 req/s em Rate Limiting e ~293 req/s em escrita transacional com zero erros 5xx; 593 testes automatizados garantindo qualidade total entre cliente mobile e API.',
-    impactMetrics: ['593 Testes (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
+      'Sincronização 100% resiliente de dados de campo em áreas sem conectividade via fila FIFO; conformidade regulatória estrita com exigências de defensivos do MAPA; capacidade aferida no backend de ~845 req/s in-memory, 780,5 req/s em Rate Limiting e ~293 req/s em escrita transacional com zero erros 5xx; 583 testes automatizados garantindo qualidade total entre cliente mobile e API.',
+    impactMetrics: ['583 Testes (API + App)', '~845 req/s VThreads', 'Offline-First + SHA-256'],
     previewImage: '/assets/projects/farmflow-dashboard.webp',
     previewCaption: 'FarmFlow — Painel operacional E2E integrado à fila Offline-First e backend Java 21',
     links: {
