@@ -162,8 +162,8 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
       },
       'HUMAN JUDGMENT': {
         id: 'human-judgment',
-        index: 'SUPPORTING LAYER // 02',
-        name: 'Human Judgment & Governance',
+        index: 'CAMADA DE SUPORTE // 02',
+        name: 'Julgamento Humano & Governança',
         category: 'Supervisão Humana & Governança',
         summary:
           'Supervisão direta e tomada de decisão humana em etapas críticas do desenvolvimento, garantindo conformidade, segurança e boa arquitetura.',
@@ -338,13 +338,13 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
         id: 'human-judgment',
         index: 'SUPPORTING LAYER // 02',
         name: 'Human Judgment & Governance',
-        category: 'Supervisão Humana & Governança',
+        category: 'Human Oversight & Governance',
         summary:
-          'Supervisão direta e tomada de decisão humana em etapas críticas do desenvolvimento, garantindo conformidade, segurança e boa arquitetura.',
+          'Direct engineering supervision and human decision-making across critical development stages, ensuring compliance, security, and sound architecture.',
         practicalApplications: [
-          'Revisão de código (Code Review) e aprovação de deploys',
-          'Análise de causa raiz (5W2H) para resolução de débitos técnicos',
-          'Decisões de arquitetura sustentável para evolução do software',
+          'Peer code reviews and production deployment approvals',
+          'Root-cause analysis (5W2H) to resolve technical debt',
+          'Sustainable architectural decisions for long-term software evolution',
         ],
         tools: ['Human Code Review', 'Policy Oversight', 'PDCA', 'Lean Engineering'],
       },
