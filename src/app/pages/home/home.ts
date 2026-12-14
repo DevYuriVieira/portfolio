@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, HostListener, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { SeoService } from '@core';
 import { InteractiveParticles, SectionSkeleton } from '@shared';
 import { AboutSection } from './sections/about';
@@ -30,10 +32,24 @@ import { SkillsSection } from './sections/skills';
 })
 export class HomePage implements OnInit {
   private readonly seoService = inject(SeoService);
+  private readonly route = inject(ActivatedRoute, { optional: true });
+  private readonly platformId = inject(PLATFORM_ID);
   readonly sectionsReady = signal<boolean>(false);
 
   ngOnInit(): void {
-    this.seoService.updateSeo();
+    const hasProjectDeepLink =
+      Boolean(this.route?.snapshot.paramMap.get('projectId')) ||
+      Boolean(this.route?.snapshot.queryParamMap.get('project')) ||
+      (isPlatformBrowser(this.platformId) &&
+        typeof window !== 'undefined' &&
+        (window.location.pathname.startsWith('/projects/') ||
+          new URLSearchParams(window.location.search).has('project')));
+
+    if (hasProjectDeepLink) {
+      this.sectionsReady.set(true);
+    } else {
+      this.seoService.updateSeo();
+    }
   }
 
   @HostListener('window:portfolio:hydrate-sections')

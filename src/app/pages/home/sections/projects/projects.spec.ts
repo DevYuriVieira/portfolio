@@ -277,5 +277,16 @@ describe('ProjectsSection', () => {
     expect(component.labels().impactMetricsAria).toBe('Métricas de impacto del proyecto');
     expect(compiled.querySelector('.projects__impact-pills')?.getAttribute('aria-label')).toBe('Métricas de impacto del proyecto');
   });
+
+  it('should sync modal state reactively on browser popstate navigation', () => {
+    const ledgerPulse = component.projects().find((p) => p.id === 'ledgerpulse')!;
+    component.openCaseStudyModal(ledgerPulse);
+    expect(component.selectedCaseStudyProject()?.id).toBe('ledgerpulse');
+    expect(window.location.pathname).toBe('/projects/ledgerpulse');
+
+    history.replaceState(null, '', '/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    expect(component.selectedCaseStudyProject()).toBeNull();
+  });
 });
 

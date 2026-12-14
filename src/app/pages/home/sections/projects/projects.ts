@@ -291,9 +291,34 @@ export class ProjectsSection implements OnInit {
       const match = this.allRawProjects().find((p) => p.id === projectIdFromRoute);
       if (match) {
         this.selectedCaseStudyId.set(match.id);
-        this.applyProjectSeo(match);
+        if (getCachedProjectsData(this.i18n.currentLang())) {
+          this.applyProjectSeo(match);
+        }
       }
     }
+  }
+
+  @HostListener('window:popstate')
+  onPopState(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const projectId = this.readProjectParamFromWindow();
+    if (projectId) {
+      const match = this.allRawProjects().find((p) => p.id === projectId);
+      if (match) {
+        this.architectureModalOpen.set(false);
+        this.fleetOpsModalOpen.set(false);
+        this.farmFlowModalOpen.set(false);
+        this.selectedCaseStudyId.set(match.id);
+        this.applyProjectSeo(match);
+        return;
+      }
+    }
+
+    this.selectedCaseStudyId.set(null);
+    this.architectureModalOpen.set(false);
+    this.fleetOpsModalOpen.set(false);
+    this.farmFlowModalOpen.set(false);
+    this.seoService.updateSeo();
   }
 
   @HostListener('window:portfolio:open-case', ['$event'])
@@ -411,7 +436,15 @@ export class ProjectsSection implements OnInit {
       if (typeof history === 'undefined' || !history.replaceState) return;
       const search = window.location.search;
       if (projectId) {
-        history.replaceState(null, '', `/projects/${encodeURIComponent(projectId)}${search}`);
+        const targetPath = `/projects/${encodeURIComponent(projectId)}`;
+        const targetUrl = `${targetPath}${search}`;
+        if (window.location.pathname !== targetPath) {
+          if (typeof history.pushState === 'function') {
+            history.pushState({ projectId }, '', targetUrl);
+          } else {
+            history.replaceState({ projectId }, '', targetUrl);
+          }
+        }
       } else if (window.location.pathname.startsWith('/projects/')) {
         history.replaceState(null, '', `/${search}`);
       }
