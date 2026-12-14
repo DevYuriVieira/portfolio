@@ -39,9 +39,12 @@ describe('PwaUpdateService', () => {
     expect(mockSwUpdate.checkForUpdate).toHaveBeenCalled();
   });
 
-  it('should activate update when VERSION_READY is emitted', async () => {
+  it('should activate update and flag updateReady without abruptly reloading when VERSION_READY is emitted', async () => {
+    expect(service.updateReady()).toBe(false);
     versionUpdates$.next({ type: 'VERSION_READY', currentVersion: {}, latestVersion: {} });
+    await Promise.resolve();
     expect(mockSwUpdate.activateUpdate).toHaveBeenCalled();
+    expect(service.updateReady()).toBe(true);
   });
 
   it('should ignore other version update events like VERSION_DETECTED', () => {

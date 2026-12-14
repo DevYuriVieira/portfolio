@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { DestroyRef, inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { DestroyRef, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter } from 'rxjs/operators';
@@ -14,6 +14,8 @@ export class PwaUpdateService {
   private readonly swUpdate = inject(SwUpdate);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+
+  readonly updateReady = signal<boolean>(false);
 
   constructor() {
     this.initAutoUpdate();
@@ -30,8 +32,8 @@ export class PwaUpdateService {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(() => {
-        this.swUpdate.activateUpdate().then(() => {
-          document.location.reload();
+        void this.swUpdate.activateUpdate().then(() => {
+          this.updateReady.set(true);
         });
       });
 
@@ -53,6 +55,12 @@ export class PwaUpdateService {
   public checkForUpdate(): void {
     if (this.swUpdate.isEnabled) {
       this.swUpdate.checkForUpdate().catch(() => {});
+    }
+  }
+
+  public applyUpdate(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      document.location.reload();
     }
   }
 }
