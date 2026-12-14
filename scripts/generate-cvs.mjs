@@ -272,7 +272,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-meta">React Native (Expo) | TypeScript | Java 21 | Spring Boot | PostgreSQL RLS | RabbitMQ | Keycloak OIDC</div>
         <ul class="bullets">
           <li><strong>Projetei</strong> solução ponta a ponta para registro de manejo agrícola em campo sem internet, integrando aplicativo <strong>React Native Offline-First</strong> (fila transacional FIFO local e assinatura digital em canvas com hash <strong>SHA-256</strong>) a backend em Java 21.</li>
-          <li><strong>Estruturei</strong> sincronização assíncrona resiliente com <strong>RabbitMQ + Transactional Outbox</strong>, isolamento multi-tenant via <strong>PostgreSQL Row-Level Security (RLS)</strong> e autenticação Keycloak OIDC, validados por testes de carga k6 e <strong>593 testes automatizados</strong>.</li>
+          <li><strong>Estruturei</strong> sincronização assíncrona resiliente com <strong>RabbitMQ + Transactional Outbox</strong>, isolamento multi-tenant via <strong>PostgreSQL Row-Level Security (RLS)</strong> e autenticação Keycloak OIDC, validados por testes de carga k6 e <strong>583 testes automatizados</strong>.</li>
         </ul>
       </div>
 
@@ -422,7 +422,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-meta">React Native (Expo) | TypeScript | Java 21 | Spring Boot | PostgreSQL RLS | RabbitMQ | Keycloak OIDC</div>
         <ul class="bullets">
           <li><strong>Designed</strong> an end-to-end rural operations system uniting an <strong>Offline-First React Native</strong> mobile app (local FIFO AsyncStorage queue and <strong>SHA-256</strong> digital canvas signatures for regulatory traceability) with a Java 21 backend.</li>
-          <li><strong>Implemented</strong> fault-tolerant event sync via <strong>RabbitMQ + Transactional Outbox</strong>, multi-tenant data isolation using <strong>PostgreSQL Row-Level Security (RLS)</strong>, and Keycloak OIDC auth, verified by k6 load tests and <strong>593 automated tests</strong>.</li>
+          <li><strong>Implemented</strong> fault-tolerant event sync via <strong>RabbitMQ + Transactional Outbox</strong>, multi-tenant data isolation using <strong>PostgreSQL Row-Level Security (RLS)</strong>, and Keycloak OIDC auth, verified by k6 load tests and <strong>583 automated tests</strong>.</li>
         </ul>
       </div>
 

@@ -142,7 +142,7 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 - **Key Architectural Decisions**:
   - Implemented client-side FIFO transactional mutation queue with deterministic replay and SHA-256 digital signature capture for official MAPA spray dossiers.
   - Architected backend with Java 21 Virtual Threads (Project Loom) achieving ~845 req/s in-memory processing and ~293 req/s ACID transactional writes (PostgreSQL 17 + Transactional Outbox) under k6 stress benchmarks with zero HTTP 5xx errors.
-  - Backed by 593 automated tests (455 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
+  - Backed by 583 automated tests (445 backend JUnit/Spring Boot + 138 mobile Jest tests across 26 suites).
 - **Technologies**: Java 21, Spring Boot 4, PostgreSQL 17, RabbitMQ, Docker Compose, React Native, Expo SDK 54, TypeScript, Jest, k6.
 
 ### 3.7. Work-Fitness Commercial Platform
