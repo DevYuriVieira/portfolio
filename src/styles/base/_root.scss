@@ -4,6 +4,7 @@
   --bg-primary: #{$color-bg-primary};
   --bg-surface: #{$color-bg-surface};
   --bg-surface-elevated: #{$color-bg-surface-elevated};
+  --surface-background: #{$color-bg-primary};
   --text-primary: #{$color-text-primary};
   --text-secondary: #{$color-text-secondary};
   --text-muted: #{$color-text-muted};
@@ -11,12 +12,15 @@
   --accent-hover: #{$color-accent-hover};
   --accent-subtle: #{$color-accent-subtle};
   --border-color: #{$color-border};
+  --border-medium: #{$color-border};
   --border-subtle: #{$color-border-subtle};
 
   --font-sans: #{$font-sans};
+  --font-heading: #{$font-sans};
   --font-mono: #{$font-mono};
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
+  --text-base: 1rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
@@ -53,6 +57,7 @@
   --radius-full: #{$radius-full};
 
   --transition-fast: #{$transition-fast};
+  --motion-fast: #{$transition-fast};
   --transition-base: #{$transition-base};
   --transition-slow: #{$transition-slow};
 
