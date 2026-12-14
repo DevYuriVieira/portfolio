@@ -70,4 +70,17 @@ describe('FleetOpsModal', () => {
 
     expect(() => component.downloadDossier()).not.toThrow();
   });
+
+  it('should localize Outbox and Benchmarks tabs cleanly in English', () => {
+    component.setLanguage('en');
+    component.setTab('outbox');
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Multi-Replica Concurrency via FOR UPDATE SKIP LOCKED');
+
+    component.setTab('benchmarks');
+    fixture.detectChanges();
+    expect(compiled.textContent).toContain('Automated Tests');
+    expect(compiled.textContent).toContain('4 Operational Remediation Runbooks');
+  });
 });

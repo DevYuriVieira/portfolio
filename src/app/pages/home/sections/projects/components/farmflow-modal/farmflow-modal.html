@@ -84,38 +84,38 @@
         </div>
       </div>
 
-      <nav class="farmflow-modal__nav" aria-label="Seções do Dossiê FarmFlow">
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'overview'"
+      <nav class="farmflow-modal__nav" role="tablist" [attr.aria-label]="activeLang() === 'en' ? 'FarmFlow Dossier Sections' : 'Seções do Dossiê FarmFlow'">
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'overview'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'overview'"
           (click)="setTab('overview')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">🏛️</span>
           <span>{{ data().tabs.overview }}</span>
         </button>
 
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'offline'"
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'offline'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'offline'"
           (click)="setTab('offline')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">📱</span>
           <span>{{ data().tabs.offline }}</span>
         </button>
 
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'messaging'"
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'messaging'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'messaging'"
           (click)="setTab('messaging')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">⚡</span>
           <span>{{ data().tabs.messaging }}</span>
         </button>
 
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'regulatory'"
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'regulatory'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'regulatory'"
           (click)="setTab('regulatory')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">📜</span>
           <span>{{ data().tabs.regulatory }}</span>
         </button>
 
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'benchmarks'"
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'benchmarks'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'benchmarks'"
           (click)="setTab('benchmarks')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">🧪</span>
           <span>{{ data().tabs.benchmarks }}</span>
         </button>
 
-        <button type="button" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'readme'"
+        <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'readme'" class="farmflow-modal__tab" [class.is-active]="activeTab() === 'readme'"
           (click)="setTab('readme')">
           <span class="farmflow-modal__tab-icon" aria-hidden="true">📋</span>
           <span>{{ data().tabs.readme }}</span>

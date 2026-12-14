@@ -36,7 +36,7 @@ export class FleetOpsModal {
   private readonly i18n = inject(I18nService);
 
   readonly activeLang = computed<'pt-BR' | 'en'>(() =>
-    this.i18n.currentLang() === 'en' ? 'en' : 'pt-BR'
+    this.i18n.currentLang() === 'pt-BR' ? 'pt-BR' : 'en'
   );
   readonly activeTab = signal<FleetOpsTab>('overview');
   readonly copied = signal<boolean>(false);
