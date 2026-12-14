@@ -59,6 +59,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   private lastInnerWidth = 0;
 
   private particles: Particle[] = [];
+  private particleSprites: HTMLCanvasElement[] = [];
   private count = 83;
   private width = 0;
   private height = 0;
@@ -84,10 +85,32 @@ export class InteractiveParticles implements OnInit, OnDestroy {
 
     this.zone.runOutsideAngular(() => {
       this.initCanvas();
+      this.initSprites();
       this.lastInnerWidth = this.width;
       this.createParticles();
       this.setupEvents();
       this.startLoop();
+    });
+  }
+
+  private initSprites(): void {
+    const hues = [194, 202, 210, 218];
+    this.particleSprites = hues.map((hue) => {
+      const sprite = document.createElement('canvas');
+      sprite.width = 64;
+      sprite.height = 64;
+      const sctx = sprite.getContext('2d');
+      if (sctx) {
+        const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, `hsla(${hue}, 100%, 85%, 1)`);
+        grad.addColorStop(0.4, `hsla(${hue}, 100%, 55%, 0.75)`);
+        grad.addColorStop(1, `hsla(${hue}, 100%, 50%, 0)`);
+        sctx.fillStyle = grad;
+        sctx.beginPath();
+        sctx.arc(32, 32, 32, 0, Math.PI * 2);
+        sctx.fill();
+      }
+      return sprite;
     });
   }
 
@@ -218,15 +241,21 @@ export class InteractiveParticles implements OnInit, OnDestroy {
       }
 
       const gradRadius = p.radius * 2.8;
-      const grad = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, gradRadius);
-      grad.addColorStop(0, `hsla(${p.hue}, 100%, 85%, ${p.alpha})`);
-      grad.addColorStop(0.4, `hsla(${p.hue}, 100%, 55%, ${p.alpha * 0.75})`);
-      grad.addColorStop(1, `hsla(${p.hue}, 100%, 50%, 0)`);
-
-      this.ctx.fillStyle = grad;
-      this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, gradRadius, 0, Math.PI * 2);
-      this.ctx.fill();
+      if (this.particleSprites.length > 0) {
+        const spriteIdx = Math.min(
+          this.particleSprites.length - 1,
+          Math.max(0, Math.floor(((p.hue - 190) / 30) * this.particleSprites.length)),
+        );
+        this.ctx.globalAlpha = p.alpha;
+        this.ctx.drawImage(
+          this.particleSprites[spriteIdx],
+          p.x - gradRadius,
+          p.y - gradRadius,
+          gradRadius * 2,
+          gradRadius * 2,
+        );
+        this.ctx.globalAlpha = 1;
+      }
 
       this.ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, p.alpha * 1.2)})`;
       this.ctx.beginPath();

@@ -65,6 +65,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   private startTime = 0;
   private isVisible = true;
   private isMotionPaused = false;
+  private isDocumentHidden = false;
 
   private particleGeo: BufferGeometry | null = null;
   private particleMat: PointsMaterial | null = null;
@@ -133,8 +134,29 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
       this.setupVisibilityObserver();
       this.setupPointerEvents();
       this.renderFrame();
-      this.animate();
+      this.startLoop();
     } catch {}
+  }
+
+  private startLoop(): void {
+    if (
+      this.destroyed ||
+      this.animationId !== null ||
+      !this.isVisible ||
+      this.isMotionPaused ||
+      this.isDocumentHidden ||
+      !this.renderer
+    ) {
+      return;
+    }
+    this.animationId = requestAnimationFrame(() => this.animate());
+  }
+
+  private stopLoop(): void {
+    if (this.animationId !== null) {
+      cancelAnimationFrame(this.animationId);
+      this.animationId = null;
+    }
   }
 
   ngOnDestroy(): void {
@@ -358,10 +380,12 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   }
 
   private animate(): void {
-    this.animationId = requestAnimationFrame(() => this.animate());
+    this.animationId = null;
 
-    if (!this.isVisible || this.isMotionPaused) return;
+    if (this.destroyed || !this.isVisible || this.isMotionPaused || this.isDocumentHidden) return;
     if (!this.scene || !this.camera || !this.renderer || !this.particles) return;
+
+    this.animationId = requestAnimationFrame(() => this.animate());
 
     const elapsed = (performance.now() - this.startTime) / 1000;
     const CYCLE_DURATION = 7.5;
@@ -521,6 +545,20 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
   private readonly onA11yMotion = (e: Event): void => {
     const detail = (e as CustomEvent<{ paused?: boolean }>).detail;
     this.isMotionPaused = Boolean(detail?.paused);
+    if (this.isMotionPaused) {
+      this.stopLoop();
+    } else {
+      this.startLoop();
+    }
+  };
+
+  private readonly onVisibilityChange = (): void => {
+    this.isDocumentHidden = document.hidden;
+    if (this.isDocumentHidden) {
+      this.stopLoop();
+    } else {
+      this.startLoop();
+    }
   };
 
   private updatePointerCoords(e: PointerEvent): void {
@@ -538,6 +576,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     window.addEventListener('pointerup', this.onPointerUp);
     canvas.addEventListener('pointerleave', this.onPointerLeave);
     window.addEventListener('portfolio:a11y-motion', this.onA11yMotion);
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   private removePointerEvents(): void {
@@ -549,6 +588,7 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('portfolio:a11y-motion', this.onA11yMotion);
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   private setupVisibilityObserver(): void {
@@ -556,6 +596,11 @@ export class HeroParticlesVisual implements OnInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     this.intersectionObserver = new IntersectionObserver(([entry]) => {
       this.isVisible = entry.isIntersecting;
+      if (this.isVisible) {
+        this.startLoop();
+      } else {
+        this.stopLoop();
+      }
     });
     this.intersectionObserver.observe(canvas);
   }
