@@ -55,6 +55,8 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   private animationId: number | null = null;
   private resizeObserver: ResizeObserver | null = null;
   private isMotionPaused = false;
+  private isDocumentHidden = false;
+  private lastInnerWidth = 0;
 
   private particles: Particle[] = [];
   private count = 83;
@@ -82,18 +84,29 @@ export class InteractiveParticles implements OnInit, OnDestroy {
 
     this.zone.runOutsideAngular(() => {
       this.initCanvas();
+      this.lastInnerWidth = this.width;
       this.createParticles();
       this.setupEvents();
-      this.animate();
+      this.startLoop();
     });
   }
 
   ngOnDestroy(): void {
-    if (this.animationId !== null) {
-      cancelAnimationFrame(this.animationId);
-    }
+    this.stopLoop();
     this.resizeObserver?.disconnect();
     this.removeEvents();
+  }
+
+  private startLoop(): void {
+    if (this.animationId !== null || this.isMotionPaused || this.isDocumentHidden) return;
+    this.animationId = requestAnimationFrame(() => this.animate());
+  }
+
+  private stopLoop(): void {
+    if (this.animationId !== null) {
+      cancelAnimationFrame(this.animationId);
+      this.animationId = null;
+    }
   }
 
   private initCanvas(): void {
@@ -146,9 +159,11 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   }
 
   private animate(): void {
-    this.animationId = requestAnimationFrame(() => this.animate());
+    this.animationId = null;
 
-    if (!this.ctx || this.isMotionPaused) return;
+    if (!this.ctx || this.isMotionPaused || this.isDocumentHidden) return;
+
+    this.animationId = requestAnimationFrame(() => this.animate());
 
     const width = this.width;
     const height = this.height;
@@ -261,6 +276,11 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   };
 
   private readonly onResize = (): void => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === this.lastInnerWidth && Math.abs(window.innerHeight - this.height) < 120) {
+      return;
+    }
+    this.lastInnerWidth = nextWidth;
     this.resizeCanvas();
     this.createParticles();
   };
@@ -268,6 +288,20 @@ export class InteractiveParticles implements OnInit, OnDestroy {
   private readonly onA11yMotion = (e: Event): void => {
     const detail = (e as CustomEvent<{ paused?: boolean }>).detail;
     this.isMotionPaused = Boolean(detail?.paused);
+    if (this.isMotionPaused) {
+      this.stopLoop();
+    } else {
+      this.startLoop();
+    }
+  };
+
+  private readonly onVisibilityChange = (): void => {
+    this.isDocumentHidden = document.hidden;
+    if (this.isDocumentHidden) {
+      this.stopLoop();
+    } else {
+      this.startLoop();
+    }
   };
 
   private setupEvents(): void {
@@ -276,6 +310,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
     window.addEventListener('pointerup', this.onPointerUp, { passive: true });
     window.addEventListener('resize', this.onResize, { passive: true });
     window.addEventListener('portfolio:a11y-motion', this.onA11yMotion);
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   private removeEvents(): void {
@@ -284,6 +319,7 @@ export class InteractiveParticles implements OnInit, OnDestroy {
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('portfolio:a11y-motion', this.onA11yMotion);
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
   }
 
   private prefersReducedMotion(): boolean {
