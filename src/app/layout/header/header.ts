@@ -11,7 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { I18nService, SupportedLang, TelemetryService } from '@core';
-import { ScrollProgress } from '@shared';
+import { ModalA11yDirective, ScrollProgress } from '@shared';
 import { Container } from '@ui';
 
 interface HeaderNavLabels {
@@ -42,7 +42,7 @@ const SECTION_IDS = ['projects', 'experience', 'about', 'skills', 'ai-experience
 
 @Component({
   selector: 'app-header',
-  imports: [Container, ScrollProgress],
+  imports: [Container, ScrollProgress, ModalA11yDirective],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

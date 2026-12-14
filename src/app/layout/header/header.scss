@@ -559,6 +559,8 @@
     left: 0;
     width: 100%;
     height: calc(100dvh - 68px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: rgba(9, 9, 11, 0.96);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);

@@ -41,9 +41,9 @@ const BOOT_LABELS: Record<SupportedLang, BootLabels> = {
 };
 
 const BOOT_SESSION_KEY = 'portfolio:boot-shown';
-const BOOT_DURATION_MS = 720;
-const HOLD_AT_COMPLETE_MS = 100;
-const EXIT_DURATION_MS = 320;
+const BOOT_DURATION_MS = 380;
+const HOLD_AT_COMPLETE_MS = 60;
+const EXIT_DURATION_MS = 220;
 
 @Component({
   selector: 'app-boot-loader',
@@ -130,7 +130,8 @@ export class BootLoader implements OnInit, OnDestroy {
       }
       if (
         typeof document !== 'undefined' &&
-        document.documentElement.classList.contains('a11y-reduced-motion')
+        (document.documentElement.classList.contains('a11y-pause-animations') ||
+          document.documentElement.classList.contains('a11y-reduced-motion'))
       ) {
         return true;
       }

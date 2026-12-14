@@ -236,12 +236,22 @@
     bottom: max(1.25rem, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
+    background: transparent;
+    border: none;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
-    color: rgba(148, 163, 184, 0.55);
+    font-size: 0.78rem;
+    color: #cbd5e1;
     white-space: nowrap;
     opacity: 0;
-    animation: bootFadeHint 0.4s ease 0.4s forwards;
+    animation: bootFadeHint 0.3s ease 0.15s forwards;
+
+    &:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
   }
 }
 
