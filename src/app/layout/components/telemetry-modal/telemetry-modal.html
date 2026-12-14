@@ -62,9 +62,11 @@
       </div>
     </div>
 
-    <nav class="telemetry-modal-tabs" aria-label="Telemetry Navigation Tabs">
+    <nav class="telemetry-modal-tabs" role="tablist" aria-label="Telemetry Navigation Tabs">
       <button
         type="button"
+        role="tab"
+        [attr.aria-selected]="telemetry.activeTab() === 'overview'"
         class="telemetry-modal-tab"
         [class.is-active]="telemetry.activeTab() === 'overview'"
         (click)="selectTab('overview')"
@@ -76,6 +78,8 @@
 
       <button
         type="button"
+        role="tab"
+        [attr.aria-selected]="telemetry.activeTab() === 'vitals'"
         class="telemetry-modal-tab"
         [class.is-active]="telemetry.activeTab() === 'vitals'"
         (click)="selectTab('vitals')"
@@ -89,6 +93,8 @@
 
       <button
         type="button"
+        role="tab"
+        [attr.aria-selected]="telemetry.activeTab() === 'events'"
         class="telemetry-modal-tab"
         [class.is-active]="telemetry.activeTab() === 'events'"
         (click)="selectTab('events')"
@@ -102,6 +108,8 @@
 
       <button
         type="button"
+        role="tab"
+        [attr.aria-selected]="telemetry.activeTab() === 'stream'"
         class="telemetry-modal-tab"
         [class.is-active]="telemetry.activeTab() === 'stream'"
         (click)="selectTab('stream')"
@@ -316,17 +324,17 @@
               <div class="telemetry-stacked-bar">
                 <div
                   class="telemetry-stacked-segment telemetry-stacked-segment--fs"
-                  [style.width.%]="fullstackPercent() || 33"
+                  [style.width.%]="fullstackPercent()"
                   [title]="'Full-Stack: ' + fullstackPercent() + '%'"
                 ></div>
                 <div
                   class="telemetry-stacked-segment telemetry-stacked-segment--be"
-                  [style.width.%]="backendPercent() || 33"
+                  [style.width.%]="backendPercent()"
                   [title]="'Back-End: ' + backendPercent() + '%'"
                 ></div>
                 <div
                   class="telemetry-stacked-segment telemetry-stacked-segment--fe"
-                  [style.width.%]="frontendPercent() || 34"
+                  [style.width.%]="frontendPercent()"
                   [title]="'Front-End: ' + frontendPercent() + '%'"
                 ></div>
               </div>
@@ -410,7 +418,7 @@
               <div class="telemetry-bar-rail">
                 <div
                   class="telemetry-bar-fill telemetry-bar-fill--emerald"
-                  style="width: 100%"
+                  [style.width.%]="telemetry.whatsappClicks() > 0 ? 100 : 0"
                 ></div>
               </div>
               <span class="telemetry-track-pct">{{ labels().events.whatsappDesc }}</span>
@@ -429,7 +437,7 @@
               <div class="telemetry-bar-rail">
                 <div
                   class="telemetry-bar-fill telemetry-bar-fill--cyan"
-                  style="width: 100%"
+                  [style.width.%]="telemetry.linkedinClicks() > 0 ? 100 : 0"
                 ></div>
               </div>
               <span class="telemetry-track-pct">{{ labels().events.linkedinDesc }}</span>
@@ -448,7 +456,7 @@
               <div class="telemetry-bar-rail">
                 <div
                   class="telemetry-bar-fill telemetry-bar-fill--purple"
-                  style="width: 100%"
+                  [style.width.%]="telemetry.caseStudyOpens() > 0 ? 100 : 0"
                 ></div>
               </div>
               <span class="telemetry-track-pct">{{ labels().events.caseStudiesDesc }}</span>
@@ -469,40 +477,6 @@
           <div class="telemetry-pane-intro">
             <h3 class="telemetry-pane-title">{{ labels().stream.title }}</h3>
             <p class="telemetry-pane-desc">{{ labels().stream.description }}</p>
-          </div>
-
-          <div class="telemetry-simulator-box">
-            <h4 class="telemetry-simulator-title">{{ labels().stream.simulatorTitle }}</h4>
-            <div class="telemetry-simulator-actions">
-              <button
-                type="button"
-                class="telemetry-sim-btn telemetry-sim-btn--cyan"
-                (click)="simulateEvent('cv_fullstack')"
-              >
-                {{ labels().stream.simulateFsBtn }}
-              </button>
-              <button
-                type="button"
-                class="telemetry-sim-btn telemetry-sim-btn--green"
-                (click)="simulateEvent('cv_backend')"
-              >
-                {{ labels().stream.simulateBeBtn }}
-              </button>
-              <button
-                type="button"
-                class="telemetry-sim-btn telemetry-sim-btn--purple"
-                (click)="simulateEvent('cv_frontend')"
-              >
-                {{ labels().stream.simulateFeBtn }}
-              </button>
-              <button
-                type="button"
-                class="telemetry-sim-btn telemetry-sim-btn--emerald"
-                (click)="simulateEvent('whatsapp')"
-              >
-                {{ labels().stream.simulateWaBtn }}
-              </button>
-            </div>
           </div>
 
           <div class="telemetry-terminal">

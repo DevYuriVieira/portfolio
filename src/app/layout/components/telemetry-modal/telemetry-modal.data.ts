@@ -94,8 +94,8 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
     tabs: {
       overview: 'Visão Geral & Saúde',
       vitals: 'Core Web Vitals (RUM)',
-      events: 'Rastreamento de Eventos',
-      stream: 'Console & Simulador',
+      events: 'Eventos da Sessão',
+      stream: 'Inspetor de Logs',
     },
     overview: {
       healthScoreTitle: 'Índice de Performance & Estabilidade',
@@ -165,9 +165,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       resampleMemoryBtn: 'Re-amostrar Memória',
     },
     events: {
-      title: 'Métricas de Conversão & Interesse Recrutador',
+      title: 'Inspetor de Eventos da Sessão Atual (Client-Side)',
       description:
-        'Acompanhamento transparente das interações com currículos técnicos e canais diretos de contato.',
+        'Contadores locais da sua própria sessão armazenados apenas no localStorage do navegador — zero envio para servidores externos.',
       totalConversions: 'Total de Ações de Conversão',
       cvDownloadsTitle: 'Downloads de Currículo por Especialidade',
       trackFullstack: 'Currículo Full-Stack',
@@ -184,9 +184,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       noEventsYet: 'Nenhum evento registrado nesta sessão ainda.',
     },
     stream: {
-      title: 'Console de Eventos & Simulador Interativo',
+      title: 'Inspetor de Stream de Eventos da Sessão',
       description:
-        'Inspecione os logs estruturados em tempo real ou simule eventos para ver a reatividade dos Signals do Angular em ação imediata.',
+        'Acompanhe em tempo real os eventos estruturados disparados pelas suas interações reais nesta página via Signals do Angular.',
       terminalTitle: 'Stream de Eventos (FIFO Buffer - Últimos 25 registros)',
       emptyLogs: 'Buffer pronto. Dispare uma interação para visualizar o log.',
       simulatorTitle: 'Simulador de Eventos de Conversão',
@@ -211,8 +211,8 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
     tabs: {
       overview: 'Overview & Health',
       vitals: 'Core Web Vitals (RUM)',
-      events: 'Event Tracking',
-      stream: 'Console & Simulator',
+      events: 'Session Events',
+      stream: 'Event Inspector',
     },
     overview: {
       healthScoreTitle: 'Performance & Stability Score',
@@ -282,9 +282,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       resampleMemoryBtn: 'Resample Memory',
     },
     events: {
-      title: 'Conversion Metrics & Recruiter Engagement',
+      title: 'Current Session Event Inspector (Client-Side)',
       description:
-        'Transparent telemetry tracking interactions with role-tailored resumes and direct outreach channels.',
+        'Local counters captured strictly from your own browser session in localStorage — zero external tracking servers.',
       totalConversions: 'Total Tracked Conversions',
       cvDownloadsTitle: 'Resume Downloads by Track',
       trackFullstack: 'Full-Stack Resume',
@@ -301,9 +301,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       noEventsYet: 'No interactions captured in this session yet.',
     },
     stream: {
-      title: 'Event Stream Console & Interactive Simulator',
+      title: 'Live Client-Side Session Event Inspector',
       description:
-        'Inspect structured telemetry events in real-time or simulate actions to witness Angular Signal reactivity with zero latency.',
+        'Inspect structured telemetry events emitted in real time by your actual navigation and interactions across this portfolio.',
       terminalTitle: 'Event Stream Log (FIFO Buffer - Last 25 entries)',
       emptyLogs: 'Buffer standing by. Interact with the page to stream events.',
       simulatorTitle: 'Conversion Event Simulator',
@@ -328,8 +328,8 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
     tabs: {
       overview: 'Visión General & Salud',
       vitals: 'Core Web Vitals (RUM)',
-      events: 'Seguimiento de Eventos',
-      stream: 'Consola & Simulador',
+      events: 'Eventos de Sesión',
+      stream: 'Inspector de Logs',
     },
     overview: {
       healthScoreTitle: 'Índice de Rendimiento & Estabilidad',
@@ -399,9 +399,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       resampleMemoryBtn: 'Re-muestrear Memoria',
     },
     events: {
-      title: 'Métricas de Conversión e Interés',
+      title: 'Inspector de Eventos de la Sesión Actual (Client-Side)',
       description:
-        'Seguimiento transparente de descargas de currículum técnico y canales directos de contacto.',
+        'Contadores locales de su propia sesión almacenados únicamente en localStorage del navegador — sin envío a servidores externos.',
       totalConversions: 'Total de Conversiones Registradas',
       cvDownloadsTitle: 'Descargas de CV por Especialidad',
       trackFullstack: 'Currículum Full-Stack',
@@ -418,9 +418,9 @@ export const TELEMETRY_MODAL_LABELS: Record<SupportedLang, TelemetryModalLabels>
       noEventsYet: 'No hay interacciones registradas en esta sesión aún.',
     },
     stream: {
-      title: 'Consola de Eventos & Simulador Interactivo',
+      title: 'Inspector de Stream de Eventos de Sesión',
       description:
-        'Inspeccione los registros de telemetría en tiempo real o simule acciones para comprobar la reactividad de Signals.',
+        'Inspeccione en tiempo real los registros estructurados generados por sus interacciones reales en este portafolio.',
       terminalTitle: 'Stream de Registros (Buffer FIFO - Últimos 25)',
       emptyLogs: 'Buffer listo. Realice una interacción para ver el registro.',
       simulatorTitle: 'Simulador de Eventos de Conversión',
