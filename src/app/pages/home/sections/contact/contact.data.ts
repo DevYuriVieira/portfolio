@@ -23,7 +23,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     eyebrow: '06 // CONTATO',
     title: 'Vamos construir algo sólido juntos.',
     subtitle:
-      'Aberto a oportunidades Full-Stack ou Back-End (Java, .NET e TypeScript) nos modelos 100% Remoto (Brasil e exterior), Híbrido ou Presencial, além de projetos sob demanda.',
+      'Aberto a oportunidades Júnior e Pleno (Full-Stack, Back-End ou Front-End em Java, .NET e TypeScript) nos modelos 100% Remoto (Brasil e exterior), Híbrido ou Presencial, além de projetos sob demanda.',
     primaryChannel: 'whatsapp',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
@@ -61,7 +61,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     eyebrow: '06 // GET IN TOUCH',
     title: 'Let’s build reliable software together.',
     subtitle:
-      'Open to Full-Stack and Back-End (Java, .NET, TypeScript) roles: 100% Remote across the US, Canada, Europe, and Brazil, as well as Hybrid or On-site relocation.',
+      'Open to Junior and Mid-Level Full-Stack, Back-End, or Front-End roles (Java, .NET, TypeScript): 100% Remote across the US, Canada, Europe, and Brazil, as well as Hybrid or On-site relocation.',
     primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
@@ -99,7 +99,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
     eyebrow: '06 // CONTACTO',
     title: 'Construyamos software sólido juntos.',
     subtitle:
-      'Disponible para roles Full-Stack o Back-End (Java, .NET y TypeScript) en modalidad 100% Remota (Europa, EE.UU., Canadá y LATAM), Híbrida o Presencial.',
+      'Disponible para roles Junior y Semi-Senior (Full-Stack, Back-End o Front-End en Java, .NET y TypeScript) en modalidad 100% Remota (Europa, EE.UU., Canadá y LATAM), Híbrida o Presencial.',
     primaryChannel: 'linkedin',
     info: {
       email: 'yurivieirateixeira98@gmail.com',
