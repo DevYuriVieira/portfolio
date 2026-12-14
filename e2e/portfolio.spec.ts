@@ -282,18 +282,24 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
   });
 
   test.describe('8. Internationalization (i18n)', () => {
-    test('should toggle interface language between Portuguese and English', async ({ page }) => {
-      const langButton = page.locator('header app-button').filter({ hasText: /EN|PT/i });
-      if (await langButton.isVisible()) {
-        const initialText = await langButton.innerText();
-        await langButton.click();
-        const updatedText = await langButton.innerText();
-        expect(updatedText).not.toBe(initialText);
+    test('should toggle interface language between Portuguese, English, and Spanish', async ({ page }) => {
+      const ptBtn = page.locator('.header__lang-btn[aria-label="Português (Brasil)"]');
+      const enBtn = page.locator('.header__lang-btn[aria-label="English (US)"]');
+      const esBtn = page.locator('.header__lang-btn[aria-label="Español"]');
+      const heroPrimaryCta = page.locator('.hero__actions app-button').first();
 
-        await langButton.click();
-        const restoredText = await langButton.innerText();
-        expect(restoredText).toBe(initialText);
-      }
+      await expect(enBtn).toBeVisible();
+      await enBtn.click();
+      await expect(enBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(heroPrimaryCta).toContainText(/View projects/i);
+
+      await esBtn.click();
+      await expect(esBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(heroPrimaryCta).toContainText(/Ver proyectos/i);
+
+      await ptBtn.click();
+      await expect(ptBtn).toHaveAttribute('aria-pressed', 'true');
+      await expect(heroPrimaryCta).toContainText(/Ver projetos/i);
     });
 
     test('should update document metadata after switching language', async ({ page }) => {
