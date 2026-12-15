@@ -200,7 +200,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Adotar o Vitest com execução ESM pura, cobrindo lógica de domínio, grafos de signals reativos, interações de acessibilidade (foco, regiões ARIA live) e catálogos de internacionalização com zero testes instáveis (flaky).',
       consequences: {
         positive: [
-          'Feedback rápido em 38 suítes unitárias e baseadas em propriedades no Vitest (202 testes)',
+          'Feedback rápido em 38 suítes unitárias e baseadas em propriedades no Vitest (204 testes)',
           'Suítes E2E no Playwright cobrindo fluxos reais, auditoria Axe-core WCAG 2.1 AA, segurança, PWA e regressão visual',
           'Isolamento estrito de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
           'Validação determinística executada no CI (GitHub Actions) antes de qualquer merge',
@@ -334,7 +334,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       },
       alternatives: [
         'NgRx Store / ComponentStore: Rejected due to significant boilerplate and bundle overhead for a single-page application.',
-        'RxJS Subject-driven services: Rejected in favor of Signals for lower cognitive load and seamless template ergonomics.',
+        'RxJS Subject-driven services: Rejected in favor of Signals for lower cognitive load and clean template ergonomics.',
       ],
     },
     {
@@ -382,7 +382,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Enforce Vitest with pure ESM execution, covering domain logic, reactive signal graphs, accessibility interactions (keyboard traps, ARIA live regions), and internationalization catalogs with zero flaky tests.',
       consequences: {
         positive: [
-          'Fast feedback across 38 Vitest unit and property-based test suites (202 tests)',
+          'Fast feedback across 38 Vitest unit and property-based test suites (204 tests)',
           'Playwright E2E suites covering real user flows, Axe-core WCAG 2.1 AA audits, security, PWA, and visual regression',
           'Strict isolation of browser APIs (PerformanceObserver, WebGL, ServiceWorker)',
           'Deterministic checks enforced in GitHub Actions CI before any merge',
@@ -424,7 +424,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       },
       alternatives: [
         'CSS 3D Transforms: Rejected because they cannot render dynamic mathematical particle node webs.',
-        '2D HTML5 Canvas: Rejected due to inability to leverage GPU shader pipelines for depth effects.',
+        '2D HTML5 Canvas: Rejected due to inability to use GPU shader pipelines for depth effects.',
       ],
     },
     {
@@ -443,7 +443,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
       consequences: {
         positive: [
           'Sub-100ms repeat visits served directly from service worker cache',
-          'Zero-downtime client version upgrades triggered seamlessly without user intervention',
+          'Zero-downtime client version upgrades applied silently without user intervention',
           'Full PWA installability across desktop and mobile operating systems',
           'Complete offline functionality for portfolio browsing and case study review',
         ],
@@ -453,7 +453,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         ],
       },
       alternatives: [
-        'Custom Workbox script: Rejected to eliminate unnecessary external dependencies and leverage native Angular CLI integration.',
+        'Custom Workbox script: Rejected to eliminate unnecessary external dependencies and use native Angular CLI integration.',
         'Browser HTTP cache headers only: Rejected due to inability to function offline or support PWA installation.',
       ],
     },
@@ -564,7 +564,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Aplicar Vitest con ejecución ESM pura, cubriendo lógica de dominio, grafos de signals reactivos, interacciones de accesibilidad (foco, regiones ARIA live) e internacionalización con cero pruebas inestables.',
       consequences: {
         positive: [
-          'Ciclo rápido de ejecución en 38 suites unitarias y basadas en propiedades con Vitest (202 pruebas)',
+          'Ciclo rápido de ejecución en 38 suites unitarias y basadas en propiedades con Vitest (204 pruebas)',
           'Suites E2E en Playwright cubriendo flujos reales, auditoría Axe-core WCAG 2.1 AA, seguridad, PWA y regresión visual',
           'Aislamiento estricto de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
           'Validación determinista ejecutada en GitHub Actions CI antes de cada merge',

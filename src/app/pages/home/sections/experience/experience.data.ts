@@ -250,7 +250,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         title: 'Frontend Developer with AI (80h)',
         subtitle: 'Senac · Web Interfaces & React',
         description:
-          'Practical training in HTML, CSS, JavaScript, and React for building modern, responsive, accessible interfaces, leveraging AI tools to accelerate development workflows.',
+          'Practical training in HTML, CSS, JavaScript, and React for building modern, responsive, accessible interfaces, using AI tools to accelerate development workflows.',
         tag: 'TECHNICAL TRAINING (80H)',
         categoryType: 'training',
       },
