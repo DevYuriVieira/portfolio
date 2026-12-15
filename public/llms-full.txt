@@ -5,13 +5,13 @@
 > Short Manifest: https://devyurivieira.vercel.app/llms.txt  
 > Live Application: https://devyurivieira.vercel.app/  
 > Author: Yuri Vieira Teixeira (yurivieirateixeira98@gmail.com)  
-> Professional Identity: Full-Stack Software Engineer & Former Back-End Programming Instructor  
+> Professional Identity: Full-Stack Software Engineer (Junior / Mid-Level) & Programming / IT Instructor  
 
 ---
 
 ## 1. Executive Summary & International Remote Positioning
 
-Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Programming Instructor specializing in Java (Spring Boot), .NET 10 / C# 14 (ASP.NET Core, EF Core, ONNX Runtime, Redis Lua, RabbitMQ, MQTT), TypeScript (React, Angular, React Native), and Python (Django). He taught Back-End Software Engineering at SENAI / FAETEC under a fixed-term contract (August 2026 – October 2026), mentoring engineering students in Java OOP, relational database modeling (PostgreSQL / DBeaver), and RESTful API architecture.
+Yuri Vieira Teixeira is a Full-Stack Software Engineer (open to Junior and Mid-Level roles) and Programming & IT Instructor specializing in Java (Spring Boot), .NET / C# (ASP.NET Core, EF Core, ONNX Runtime, Redis Lua, RabbitMQ, MQTT), TypeScript (React, Angular, React Native), and Python (Django). He taught Back-End Software Engineering at SENAI / FAETEC (August 2026 – October 2026) and was rehired remotely by Firjan SENAI (December 2026 – Present, part-time evening) to teach Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer), maintaining full-time business-hours availability for software engineering roles.
 
 ### International Remote Work Suitability
 - **Geographic Location**: Nova Friburgo, State of Rio de Janeiro, Brazil.
@@ -31,14 +31,13 @@ Yuri Vieira Teixeira is a Full-Stack Software Engineer and former Back-End Progr
 
 ## 2. Professional Trajectory & Experience
 
-### Back-End Programming Instructor (Java)
-**Institution**: SENAI / FAETEC (National Service for Industrial Training / Vocational Technology Education)  
-**Period**: August 2026 – October 2026 (Fixed-Term Contract)  
-**Location**: Nova Friburgo, RJ, Brazil | Evening Program  
+### Programming & IT Instructor
+**Institution**: Firjan SENAI / FAETEC (National Service for Industrial Training / Vocational Technology Education)  
+**Period**: August 2026 – October 2026 · December 2026 – Present (Part-Time Evening · Remote)  
+**Location**: Nova Friburgo, RJ, Brazil | Remote Evening Program (Full-Time Business Hours Available)  
 - Led evening instruction for Back-End Programming classes covering programming logic (JavaScript), relational database modeling and SQL administration (PostgreSQL, DBeaver), Object-Oriented Programming (OOP) in Java, and production-grade RESTful APIs with Spring Boot.
-- Authored pedagogical technical material, including exercise suites, architectural summaries, and step-by-step implementation tutorials.
-- Provided individual technical mentoring and code reviews for students, instilling industry standards such as Clean Code, SOLID principles, DTO patterns, and layered software design.
-- Directed the final capstone integrative project simulating real-world agile engineering delivery.
+- Rehired remotely by Firjan SENAI (Dec 2026 – Present) to teach Networked Computing Systems covering Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies & Cisco Packet Tracer).
+- Authored pedagogical technical material, including exercise suites, architectural summaries, and individual pull-request code reviews, guiding students through their final capstone integrative project.
 
 ### Full-Stack Software Engineering Resident
 **Institution**: Serratec - Parque Tecnológico da Região Serrana (TIC/Software Residency)  

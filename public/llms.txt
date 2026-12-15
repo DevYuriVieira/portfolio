@@ -4,12 +4,12 @@
 
 ## Candidate Overview
 - Name: Yuri Vieira Teixeira (commonly known as Yuri Vieira / DevYuriVieira)
-- Experience: Former Back-End Programming Instructor at SENAI / FAETEC (Fixed-term contract, Aug–Oct 2026) & Full-Stack Software Engineer
+- Experience: Programming & IT Instructor at Firjan SENAI / FAETEC (Part-Time Evening · Remote, Aug–Oct 2026 & Dec 2026–Present) & Full-Stack Software Engineer (Open to Junior & Mid-Level roles)
 - Location: Nova Friburgo, Rio de Janeiro, Brazil (Timezone: UTC-3 / BRT)
 - Target Markets & Modalities: 100% Remote roles in Brazil, Canada (EST overlap), Europe (GMT/CET overlap), and USA, plus Hybrid or On-site relocation opportunities
 - Contract Modality: B2B / Independent Contractor / EOR (via Deel, Remote.com, OysterHR, Wise, direct wire transfer)
 - Languages: English (Upper-Intermediate B2+, professional technical proficiency), Spanish (Upper-Intermediate B2+), Portuguese (Native)
-- Education: Postgraduate in Software Engineering (Estácio), B.S. in Industrial Engineering (Estácio), Applied Cloud (30h, Venturus), Lean Six Sigma White Belt
+- Education: Postgraduate in Software Engineering (Estácio), B.S. in Industrial Engineering (Estácio), Product Owner & Scrum Master (Scrum Fundamentals, FEST/T2M), Applied Cloud (Venturus), Lean Six Sigma White Belt (Frons)
 - Practical Training: 910+ hours of software engineering residency (Serratec 790h + UECE 120h)
 
 ## Core Technical Competencies
