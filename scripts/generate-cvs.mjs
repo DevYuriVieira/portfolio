@@ -430,7 +430,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="entry-title">Portfólio Pessoal de Engenharia em Angular - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a></div>
         <div class="entry-meta">Angular (Signals &amp; Zoneless) | RxJS | Three.js WebGL | SCSS | WCAG AAA + VLibras | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li>Aplicação PWA trilíngue (PT/EN/ES) construída sem Zone.js sobre Signals reativos, carregamento sob demanda (<code>@defer</code>), pré-renderização estática de rotas Open Graph, suíte completa de acessibilidade, nota <strong>100/100 no Lighthouse</strong> e <strong>254 testes automatizados</strong>.</li>
+          <li>Aplicação PWA trilíngue (PT/EN/ES) construída sem Zone.js sobre Signals reativos, carregamento sob demanda (<code>@defer</code>), pré-renderização estática de rotas Open Graph, suíte completa de acessibilidade, nota <strong>100/100 no Lighthouse</strong> e <strong>258 testes automatizados</strong>.</li>
         </ul>
       </div>
     </section>
@@ -582,7 +582,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="entry-title">Personal Angular Engineering Portfolio - <a href="https://devyurivieira.vercel.app">devyurivieira.vercel.app</a> | <a href="https://github.com/DevYuriVieira/portfolio">github.com/DevYuriVieira/portfolio</a></div>
         <div class="entry-meta">Angular (Signals &amp; Zoneless) | RxJS | Three.js WebGL | SCSS | WCAG AAA + VLibras | PWA | Vitest | Playwright</div>
         <ul class="bullets">
-          <li>Trilingual (EN/PT/ES) zoneless PWA powered by reactive Angular Signals, <code>@defer</code> lazy hydration, build-time static Open Graph route pre-rendering, 21 assistive accessibility controls, a <strong>100/100 Lighthouse score</strong>, and <strong>254 automated tests</strong>.</li>
+          <li>Trilingual (EN/PT/ES) zoneless PWA powered by reactive Angular Signals, <code>@defer</code> lazy hydration, build-time static Open Graph route pre-rendering, 21 assistive accessibility controls, a <strong>100/100 Lighthouse score</strong>, and <strong>258 automated tests</strong>.</li>
         </ul>
       </div>
     </section>
@@ -695,7 +695,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="entry-meta">Angular (Zoneless &amp; Signals) | RxJS | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
           <li>PWA trilíngue (PT/EN/ES) combinando cenas interativas em <strong>Three.js / WebGL</strong> e 21 ferramentas de acessibilidade (WCAG AAA + VLibras) sem penalizar Core Web Vitals graças a blocos <code>@defer</code>, sprites pré-renderizados e chunks i18n sob demanda (-45% de payload).</li>
-          <li>Pré-renderização estática de metadados Open Graph por rota no build, telemetria RUM nativa via <code>PerformanceObserver</code>, transfer inicial de <strong>90 kB (100/100 Lighthouse)</strong> e <strong>254 testes automatizados</strong> (Vitest, Playwright/Axe e Cypress).</li>
+          <li>Pré-renderização estática de metadados Open Graph por rota no build, telemetria RUM nativa via <code>PerformanceObserver</code>, transfer inicial de <strong>90 kB (100/100 Lighthouse)</strong> e <strong>258 testes automatizados</strong> (Vitest, Playwright/Axe e Cypress).</li>
         </ul>
       </div>
 
@@ -842,7 +842,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="entry-meta">Angular (Zoneless &amp; Signals) | RxJS | Three.js WebGL | SCSS | WCAG AAA + VLibras | RUM | PWA | Vitest | Playwright</div>
         <ul class="bullets">
           <li>Trilingual (EN/PT/ES) zoneless Angular PWA pairing interactive <strong>Three.js / WebGL</strong> particle scenes with 21 assistive accessibility controls (WCAG AAA) while protecting Core Web Vitals via <code>@defer</code> hydration, pre-rendered sprites, and lazy i18n chunks (-45% payload).</li>
-          <li>Build-time static Open Graph route pre-rendering, native <code>PerformanceObserver</code> RUM telemetry, a <strong>90 kB initial transfer (100/100 Lighthouse)</strong>, and <strong>254 automated tests</strong> (Vitest, Playwright/Axe, Cypress).</li>
+          <li>Build-time static Open Graph route pre-rendering, native <code>PerformanceObserver</code> RUM telemetry, a <strong>90 kB initial transfer (100/100 Lighthouse)</strong>, and <strong>258 automated tests</strong> (Vitest, Playwright/Axe, Cypress).</li>
         </ul>
       </div>
 
@@ -985,7 +985,7 @@ const BACKEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">LedgerPulse - Serviço Cloud-Native de Conciliação Financeira na AWS - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
-        <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot | AWS (S3, SQS, DLQ) | Terraform (IaC) | PostgreSQL | Testcontainers | OpenTelemetry</div>
+        <div class="entry-meta">Java 21 | Spring Boot | AWS (S3, SQS, DLQ) | Terraform (IaC) | PostgreSQL | Testcontainers | OpenTelemetry</div>
         <ul class="bullets">
           <li>Ingestão assíncrona de lotes financeiros via padrão <strong>Claim-Check</strong> (uploads S3 Presigned PUT acionando filas <strong>Amazon SQS + DLQ</strong>) e parser CSV em streaming O(1) com chave idempotente SHA-256 sob Arquitetura Hexagonal (10 regras ArchUnit).</li>
           <li>Infraestrutura provisionada em <strong>5 módulos Terraform AWS</strong> com deploy keyless via GitHub OIDC, relatórios auditáveis OpenPDF/CSV e <strong>47 testes de integração</strong> em LocalStack + PostgreSQL Testcontainers (<strong>92,8% JaCoCo</strong>).</li>
@@ -1132,7 +1132,7 @@ const BACKEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">LedgerPulse - Cloud-Native AWS Financial Reconciliation Service - <a href="https://github.com/DevYuriVieira/LedgerPulse">github.com/DevYuriVieira/LedgerPulse</a></div>
-        <div class="entry-meta">Java 21 (Virtual Threads) | Spring Boot | AWS (S3, SQS, DLQ) | Terraform (IaC) | PostgreSQL | Testcontainers | OpenTelemetry</div>
+        <div class="entry-meta">Java 21 | Spring Boot | AWS (S3, SQS, DLQ) | Terraform (IaC) | PostgreSQL | Testcontainers | OpenTelemetry</div>
         <ul class="bullets">
           <li>Asynchronous financial batch processing using a <strong>Claim-Check pipeline</strong> (S3 Presigned PUT uploads triggering <strong>Amazon SQS + DLQ</strong> events) and an O(1) streaming CSV parser with SHA-256 idempotency guarded by 10 ArchUnit rules.</li>
           <li>AWS infrastructure codified across <strong>5 modular Terraform modules</strong> with keyless GitHub OIDC CI/CD, tamper-evident OpenPDF/CSV reports, and <strong>47 integration tests</strong> on LocalStack + PostgreSQL Testcontainers (<strong>92.8% JaCoCo</strong>).</li>
