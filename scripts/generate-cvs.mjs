@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
@@ -5,11 +6,51 @@ const require = createRequire(path.resolve(process.cwd(), 'package.json'));
 const { chromium } = require('@playwright/test');
 
 const ASSETS_DIR = path.resolve(process.cwd(), 'src/assets');
+const FONTS_DIR = path.join(ASSETS_DIR, 'fonts');
+
+function loadFontDataUri(filename) {
+  const buf = fs.readFileSync(path.join(FONTS_DIR, filename));
+  return `data:font/woff2;base64,${buf.toString('base64')}`;
+}
+
+const GEIST_FONT_FACES = `
+  @font-face {
+    font-family: 'Geist';
+    src: url('${loadFontDataUri('Geist-Regular.woff2')}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Geist';
+    src: url('${loadFontDataUri('Geist-Medium.woff2')}') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Geist';
+    src: url('${loadFontDataUri('Geist-SemiBold.woff2')}') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Geist';
+    src: url('${loadFontDataUri('Geist-Bold.woff2')}') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('${loadFontDataUri('GeistMono-Regular.woff2')}') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+`;
 
 const EDITORIAL_TWO_PAGE_STYLES = `
+  ${GEIST_FONT_FACES}
   @page {
     size: A4;
-    margin: 26px 0 24px 0;
+    margin: 26px 0 34px 0;
   }
   @page :first {
     margin-top: 0;
@@ -22,75 +63,104 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     print-color-adjust: exact !important;
   }
   body {
-    font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
-    color: #1f2937;
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: #1e293b;
     background: #ffffff;
-    font-size: 9.8pt;
-    line-height: 1.38;
+    font-size: 9.25pt;
+    line-height: 1.4;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-variant-numeric: tabular-nums;
   }
   a {
     color: inherit;
     text-decoration: none;
   }
+  strong {
+    font-weight: 600;
+    color: #09090b;
+  }
+  code {
+    font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 8.3pt;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 0.5px 3.5px;
+    border-radius: 3px;
+  }
   .header {
-    background-color: #163050;
-    color: #ffffff;
-    padding: 19px 36px 15px 36px;
-    border-bottom: 4px solid #2b6cb0;
+    background-color: #ffffff;
+    color: #09090b;
+    padding: 20px 38px 13px 38px;
+    border-top: 4px solid #005ce6;
+    border-bottom: 1px solid #e2e8f0;
     margin-bottom: 13px;
   }
   .header__name {
-    font-size: 21.5pt;
+    font-size: 21pt;
     font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 3.5px;
-    letter-spacing: -0.2px;
+    color: #09090b;
+    margin-bottom: 3px;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
   }
   .header__subtitle {
-    font-size: 10.3pt;
-    color: #d1e5f7;
+    font-size: 9.85pt;
+    color: #005ce6;
     font-weight: 600;
-    margin-bottom: 6.5px;
+    letter-spacing: -0.01em;
+    margin-bottom: 7px;
   }
   .header__contact {
-    font-size: 9.05pt;
-    color: #dbeafe;
+    font-size: 8.45pt;
+    color: #334155;
     margin-bottom: 3px;
+    font-weight: 400;
   }
   .header__links {
-    font-size: 9.05pt;
-    color: #a5cdf2;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 8.1pt;
+    color: #005ce6;
   }
   .header__sep {
     margin: 0 5.5px;
-    color: #7b9ebd;
+    color: #cbd5e1;
   }
   .container {
-    padding: 0 36px;
+    padding: 0 38px;
   }
   .section {
-    margin-bottom: 12.5px;
+    margin-bottom: 12px;
   }
   .section-title {
-    font-size: 10.1pt;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 8.85pt;
     font-weight: 700;
     text-transform: uppercase;
-    color: #16697a;
-    border-bottom: 1.5px solid #cbd5e1;
-    padding-bottom: 3px;
+    color: #09090b;
+    border-left: 3px solid #005ce6;
+    padding-left: 8px;
     margin-bottom: 7.5px;
-    letter-spacing: 0.45px;
+    letter-spacing: 0.085em;
+    line-height: 1.25;
     break-after: avoid;
     page-break-after: avoid;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
   }
   .page-break {
     break-before: page;
     page-break-before: always;
   }
   .summary {
-    font-size: 9.7pt;
-    color: #1f2937;
-    line-height: 1.41;
+    font-size: 9.15pt;
+    color: #1e293b;
+    line-height: 1.44;
   }
   .skills-list {
     display: block;
@@ -98,14 +168,14 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     page-break-inside: avoid;
   }
   .sk-row {
-    padding: 2.3px 0;
-    font-size: 9.45pt;
-    line-height: 1.37;
-    color: #1f2937;
+    padding: 2.2px 0;
+    font-size: 8.9pt;
+    line-height: 1.38;
+    color: #1e293b;
   }
   .sk-label {
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: 600;
+    color: #09090b;
   }
   .entry {
     margin-bottom: 9.5px;
@@ -116,53 +186,82 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin-bottom: 0;
   }
   .entry-title {
-    font-size: 9.9pt;
-    font-weight: 700;
-    color: #0f172a;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #09090b;
+    letter-spacing: -0.01em;
     break-after: avoid;
     page-break-after: avoid;
   }
   .entry-title a {
-    color: #16697a;
-    font-weight: 700;
+    color: #005ce6;
+    font-weight: 500;
     white-space: nowrap;
   }
   .entry-links {
-    font-size: 8.85pt;
-    font-weight: 600;
-    color: #16697a;
-    margin-top: 1px;
-    margin-bottom: 1.5px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 7.9pt;
+    font-weight: 400;
+    color: #005ce6;
+    margin-top: 1.5px;
+    margin-bottom: 2px;
     break-after: avoid;
     page-break-after: avoid;
   }
   .entry-links a {
-    color: #16697a;
+    color: #005ce6;
     white-space: nowrap;
   }
   .entry-links__sep {
-    color: #94a3b8;
+    color: #cbd5e1;
     margin: 0 5px;
     font-weight: 400;
   }
   .entry-meta {
-    font-size: 8.95pt;
-    color: #4b5563;
-    font-style: italic;
-    margin-bottom: 3.5px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 7.55pt;
+    color: #475569;
+    font-style: normal;
+    margin-top: 1px;
+    margin-bottom: 4px;
     break-after: avoid;
     page-break-after: avoid;
   }
+  .entry-meta--split {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-family: 'Geist', sans-serif;
+    font-size: 8.45pt;
+    color: #334155;
+    margin-top: 1px;
+    margin-bottom: 4px;
+  }
+  .entry-meta__org {
+    font-weight: 500;
+    color: #334155;
+  }
+  .entry-meta__when {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 7.75pt;
+    color: #475569;
+    text-align: right;
+    white-space: nowrap;
+  }
   .bullets {
     list-style-type: disc;
-    padding-left: 17px;
+    padding-left: 16px;
     margin: 0;
   }
   .bullets li {
-    margin-bottom: 3.2px;
-    font-size: 9.45pt;
-    line-height: 1.37;
-    color: #1f2937;
+    margin-bottom: 3px;
+    font-size: 8.9pt;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+  .bullets li::marker {
+    color: #005ce6;
   }
   .bullets li:last-child {
     margin-bottom: 0;
@@ -173,30 +272,43 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     page-break-inside: avoid;
   }
   .edu-title {
-    font-size: 9.55pt;
-    font-weight: 700;
-    color: #0f172a;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 9pt;
+    font-weight: 600;
+    color: #09090b;
+  }
+  .edu-title__left {
+    color: #09090b;
   }
   .edu-meta {
-    font-size: 9.15pt;
-    color: #4b5563;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 7.75pt;
+    color: #475569;
     font-weight: 400;
+    text-align: right;
+    white-space: nowrap;
   }
   .cert-list {
     list-style-type: disc;
-    padding-left: 17px;
-    margin-top: 5.5px;
+    padding-left: 16px;
+    margin-top: 6px;
   }
   .cert-list li {
-    font-size: 9.35pt;
-    line-height: 1.35;
+    font-size: 8.75pt;
+    line-height: 1.38;
     margin-bottom: 2.8px;
-    color: #1f2937;
+    color: #1e293b;
+  }
+  .cert-list li::marker {
+    color: #005ce6;
   }
   .languages {
-    font-size: 9.5pt;
-    line-height: 1.37;
-    color: #1f2937;
+    font-size: 8.95pt;
+    line-height: 1.38;
+    color: #1e293b;
     padding-top: 2px;
   }
 `;
@@ -332,7 +444,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="edu-title">Residência em TIC / Software Full-Stack (790 h) - <span class="edu-meta">Serratec - Parque Tecnológico da Região Serrana | Fev 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC 12 - Desenvolvimento Java &amp; Banco de Dados (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
+        <div class="edu-title">Residência em TIC 12 - Java &amp; Banco de Dados (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
       </div>
       <div class="edu-item">
         <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio de Sá | 2017 - 2022</span></div>
@@ -925,7 +1037,7 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="edu-title">Residência em TIC / Software Full-Stack (790 h) - <span class="edu-meta">Serratec - Parque Tecnológico da Região Serrana | Fev 2026 - Jul 2026</span></div>
       </div>
       <div class="edu-item">
-        <div class="edu-title">Residência em TIC 12 - Java &amp; Banco de Dados Relacional (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
+        <div class="edu-title">Residência em TIC 12 - Java &amp; Banco de Dados (120 h) - <span class="edu-meta">Universidade Estadual do Ceará (UECE) | Out 2025 - Dez 2025</span></div>
       </div>
       <div class="edu-item">
         <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio de Sá | 2017 - 2022</span></div>
@@ -1093,6 +1205,39 @@ const BACKEND_EN = `<!DOCTYPE html>
 </body>
 </html>`;
 
+function enhanceEditorialHtml(html) {
+  // 1. Split experience metadata lines ("Org | Date Range | Location") into clean left/right editorial alignment
+  let out = html.replace(/<div class="entry-meta">([^<]+)<\/div>/g, (full, inner) => {
+    const parts = inner.split(' | ').map((p) => p.trim());
+    const looksLikeDateLine =
+      parts.length === 3 &&
+      /\b202\d\b|Atual|Present/i.test(parts[1]);
+    if (looksLikeDateLine) {
+      return `<div class="entry-meta--split"><span class="entry-meta__org">${parts[0]}</span><span class="entry-meta__when">${parts[1]} · ${parts[2]}</span></div>`;
+    }
+    // Tech stack subtitle: replace heavy pipes with crisp middots
+    return `<div class="entry-meta">${inner.replace(/\s*\|\s*/g, ' · ')}</div>`;
+  });
+
+  // 2. Align education rows: degree on left, institution & dates on right
+  out = out.replace(
+    /<div class="edu-title">([^<]+?)\s*-\s*<span class="edu-meta">([^<]+)<\/span><\/div>/g,
+    (_, degree, meta) => {
+      const cleanedMeta = meta.replace(/\s*\|\s*/g, ' · ');
+      return `<div class="edu-title"><span class="edu-title__left">${degree.trim()}</span><span class="edu-meta">${cleanedMeta}</span></div>`;
+    }
+  );
+
+  return out;
+}
+
+const PDF_FOOTER_TEMPLATE = `
+  <div style="width:100%; padding:0 38px 6px 38px; display:flex; justify-content:space-between; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:7.2pt; color:#94a3b8; border-top:0.5px solid #f1f5f9;">
+    <span>Yuri Vieira Teixeira · devyurivieira.vercel.app</span>
+    <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
+  </div>
+`;
+
 async function generateAllSixCvs() {
   const browser = await chromium.launch();
   try {
@@ -1107,15 +1252,20 @@ async function generateAllSixCvs() {
 
     for (const t of targets) {
       const page = await browser.newPage();
-      await page.setContent(t.html, { waitUntil: 'networkidle' });
+      await page.setContent(enhanceEditorialHtml(t.html), { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
       const outPath = path.join(ASSETS_DIR, t.filename);
       await page.pdf({
         path: outPath,
         format: 'A4',
         printBackground: true,
+        displayHeaderFooter: true,
+        headerTemplate: '<div></div>',
+        footerTemplate: PDF_FOOTER_TEMPLATE,
       });
       await page.close();
-      console.log('Generated:', outPath);
+      const sizeKb = (fs.statSync(outPath).size / 1024).toFixed(1);
+      console.log(`Generated: ${outPath} (${sizeKb} kB)`);
     }
   } finally {
     await browser.close();
