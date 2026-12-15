@@ -3,6 +3,7 @@ import { HeroSectionData } from './hero.model';
 
 const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
   'pt-BR': {
+    availabilityBadge: 'Disponível (Horário Comercial) · Vagas Júnior & Pleno · CLT / PJ / B2B',
     eyebrow: 'Full-Stack Software Engineer | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -49,13 +50,14 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Principais indicadores de engenharia',
     metrics: [
-      { value: '2.100+', label: 'Testes automatizados' },
+      { value: '1.900+', label: 'Testes automatizados' },
       { value: '910h+', label: 'Residência técnica' },
       { value: '100/100', label: 'Lighthouse em produção' },
       { value: 'PT · EN · ES', label: 'Remoto · Híbrido · Presencial' },
     ],
   },
   en: {
+    availabilityBadge: 'Available (Business Hours) · Junior & Mid-Level · Remote B2B / EOR',
     eyebrow: 'Full-Stack Software Engineer | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -101,13 +103,14 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Key engineering highlights',
     metrics: [
-      { value: '2,100+', label: 'Automated tests' },
+      { value: '1,900+', label: 'Automated tests' },
       { value: '910h+', label: 'Tech residency' },
       { value: '100/100', label: 'Production Lighthouse' },
       { value: 'EN · PT · ES', label: 'Remote · Hybrid · On-site' },
     ],
   },
   es: {
+    availabilityBadge: 'Disponible (Horario Comercial) · Junior & Semi-Senior · Remoto B2B',
     eyebrow: 'Ingeniero de Software Full-Stack | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -117,11 +120,10 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     cvCtaText: 'Descargar CV (EN)',
     cvUrl: '/assets/cv-yuri-vieira-teixeira-en.pdf',
     cvSelectorAriaLabel: 'Seleccionar versión del currículum',
-    secondaryCtaType: 'whatsapp',
-    secondaryCtaText: 'WhatsApp',
-    secondaryCtaAriaLabel: 'Hablar con Yuri Vieira por WhatsApp',
-    secondaryCtaUrl:
-      'https://wa.me/5522998962216?text=Hola%20Yuri%21%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad.',
+    secondaryCtaType: 'linkedin',
+    secondaryCtaText: 'LinkedIn',
+    secondaryCtaAriaLabel: 'Conectar con Yuri Vieira en LinkedIn',
+    secondaryCtaUrl: 'https://linkedin.com/in/yuri-vieira-teixeira/',
     whatsappCtaText: 'WhatsApp',
     whatsappAriaLabel: 'Hablar con Yuri Vieira por WhatsApp',
     whatsappUrl:
@@ -154,7 +156,7 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Principales indicadores de ingeniería',
     metrics: [
-      { value: '2.100+', label: 'Pruebas automatizadas' },
+      { value: '1.900+', label: 'Pruebas automatizadas' },
       { value: '910h+', label: 'Residencia técnica' },
       { value: '100/100', label: 'Lighthouse en producción' },
       { value: 'ES · EN · PT', label: 'Remoto · Híbrido · Presencial' },

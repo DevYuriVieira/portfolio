@@ -2,7 +2,11 @@
   <app-container size="xl">
     <div class="hero">
       <div class="hero__content">
-        
+        <div class="hero__status-pill">
+          <span class="hero__status-dot" aria-hidden="true"></span>
+          <span>{{ data().availabilityBadge }}</span>
+        </div>
+
         <app-text variant="caption" element="span" class="hero__eyebrow">
           {{ data().eyebrow }}
         </app-text>
@@ -55,15 +59,21 @@
             </button>
 
             @if (cvMenuOpen()) {
-              <div class="hero__cv-menu" role="menu" [attr.aria-label]="data().cvSelectorAriaLabel">
+              <div
+                class="hero__cv-menu"
+                role="menu"
+                [attr.aria-label]="data().cvSelectorAriaLabel"
+                (keydown)="onCvMenuKeydown($event)">
                 @for (option of data().cvOptions; track option.id) {
-                  <button
-                    type="button"
+                  <a
+                    [href]="option.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     role="menuitemradio"
                     class="hero__cv-menu-item"
                     [class.is-selected]="selectedCvTrack() === option.id"
                     [attr.aria-checked]="selectedCvTrack() === option.id"
-                    (click)="selectCvTrack(option.id)">
+                    (click)="selectCvTrackAndDownload(option.id)">
                     <div class="hero__cv-menu-top">
                       <span class="hero__cv-menu-label">{{ option.label }}</span>
                       @if (selectedCvTrack() === option.id) {
@@ -71,7 +81,7 @@
                       }
                     </div>
                     <span class="hero__cv-menu-badge">{{ option.badge }}</span>
-                  </button>
+                  </a>
                 }
               </div>
             }

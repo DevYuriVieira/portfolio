@@ -49,4 +49,20 @@ describe('HeroSection', () => {
     component.onWhatsAppClick();
     expect(component.data().whatsappUrl).toContain('wa.me/5522998962216');
   });
+
+  it('should render above-the-fold availability badge and download CV directly from menu selection', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.hero__status-pill')?.textContent).toContain('Júnior & Pleno');
+
+    component.toggleCvMenu();
+    fixture.detectChanges();
+    const menuItems = compiled.querySelectorAll<HTMLAnchorElement>('.hero__cv-menu-item');
+    expect(menuItems.length).toBe(3);
+    expect(menuItems[1].getAttribute('href')).toContain('cv-yuri-vieira-teixeira-backend-pt.pdf');
+
+    component.selectCvTrackAndDownload('backend');
+    expect(component.selectedCvTrack()).toBe('backend');
+    expect(component.cvMenuOpen()).toBe(false);
+    expect(component.cvDownloaded()).toBe(true);
+  });
 });

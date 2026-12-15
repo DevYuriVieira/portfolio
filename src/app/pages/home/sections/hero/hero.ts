@@ -29,7 +29,7 @@ export class HeroSection implements OnInit, OnDestroy {
   private readonly i18n = inject(I18nService);
   private readonly telemetry = inject(TelemetryService);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly elementRef = inject(ElementRef<HTMLElement>);
+  private readonly elementRef: ElementRef<HTMLElement> = inject(ElementRef);
 
   readonly data = computed(() => getHeroData(this.i18n.currentLang()));
   readonly isDesktop = signal<boolean>(false);
@@ -50,6 +50,34 @@ export class HeroSection implements OnInit, OnDestroy {
     this.cvMenuOpen.set(false);
     if (isPlatformBrowser(this.platformId)) {
       window.dispatchEvent(new CustomEvent('portfolio:cv-track', { detail: track }));
+    }
+  }
+
+  selectCvTrackAndDownload(track: CvTrack): void {
+    this.selectCvTrack(track);
+    this.onCvDownload();
+  }
+
+  onCvMenuKeydown(event: KeyboardEvent): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const menuItems = Array.from(
+      this.elementRef.nativeElement.querySelectorAll<HTMLElement>('.hero__cv-menu-item')
+    );
+    if (menuItems.length === 0) return;
+
+    const currentIndex = menuItems.findIndex((el) => el === document.activeElement);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      menuItems[(currentIndex + 1 + menuItems.length) % menuItems.length]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      menuItems[(currentIndex - 1 + menuItems.length) % menuItems.length]?.focus();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      menuItems[0]?.focus();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      menuItems[menuItems.length - 1]?.focus();
     }
   }
 

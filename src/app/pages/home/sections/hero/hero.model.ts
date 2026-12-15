@@ -15,6 +15,7 @@ export interface HeroMetric {
 }
 
 export interface HeroSectionData {
+  readonly availabilityBadge: string;
   readonly eyebrow: string;
   readonly name: string;
   readonly description: string;
