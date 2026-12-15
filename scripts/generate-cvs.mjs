@@ -93,31 +93,31 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     padding: 20px 38px 13px 38px;
     border-top: 4px solid #005ce6;
     border-bottom: 1px solid #e2e8f0;
-    margin-bottom: 13px;
+    margin-bottom: 14px;
   }
   .header__name {
-    font-size: 21pt;
+    font-size: 21.5pt;
     font-weight: 700;
     color: #09090b;
     margin-bottom: 3px;
     letter-spacing: -0.035em;
-    line-height: 1.1;
+    line-height: 1.08;
   }
   .header__subtitle {
-    font-size: 9.85pt;
+    font-size: 9.7pt;
     color: #005ce6;
     font-weight: 600;
     letter-spacing: -0.01em;
     margin-bottom: 7px;
   }
   .header__contact {
-    font-size: 8.45pt;
-    color: #334155;
+    font-size: 8.3pt;
+    color: #475569;
     margin-bottom: 3px;
     font-weight: 400;
   }
   .header__links {
-    font-size: 8.45pt;
+    font-size: 8.3pt;
     font-weight: 500;
     color: #005ce6;
   }
@@ -129,21 +129,21 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     padding: 0 38px;
   }
   .section {
-    margin-bottom: 12px;
+    margin-bottom: 13.5px;
   }
   .section-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 8.85pt;
+    font-size: 8.35pt;
     font-weight: 700;
     text-transform: uppercase;
-    color: #09090b;
+    color: #005ce6;
     border-left: 3px solid #005ce6;
     padding-left: 8px;
-    margin-bottom: 7.5px;
-    letter-spacing: 0.085em;
-    line-height: 1.25;
+    margin-bottom: 8.5px;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -158,9 +158,9 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     page-break-before: always;
   }
   .summary {
-    font-size: 9.15pt;
-    color: #1e293b;
-    line-height: 1.44;
+    font-size: 8.95pt;
+    color: #334155;
+    line-height: 1.46;
   }
   .skills-list {
     display: block;
@@ -168,17 +168,31 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     page-break-inside: avoid;
   }
   .sk-row {
-    padding: 2.2px 0;
-    font-size: 8.9pt;
-    line-height: 1.38;
-    color: #1e293b;
+    display: grid;
+    grid-template-columns: 146px 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+    padding: 3.2px 0;
+    border-bottom: 0.5px solid #f1f5f9;
+    font-size: 8.6pt;
+    line-height: 1.4;
+    color: #334155;
+  }
+  .sk-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
   .sk-label {
+    font-size: 8.2pt;
     font-weight: 600;
     color: #09090b;
+    letter-spacing: -0.01em;
+  }
+  .sk-items {
+    color: #334155;
   }
   .entry {
-    margin-bottom: 9.5px;
+    margin-bottom: 11px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -186,24 +200,32 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin-bottom: 0;
   }
   .entry-title {
-    font-size: 9.5pt;
-    font-weight: 600;
+    font-size: 9.95pt;
+    font-weight: 700;
     color: #09090b;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
     break-after: avoid;
     page-break-after: avoid;
   }
+  .entry-title__sub {
+    font-size: 9pt;
+    font-weight: 400;
+    color: #475569;
+    letter-spacing: 0;
+  }
   .entry-title a {
+    font-size: 8.4pt;
     color: #005ce6;
     font-weight: 500;
     white-space: nowrap;
   }
   .entry-links {
-    font-size: 8.25pt;
+    font-size: 8pt;
     font-weight: 500;
     color: #005ce6;
-    margin-top: 1.5px;
-    margin-bottom: 2px;
+    margin-top: 2px;
+    margin-bottom: 1.5px;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -217,12 +239,12 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-weight: 400;
   }
   .entry-meta {
-    font-size: 8.2pt;
+    font-size: 7.95pt;
     font-weight: 500;
-    color: #475569;
+    color: #64748b;
     font-style: normal;
-    margin-top: 1px;
-    margin-bottom: 4px;
+    margin-top: 1.5px;
+    margin-bottom: 4.5px;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -231,17 +253,17 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     justify-content: space-between;
     align-items: baseline;
     gap: 14px;
-    font-size: 8.55pt;
-    color: #475569;
-    margin-top: 1px;
-    margin-bottom: 4.5px;
+    font-size: 8.25pt;
+    color: #64748b;
+    margin-top: 2px;
+    margin-bottom: 5px;
   }
   .entry-meta__org {
     font-weight: 500;
-    color: #475569;
+    color: #64748b;
   }
   .entry-meta__when {
-    font-size: 8.35pt;
+    font-size: 8.1pt;
     font-weight: 600;
     color: #334155;
     text-align: right;
@@ -254,10 +276,10 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin: 0;
   }
   .bullets li {
-    margin-bottom: 3px;
-    font-size: 8.9pt;
-    line-height: 1.4;
-    color: #1e293b;
+    margin-bottom: 2.8px;
+    font-size: 8.7pt;
+    line-height: 1.42;
+    color: #334155;
   }
   .bullets li::marker {
     color: #005ce6;
@@ -266,7 +288,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin-bottom: 0;
   }
   .edu-item {
-    margin-bottom: 4px;
+    margin-bottom: 4.5px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -283,11 +305,11 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-weight: 600;
   }
   .edu-title__inst {
-    color: #475569;
+    color: #64748b;
     font-weight: 400;
   }
   .edu-meta {
-    font-size: 8.35pt;
+    font-size: 8.1pt;
     color: #334155;
     font-weight: 600;
     text-align: right;
@@ -297,21 +319,21 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   .cert-list {
     list-style-type: disc;
     padding-left: 16px;
-    margin-top: 6px;
+    margin-top: 6.5px;
   }
   .cert-list li {
-    font-size: 8.75pt;
-    line-height: 1.38;
-    margin-bottom: 2.8px;
-    color: #1e293b;
+    font-size: 8.55pt;
+    line-height: 1.4;
+    margin-bottom: 2.6px;
+    color: #334155;
   }
   .cert-list li::marker {
     color: #005ce6;
   }
   .languages {
-    font-size: 8.95pt;
-    line-height: 1.38;
-    color: #1e293b;
+    font-size: 8.75pt;
+    line-height: 1.4;
+    color: #334155;
     padding-top: 2px;
   }
 `;
@@ -1209,9 +1231,28 @@ const BACKEND_EN = `<!DOCTYPE html>
 </html>`;
 
 function enhanceEditorialHtml(html) {
-  // 1. Experience lines ("Org | Period [(Modality)] | Location"):
+  // 1. Technical skills: convert inline rows into crisp 2-column label/value grid (linear DOM = 100% ATS-safe)
+  let out = html.replace(
+    /<div class="sk-row"><span class="sk-label">([^<]+?):<\/span>\s*([\s\S]*?)<\/div>/g,
+    (_, label, items) => {
+      const cleanItems = items.trim().replace(/\s*\|\s*/g, ' · ');
+      return `<div class="sk-row"><span class="sk-label">${label.trim()}</span><span class="sk-items">${cleanItems}</span></div>`;
+    }
+  );
+
+  // 2. Entry titles: emphasize short primary title in bold black and lighten secondary subtitle/link for clear visual hierarchy
+  out = out.replace(/<div class="entry-title">([\s\S]*?)<\/div>/g, (full, inner) => {
+    const trimmed = inner.trim();
+    const sepIdx = trimmed.indexOf(' - ');
+    if (sepIdx === -1) return full;
+    const primary = trimmed.slice(0, sepIdx).trim();
+    const rest = trimmed.slice(sepIdx + 3).trim();
+    return `<div class="entry-title">${primary} <span class="entry-title__sub">· ${rest}</span></div>`;
+  });
+
+  // 3. Experience lines ("Org | Period [(Modality)] | Location"):
   //    Keep Org + Location (+ optional evening/remote tag) on left; ONLY clean date range aligned on right for crisp vertical symmetry.
-  let out = html.replace(/<div class="entry-meta">([^<]+)<\/div>/g, (full, inner) => {
+  out = out.replace(/<div class="entry-meta">([^<]+)<\/div>/g, (full, inner) => {
     const parts = inner.split(' | ').map((p) => p.trim());
     const looksLikeDateLine =
       parts.length === 3 &&
@@ -1225,7 +1266,7 @@ function enhanceEditorialHtml(html) {
     return `<div class="entry-meta">${inner.replace(/\s*\|\s*/g, ' · ')}</div>`;
   });
 
-  // 2. Education rows ("Degree - <span class='edu-meta'>Institution | Period</span>"):
+  // 4. Education rows ("Degree - <span class='edu-meta'>Institution | Period</span>"):
   //    Keep Degree (bold) + Institution (regular slate) on left; ONLY date range aligned on right for clean symmetry.
   out = out.replace(
     /<div class="edu-title">([^<]+?)\s*-\s*<span class="edu-meta">([^<]+)<\/span><\/div>/g,
