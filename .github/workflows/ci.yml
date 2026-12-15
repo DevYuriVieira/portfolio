@@ -37,7 +37,7 @@ jobs:
           npx tsc --project tsconfig.app.json --noEmit
           npx tsc --project tsconfig.spec.json --noEmit
 
-      - name: Verify CV Assets & Static Configurations
+      - name: Verify CV Assets, LLM Manifests & Static Configurations
         run: |
           for file in \
             src/assets/cv-yuri-vieira-teixeira-pt.pdf \
@@ -46,6 +46,10 @@ jobs:
             src/assets/cv-yuri-vieira-teixeira-backend-en.pdf \
             src/assets/cv-yuri-vieira-teixeira-frontend-pt.pdf \
             src/assets/cv-yuri-vieira-teixeira-frontend-en.pdf \
+            public/llms.txt \
+            public/llms-full.txt \
+            public/robots.txt \
+            public/sitemap.xml \
             vercel.json \
             ngsw-config.json; do
             if [ ! -s "$file" ]; then
@@ -53,12 +57,36 @@ jobs:
               exit 1
             fi
           done
+          node -e '
+            const fs = require("node:fs");
+            const html = fs.readFileSync("src/index.html", "utf8");
+            const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+            if (!match) throw new Error("Missing JSON-LD script block in src/index.html");
+            const parsed = JSON.parse(match[1]);
+            if (!Array.isArray(parsed["@graph"]) || parsed["@graph"].length < 10) {
+              throw new Error("Invalid JSON-LD @graph payload");
+            }
+            const llms = fs.readFileSync("public/llms.txt", "utf8");
+            if (!llms.startsWith("# ") || !llms.includes("## Optional")) {
+              throw new Error("public/llms.txt does not conform to llmstxt.org structure");
+            }
+            console.log(`Verified JSON-LD (${parsed["@graph"].length} nodes) and LLM manifests.`);
+          '
 
       - name: Unit, Property-Based & Architecture Tests (Vitest + Coverage)
         run: npm run test:coverage
 
       - name: Production Build & Bundle Budget Verification
-        run: npm run build
+        run: |
+          npm run build
+          test -s dist/portfolio/browser/llms.txt
+          test -s dist/portfolio/browser/llms-full.txt
+          og_count=$(find dist/portfolio/browser/projects -name index.html | wc -l)
+          echo "Pre-rendered project OG routes: $og_count"
+          if [ "$og_count" -lt 20 ]; then
+            echo "Expected at least 20 pre-rendered /projects/<id>/index.html routes, found $og_count"
+            exit 1
+          fi
 
       - name: Upload Production Bundle Artifact
         uses: actions/upload-artifact@v4
