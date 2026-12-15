@@ -37,11 +37,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
       {
         id: 'senai-faetec-instructor',
-        year: 'Ago – Out 2026 · Dez 2026 – Presente',
+        year: 'Ago 2026 – Presente',
         title: 'Instrutor de Programação & Tecnologia da Informação',
         subtitle: 'Firjan SENAI / FAETEC · Docência Técnica (Noturno · Remoto)',
         description:
-          'Docência em lógica de programação (JavaScript), bancos de dados relacionais (PostgreSQL/DBeaver), POO em Java e APIs RESTful com Spring Boot, além de recontratação remota na Firjan SENAI para Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer).',
+          'Docência em lógica de programação (JavaScript), bancos de dados relacionais (PostgreSQL/DBeaver), POO em Java e APIs RESTful com Spring Boot, além de atuação remota noturna na Firjan SENAI em Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer).',
         tag: 'DOCÊNCIA TÉCNICA · FIRJAN SENAI',
         highlighted: true,
         categoryType: 'career',
@@ -194,11 +194,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
       {
         id: 'senai-faetec-instructor',
-        year: 'Aug – Oct 2026 · Dec 2026 – Present',
+        year: 'Aug 2026 – Present',
         title: 'Programming & IT Instructor',
         subtitle: 'Firjan SENAI / FAETEC · Technical Instruction (Part-Time Evening · Remote)',
         description:
-          'Taught programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), OOP in Java, and RESTful APIs with Spring Boot, followed by remote rehire at Firjan SENAI teaching Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer).',
+          'Technical instruction in programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), OOP in Java, and RESTful APIs with Spring Boot, alongside remote evening instruction at Firjan SENAI in Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer).',
         tag: 'TECHNICAL TEACHING · FIRJAN SENAI',
         highlighted: true,
         categoryType: 'career',
@@ -351,11 +351,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
       {
         id: 'senai-faetec-instructor',
-        year: 'Ago – Oct 2026 · Dic 2026 – Presente',
+        year: 'Ago 2026 – Presente',
         title: 'Instructor de Programación & TI',
         subtitle: 'Firjan SENAI / FAETEC · Docencia Técnica (Nocturno · Remoto)',
         description:
-          'Docencia en lógica de programación (JavaScript), bases de datos relacionales (PostgreSQL/DBeaver), POO en Java y APIs RESTful con Spring Boot, junto con recontratación remota en Firjan SENAI para Sistemas Operativos, Virtualización (VirtualBox), Seguridad de la Información y Fundamentos de Redes (Cisco Packet Tracer).',
+          'Docencia en lógica de programación (JavaScript), bases de datos relacionales (PostgreSQL/DBeaver), POO en Java y APIs RESTful con Spring Boot, junto con docencia remota nocturna en Firjan SENAI en Sistemas Operativos, Virtualización (VirtualBox), Seguridad de la Información y Fundamentos de Redes (Cisco Packet Tracer).',
         tag: 'DOCENCIA TÉCNICA · FIRJAN SENAI',
         highlighted: true,
         categoryType: 'career',

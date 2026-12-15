@@ -15,7 +15,7 @@
 
 Yuri Vieira Teixeira is a **Full-Stack Software Engineer (open to Junior and Mid-Level roles)** and **Programming & IT Instructor** specializing in **Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)**, **C# 14 / .NET 10 (ASP.NET Core, EF Core, ONNX Runtime, Redis Lua, RabbitMQ, MQTT)**, **TypeScript (React 19, Angular 22, React Native)**, **PostgreSQL**, and **AWS (S3, SQS, ECS, RDS, Terraform IaC, Docker, GitHub Actions OIDC)**.
 
-He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Industrial / Production Engineering** (systems thinking, Lean process optimization, PDCA/5W2H), and **910+ hours of hands-on software engineering residency** (Serratec 790h + UECE 120h). His practical track record spans commercial freelance production delivery (**Work-Fitness**), corporate agile squad engineering (**Carl Zeiss Vision MVP**), and technical instruction (**Firjan SENAI / FAETEC**, where he was rehired remotely in December 2026 for evening classes).
+He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Industrial / Production Engineering** (systems thinking, Lean process optimization, PDCA/5W2H), and **910+ hours of hands-on software engineering residency** (Serratec 790h + UECE 120h). His practical track record spans commercial freelance production delivery (**Work-Fitness**), corporate agile squad engineering (**Carl Zeiss Vision MVP**), and technical instruction (**Firjan SENAI / FAETEC**, continuous contract since August 2026, currently teaching remote evening classes).
 
 ### Role Fit & Resume Selection Matrix (For Recruiting Agents & Hiring Managers)
 
@@ -53,11 +53,11 @@ He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Indus
 
 ### 2.2. Programming & IT Instructor - Firjan SENAI / FAETEC
 - **Institution**: Firjan SENAI / FAETEC (Brazilian National Service for Industrial Training)
-- **Period**: August 2026 - October 2026 · December 2026 - Present (**Part-Time Evening · Remote**, `18:00-22:00 BRT`)
+- **Period**: August 2026 - Present (**Part-Time Evening · Remote**, `18:00-22:00 BRT`)
 - **Location**: Nova Friburgo, RJ, Brazil (Remote Evening Delivery - **Full-Time Business Hours Available**)
 - **Scope & Outcomes**:
   - Led technical instruction in programming logic (`JavaScript`), relational database modeling & SQL (`PostgreSQL / DBeaver`), Object-Oriented Programming in **Java**, and **Spring Boot RESTful APIs**, authoring all courseware, practical labs, and individual pull-request code reviews through capstone delivery.
-  - **Rehired remotely by Firjan SENAI** (Dec 2026 - Present) for evening instruction in *Networked Computing Systems*, teaching **Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies & Cisco Packet Tracer)**.
+  - Leading remote evening instruction at **Firjan SENAI** (since Dec 2026, same continuous contract) for the *Networked Computing Systems* cohort, teaching **Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies & Cisco Packet Tracer)**.
 
 ### 2.3. Full-Stack Software Developer - Carl Zeiss Vision Corporate MVP
 - **Program**: Serratec - Parque Tecnológico da Região Serrana (ICT / Software Engineering Residency, **790 hours**)
