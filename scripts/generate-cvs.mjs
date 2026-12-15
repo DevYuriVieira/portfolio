@@ -366,10 +366,10 @@ const FULLSTACK_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação &amp; Tecnologia da Informação - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Out 2026 · Dez 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Condução de formação técnica em lógica de programação (JavaScript), modelagem relacional (<strong>PostgreSQL / DBeaver</strong>), POO em <strong>Java</strong> e <strong>APIs RESTful com Spring Boot</strong>, com autoria integral de apostilas, laboratórios e code reviews até o projeto integrador.</li>
-          <li>Recontratado pela <strong>Firjan SENAI</strong> para docência remota noturna em Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
+          <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
@@ -518,10 +518,10 @@ const FULLSTACK_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Oct 2026 · Dec 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Delivered technical instruction in programming logic (JavaScript), relational database design (<strong>PostgreSQL / DBeaver</strong>), <strong>Java</strong> OOP, and <strong>Spring Boot RESTful APIs</strong>, authoring all courseware, hands-on labs, and individual code reviews through capstone delivery.</li>
-          <li>Rehired by <strong>Firjan SENAI</strong> for remote evening instruction in Networked Computing Systems, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
+          <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
@@ -670,10 +670,10 @@ const FRONTEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação &amp; Tecnologia da Informação - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Out 2026 · Dez 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Ensino prático de lógica com <strong>JavaScript</strong>, integração com <strong>APIs RESTful (Spring Boot)</strong> e PostgreSQL para turma técnica, com autoria de apostilas, laboratórios e revisões individuais de código até o projeto integrador.</li>
-          <li>Recontratado pela <strong>Firjan SENAI</strong> para docência remota noturna em Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer)</strong>.</li>
+          <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
@@ -817,10 +817,10 @@ const FRONTEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Oct 2026 · Dec 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Led hands-on classes in <strong>JavaScript</strong> logic, <strong>Spring Boot RESTful APIs</strong>, and PostgreSQL for a technical cohort, authoring all courseware, lab exercises, and pull-request code reviews through capstone delivery.</li>
-          <li>Rehired by <strong>Firjan SENAI</strong> for remote evening instruction in Networked Computing Systems, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer)</strong>.</li>
+          <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
@@ -963,10 +963,10 @@ const BACKEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação Back-End &amp; TI - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Out 2026 · Dez 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Docência prática em POO com <strong>Java</strong>, <strong>APIs RESTful em Spring Boot</strong>, modelagem relacional 3FN em <strong>PostgreSQL / DBeaver</strong> e lógica de programação, incluindo autoria de apostilas, laboratórios SQL e code reviews individuais.</li>
-          <li>Recontratado pela <strong>Firjan SENAI</strong> para docência remota noturna em Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
+          <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
@@ -1110,10 +1110,10 @@ const BACKEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Back-End Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Oct 2026 · Dec 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Practical instruction in <strong>Java</strong> OOP, layered <strong>Spring Boot RESTful APIs</strong>, 3NF relational modeling in <strong>PostgreSQL / DBeaver</strong>, and programming logic, authoring study guides, SQL labs, and individual code reviews.</li>
-          <li>Rehired by <strong>Firjan SENAI</strong> for remote evening instruction in Networked Computing Systems, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
+          <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
         </ul>
       </div>
 
