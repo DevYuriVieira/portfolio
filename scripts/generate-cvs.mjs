@@ -169,7 +169,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   }
   .sk-row {
     display: grid;
-    grid-template-columns: 146px 1fr;
+    grid-template-columns: 156px 1fr;
     column-gap: 12px;
     align-items: baseline;
     padding: 3.2px 0;
@@ -371,8 +371,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Back-End &amp; Arquitetura:</span> Java 17/21 | Spring Boot (Security, WebFlux, Data JPA / Hibernate) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | Node.js | RESTful APIs | Microservices | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
         <div class="sk-row"><span class="sk-label">Front-End &amp; Mobile:</span> TypeScript | JavaScript (ES6+) | React | Angular (Signals, Zoneless, RxJS, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 | CSS3 / SCSS | TanStack Query | Acessibilidade WCAG 2.1 AA</div>
-        <div class="sk-row"><span class="sk-label">Bancos de Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Otimização SQL) | MySQL | SQLite | Redis (Cache &amp; Locks) | RabbitMQ | AWS SQS / DLQ | Transactional Outbox | WebSockets / SSE / SignalR</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Qualidade (QA):</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
+        <div class="sk-row"><span class="sk-label">Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Otimização SQL) | MySQL | SQLite | Redis (Cache &amp; Locks) | RabbitMQ | AWS SQS / DLQ | Transactional Outbox | WebSockets / SSE / SignalR</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
       </div>
     </section>
 
@@ -524,7 +524,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Back-End &amp; Architecture:</span> Java 17/21 | Spring Boot (Security, WebFlux, Data JPA / Hibernate) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | Node.js | RESTful APIs | Microservices | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
         <div class="sk-row"><span class="sk-label">Front-End &amp; Mobile:</span> TypeScript | JavaScript (ES6+) | React | Angular (Signals, Zoneless, RxJS, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 | CSS3 / SCSS | TanStack Query | WCAG 2.1 AA Accessibility</div>
         <div class="sk-row"><span class="sk-label">Databases &amp; Messaging:</span> PostgreSQL (3NF Modeling, Row-Level Security, Query Optimization) | MySQL | SQLite | Redis (Caching &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | Transactional Outbox | WebSockets / SSE / SignalR</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Quality (QA):</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
       </div>
     </section>
 
@@ -675,8 +675,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Linguagens &amp; UI Core:</span> TypeScript | JavaScript (ES6+) | HTML5 Semântico | CSS3 / SCSS | CSS Modules | Styled Components | Responsive Design | Design Systems</div>
         <div class="sk-row"><span class="sk-label">Frameworks &amp; Mobile:</span> React | Angular (Signals, Zoneless, OnPush, RxJS, PWA) | React Native (Expo) | Three.js / React Three Fiber | TanStack Query | Zustand | React Hook Form &amp; Zod | Vite</div>
-        <div class="sk-row"><span class="sk-label">Qualidade, Performance &amp; A11y:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | WCAG 2.1 AA/AAA | VLibras | Core Web Vitals (RUM) | Google Lighthouse | SSR / Prerendering</div>
-        <div class="sk-row"><span class="sk-label">Integração, DevOps &amp; Back-End:</span> Consumo de APIs RESTful | Server-Sent Events (SSE) | WebSockets / SignalR | OAuth 2.0 / OIDC | Java (Spring Boot) | C# (.NET) | Git &amp; GitHub Actions (CI/CD) | Docker | Clean Architecture</div>
+        <div class="sk-row"><span class="sk-label">QA, Performance &amp; A11y:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | WCAG 2.1 AA/AAA | VLibras | Core Web Vitals (RUM) | Google Lighthouse | SSR / Prerendering</div>
+        <div class="sk-row"><span class="sk-label">APIs, DevOps &amp; Back-End:</span> Consumo de APIs RESTful | Server-Sent Events (SSE) | WebSockets / SignalR | OAuth 2.0 / OIDC | Java (Spring Boot) | C# (.NET) | Git &amp; GitHub Actions (CI/CD) | Docker | Clean Architecture</div>
       </div>
     </section>
 
@@ -822,7 +822,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Languages &amp; UI Core:</span> TypeScript | JavaScript (ES6+) | Semantic HTML5 | CSS3 / SCSS | CSS Modules | Styled Components | Responsive Design | Design Systems</div>
         <div class="sk-row"><span class="sk-label">Frameworks &amp; Mobile:</span> React | Angular (Signals, Zoneless, OnPush, RxJS, PWA) | React Native (Expo) | Three.js / React Three Fiber | TanStack Query | Zustand | React Hook Form &amp; Zod | Vite</div>
-        <div class="sk-row"><span class="sk-label">Quality, Performance &amp; A11y:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | WCAG 2.1 AA/AAA | VLibras | Core Web Vitals (RUM) | Google Lighthouse | SSR / Prerendering</div>
+        <div class="sk-row"><span class="sk-label">QA, Performance &amp; A11y:</span> Vitest | Jest | Playwright (E2E) | Cypress | Axe-Core | WCAG 2.1 AA/AAA | VLibras | Core Web Vitals (RUM) | Google Lighthouse | SSR / Prerendering</div>
         <div class="sk-row"><span class="sk-label">APIs, DevOps &amp; Back-End:</span> RESTful API Integration | Server-Sent Events (SSE) | WebSockets / SignalR | OAuth 2.0 / OIDC | Java (Spring Boot) | C# (.NET) | Git &amp; GitHub Actions (CI/CD) | Docker | Clean Architecture</div>
       </div>
     </section>
@@ -969,7 +969,7 @@ const BACKEND_PT = `<!DOCTYPE html>
       <div class="skills-list">
         <div class="sk-row"><span class="sk-label">Linguagens &amp; Frameworks:</span> Java 17/21 (Virtual Threads) | Spring Boot (Security, Data JPA / Hibernate, WebFlux, Validation) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | SQL | TypeScript</div>
         <div class="sk-row"><span class="sk-label">Arquitetura &amp; Segurança:</span> RESTful APIs | Microservices &amp; Monólitos Modulares | Clean &amp; Hexagonal Architecture | DDD | SOLID | Padrões Saga &amp; Outbox | OAuth 2.0 / Keycloak OIDC | JWT RBAC | OpenAPI / Swagger</div>
-        <div class="sk-row"><span class="sk-label">Bancos de Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Particionamento, SKIP LOCKED) | MySQL | SQLite (WAL) | Redis (Cache &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | MQTT</div>
+        <div class="sk-row"><span class="sk-label">Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Particionamento, SKIP LOCKED) | MySQL | SQLite (WAL) | Redis (Cache &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | MQTT</div>
         <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Qualidade:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | OpenTelemetry</div>
       </div>
     </section>
