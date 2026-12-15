@@ -200,7 +200,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Adotar o Vitest com execução ESM pura, cobrindo lógica de domínio, grafos de signals reativos, interações de acessibilidade (foco, regiões ARIA live) e catálogos de internacionalização com zero testes instáveis (flaky).',
       consequences: {
         positive: [
-          'Feedback rápido em 32+ suítes unitárias e baseadas em propriedades no Vitest',
+          'Feedback rápido em 38 suítes unitárias e baseadas em propriedades no Vitest (202 testes)',
           'Suítes E2E no Playwright cobrindo fluxos reais, auditoria Axe-core WCAG 2.1 AA, segurança, PWA e regressão visual',
           'Isolamento estrito de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
           'Validação determinística executada no CI (GitHub Actions) antes de qualquer merge',
@@ -382,7 +382,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Enforce Vitest with pure ESM execution, covering domain logic, reactive signal graphs, accessibility interactions (keyboard traps, ARIA live regions), and internationalization catalogs with zero flaky tests.',
       consequences: {
         positive: [
-          'Fast feedback across 32+ Vitest unit and property-based test suites',
+          'Fast feedback across 38 Vitest unit and property-based test suites (202 tests)',
           'Playwright E2E suites covering real user flows, Axe-core WCAG 2.1 AA audits, security, PWA, and visual regression',
           'Strict isolation of browser APIs (PerformanceObserver, WebGL, ServiceWorker)',
           'Deterministic checks enforced in GitHub Actions CI before any merge',
@@ -564,7 +564,7 @@ export const PORTFOLIO_ADRS_I18N: Record<SupportedLang, readonly AdrRecord[]> = 
         'Aplicar Vitest con ejecución ESM pura, cubriendo lógica de dominio, grafos de signals reactivos, interacciones de accesibilidad (foco, regiones ARIA live) e internacionalización con cero pruebas inestables.',
       consequences: {
         positive: [
-          'Ciclo rápido de ejecución en más de 32 suites unitarias y basadas en propiedades con Vitest',
+          'Ciclo rápido de ejecución en 38 suites unitarias y basadas en propiedades con Vitest (202 pruebas)',
           'Suites E2E en Playwright cubriendo flujos reales, auditoría Axe-core WCAG 2.1 AA, seguridad, PWA y regresión visual',
           'Aislamiento estricto de APIs de navegador (PerformanceObserver, WebGL, ServiceWorker)',
           'Validación determinista ejecutada en GitHub Actions CI antes de cada merge',
