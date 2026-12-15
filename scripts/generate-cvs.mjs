@@ -117,8 +117,8 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-weight: 400;
   }
   .header__links {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 8.1pt;
+    font-size: 8.45pt;
+    font-weight: 500;
     color: #005ce6;
   }
   .header__sep {
@@ -199,9 +199,8 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     white-space: nowrap;
   }
   .entry-links {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 7.9pt;
-    font-weight: 400;
+    font-size: 8.25pt;
+    font-weight: 500;
     color: #005ce6;
     margin-top: 1.5px;
     margin-bottom: 2px;
@@ -218,8 +217,8 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-weight: 400;
   }
   .entry-meta {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 7.55pt;
+    font-size: 8.2pt;
+    font-weight: 500;
     color: #475569;
     font-style: normal;
     margin-top: 1px;
@@ -231,23 +230,23 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
-    font-family: 'Geist', sans-serif;
-    font-size: 8.45pt;
-    color: #334155;
+    gap: 14px;
+    font-size: 8.55pt;
+    color: #475569;
     margin-top: 1px;
-    margin-bottom: 4px;
+    margin-bottom: 4.5px;
   }
   .entry-meta__org {
     font-weight: 500;
-    color: #334155;
+    color: #475569;
   }
   .entry-meta__when {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 7.75pt;
-    color: #475569;
+    font-size: 8.35pt;
+    font-weight: 600;
+    color: #334155;
     text-align: right;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .bullets {
     list-style-type: disc;
@@ -275,21 +274,25 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 10px;
-    font-size: 9pt;
-    font-weight: 600;
+    gap: 12px;
+    font-size: 8.95pt;
     color: #09090b;
   }
   .edu-title__left {
     color: #09090b;
+    font-weight: 600;
   }
-  .edu-meta {
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 7.75pt;
+  .edu-title__inst {
     color: #475569;
     font-weight: 400;
+  }
+  .edu-meta {
+    font-size: 8.35pt;
+    color: #334155;
+    font-weight: 600;
     text-align: right;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .cert-list {
     list-style-type: disc;
@@ -1206,25 +1209,32 @@ const BACKEND_EN = `<!DOCTYPE html>
 </html>`;
 
 function enhanceEditorialHtml(html) {
-  // 1. Split experience metadata lines ("Org | Date Range | Location") into clean left/right editorial alignment
+  // 1. Experience lines ("Org | Period [(Modality)] | Location"):
+  //    Keep Org + Location (+ optional evening/remote tag) on left; ONLY clean date range aligned on right for crisp vertical symmetry.
   let out = html.replace(/<div class="entry-meta">([^<]+)<\/div>/g, (full, inner) => {
     const parts = inner.split(' | ').map((p) => p.trim());
     const looksLikeDateLine =
       parts.length === 3 &&
       /\b202\d\b|Atual|Present/i.test(parts[1]);
     if (looksLikeDateLine) {
-      return `<div class="entry-meta--split"><span class="entry-meta__org">${parts[0]}</span><span class="entry-meta__when">${parts[1]} · ${parts[2]}</span></div>`;
+      const parenMatch = parts[1].match(/^(.+?)\s*(\([^)]+\))$/);
+      const pureDate = parenMatch ? parenMatch[1].trim() : parts[1];
+      const extraTag = parenMatch ? ` ${parenMatch[2]}` : '';
+      return `<div class="entry-meta--split"><span class="entry-meta__org">${parts[0]} · ${parts[2]}${extraTag}</span><span class="entry-meta__when">${pureDate}</span></div>`;
     }
-    // Tech stack subtitle: replace heavy pipes with crisp middots
     return `<div class="entry-meta">${inner.replace(/\s*\|\s*/g, ' · ')}</div>`;
   });
 
-  // 2. Align education rows: degree on left, institution & dates on right
+  // 2. Education rows ("Degree - <span class='edu-meta'>Institution | Period</span>"):
+  //    Keep Degree (bold) + Institution (regular slate) on left; ONLY date range aligned on right for clean symmetry.
   out = out.replace(
     /<div class="edu-title">([^<]+?)\s*-\s*<span class="edu-meta">([^<]+)<\/span><\/div>/g,
     (_, degree, meta) => {
-      const cleanedMeta = meta.replace(/\s*\|\s*/g, ' · ');
-      return `<div class="edu-title"><span class="edu-title__left">${degree.trim()}</span><span class="edu-meta">${cleanedMeta}</span></div>`;
+      const metaParts = meta.split(' | ').map((p) => p.trim());
+      if (metaParts.length === 2) {
+        return `<div class="edu-title"><span class="edu-title__left">${degree.trim()} <span class="edu-title__inst">· ${metaParts[0]}</span></span><span class="edu-meta">${metaParts[1]}</span></div>`;
+      }
+      return `<div class="edu-title"><span class="edu-title__left">${degree.trim()}</span><span class="edu-meta">${meta.replace(/\s*\|\s*/g, ' · ')}</span></div>`;
     }
   );
 
