@@ -32,6 +32,21 @@
             <span>{{ labels().adrBtnText }}</span>
           </button>
 
+          <a href="/llms.txt"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__llms-link"
+            [attr.aria-label]="labels().llmsBtnAria">
+            <svg class="footer__adr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v3" />
+              <path d="M12 18v3" />
+              <path d="M3 12h3" />
+              <path d="M18 12h3" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            <span>{{ labels().llmsBtnText }}</span>
+          </a>
+
           <a href="https://github.com/DevYuriVieira/portfolio"
             target="_blank"
             rel="noopener noreferrer"

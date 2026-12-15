@@ -317,6 +317,29 @@ export class CommandPalette {
         },
       },
       {
+        id: 'action-adrs',
+        group: 'actions',
+        icon: 'case',
+        label: t('Architecture Decisions (ADRs)', 'Decisões de Arquitetura (ADRs)', 'Decisiones de Arquitectura (ADRs)'),
+        hint: 'ADR-001–006',
+        keywords: 'adr rfc architecture decisions decisoes arquitetura signals webgl pwa',
+        run: () => {
+          this.close();
+          if (isPlatformBrowser(this.platformId)) {
+            window.dispatchEvent(new CustomEvent('portfolio:open-adr'));
+          }
+        },
+      },
+      {
+        id: 'action-llms',
+        group: 'actions',
+        icon: 'external',
+        label: t('LLM Technical Dossier (llms-full.txt)', 'Dossiê Técnico LLM (llms-full.txt)', 'Dossier Técnico LLM (llms-full.txt)'),
+        hint: '/llms-full.txt',
+        keywords: 'llm llms txt ai context dossier recruiter agent markdown',
+        run: () => this.openExternal('/llms-full.txt'),
+      },
+      {
         id: 'lang-pt',
         group: 'language',
         icon: 'globe',

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  HostListener,
   computed,
   inject,
   signal,
@@ -28,6 +29,8 @@ interface FooterLabels {
   readonly badgeSignalsLabel: string;
   readonly adrBtnText: string;
   readonly adrBtnAria: string;
+  readonly llmsBtnText: string;
+  readonly llmsBtnAria: string;
   readonly telemetryBtnText: string;
   readonly telemetryBtnAria: string;
   readonly telemetryBtnTitle: string;
@@ -71,6 +74,8 @@ export class FooterComponent {
       badgeSignalsLabel: 'OnPush Change Detection & @defer',
       adrBtnText: 'Architecture Decisions (ADRs)',
       adrBtnAria: 'Architecture Decisions (ADRs) - Open modal',
+      llmsBtnText: 'llms.txt',
+      llmsBtnAria: 'Open machine-readable LLM context manifest (llms.txt)',
       telemetryBtnText: 'Runtime Metrics',
       telemetryBtnAria: 'Open browser runtime metrics and Web Vitals inspector',
       telemetryBtnTitle: 'Inspect live browser Core Web Vitals and diagnostics',
@@ -96,6 +101,8 @@ export class FooterComponent {
       badgeSignalsLabel: 'Detecção OnPush & @defer',
       adrBtnText: 'Decisões de Arquitetura (ADRs)',
       adrBtnAria: 'Decisões de Arquitetura (ADRs) - Abrir modal',
+      llmsBtnText: 'llms.txt',
+      llmsBtnAria: 'Abrir manifesto técnico para LLMs e agentes (llms.txt)',
       telemetryBtnText: 'Métricas de Runtime',
       telemetryBtnAria: 'Abrir inspetor de métricas de runtime e Core Web Vitals',
       telemetryBtnTitle: 'Inspecionar Core Web Vitals e diagnósticos do navegador',
@@ -121,6 +128,8 @@ export class FooterComponent {
       badgeSignalsLabel: 'Detección OnPush & @defer',
       adrBtnText: 'Decisiones de Arquitectura (ADRs)',
       adrBtnAria: 'Decisiones de Arquitectura (ADRs) - Abrir modal',
+      llmsBtnText: 'llms.txt',
+      llmsBtnAria: 'Abrir manifiesto técnico para LLMs y agentes (llms.txt)',
       telemetryBtnText: 'Métricas de Runtime',
       telemetryBtnAria: 'Abrir inspector de métricas de runtime y Core Web Vitals',
       telemetryBtnTitle: 'Inspeccionar Core Web Vitals y diagnósticos del navegador',
@@ -130,6 +139,11 @@ export class FooterComponent {
   readonly labels = computed<FooterLabels>(() =>
     this.labelsI18n[this.i18n.currentLang()] ?? this.labelsI18n['pt-BR']
   );
+
+  @HostListener('window:portfolio:open-adr')
+  onOpenAdrEvent(): void {
+    this.openAdrModal();
+  }
 
   openAdrModal(): void {
     this.isAdrModalOpen.set(true);

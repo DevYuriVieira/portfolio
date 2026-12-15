@@ -63,5 +63,11 @@ describe('CommandPalette', () => {
 
     component.query.set('terraform');
     expect(component.filteredItems().some((m) => m.id === 'case-ledgerpulse')).toBe(true);
+
+    component.query.set('adr');
+    expect(component.filteredItems().some((m) => m.id === 'action-adrs')).toBe(true);
+
+    component.query.set('llms');
+    expect(component.filteredItems().some((m) => m.id === 'action-llms')).toBe(true);
   });
 });

@@ -54,11 +54,19 @@ describe('FooterComponent', () => {
     const rumPill = compiled.querySelector('.footer__rum-pill');
     const eventsPill = compiled.querySelector('.footer__analytics-pill');
     const adrBtn = compiled.querySelector('.footer__adr-btn');
+    const llmsLink = compiled.querySelector('.footer__llms-link');
 
     expect(rumPill).toBeTruthy();
     expect(eventsPill).toBeNull();
     expect(adrBtn).toBeTruthy();
+    expect(llmsLink?.getAttribute('href')).toBe('/llms.txt');
     expect(component.isAdrModalOpen()).toBe(false);
+  });
+
+  it('should open ADR modal when window receives portfolio:open-adr event', () => {
+    expect(component.isAdrModalOpen()).toBe(false);
+    window.dispatchEvent(new CustomEvent('portfolio:open-adr'));
+    expect(component.isAdrModalOpen()).toBe(true);
   });
 
   it('should toggle ADR modal state', async () => {
