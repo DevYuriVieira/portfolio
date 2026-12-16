@@ -31,7 +31,7 @@ const MARQUEE_I18N: Record<SupportedLang, MarqueeI18n> = {
       { label: 'ONNX Runtime · Three.js' },
       { label: 'OpenTelemetry · Jaeger' },
       { label: 'Vitest · Playwright · xUnit · JUnit 5' },
-      { label: '2.100+ Testes Automatizados', accent: true },
+      { label: '1.900+ Testes Automatizados', accent: true },
     ],
   },
   en: {
@@ -52,7 +52,7 @@ const MARQUEE_I18N: Record<SupportedLang, MarqueeI18n> = {
       { label: 'ONNX Runtime · Three.js' },
       { label: 'OpenTelemetry · Jaeger' },
       { label: 'Vitest · Playwright · xUnit · JUnit 5' },
-      { label: '2,100+ Automated Tests', accent: true },
+      { label: '1,900+ Automated Tests', accent: true },
     ],
   },
   es: {
@@ -73,7 +73,7 @@ const MARQUEE_I18N: Record<SupportedLang, MarqueeI18n> = {
       { label: 'ONNX Runtime · Three.js' },
       { label: 'OpenTelemetry · Jaeger' },
       { label: 'Vitest · Playwright · xUnit · JUnit 5' },
-      { label: '2.100+ Pruebas Automatizadas', accent: true },
+      { label: '1.900+ Pruebas Automatizadas', accent: true },
     ],
   },
 };

@@ -20,16 +20,16 @@ describe('TechMarquee', () => {
     expect(el.textContent).toContain('TECNOLOGIAS PRINCIPAIS');
     expect(el.textContent).toContain('PostgreSQL 16/17/18 (RLS)');
     expect(el.textContent).toContain('AWS (S3 · SQS · ECS) · Terraform');
-    expect(el.textContent).toContain('2.100+ Testes Automatizados');
+    expect(el.textContent).toContain('1.900+ Testes Automatizados');
 
     i18n.setLang('en');
     fixture.detectChanges();
     expect(el.textContent).toContain('CORE TECHNOLOGIES');
-    expect(el.textContent).toContain('2,100+ Automated Tests');
+    expect(el.textContent).toContain('1,900+ Automated Tests');
 
     i18n.setLang('es');
     fixture.detectChanges();
     expect(el.textContent).toContain('TECNOLOGÍAS PRINCIPALES');
-    expect(el.textContent).toContain('2.100+ Pruebas Automatizadas');
+    expect(el.textContent).toContain('1.900+ Pruebas Automatizadas');
   });
 });

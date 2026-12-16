@@ -214,7 +214,7 @@ const html = `<!doctype html>
 
       <div class="metrics">
         <div class="metric-card">
-          <div class="metric-val">2,100+</div>
+          <div class="metric-val">1,900+</div>
           <div class="metric-lbl">Automated Tests</div>
         </div>
         <div class="metric-card">
