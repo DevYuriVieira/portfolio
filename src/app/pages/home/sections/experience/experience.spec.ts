@@ -86,8 +86,11 @@ describe('ExperienceSection', () => {
 
   it('should filter milestones by career vs academic tracks and render verified certifications strip', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('Cloud Aplicada (30h)');
+    expect(compiled.textContent).toContain('Cloud Aplicada');
     expect(compiled.textContent).toContain('Venturus');
+    expect(compiled.textContent).toContain('Lean Six Sigma White Belt');
+    expect(compiled.querySelectorAll('.experience__cert-card').length).toBe(6);
+    expect(compiled.querySelectorAll('.experience__cert-badge').length).toBe(6);
 
     component.setTrackFilter('career');
     fixture.detectChanges();

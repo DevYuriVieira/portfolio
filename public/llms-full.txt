@@ -222,14 +222,14 @@ Yuri treats AI as a high-velocity **engineering co-worker**, never as a substitu
 
 ### Technical & Process Certifications
 - **Product Owner & Scrum Master (Scrum Fundamentals)** - FEST / T2M (2026)
-- **Applied Cloud Computing** - Venturus
-- **Software Testing Fundamentals** - Instituto de Pesquisas Eldorado
-- **Advanced SQL** - Instituto Matera
-- **Python & Django Full-Stack** - Senac RJ
-- **Front-End Web Development with AI** - Senac RJ
-- **Philips Full-Stack Developer Bootcamp** - Digital Innovation One (DIO)
-- **Lean Six Sigma White Belt** - Frons
-- **English Program Completed (B2+)** - Wizard by Pearson
+- **Applied Cloud Computing** - Venturus (2026)
+- **Software Testing Fundamentals** - Instituto de Pesquisas Eldorado (2026)
+- **Advanced SQL** - Instituto Matera (2025)
+- **Python & Django Full-Stack** - Senac RJ (2025)
+- **Front-End Web Development with AI** - Senac RJ (2025)
+- **Philips Full-Stack Developer Bootcamp** - Digital Innovation One (DIO, 2025)
+- **Lean Six Sigma White Belt** - Frons (2024)
+- **English Program Completed (B2+)** - Wizard by Pearson (2022)
 
 ---
 

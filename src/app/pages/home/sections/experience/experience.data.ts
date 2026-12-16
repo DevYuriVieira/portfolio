@@ -122,10 +122,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     ],
     certifications: [
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
-      { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
-      { id: 'eldorado-qa', title: 'Teste de Software (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'matera-sql', title: 'SQL Avançado', issuer: 'Instituto Matera' },
-      { id: 'wizard-en', title: 'Inglês Completo', issuer: 'Wizard by Pearson' },
+      { id: 'venturus-cloud', title: 'Cloud Aplicada', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Fundamentos em Teste de Software', issuer: 'Instituto Eldorado', badge: '2026' },
+      { id: 'matera-sql', title: 'SQL Avançado', issuer: 'Instituto Matera', badge: '2025' },
+      { id: 'frons-lss', title: 'Lean Six Sigma White Belt', issuer: 'Frons', badge: '2024' },
+      { id: 'wizard-en', title: 'Inglês Completo (B2+)', issuer: 'Wizard by Pearson', badge: '2022' },
     ],
     currentFocus: {
       statusBadge: 'APROFUNDAMENTO CONTÍNUO & ESCALA',
@@ -279,10 +280,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     ],
     certifications: [
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
-      { id: 'venturus-cloud', title: 'Applied Cloud (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
-      { id: 'eldorado-qa', title: 'Software Testing (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'matera-sql', title: 'Advanced SQL', issuer: 'Instituto Matera' },
-      { id: 'wizard-en', title: 'English Program', issuer: 'Wizard by Pearson' },
+      { id: 'venturus-cloud', title: 'Applied Cloud Computing', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Software Testing Fundamentals', issuer: 'Instituto Eldorado', badge: '2026' },
+      { id: 'matera-sql', title: 'Advanced SQL', issuer: 'Instituto Matera', badge: '2025' },
+      { id: 'frons-lss', title: 'Lean Six Sigma White Belt', issuer: 'Frons', badge: '2024' },
+      { id: 'wizard-en', title: 'English Program (B2+)', issuer: 'Wizard by Pearson', badge: '2022' },
     ],
     currentFocus: {
       statusBadge: 'CONTINUOUS SPECIALIZATION & SCALE',
@@ -436,10 +438,11 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
     ],
     certifications: [
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
-      { id: 'venturus-cloud', title: 'Cloud Aplicada (30h)', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
-      { id: 'eldorado-qa', title: 'Pruebas de Software (24h)', issuer: 'Instituto Eldorado' },
-      { id: 'matera-sql', title: 'SQL Avanzado', issuer: 'Instituto Matera' },
-      { id: 'wizard-en', title: 'Inglés Completo', issuer: 'Wizard by Pearson' },
+      { id: 'venturus-cloud', title: 'Cloud Aplicada', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
+      { id: 'eldorado-qa', title: 'Fundamentos de Pruebas de Software', issuer: 'Instituto Eldorado', badge: '2026' },
+      { id: 'matera-sql', title: 'SQL Avanzado', issuer: 'Instituto Matera', badge: '2025' },
+      { id: 'frons-lss', title: 'Lean Six Sigma White Belt', issuer: 'Frons', badge: '2024' },
+      { id: 'wizard-en', title: 'Inglés Completo (B2+)', issuer: 'Wizard by Pearson', badge: '2022' },
     ],
     currentFocus: {
       statusBadge: 'ESPECIALIZACIÓN CONTINUA & ESCALA',
