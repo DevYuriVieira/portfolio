@@ -18,13 +18,13 @@
           <div class="contact__card-header">
             <span class="contact__card-label">{{ data().labels.emailLabel }}</span>
             <app-heading level="h3" size="h3" class="contact__email">
-              <a [href]="mailtoUrl" class="contact__email-link" title="Email Yuri Vieira">
+              <a [href]="mailtoUrl" class="contact__email-link" [attr.title]="data().labels.sendEmailAria">
                 {{ data().info.email }}
               </a>
             </app-heading>
             <div class="contact__email-actions">
               <app-button variant="primary" [href]="mailtoUrl"
-                ariaLabel="Send email to Yuri Vieira">
+                [ariaLabel]="data().labels.sendEmailAria">
                 {{ data().labels.sendEmail }}
               </app-button>
 

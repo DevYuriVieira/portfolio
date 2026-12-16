@@ -8,6 +8,7 @@ interface ContactI18n extends ContactSectionData {
     availabilityLabel: string;
     socialLabel: string;
     sendEmail: string;
+    sendEmailAria: string;
     copyEmail: string;
     copied: string;
     whatsappCta: string;
@@ -47,6 +48,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       availabilityLabel: '03 // DISPONIBILIDADE PROFISSIONAL',
       socialLabel: '04 // REDES & LINKS',
       sendEmail: 'Enviar E-mail ↗',
+      sendEmailAria: 'Enviar e-mail direto para Yuri Vieira',
       copyEmail: 'Copiar E-mail',
       copied: '✓ Copiado!',
       whatsappCta: 'Chamar no WhatsApp ↗',
@@ -85,6 +87,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       availabilityLabel: '03 // PROFESSIONAL AVAILABILITY',
       socialLabel: '04 // SOCIAL & LINKS',
       sendEmail: 'Send Email ↗',
+      sendEmailAria: 'Send direct email to Yuri Vieira',
       copyEmail: 'Copy Email',
       copied: '✓ Copied!',
       whatsappCta: 'Message on LinkedIn ↗',
@@ -123,6 +126,7 @@ const CONTACT_I18N: Record<SupportedLang, ContactI18n> = {
       availabilityLabel: '03 // DISPONIBILIDAD PROFESIONAL',
       socialLabel: '04 // REDES & ENLACES',
       sendEmail: 'Enviar Correo ↗',
+      sendEmailAria: 'Enviar correo directo a Yuri Vieira',
       copyEmail: 'Copiar Correo',
       copied: '✓ ¡Copiado!',
       whatsappCta: 'Escribir por LinkedIn ↗',
