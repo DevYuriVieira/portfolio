@@ -22,9 +22,10 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
 
     it('should inject valid JSON-LD structured data', () => {
       cy.get('script[type="application/ld+json"]').should('exist').then(($script) => {
-        const text = $script.text();
-        expect(text).to.include('Yuri Vieira');
-        expect(text).to.include('https://devyurivieira.vercel.app/');
+        const parsed = JSON.parse($script.text()) as { '@graph'?: Array<{ '@type'?: string; name?: string }> };
+        expect(parsed['@graph']).to.be.an('array').and.have.length.at.least(12);
+        const person = parsed['@graph']!.find((n) => n['@type'] === 'Person');
+        expect(person?.name).to.include('Yuri Vieira');
       });
     });
   });
@@ -48,13 +49,18 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
   });
 
   context('3. Hero Section Actions', () => {
-    it('should render hero name, eyebrow, and action buttons', () => {
+    it('should render hero availability pill, name, metrics, and CV dropdown', () => {
+      cy.get('#top .hero__status-pill').should('be.visible').and('contain.text', 'Júnior & Pleno');
       cy.get('#top .hero__name').should('contain.text', 'Yuri Vieira');
+      cy.get('#top .hero__metrics').should('contain.text', '1.900+');
       cy.get('#top .hero__actions app-button button').should('be.visible');
       cy.get('#top .hero__actions a.hero__cv-main-btn')
         .should('be.visible')
         .and('have.attr', 'target', '_blank')
         .and('have.attr', 'href').and('match', /\.pdf$/i);
+
+      cy.get('#top .hero__cv-trigger-btn').click();
+      cy.get('#top .hero__cv-menu-item').should('have.length', 3);
     });
   });
 
@@ -122,12 +128,15 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
   });
 
   context('8. Internationalization (i18n)', () => {
-    it('should toggle interface language between Portuguese and English', () => {
+    it('should toggle interface language across Portuguese, English, and Spanish', () => {
       cy.get('.header__lang-btn[aria-label="English (US)"]').click();
-      cy.get('#about .about__title').should('contain.text', 'Software Engineering & Systems Thinking');
+      cy.get('.hero__actions app-button').first().should('contain.text', 'View projects');
+
+      cy.get('.header__lang-btn[aria-label="Español"]').click();
+      cy.get('.hero__actions app-button').first().should('contain.text', 'Ver proyectos');
 
       cy.get('.header__lang-btn[aria-label="Português (Brasil)"]').click();
-      cy.get('#about .about__title').should('contain.text', 'Engenharia de Software & Visão Sistêmica');
+      cy.get('.hero__actions app-button').first().should('contain.text', 'Ver projetos');
     });
 
     it('should update metadata after switching language', () => {

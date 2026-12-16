@@ -1,6 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const hydrateDeferredSections = async (page: import('@playwright/test').Page): Promise<void> => {
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent('portfolio:hydrate-sections')));
+};
+
 test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
 
   test.beforeEach(async ({ page }) => {
@@ -36,8 +40,47 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       const jsonLd = page.locator('script[type="application/ld+json"]');
       await expect(jsonLd).toBeAttached();
       const content = await jsonLd.innerText();
-      expect(content).toContain('Yuri Vieira');
-      expect(content).toContain('https://devyurivieira.vercel.app/');
+      const parsed = JSON.parse(content) as { '@graph'?: Array<{ '@type'?: string; name?: string }> };
+      expect(Array.isArray(parsed['@graph'])).toBe(true);
+      expect(parsed['@graph']!.length).toBeGreaterThanOrEqual(12);
+      expect(parsed['@graph']!.some((node) => node['@type'] === 'Person' && node.name?.includes('Yuri Vieira'))).toBe(true);
+    });
+
+    test('should serve LLM manifests, SEO files, and all 6 CV PDFs with HTTP 200', async ({ request }) => {
+      test.skip(!process.env['PLAYWRIGHT_PROD_DIST'], 'Static asset contract runs against production dist');
+
+      const llmsRes = await request.get('/llms.txt');
+      expect(llmsRes.ok()).toBe(true);
+      const llmsText = await llmsRes.text();
+      expect(llmsText.startsWith('# ')).toBe(true);
+      expect(llmsText).toContain('## Optional');
+      expect(llmsText).not.toContain('\u2014');
+
+      const llmsFullRes = await request.get('/llms-full.txt');
+      expect(llmsFullRes.ok()).toBe(true);
+      const llmsFullText = await llmsFullRes.text();
+      expect(llmsFullText).toContain('1,952+');
+      expect(llmsFullText).not.toContain('\u2014');
+
+      for (const seoPath of ['/robots.txt', '/sitemap.xml']) {
+        const res = await request.get(seoPath);
+        expect(res.ok(), `Expected ${seoPath} to return 200`).toBe(true);
+      }
+
+      const cvPaths = [
+        '/assets/cv-yuri-vieira-teixeira-pt.pdf',
+        '/assets/cv-yuri-vieira-teixeira-en.pdf',
+        '/assets/cv-yuri-vieira-teixeira-backend-pt.pdf',
+        '/assets/cv-yuri-vieira-teixeira-backend-en.pdf',
+        '/assets/cv-yuri-vieira-teixeira-frontend-pt.pdf',
+        '/assets/cv-yuri-vieira-teixeira-frontend-en.pdf',
+      ];
+      for (const pdfPath of cvPaths) {
+        const res = await request.get(pdfPath);
+        expect(res.ok(), `Expected ${pdfPath} to return 200`).toBe(true);
+        const bytes = await res.body();
+        expect(bytes.subarray(0, 4).toString('ascii')).toBe('%PDF');
+      }
     });
 
     test('should serve pre-rendered project Open Graph metadata on direct HTTP requests', async ({ request }) => {
@@ -104,9 +147,16 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
   });
 
   test.describe('3. Hero Section Actions', () => {
-    test('should render hero eyebrow, name and action buttons', async ({ page }) => {
+    test('should render hero availability pill, metrics, name, and CV split dropdown', async ({ page }) => {
+      const statusPill = page.locator('#top .hero__status-pill');
+      await expect(statusPill).toBeVisible();
+      await expect(statusPill).toContainText(/Júnior & Pleno/i);
+
       const heroName = page.locator('#top .hero__name');
       await expect(heroName).toHaveText(/Yuri Vieira/i);
+
+      const metrics = page.locator('#top .hero__metrics');
+      await expect(metrics).toContainText('1.900+');
 
       const projectsCta = page.locator('#top .hero__actions app-button button');
       await expect(projectsCta).toBeVisible();
@@ -115,11 +165,23 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       await expect(cvLink).toBeVisible();
       await expect(cvLink).toHaveAttribute('target', '_blank');
       await expect(cvLink).toHaveAttribute('href', /\.pdf/i);
+
+      const cvTrigger = page.locator('#top .hero__cv-trigger-btn');
+      await cvTrigger.click();
+      const menuItems = page.locator('#top .hero__cv-menu-item');
+      await expect(menuItems).toHaveCount(3);
+      for (let i = 0; i < 3; i++) {
+        await expect(menuItems.nth(i)).toHaveAttribute('href', /\.pdf$/i);
+        await expect(menuItems.nth(i)).toHaveAttribute('rel', /noopener/);
+      }
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#top .hero__cv-menu')).toHaveCount(0);
     });
   });
 
   test.describe('4. Projects Section & Confidential Case Study', () => {
     test('should handle progressive project expansion and collapse (5 -> 8 -> Total -> 5)', async ({ page }) => {
+      await hydrateDeferredSections(page);
       const projectsSection = page.locator('app-projects #projects');
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
@@ -142,6 +204,7 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
     });
 
     test('should render ZEISS confidential project card with lock badge and NDA disclaimer', async ({ page }) => {
+      await hydrateDeferredSections(page);
       const projectsSection = page.locator('app-projects #projects');
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
@@ -158,6 +221,7 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
     });
 
     test('should filter projects by engineering track and support direct case-study deep links', async ({ page }) => {
+      await hydrateDeferredSections(page);
       const projectsSection = page.locator('app-projects #projects');
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
@@ -170,25 +234,44 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       await backendFilter.click();
       await expect(page.locator('#projects .projects__card')).toHaveCount(7);
 
-      await page.goto('/projects/ledgerpulse?lang=en');
+      await page.goto('/projects/ledgerpulse?lang=en', { waitUntil: 'domcontentloaded' });
       const lpModal = page.locator('app-case-study-modal .case-modal');
       await expect(lpModal).toBeVisible({ timeout: 10000 });
       await expect(lpModal.locator('.case-modal__title')).toContainText('LedgerPulse');
 
-      await page.goto('/projects/skybook?lang=en');
+      await page.goto('/projects/skybook?lang=en', { waitUntil: 'domcontentloaded' });
       const skyModal = page.locator('app-case-study-modal .case-modal');
       await expect(skyModal).toBeVisible({ timeout: 10000 });
       await expect(skyModal.locator('.case-modal__title')).toContainText('Skybook');
 
-      await page.goto('/projects/gatesight?lang=en');
+      await page.goto('/projects/gatesight?lang=en', { waitUntil: 'domcontentloaded' });
       const gateModal = page.locator('app-case-study-modal .case-modal');
       await expect(gateModal).toBeVisible({ timeout: 10000 });
       await expect(gateModal.locator('.case-modal__title')).toContainText('GateSight');
 
-      await page.goto('/projects/fleetops-api?lang=en');
+      await page.goto('/projects/fleetops-api?lang=en', { waitUntil: 'domcontentloaded' });
       const modal = page.locator('app-case-study-modal .case-modal');
       await expect(modal).toBeVisible({ timeout: 10000 });
       await expect(modal.locator('.case-modal__title')).toContainText('FleetOps API');
+    });
+
+    test('should sync browser Back button (popstate) when opening a case study modal', async ({ page }) => {
+      await hydrateDeferredSections(page);
+      const projectsSection = page.locator('app-projects #projects');
+      await expect(projectsSection).toBeAttached({ timeout: 10000 });
+      await projectsSection.scrollIntoViewIfNeeded();
+
+      const firstCaseTrigger = page.locator('#projects .projects__case-summary').first();
+      await expect(firstCaseTrigger).toBeVisible();
+      await firstCaseTrigger.click();
+
+      const modal = page.locator('app-case-study-modal .case-modal');
+      await expect(modal).toBeVisible({ timeout: 10000 });
+      expect(page.url()).toContain('/projects/');
+
+      await page.goBack();
+      await expect(modal).toHaveCount(0);
+      expect(page.url()).not.toContain('/projects/');
     });
   });
 
@@ -217,6 +300,11 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
       await expect(focusCards.first()).toBeVisible({ timeout: 10000 });
       const count = await focusCards.count();
       expect(count).toBeGreaterThanOrEqual(4);
+
+      const certCards = page.locator('app-experience .experience__cert-card');
+      await expect(certCards).toHaveCount(6);
+      const certBadges = page.locator('app-experience .experience__cert-badge');
+      await expect(certBadges).toHaveCount(6);
     });
 
     test('should render engineering principles in about section', async ({ page }) => {
@@ -232,6 +320,7 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
 
   test.describe('6. AI Experience Section & Interactive Controls', () => {
     test('should render AI manifesto, feature cards and zoom toolbar (on desktop)', async ({ page, isMobile }) => {
+      await hydrateDeferredSections(page);
       const aiSection = page.locator('app-ai-experience #ai-experience');
       await expect(aiSection).toBeAttached({ timeout: 10000 });
 
@@ -257,8 +346,9 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
 
   test.describe('7. Contact Section & Interaction Flow', () => {
     test('should handle copy email action with visual state feedback', async ({ page, context }) => {
-      await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:4200' });
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
 
+      await hydrateDeferredSections(page);
       const contactSection = page.locator('app-contact #contact');
       await expect(contactSection).toBeAttached({ timeout: 10000 });
       await contactSection.scrollIntoViewIfNeeded();
@@ -272,6 +362,7 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
     });
 
     test('should render direct send email action button', async ({ page }) => {
+      await hydrateDeferredSections(page);
       const contactSection = page.locator('app-contact #contact');
       await expect(contactSection).toBeAttached({ timeout: 10000 });
       await contactSection.scrollIntoViewIfNeeded();
@@ -310,6 +401,34 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
         'content',
         /Software Engineer/,
       );
+    });
+  });
+
+  test.describe('9. Command Palette (Ctrl+K), ADRs & Footer LLM Discovery', () => {
+    test('should open ADR modal via Command Palette and expose llms.txt link in footer', async ({ page }) => {
+      const cmdBtn = page.locator('header .header__cmd-btn');
+      await expect(cmdBtn).toBeVisible({ timeout: 10000 });
+      await cmdBtn.click();
+
+      const paletteInput = page.locator('app-command-palette input.cmd-input');
+      await expect(paletteInput).toBeVisible({ timeout: 5000 });
+
+      await paletteInput.fill('ADR');
+      await page.keyboard.press('Enter');
+
+      const adrModal = page.locator('app-adr-modal [role="dialog"]');
+      await expect(adrModal).toBeVisible({ timeout: 10000 });
+      await expect(adrModal).toContainText('ADR-001');
+      await expect(adrModal).toContainText('ADR-006');
+
+      await page.keyboard.press('Escape');
+      await expect(adrModal).toHaveCount(0);
+
+      const llmsFooterLink = page.locator('footer .footer__llms-link');
+      await llmsFooterLink.scrollIntoViewIfNeeded();
+      await expect(llmsFooterLink).toBeVisible();
+      await expect(llmsFooterLink).toHaveAttribute('href', '/llms.txt');
+      await expect(llmsFooterLink).toHaveAttribute('rel', /noopener/);
     });
   });
 
