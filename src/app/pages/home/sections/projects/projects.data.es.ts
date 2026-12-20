@@ -96,6 +96,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'RabbitMQ 3.x con Async API y Publisher Confirms habilitado',
       'OpenTelemetry .NET + Jaeger UI con visualización causal de latencia',
       'Capacidad transaccional empírica de 278 RPS en escrituras ACID de dominio (k6 P2)',
+      'Contenedor multi-stage .NET 10 non-root ($APP_UID) con HEALTHCHECK en /health/live y escaneo Trivy en GitHub Actions',
     ],
     technologies: [
       'C# 14',
@@ -153,6 +154,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'Operación 100% Offline-First con SQLite WAL ACID, Transactional Outbox y cero pérdida de eventos ante cortes WAN',
       'Consola operativa zero-build en HTML5 Canvas 2D alimentada por Server-Sent Events (SSE) autenticados',
       'Integración nativa e idempotente con ParkMesh para asignación inmediata de plaza al abrir la barrera',
+      'Contenedor multi-stage .NET 10 non-root (USER app) con HEALTHCHECK en /health/live y escaneo Trivy en CI',
     ],
     technologies: [
       'C# 14',
@@ -211,6 +213,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'Coordinación distribuida con fencing tokens monotónicos en Redis 7.4 + auto-reenrutamiento automático ante intrusión física',
       'Aislamiento multi-tenant impuesto en base de datos mediante PostgreSQL 17 FORCE ROW LEVEL SECURITY (app.current_tenant)',
       'Huella de memoria compacta de ~97,5 KiB por tenant y gemelo digital 2D en Canvas sin dependencias pesadas',
+      'Contenedores multi-stage non-root (USER app) con HEALTHCHECK (/health/live), smoke test UID != 0 y escaneo Trivy en CI',
     ],
     technologies: [
       'C# 14',
@@ -269,7 +272,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'Cabinas widebody 3D procedimentales (A380-800 de 66 asientos y B777-300ER de 76 asientos) sin archivos .glb pesados, manteniendo el chunk inicial en 98,67 KB gzip',
       'Precios multidivisa autoritativos en servidor (USD, BRL, EUR, GBP con RoundingMode.HALF_EVEN) + exportación de tarjeta de embarque en .ics (RFC 5545) y PDF bajo demanda (jsPDF)',
       'Motor bilingüe (EN / PT-BR) con 100% de paridad recursiva de claves y marcadores verificada automáticamente en CI para los 20 hubs editoriales',
-      'Embudo interactivo de demostración offline resiliente cuando la API no está disponible + contenedor Nginx 1.27 endurecido y Docker Compose fullstack/observability',
+      'Embudo interactivo de demostración offline resiliente + contenedores non-root (nginx-unprivileged :8080 y Alpine skybook), Docker Compose Dev (Bind Mount + Vite HMR + Watch) y escaneo Trivy OCI antes del push a GHCR',
     ],
     technologies: [
       'React 19',
@@ -329,7 +332,7 @@ export const PROJECTS_ES: readonly Project[] = [
       '47 pruebas Surefire (0 warnings con -Xlint:all -Werror), 92,84% de cobertura de líneas y 92,94% de instrucciones en JaCoCo (gate >= 80%)',
       '10 reglas ArchUnit garantizando Clean/Hexagonal Architecture estricta, cero ciclos y cero exposición de @Entity en controladores REST',
       'Integración cloud real con Testcontainers (PostgreSQL 16 + LocalStack 4.0) validando S3 Presigned PUT -> SQS -> PDF firmado extremo a extremo',
-      'Infraestructura AWS 100% reproducible en 5 módulos Terraform con despliegue inmutable en ECR/ECS vía GitHub Actions OIDC sin claves estáticas',
+      'Infraestructura AWS 100% reproducible en 5 módulos Terraform con despliegue inmutable en ECR/ECS vía GitHub Actions OIDC sin claves estáticas y escaneo Trivy (filesystem + imagen OCI)',
       'Observabilidad nativa Spring Boot 4 (OpenTelemetry OTLP -> Jaeger, extracción W3C traceId de SQS, logs JSON ECS y métricas Prometheus)',
       'Consola operativa zero-build en paleta institucional clara esmeralda (USD) con barras de match rate, carga directa a S3 e inspector agrupado de discrepancias',
     ],
@@ -444,7 +447,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'Matriz de responsividad validada en 26 formatos de pantalla (desde plegables de 280px hasta monitores ultrawide 32:9 de 5120px) sin desbordamiento (ADR-007)',
       'Píldora flotante de conversión con sincronización dinámica para ocultar el botón flotante de WhatsApp vía body.has-sticky-bar (ADR-012)',
       'Pipeline cuádruple de calidad: 170 pruebas unitarias en Vitest (20 suites en < 5s), 47 specs en Playwright en 26 viewports, Cypress y k6 (ADR-009)',
-      'Contenedor multi-stage inmutable (Node 22 Alpine builder + Nginx 1.27 Alpine runtime) con compresión gzip y cabeceras estrictas de seguridad (ADR-011)',
+      'Contenedor multi-stage inmutable (Node 22 Alpine builder + nginx-unprivileged 1.27 non-root en el puerto 8080) con compresión gzip, cabeceras de seguridad y escaneo Trivy en CI (ADR-011)',
     ],
     highlights: [
       'Nota perfecta 100/100 en las 4 categorías de Google Lighthouse (Performance, Accesibilidad, Buenas Prácticas y SEO)',
@@ -455,7 +458,7 @@ export const PROJECTS_ES: readonly Project[] = [
       'Accesibilidad universal WCAG 2.1 AA y VLibras integrado sin saltos visuales de layout',
       'Telemetría de conversión en 3 canales simultáneos (GA4, GTM, Meta Pixel) con retención de UTM en WhatsApp',
       'PWA Offline con Service Worker nativo y alertas de conectividad vía toasts',
-      'Contenedor Docker Compose con imagen multi-stage Nginx Alpine en el puerto 5500',
+      'Contenedor Docker Compose con imagen multi-stage nginx-unprivileged (non-root :8080) en el puerto 5500 + escaneo Trivy en CI',
     ],
     technologies: [
       'TypeScript',
