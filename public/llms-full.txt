@@ -106,7 +106,7 @@ He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Indus
 - **Domain**: Live Commercial Sports Consultancy & Biomechanical Assessment Engine.
 - **Architecture & Decisions**:
   - Framework-independent clinical formulas (WHO BMI, Deurenberg body fat, Mifflin-St Jeor BMR) isolated under **Clean Architecture** in Vanilla **TypeScript 5.7 + Vite 6**.
-  - End-to-end WhatsApp/UTM conversion tracking wired into **GA4, GTM, and Meta Pixel**; multi-stage **Docker + Nginx** container with CSP/HSTS headers and GitHub Actions CI/CD.
+  - End-to-end WhatsApp/UTM conversion tracking wired into **GA4, GTM, and Meta Pixel**; non-root multi-stage **Docker + nginx-unprivileged (`:8080`)** container with CSP/HSTS headers, GitHub Actions CI/CD, and **Trivy** scanning.
   - Verified **32 kB** bundle, **100/100/100/100 Lighthouse**, **WCAG 2.1 AA + VLibras**, and **217 automated tests** (170 Vitest + 47 Playwright across 26 viewports).
 
 ### 3.3. Skybook - Full-Stack 3D Aviation Discovery & Transactional Booking Platform
@@ -118,7 +118,7 @@ He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Indus
   - Bilingual (`EN / PT-BR`, 100% CI key parity) **React 19 + TypeScript Strict** SPA featuring procedural **Three.js / React Three Fiber** A380-800 & B777-300ER cutaways, **98.67 KB gzip** main chunk via async 3D code-splitting, keyboard-accessible **WCAG 2.1 AA 2D seat map fallback**, and live **SSE** sync.
   - 13-module Clean/Hexagonal **Java 21 (Virtual Threads + ZGC) + Spring Boot 4.1** backend guarded by **14 ArchUnit rules**, deadlock-free sorted **Redis 7 Lua** seat locks (`600 s` TTL + rollback) + PostgreSQL 16 `SELECT ... FOR UPDATE`.
   - 3-phase idempotent **Payment Saga** (`PaymentTransactionCoordinator`) executing external payment I/O outside JDBC transactions before committing booking, `SKYBOOK-V2` HMAC-SHA256 boarding passes, and CloudEvents v1.0 Outbox atomically; **AES-256-GCM** PII encryption (`PiiCryptoConverter`) and Anti-IDOR `404` cloaking.
-  - Verified by **258+ automated tests** (`184` JUnit + `74` Vitest + 5-viewport Playwright E2E), **95.53% JaCoCo** instruction coverage, and **92% PITest** mutation score.
+  - Verified by **258+ automated tests** (`184` JUnit + `74` Vitest + 5-viewport Playwright E2E), **95.53% JaCoCo** instruction coverage, **92% PITest** mutation score, non-root containers (`nginx-unprivileged :8080` + Alpine `skybook`), Docker Compose Dev (Bind Mount + Vite HMR + Watch), and **Trivy** OCI image scans before GHCR push.
 
 ### 3.4. FarmFlow - Full-Stack Offline-First Precision Agriculture Platform
 - **Case Study**: https://devyurivieira.vercel.app/projects/farmflow
@@ -135,7 +135,7 @@ He combines a **Postgraduate Degree in Software Engineering**, a **B.S. in Indus
 - **Architecture & Decisions**:
   - **Claim-Check pattern** via **S3 Presigned PUT** uploads triggering native `s3:ObjectCreated:*` events to **Amazon SQS + DLQ Redrive**, paired with an `O(1)` streaming CSV parser and on-the-fly **SHA-256** idempotency (`UNIQUE(tenant_id, file_sha256)` + `@Version` optimistic locking).
   - Edge hardening via `RuntimeGuardFilter` (constant-time `X-Api-Key`, per-IP rate limiting, path normalization), CSV formula-injection neutralization, and tamper-evident **OpenPDF/CSV** audit reports (`report_pdf_sha256`).
-  - **5 modular AWS Terraform modules** (private encrypted S3, SQS/DLQ, RDS PostgreSQL 16 + SSM, ECS Fargate SQS autoscaling, least-privilege IAM + **keyless GitHub Actions OIDC**).
+  - **5 modular AWS Terraform modules** (private encrypted S3, SQS/DLQ, RDS PostgreSQL 16 + SSM, ECS Fargate SQS autoscaling, least-privilege IAM + **keyless GitHub Actions OIDC** with **Trivy** filesystem & ECR OCI image scans).
   - Verified by **10 ArchUnit rules**, **92.84% JaCoCo** coverage, and **47 Surefire tests** using live **LocalStack 4.0 + PostgreSQL 16 Testcontainers**.
 
 ### 3.6. FleetOps API - Distributed Fleet & Logistics Backend Engine (.NET 10)
