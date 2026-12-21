@@ -121,6 +121,8 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
     ],
     certifications: [
+      { id: 'pucrio-ai-agents', title: 'Agentes Inteligentes com IA (LangGraph & MCP)', issuer: 'PUC-Rio · TIC em Trilhas', badge: '2026' },
+      { id: 'mackenzie-containers', title: 'Containers na Prática (Docker & CI/CD)', issuer: 'Mackenzie · TIC em Trilhas', badge: '2026' },
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
       { id: 'venturus-cloud', title: 'Cloud Aplicada', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Fundamentos em Teste de Software', issuer: 'Instituto Eldorado', badge: '2026' },
@@ -279,6 +281,8 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
     ],
     certifications: [
+      { id: 'pucrio-ai-agents', title: 'Building Intelligent AI Agents (LangGraph & MCP)', issuer: 'PUC-Rio · TIC em Trilhas', badge: '2026' },
+      { id: 'mackenzie-containers', title: 'Containers in Practice (Docker & CI/CD)', issuer: 'Mackenzie · TIC em Trilhas', badge: '2026' },
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
       { id: 'venturus-cloud', title: 'Applied Cloud Computing', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Software Testing Fundamentals', issuer: 'Instituto Eldorado', badge: '2026' },
@@ -437,6 +441,8 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
       },
     ],
     certifications: [
+      { id: 'pucrio-ai-agents', title: 'Agentes Inteligentes con IA (LangGraph & MCP)', issuer: 'PUC-Rio · TIC em Trilhas', badge: '2026' },
+      { id: 'mackenzie-containers', title: 'Contenedores en la Práctica (Docker & CI/CD)', issuer: 'Mackenzie · TIC em Trilhas', badge: '2026' },
       { id: 'fest-t2m-po-sm', title: 'Product Owner & Scrum Master (Scrum)', issuer: 'FEST · T2M', badge: '2026' },
       { id: 'venturus-cloud', title: 'Cloud Aplicada', issuer: 'Venturus · TIC em Trilhas', badge: '2026' },
       { id: 'eldorado-qa', title: 'Fundamentos de Pruebas de Software', issuer: 'Instituto Eldorado', badge: '2026' },

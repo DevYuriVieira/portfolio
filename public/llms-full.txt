@@ -1,7 +1,7 @@
 # Full Context & Technical Dossier: Yuri Vieira Teixeira
 
-> Document Version: 2026.3  
-> Last Updated: 2026-12-14  
+> Document Version: 2026.4  
+> Last Updated: 2026-12-21  
 > Canonical Location: https://devyurivieira.vercel.app/llms-full.txt  
 > Concise Index (llmstxt.org): https://devyurivieira.vercel.app/llms.txt  
 > Live Portfolio: https://devyurivieira.vercel.app/  
@@ -221,6 +221,8 @@ Yuri treats AI as a high-velocity **engineering co-worker**, never as a substitu
 - **ICT Software Residency 12 - Java & Relational Databases (120 hours)** - *Universidade Estadual do Ceará (UECE)* (Oct 2025 - Dec 2025)
 
 ### Technical & Process Certifications
+- **Building Intelligent AI Agents (LangGraph, n8n & MCP - 24h)** - PUC-Rio / Ecoa · TIC em Trilhas (Dec 2026)
+- **Containers in Practice: From First Container to Production (Docker, Security, CI/CD & MCP - 24h)** - Universidade Presbiteriana Mackenzie · TIC em Trilhas (Dec 2026)
 - **Product Owner & Scrum Master (Scrum Fundamentals)** - FEST / T2M (2026)
 - **Applied Cloud Computing** - Venturus (2026)
 - **Software Testing Fundamentals** - Instituto de Pesquisas Eldorado (2026)
