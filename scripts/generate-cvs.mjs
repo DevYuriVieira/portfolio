@@ -475,8 +475,8 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio de Sá | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Cloud Aplicada</strong> - Venturus &nbsp;|&nbsp; <strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Fundamentos Scrum)</strong> - FEST / T2M</li>
-        <li><strong>Python &amp; Django Full-Stack</strong> e <strong>Front-End com IA</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack</strong> - DIO &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Containers na Prática (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Agentes Inteligentes com IA (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Cloud Aplicada</strong> - Venturus</li>
+        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Python &amp; Django</strong> e <strong>Front-End com IA</strong> - Senac</li>
       </ul>
     </section>
 
@@ -627,8 +627,8 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="edu-title">Bachelor of Science in Industrial / Production Engineering - <span class="edu-meta">Estácio University | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Applied Cloud Computing</strong> - Venturus &nbsp;|&nbsp; <strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Scrum Fundamentals)</strong> - FEST / T2M</li>
-        <li><strong>Python &amp; Django Full-Stack</strong> and <strong>Front-End with AI</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp</strong> - DIO &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Containers in Practice (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Building Intelligent AI Agents (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Applied Cloud Computing</strong> - Venturus</li>
+        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Python &amp; Django</strong> and <strong>Front-End with AI</strong> - Senac</li>
       </ul>
     </section>
 
@@ -774,8 +774,8 @@ const FRONTEND_PT = `<!DOCTYPE html>
         <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio de Sá | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Front-End com Inteligência Artificial</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack</strong> - DIO &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Fundamentos Scrum)</strong> - FEST / T2M</li>
-        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Agentes Inteligentes com IA (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Containers na Prática (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Cloud Aplicada</strong> - Venturus</li>
+        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master (Scrum)</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End com IA (80 h)</strong> - Senac</li>
       </ul>
     </section>
 
@@ -921,8 +921,8 @@ const FRONTEND_EN = `<!DOCTYPE html>
         <div class="edu-title">Bachelor of Science in Industrial / Production Engineering - <span class="edu-meta">Estácio University | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Front-End Development with AI</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp</strong> - DIO &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Scrum Fundamentals)</strong> - FEST / T2M</li>
-        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Building Intelligent AI Agents (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Containers in Practice (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Applied Cloud Computing</strong> - Venturus</li>
+        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master (Scrum)</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End with AI (80 h)</strong> - Senac</li>
       </ul>
     </section>
 
@@ -1068,8 +1068,8 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="edu-title">Bacharelado em Engenharia de Produção - <span class="edu-meta">Universidade Estácio de Sá | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Cloud Aplicada</strong> - Venturus &nbsp;|&nbsp; <strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Fundamentos Scrum)</strong> - FEST / T2M</li>
-        <li><strong>Python &amp; Django</strong> - Senac &nbsp;|&nbsp; <strong>Bootcamp Philips Full-Stack</strong> - DIO &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Containers na Prática (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Agentes Inteligentes com IA (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Cloud Aplicada</strong> - Venturus</li>
+        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>SQL Avançado</strong> - Matera &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Python &amp; Django (168 h)</strong> - Senac</li>
       </ul>
     </section>
 
@@ -1215,8 +1215,8 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="edu-title">Bachelor of Science in Industrial / Production Engineering - <span class="edu-meta">Estácio University | 2017 - 2022</span></div>
       </div>
       <ul class="cert-list">
-        <li><strong>Applied Cloud Computing</strong> - Venturus &nbsp;|&nbsp; <strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera &nbsp;|&nbsp; <strong>Product Owner &amp; Scrum Master (Scrum Fundamentals)</strong> - FEST / T2M</li>
-        <li><strong>Python &amp; Django</strong> - Senac &nbsp;|&nbsp; <strong>Philips Full-Stack Bootcamp</strong> - DIO &nbsp;|&nbsp; <strong>Lean Six Sigma White Belt</strong> - Frons</li>
+        <li><strong>Containers in Practice (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Building Intelligent AI Agents (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Applied Cloud Computing</strong> - Venturus</li>
+        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>Advanced SQL</strong> - Matera &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Python &amp; Django (168 h)</strong> - Senac</li>
       </ul>
     </section>
 
