@@ -66,7 +66,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     color: #1e293b;
     background: #ffffff;
-    font-size: 9.25pt;
+    font-size: 9.5pt;
     line-height: 1.4;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     font-variant-numeric: tabular-nums;
@@ -81,7 +81,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   }
   code {
     font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 8.3pt;
+    font-size: 8.5pt;
     color: #0f172a;
     background: #f1f5f9;
     padding: 0.5px 3.5px;
@@ -90,13 +90,13 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   .header {
     background-color: #ffffff;
     color: #09090b;
-    padding: 20px 38px 13px 38px;
-    border-top: 4px solid #005ce6;
-    border-bottom: 1px solid #e2e8f0;
-    margin-bottom: 14px;
+    padding: 18px 36px 12px 36px;
+    border-top: 4px solid #004ec2;
+    border-bottom: 1px solid #cbd5e1;
+    margin-bottom: 13px;
   }
   .header__name {
-    font-size: 21.5pt;
+    font-size: 22pt;
     font-weight: 700;
     color: #09090b;
     margin-bottom: 3px;
@@ -104,45 +104,45 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     line-height: 1.08;
   }
   .header__subtitle {
-    font-size: 9.7pt;
-    color: #005ce6;
+    font-size: 10.1pt;
+    color: #004ec2;
     font-weight: 600;
     letter-spacing: -0.01em;
-    margin-bottom: 7px;
+    margin-bottom: 6.5px;
   }
   .header__contact {
-    font-size: 8.3pt;
-    color: #475569;
+    font-size: 8.65pt;
+    color: #334155;
     margin-bottom: 3px;
     font-weight: 400;
   }
   .header__links {
-    font-size: 8.3pt;
+    font-size: 8.65pt;
     font-weight: 500;
-    color: #005ce6;
+    color: #004ec2;
   }
   .header__sep {
     margin: 0 5.5px;
-    color: #cbd5e1;
+    color: #94a3b8;
   }
   .container {
-    padding: 0 38px;
+    padding: 0 36px;
   }
   .section {
-    margin-bottom: 13.5px;
+    margin-bottom: 12.5px;
   }
   .section-title {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 8.35pt;
+    font-size: 8.75pt;
     font-weight: 700;
     text-transform: uppercase;
-    color: #005ce6;
-    border-left: 3px solid #005ce6;
+    color: #004ec2;
+    border-left: 3px solid #004ec2;
     padding-left: 8px;
-    margin-bottom: 8.5px;
-    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    letter-spacing: 0.09em;
     line-height: 1.2;
     break-after: avoid;
     page-break-after: avoid;
@@ -151,16 +151,16 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     content: '';
     flex: 1;
     height: 1px;
-    background: #e2e8f0;
+    background: #cbd5e1;
   }
   .page-break {
     break-before: page;
     page-break-before: always;
   }
   .summary {
-    font-size: 8.95pt;
-    color: #334155;
-    line-height: 1.46;
+    font-size: 9.35pt;
+    color: #1e293b;
+    line-height: 1.45;
   }
   .skills-list {
     display: block;
@@ -169,30 +169,30 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   }
   .sk-row {
     display: grid;
-    grid-template-columns: 156px 1fr;
-    column-gap: 12px;
+    grid-template-columns: 148px 1fr;
+    column-gap: 11px;
     align-items: baseline;
-    padding: 3.2px 0;
-    border-bottom: 0.5px solid #f1f5f9;
-    font-size: 8.6pt;
+    padding: 3px 0;
+    border-bottom: 0.5px solid #e2e8f0;
+    font-size: 8.95pt;
     line-height: 1.4;
-    color: #334155;
+    color: #1e293b;
   }
   .sk-row:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
   .sk-label {
-    font-size: 8.2pt;
+    font-size: 8.55pt;
     font-weight: 600;
     color: #09090b;
     letter-spacing: -0.01em;
   }
   .sk-items {
-    color: #334155;
+    color: #1e293b;
   }
   .entry {
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -200,7 +200,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin-bottom: 0;
   }
   .entry-title {
-    font-size: 9.95pt;
+    font-size: 10.15pt;
     font-weight: 700;
     color: #09090b;
     letter-spacing: -0.015em;
@@ -209,42 +209,42 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     page-break-after: avoid;
   }
   .entry-title__sub {
-    font-size: 9pt;
+    font-size: 9.25pt;
     font-weight: 400;
-    color: #475569;
+    color: #334155;
     letter-spacing: 0;
   }
   .entry-title a {
-    font-size: 8.4pt;
-    color: #005ce6;
+    font-size: 8.6pt;
+    color: #004ec2;
     font-weight: 500;
     white-space: nowrap;
   }
   .entry-links {
-    font-size: 8pt;
+    font-size: 8.4pt;
     font-weight: 500;
-    color: #005ce6;
+    color: #004ec2;
     margin-top: 2px;
     margin-bottom: 1.5px;
     break-after: avoid;
     page-break-after: avoid;
   }
   .entry-links a {
-    color: #005ce6;
+    color: #004ec2;
     white-space: nowrap;
   }
   .entry-links__sep {
-    color: #cbd5e1;
+    color: #94a3b8;
     margin: 0 5px;
     font-weight: 400;
   }
   .entry-meta {
-    font-size: 7.95pt;
+    font-size: 8.4pt;
     font-weight: 500;
-    color: #64748b;
+    color: #475569;
     font-style: normal;
     margin-top: 1.5px;
-    margin-bottom: 4.5px;
+    margin-bottom: 4px;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -253,19 +253,19 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     justify-content: space-between;
     align-items: baseline;
     gap: 14px;
-    font-size: 8.25pt;
-    color: #64748b;
+    font-size: 8.55pt;
+    color: #475569;
     margin-top: 2px;
-    margin-bottom: 5px;
+    margin-bottom: 4.5px;
   }
   .entry-meta__org {
     font-weight: 500;
-    color: #64748b;
+    color: #475569;
   }
   .entry-meta__when {
-    font-size: 8.1pt;
+    font-size: 8.45pt;
     font-weight: 600;
-    color: #334155;
+    color: #1e293b;
     text-align: right;
     white-space: nowrap;
     flex-shrink: 0;
@@ -276,19 +276,19 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     margin: 0;
   }
   .bullets li {
-    margin-bottom: 2.8px;
-    font-size: 8.7pt;
-    line-height: 1.42;
-    color: #334155;
+    margin-bottom: 2.5px;
+    font-size: 9.1pt;
+    line-height: 1.4;
+    color: #1e293b;
   }
   .bullets li::marker {
-    color: #005ce6;
+    color: #004ec2;
   }
   .bullets li:last-child {
     margin-bottom: 0;
   }
   .edu-item {
-    margin-bottom: 4.5px;
+    margin-bottom: 4px;
     break-inside: avoid;
     page-break-inside: avoid;
   }
@@ -297,7 +297,7 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    font-size: 8.95pt;
+    font-size: 9.15pt;
     color: #09090b;
   }
   .edu-title__left {
@@ -305,12 +305,12 @@ const EDITORIAL_TWO_PAGE_STYLES = `
     font-weight: 600;
   }
   .edu-title__inst {
-    color: #64748b;
+    color: #475569;
     font-weight: 400;
   }
   .edu-meta {
-    font-size: 8.1pt;
-    color: #334155;
+    font-size: 8.45pt;
+    color: #1e293b;
     font-weight: 600;
     text-align: right;
     white-space: nowrap;
@@ -319,21 +319,21 @@ const EDITORIAL_TWO_PAGE_STYLES = `
   .cert-list {
     list-style-type: disc;
     padding-left: 16px;
-    margin-top: 6.5px;
+    margin-top: 6px;
   }
   .cert-list li {
-    font-size: 8.55pt;
-    line-height: 1.4;
-    margin-bottom: 2.6px;
-    color: #334155;
+    font-size: 8.85pt;
+    line-height: 1.38;
+    margin-bottom: 2.4px;
+    color: #1e293b;
   }
   .cert-list li::marker {
-    color: #005ce6;
+    color: #004ec2;
   }
   .languages {
-    font-size: 8.75pt;
+    font-size: 9pt;
     line-height: 1.4;
-    color: #334155;
+    color: #1e293b;
     padding-top: 2px;
   }
 `;
@@ -343,13 +343,13 @@ const FULLSTACK_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Desenvolvedor / Engenheiro de Software Full-Stack (Júnior / Pleno)</title>
+  <title>Yuri Vieira Teixeira - Engenheiro de Software Full-Stack</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Engenheiro de Software Full-Stack (Júnior / Pleno) | Java (Spring Boot) &amp; C# (.NET) | React &amp; Angular</div>
+    <div class="header__subtitle">Engenheiro de Software Full-Stack | Java (Spring Boot) · C# (.NET) · TypeScript (React &amp; Angular)</div>
     <div class="header__contact">
       Nova Friburgo, RJ <span class="header__sep">|</span> Remoto · Híbrido · Disponível para Mudança <span class="header__sep">|</span> CLT / PJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -362,7 +362,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Full-Stack (aberto a oportunidades <strong>Júnior e Pleno</strong>) com Pós-Graduação em Engenharia de Software, Bacharelado em Engenharia de Produção (visão sistêmica, Lean e melhoria de processos) e mais de <strong>910 horas</strong> de residência prática. Experiência real em entregas comerciais, corporativas e docência técnica (<strong>Carl Zeiss Vision, Work-Fitness e SENAI/FAETEC</strong>), desenvolvendo soluções de ponta a ponta com <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong> e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Engenheiro de Software Full-Stack com Pós-Graduação em Engenharia de Software, Bacharelado em Engenharia de Produção (visão sistêmica, Lean e melhoria de processos) e mais de <strong>910 horas</strong> de residência prática. Experiência real em entregas comerciais, corporativas e docência técnica (<strong>Carl Zeiss Vision, Work-Fitness e SENAI/FAETEC</strong>), desenvolvendo soluções de ponta a ponta com <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong> e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -372,7 +372,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Back-End &amp; Arquitetura:</span> Java 17/21 | Spring Boot (Security, WebFlux, Data JPA / Hibernate) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | Node.js | RESTful APIs | Microservices | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
         <div class="sk-row"><span class="sk-label">Front-End &amp; Mobile:</span> TypeScript | JavaScript (ES6+) | React | Angular (Signals, Zoneless, RxJS, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 | CSS3 / SCSS | TanStack Query | Acessibilidade WCAG 2.1 AA</div>
         <div class="sk-row"><span class="sk-label">Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Otimização SQL) | MySQL | SQLite | Redis (Cache &amp; Locks) | RabbitMQ | AWS SQS / DLQ | Transactional Outbox | WebSockets / SSE / SignalR</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker &amp; Compose | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
       </div>
     </section>
 
@@ -391,7 +391,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação &amp; Tecnologia da Informação - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · 18h-22h · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Condução de formação técnica em lógica de programação (JavaScript), modelagem relacional (<strong>PostgreSQL / DBeaver</strong>), POO em <strong>Java</strong> e <strong>APIs RESTful com Spring Boot</strong>, com autoria integral de apostilas, laboratórios e code reviews até o projeto integrador.</li>
           <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
@@ -495,13 +495,13 @@ const FULLSTACK_EN = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Full-Stack Software Engineer (Junior / Mid-Level)</title>
+  <title>Yuri Vieira Teixeira - Full-Stack Software Engineer</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Full-Stack Software Engineer (Junior / Mid-Level) | Java (Spring Boot) &amp; C# (.NET) | React &amp; Angular</div>
+    <div class="header__subtitle">Full-Stack Software Engineer | Java (Spring Boot) · C# (.NET) · TypeScript (React &amp; Angular)</div>
     <div class="header__contact">
       Brazil (UTC-3 · EST/CET Overlap) <span class="header__sep">|</span> Remote (B2B / EOR) · Hybrid · Relocation <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -514,7 +514,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Full-Stack Software Engineer (open to <strong>Junior and Mid-Level</strong> roles) holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering (systems thinking, Lean process optimization), and <strong>910+ hours</strong> of hands-on software residency. Practical commercial, corporate, and teaching background (<strong>Carl Zeiss Vision MVP, Work-Fitness, and SENAI/FAETEC</strong>), delivering end-to-end applications across <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong>, and <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Full-Stack Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering (systems thinking, Lean process optimization), and <strong>910+ hours</strong> of hands-on software residency. Practical commercial, corporate, and teaching background (<strong>Carl Zeiss Vision MVP, Work-Fitness, and SENAI/FAETEC</strong>), delivering end-to-end applications across <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong>, and <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -524,7 +524,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Back-End &amp; Architecture:</span> Java 17/21 | Spring Boot (Security, WebFlux, Data JPA / Hibernate) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | Node.js | RESTful APIs | Microservices | Clean &amp; Hexagonal Architecture | DDD | SOLID</div>
         <div class="sk-row"><span class="sk-label">Front-End &amp; Mobile:</span> TypeScript | JavaScript (ES6+) | React | Angular (Signals, Zoneless, RxJS, PWA) | React Native (Expo) | Three.js / WebGL | HTML5 | CSS3 / SCSS | TanStack Query | WCAG 2.1 AA Accessibility</div>
         <div class="sk-row"><span class="sk-label">Databases &amp; Messaging:</span> PostgreSQL (3NF Modeling, Row-Level Security, Query Optimization) | MySQL | SQLite | Redis (Caching &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | Transactional Outbox | WebSockets / SSE / SignalR</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; QA:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker &amp; Compose | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | Vitest | Playwright (E2E) | OpenAPI / Swagger</div>
       </div>
     </section>
 
@@ -543,7 +543,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · 18:00-22:00 BRT · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Delivered technical instruction in programming logic (JavaScript), relational database design (<strong>PostgreSQL / DBeaver</strong>), <strong>Java</strong> OOP, and <strong>Spring Boot RESTful APIs</strong>, authoring all courseware, hands-on labs, and individual code reviews through capstone delivery.</li>
           <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
@@ -647,13 +647,13 @@ const FRONTEND_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Desenvolvedor Front-End &amp; Mobile (Júnior / Pleno)</title>
+  <title>Yuri Vieira Teixeira - Engenheiro Front-End &amp; Mobile</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Desenvolvedor Front-End &amp; Mobile (Júnior / Pleno) | TypeScript | React | Angular | React Native</div>
+    <div class="header__subtitle">Engenheiro Front-End &amp; Mobile | TypeScript · React · Angular · React Native</div>
     <div class="header__contact">
       Nova Friburgo, RJ <span class="header__sep">|</span> Remoto · Híbrido · Disponível para Mudança <span class="header__sep">|</span> CLT / PJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -666,7 +666,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Desenvolvedor / Engenheiro de Software Front-End e Mobile (aberto a vagas <strong>Júnior e Pleno</strong>) com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência comprovada em entregas comerciais e corporativas (<strong>Work-Fitness, Carl Zeiss Vision e docência no SENAI/FAETEC</strong>), criando interfaces responsivas em <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS) e React Native</strong> com nota <strong>100/100 no Google Lighthouse</strong>, WebGL/Three.js, Offline-First e acessibilidade <strong>WCAG 2.1 AA/AAA</strong>.
+        Engenheiro de Software Front-End e Mobile com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência comprovada em entregas comerciais e corporativas (<strong>Work-Fitness, Carl Zeiss Vision e docência no SENAI/FAETEC</strong>), criando interfaces responsivas em <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS) e React Native</strong> com nota <strong>100/100 no Google Lighthouse</strong>, WebGL/Three.js, Offline-First e acessibilidade <strong>WCAG 2.1 AA/AAA</strong>.
       </p>
     </section>
 
@@ -695,7 +695,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação &amp; Tecnologia da Informação - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · 18h-22h · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Ensino prático de lógica com <strong>JavaScript</strong>, integração com <strong>APIs RESTful (Spring Boot)</strong> e PostgreSQL para turma técnica, com autoria de apostilas, laboratórios e revisões individuais de código até o projeto integrador.</li>
           <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer)</strong>.</li>
@@ -775,7 +775,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
       </div>
       <ul class="cert-list">
         <li><strong>Agentes Inteligentes com IA (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Containers na Prática (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Cloud Aplicada</strong> - Venturus</li>
-        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master (Scrum)</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End com IA (80 h)</strong> - Senac</li>
+        <li><strong>Fundamentos em Teste de Software</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End com IA (80 h)</strong> - Senac</li>
       </ul>
     </section>
 
@@ -794,13 +794,13 @@ const FRONTEND_EN = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Front-End &amp; Mobile Software Engineer (Junior / Mid-Level)</title>
+  <title>Yuri Vieira Teixeira - Front-End &amp; Mobile Software Engineer</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Front-End &amp; Mobile Engineer (Junior / Mid-Level) | TypeScript | React | Angular | React Native</div>
+    <div class="header__subtitle">Front-End &amp; Mobile Software Engineer | TypeScript · React · Angular · React Native</div>
     <div class="header__contact">
       Brazil (UTC-3 · EST/CET Overlap) <span class="header__sep">|</span> Remote (B2B / EOR) · Hybrid · Relocation <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -813,7 +813,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Front-End &amp; Mobile Software Engineer (open to <strong>Junior and Mid-Level</strong> roles) holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Proven commercial and corporate experience (<strong>Work-Fitness, Carl Zeiss Vision MVP, and SENAI/FAETEC</strong>), crafting fast, accessible interfaces in <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS), and React Native</strong> with <strong>100/100 Google Lighthouse</strong> scores, Three.js/WebGL visuals, Offline-First mobile sync, and <strong>WCAG 2.1 AA/AAA</strong> compliance.
+        Front-End &amp; Mobile Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Proven commercial and corporate experience (<strong>Work-Fitness, Carl Zeiss Vision MVP, and SENAI/FAETEC</strong>), crafting fast, accessible interfaces in <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS), and React Native</strong> with <strong>100/100 Google Lighthouse</strong> scores, Three.js/WebGL visuals, Offline-First mobile sync, and <strong>WCAG 2.1 AA/AAA</strong> compliance.
       </p>
     </section>
 
@@ -842,7 +842,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · 18:00-22:00 BRT · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Led hands-on classes in <strong>JavaScript</strong> logic, <strong>Spring Boot RESTful APIs</strong>, and PostgreSQL for a technical cohort, authoring all courseware, lab exercises, and pull-request code reviews through capstone delivery.</li>
           <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer)</strong>.</li>
@@ -922,7 +922,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
       </div>
       <ul class="cert-list">
         <li><strong>Building Intelligent AI Agents (LangGraph &amp; MCP)</strong> - PUC-Rio &nbsp;|&nbsp; <strong>Containers in Practice (Docker &amp; CI/CD)</strong> - Mackenzie &nbsp;|&nbsp; <strong>Applied Cloud Computing</strong> - Venturus</li>
-        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master (Scrum)</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End with AI (80 h)</strong> - Senac</li>
+        <li><strong>Software Testing Fundamentals</strong> - Instituto Eldorado &nbsp;|&nbsp; <strong>PO &amp; Scrum Master</strong> - FEST / T2M &nbsp;|&nbsp; <strong>Front-End with AI (80 h)</strong> - Senac</li>
       </ul>
     </section>
 
@@ -941,13 +941,13 @@ const BACKEND_PT = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Desenvolvedor / Engenheiro Back-End (Júnior / Pleno)</title>
+  <title>Yuri Vieira Teixeira - Engenheiro de Software Back-End</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Engenheiro de Software Back-End (Júnior / Pleno) | Java (Spring Boot) &amp; C# (.NET) | AWS &amp; SQL</div>
+    <div class="header__subtitle">Engenheiro de Software Back-End | Java (Spring Boot) · C# (.NET) · AWS &amp; PostgreSQL</div>
     <div class="header__contact">
       Nova Friburgo, RJ <span class="header__sep">|</span> Remoto · Híbrido · Disponível para Mudança <span class="header__sep">|</span> CLT / PJ <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -960,7 +960,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Back-End (aberto a vagas <strong>Júnior e Pleno</strong>) com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Experiência concreta na construção de APIs corporativas e docência técnica (<strong>MVP Carl Zeiss Vision, SENAI/FAETEC e Work-Fitness</strong>), focado em <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> e <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, modelagem e tuning em <strong>PostgreSQL</strong>, mensageria (<strong>RabbitMQ, AWS SQS, Redis</strong>) e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Engenheiro de Software Back-End com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Experiência concreta na construção de APIs corporativas e docência técnica (<strong>MVP Carl Zeiss Vision, SENAI/FAETEC e Work-Fitness</strong>), focado em <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> e <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, modelagem e tuning em <strong>PostgreSQL</strong>, mensageria (<strong>RabbitMQ, AWS SQS, Redis</strong>) e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -970,7 +970,7 @@ const BACKEND_PT = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Linguagens &amp; Frameworks:</span> Java 17/21 (Virtual Threads) | Spring Boot (Security, Data JPA / Hibernate, WebFlux, Validation) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | SQL | TypeScript</div>
         <div class="sk-row"><span class="sk-label">Arquitetura &amp; Segurança:</span> RESTful APIs | Microservices &amp; Monólitos Modulares | Clean &amp; Hexagonal Architecture | DDD | SOLID | Padrões Saga &amp; Outbox | OAuth 2.0 / Keycloak OIDC | JWT RBAC | OpenAPI / Swagger</div>
         <div class="sk-row"><span class="sk-label">Dados &amp; Mensageria:</span> PostgreSQL (Modelagem 3FN, Row-Level Security, Particionamento, SKIP LOCKED) | MySQL | SQLite (WAL) | Redis (Cache &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | MQTT</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Qualidade:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | OpenTelemetry</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Qualidade:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker &amp; Compose | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | OpenTelemetry</div>
       </div>
     </section>
 
@@ -988,7 +988,7 @@ const BACKEND_PT = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Instrutor de Programação Back-End &amp; TI - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · Remoto) | Nova Friburgo, RJ</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Ago 2026 - Atual (Noturno · 18h-22h · Remoto) | Nova Friburgo, RJ</div>
         <ul class="bullets">
           <li>Docência prática em POO com <strong>Java</strong>, <strong>APIs RESTful em Spring Boot</strong>, modelagem relacional 3FN em <strong>PostgreSQL / DBeaver</strong> e lógica de programação, incluindo autoria de apostilas, laboratórios SQL e code reviews individuais.</li>
           <li>Atuação remota noturna na <strong>Firjan SENAI</strong> na turma de Sistemas Computacionais em Rede, ministrando <strong>Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (topologias e Cisco Packet Tracer)</strong>.</li>
@@ -1088,13 +1088,13 @@ const BACKEND_EN = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Yuri Vieira Teixeira - Back-End Software Engineer (Junior / Mid-Level)</title>
+  <title>Yuri Vieira Teixeira - Back-End Software Engineer</title>
   <style>${EDITORIAL_TWO_PAGE_STYLES}</style>
 </head>
 <body>
   <header class="header">
     <div class="header__name">Yuri Vieira Teixeira</div>
-    <div class="header__subtitle">Back-End Software Engineer (Junior / Mid-Level) | Java (Spring Boot) &amp; C# (.NET) | AWS &amp; SQL</div>
+    <div class="header__subtitle">Back-End Software Engineer | Java (Spring Boot) · C# (.NET) · AWS &amp; PostgreSQL</div>
     <div class="header__contact">
       Brazil (UTC-3 · EST/CET Overlap) <span class="header__sep">|</span> Remote (B2B / EOR) · Hybrid · Relocation <span class="header__sep">|</span> +55 22 99896-2216 <span class="header__sep">|</span> <a href="mailto:yurivieirateixeira98@gmail.com">yurivieirateixeira98@gmail.com</a>
     </div>
@@ -1107,7 +1107,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Back-End Software Engineer (open to <strong>Junior and Mid-Level</strong> roles) holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Hands-on corporate API and technical teaching experience (<strong>Carl Zeiss Vision MVP, SENAI/FAETEC, and Work-Fitness</strong>), focused on <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> and <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, relational modeling in <strong>PostgreSQL</strong>, resilient messaging (<strong>RabbitMQ, AWS SQS, Redis</strong>), and <strong>AWS infrastructure (Docker, Terraform, CI/CD)</strong>.
+        Back-End Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Hands-on corporate API and technical teaching experience (<strong>Carl Zeiss Vision MVP, SENAI/FAETEC, and Work-Fitness</strong>), focused on <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> and <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, relational modeling in <strong>PostgreSQL</strong>, resilient messaging (<strong>RabbitMQ, AWS SQS, Redis</strong>), and <strong>AWS infrastructure (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -1117,7 +1117,7 @@ const BACKEND_EN = `<!DOCTYPE html>
         <div class="sk-row"><span class="sk-label">Languages &amp; Frameworks:</span> Java 17/21 (Virtual Threads) | Spring Boot (Security, Data JPA / Hibernate, WebFlux, Validation) | C# (.NET, ASP.NET Core, EF Core) | Python (Django) | SQL | TypeScript</div>
         <div class="sk-row"><span class="sk-label">Architecture &amp; Security:</span> RESTful APIs | Microservices &amp; Modular Monoliths | Clean &amp; Hexagonal Architecture | DDD | SOLID | Saga &amp; Outbox Patterns | OAuth 2.0 / Keycloak OIDC | JWT RBAC | OpenAPI / Swagger</div>
         <div class="sk-row"><span class="sk-label">Databases &amp; Messaging:</span> PostgreSQL (3NF Modeling, Row-Level Security, Partitioning, SKIP LOCKED) | MySQL | SQLite (WAL) | Redis (Caching &amp; Distributed Locks) | RabbitMQ | AWS SQS / DLQ | MQTT</div>
-        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Quality:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | OpenTelemetry</div>
+        <div class="sk-row"><span class="sk-label">Cloud, DevOps &amp; Quality:</span> AWS (S3, SQS, ECS, RDS, IAM OIDC) | Terraform (IaC) | Docker &amp; Compose | Nginx | Git &amp; GitHub Actions (CI/CD) | Maven | JUnit 5 | xUnit | Testcontainers | PITest | ArchUnit | k6 | OpenTelemetry</div>
       </div>
     </section>
 
@@ -1135,7 +1135,7 @@ const BACKEND_EN = `<!DOCTYPE html>
 
       <div class="entry">
         <div class="entry-title">Back-End Programming &amp; IT Instructor - Firjan SENAI / FAETEC</div>
-        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · Remote) | Brazil</div>
+        <div class="entry-meta">Firjan SENAI / FAETEC | Aug 2026 - Present (Part-Time Evening · 18:00-22:00 BRT · Remote) | Brazil</div>
         <ul class="bullets">
           <li>Practical instruction in <strong>Java</strong> OOP, layered <strong>Spring Boot RESTful APIs</strong>, 3NF relational modeling in <strong>PostgreSQL / DBeaver</strong>, and programming logic, authoring study guides, SQL labs, and individual code reviews.</li>
           <li>Remote evening instruction at <strong>Firjan SENAI</strong> for the Networked Computing Systems cohort, teaching <strong>Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (topologies and Cisco Packet Tracer)</strong>.</li>
@@ -1283,7 +1283,7 @@ function enhanceEditorialHtml(html) {
 }
 
 const PDF_FOOTER_TEMPLATE = `
-  <div style="width:100%; padding:0 38px 6px 38px; display:flex; justify-content:space-between; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:7.2pt; color:#94a3b8; border-top:0.5px solid #f1f5f9;">
+  <div style="width:100%; padding:0 36px 6px 36px; display:flex; justify-content:space-between; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:7.5pt; color:#64748b; border-top:0.5px solid #e2e8f0;">
     <span>Yuri Vieira Teixeira · devyurivieira.vercel.app</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
   </div>
