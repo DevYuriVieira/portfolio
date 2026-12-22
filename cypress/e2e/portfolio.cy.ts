@@ -50,9 +50,9 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
 
   context('3. Hero Section Actions', () => {
     it('should render hero availability pill, name, metrics, and CV dropdown', () => {
-      cy.get('#top .hero__status-pill').should('be.visible').and('contain.text', 'Júnior & Pleno');
+      cy.get('#top .hero__status-pill').should('be.visible').and('contain.text', 'Horário Comercial');
       cy.get('#top .hero__name').should('contain.text', 'Yuri Vieira');
-      cy.get('#top .hero__metrics').should('contain.text', '1.900+');
+      cy.get('#top .hero__metrics').should('contain.text', '1.950+');
       cy.get('#top .hero__actions app-button button').should('be.visible');
       cy.get('#top .hero__actions a.hero__cv-main-btn')
         .should('be.visible')
@@ -65,19 +65,19 @@ describe('Yuri Vieira Portfolio - Cypress E2E Comprehensive Test Suite', () => {
   });
 
   context('4. Projects Section & Confidential Case Study', () => {
-    it('should handle progressive project expansion and collapse (5 -> 8 -> Total -> 5)', () => {
+    it('should handle progressive project expansion and collapse (7 -> 9 -> Total -> 7)', () => {
       cy.get('#projects').scrollIntoView();
 
-      cy.get('#projects .projects__card').should('have.length', 5);
+      cy.get('#projects .projects__card').should('have.length', 7);
 
       cy.get('#projects .projects__actions button').click();
-      cy.get('#projects .projects__card').should('have.length', 8);
+      cy.get('#projects .projects__card').should('have.length', 9);
 
       cy.get('#projects .projects__actions button').click();
-      cy.get('#projects .projects__card').should('have.length.greaterThan', 8);
+      cy.get('#projects .projects__card').should('have.length.greaterThan', 9);
 
       cy.get('#projects .projects__actions button').click();
-      cy.get('#projects .projects__card').should('have.length', 5);
+      cy.get('#projects .projects__card').should('have.length', 7);
     });
 
     it('should render ZEISS confidential project card with lock badge and NDA disclaimer', () => {

@@ -25,13 +25,13 @@ export type ProjectFilterTrack = 'all' | 'fullstack' | 'backend' | 'frontend';
 
 const PRIORITY_PROJECT_ORDER: readonly string[] = [
   'zeiss-recommendation-assistant',
-  'fleetops-api',
-  'farmflow',
   'work-fitness',
-  'gatesight',
-  'parkmesh',
   'skybook',
   'ledgerpulse',
+  'fleetops-api',
+  'farmflow',
+  'gatesight',
+  'parkmesh',
   'aurora-growth-platform',
   'payroll-system-java',
   'django-ecommerce',
@@ -111,7 +111,7 @@ export class ProjectsSection implements OnInit {
   });
 
   readonly activeFilter = signal<ProjectFilterTrack>('all');
-  readonly displayLimit = signal<number>(5);
+  readonly displayLimit = signal<number>(7);
   readonly architectureModalOpen = signal<boolean>(false);
   readonly fleetOpsModalOpen = signal<boolean>(false);
   readonly farmFlowModalOpen = signal<boolean>(false);
@@ -200,12 +200,12 @@ export class ProjectsSection implements OnInit {
     let expandText = '';
     let expandLabel = '';
 
-    if (currentLimit <= 5) {
-      expandText = t('View more projects (8)', 'Ver mais projetos (8)', 'Ver más proyectos (8)');
+    if (currentLimit <= 7) {
+      expandText = t('View more projects (9)', 'Ver mais projetos (9)', 'Ver más proyectos (9)');
       expandLabel = t(
-        'View more projects (8) - Featured portfolio projects',
-        'Ver mais projetos (8) de destaque do portfólio',
-        'Ver más proyectos (8) destacados del portafolio',
+        'View more projects (9) - Featured portfolio projects',
+        'Ver mais projetos (9) de destaque do portfólio',
+        'Ver más proyectos (9) destacados del portafolio',
       );
     } else if (currentLimit < total) {
       expandText = t(`View all projects (${total})`, `Ver todos os projetos (${total})`, `Ver todos los proyectos (${total})`);
@@ -335,7 +335,7 @@ export class ProjectsSection implements OnInit {
   setFilter(track: ProjectFilterTrack): void {
     this.activeFilter.set(track);
     if (track === 'all') {
-      this.displayLimit.set(5);
+      this.displayLimit.set(7);
     }
   }
 
@@ -396,8 +396,8 @@ export class ProjectsSection implements OnInit {
     const currentLimit = this.displayLimit();
     const total = this.filteredProjects().length;
 
-    if (currentLimit <= 5) {
-      this.displayLimit.set(Math.min(8, total));
+    if (currentLimit <= 7) {
+      this.displayLimit.set(Math.min(9, total));
     } else if (currentLimit < total) {
       this.displayLimit.set(total);
     } else {
@@ -405,7 +405,7 @@ export class ProjectsSection implements OnInit {
       if (projectsElement && typeof projectsElement.scrollIntoView === 'function') {
         projectsElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      this.displayLimit.set(5);
+      this.displayLimit.set(7);
     }
   }
 

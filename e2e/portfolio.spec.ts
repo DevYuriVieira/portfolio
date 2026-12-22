@@ -150,13 +150,13 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
     test('should render hero availability pill, metrics, name, and CV split dropdown', async ({ page }) => {
       const statusPill = page.locator('#top .hero__status-pill');
       await expect(statusPill).toBeVisible();
-      await expect(statusPill).toContainText(/Júnior & Pleno/i);
+      await expect(statusPill).toContainText(/Horário Comercial|Business Hours/i);
 
       const heroName = page.locator('#top .hero__name');
       await expect(heroName).toHaveText(/Yuri Vieira/i);
 
       const metrics = page.locator('#top .hero__metrics');
-      await expect(metrics).toContainText('1.900+');
+      await expect(metrics).toContainText('1.950+');
 
       const projectsCta = page.locator('#top .hero__actions app-button button');
       await expect(projectsCta).toBeVisible();
@@ -180,27 +180,27 @@ test.describe('Yuri Vieira Portfolio - Comprehensive E2E Test Suite', () => {
   });
 
   test.describe('4. Projects Section & Confidential Case Study', () => {
-    test('should handle progressive project expansion and collapse (5 -> 8 -> Total -> 5)', async ({ page }) => {
+    test('should handle progressive project expansion and collapse (7 -> 9 -> Total -> 7)', async ({ page }) => {
       await hydrateDeferredSections(page);
       const projectsSection = page.locator('app-projects #projects');
       await expect(projectsSection).toBeAttached({ timeout: 10000 });
       await projectsSection.scrollIntoViewIfNeeded();
 
       const projectCards = page.locator('#projects .projects__card');
-      await expect(projectCards).toHaveCount(5);
+      await expect(projectCards).toHaveCount(7);
 
       const expandButton = page.locator('#projects .projects__actions button');
       await expect(expandButton).toBeVisible();
 
       await expandButton.click();
-      await expect(projectCards).toHaveCount(8);
+      await expect(projectCards).toHaveCount(9);
 
       await expandButton.click();
       const allCount = await projectCards.count();
-      expect(allCount).toBeGreaterThan(8);
+      expect(allCount).toBeGreaterThan(9);
 
       await expandButton.click();
-      await expect(projectCards).toHaveCount(5);
+      await expect(projectCards).toHaveCount(7);
     });
 
     test('should render ZEISS confidential project card with lock badge and NDA disclaimer', async ({ page }) => {

@@ -448,7 +448,7 @@
         }
       </div>
 
-      @if (activeFilter() === 'all' && filteredProjects().length > 5) {
+      @if (activeFilter() === 'all' && filteredProjects().length > 7) {
       <div class="projects__actions">
         <app-button variant="secondary"
           [ariaLabel]="showAll() ? labels().collapseLabel : labels().expandLabel(filteredProjects().length)"

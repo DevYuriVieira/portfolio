@@ -25,20 +25,20 @@ describe('ProjectsSection', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render 5 featured project cards initially, 8 on first expansion, and all on full expansion', () => {
+  it('should render 7 featured project cards initially, 9 on first expansion, and all on full expansion', () => {
     const totalCount = component.projects().length;
 
     const compiled = fixture.nativeElement as HTMLElement;
     let cards = compiled.querySelectorAll('.projects__card');
-    expect(cards.length).toBe(5);
-    expect(component.displayedProjects().length).toBe(5);
+    expect(cards.length).toBe(7);
+    expect(component.displayedProjects().length).toBe(7);
 
     component.toggleShowAll();
     fixture.detectChanges();
 
     cards = compiled.querySelectorAll('.projects__card');
-    expect(cards.length).toBe(8);
-    expect(component.displayedProjects().length).toBe(8);
+    expect(cards.length).toBe(9);
+    expect(component.displayedProjects().length).toBe(9);
 
     component.toggleShowAll();
     fixture.detectChanges();
@@ -50,13 +50,13 @@ describe('ProjectsSection', () => {
 
   it('should render project titles in curated flagship order', () => {
     expect(component.projects()[0].title).toBe('ZEISS Recommendation Assistant');
-    expect(component.projects()[1].title).toBe('FleetOps API');
-    expect(component.projects()[2].id).toBe('farmflow');
-    expect(component.projects()[3].id).toBe('work-fitness');
-    expect(component.projects()[4].id).toBe('gatesight');
-    expect(component.projects()[5].id).toBe('parkmesh');
-    expect(component.projects()[6].id).toBe('skybook');
-    expect(component.projects()[7].id).toBe('ledgerpulse');
+    expect(component.projects()[1].id).toBe('work-fitness');
+    expect(component.projects()[2].id).toBe('skybook');
+    expect(component.projects()[3].id).toBe('ledgerpulse');
+    expect(component.projects()[4].title).toBe('FleetOps API');
+    expect(component.projects()[5].id).toBe('farmflow');
+    expect(component.projects()[6].id).toBe('gatesight');
+    expect(component.projects()[7].id).toBe('parkmesh');
   });
 
   it('should update canonical link and document title when opening and closing a case study', () => {
@@ -87,7 +87,7 @@ describe('ProjectsSection', () => {
 
     component.setFilter('all');
     fixture.detectChanges();
-    expect(component.displayedProjects().length).toBe(5);
+    expect(component.displayedProjects().length).toBe(7);
   });
 
   it('should render external project links securely with target _blank', () => {
@@ -122,7 +122,7 @@ describe('ProjectsSection', () => {
 
   it('should smooth scroll to top of projects section when collapsing', () => {
     component.toggleShowAll();
-    expect(component.displayLimit()).toBe(8);
+    expect(component.displayLimit()).toBe(9);
 
     component.toggleShowAll();
     expect(component.showAll()).toBe(true);
@@ -140,7 +140,7 @@ describe('ProjectsSection', () => {
 
     component.toggleShowAll();
     expect(component.showAll()).toBe(false);
-    expect(component.displayLimit()).toBe(5);
+    expect(component.displayLimit()).toBe(7);
     expect(scrolled).toBe(true);
   });
 
