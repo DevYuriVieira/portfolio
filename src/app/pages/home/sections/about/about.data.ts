@@ -32,7 +32,7 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     profile: {
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Retrato profissional de Yuri Vieira Teixeira',
-      statusLine: 'Júnior & Pleno · CLT / PJ / B2B · Remoto, Híbrido ou Mudança · Nova Friburgo, RJ',
+      statusLine: 'Disponível (Horário Comercial) · CLT / PJ / B2B · Remoto, Híbrido ou Mudança · Nova Friburgo, RJ',
     },
     blocks: [
       {
@@ -107,7 +107,7 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     profile: {
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Portrait of Yuri Vieira Teixeira, Software Engineer',
-      statusLine: 'Junior & Mid-Level · B2B / EOR · Remote, Hybrid or Relocation · Rio de Janeiro (UTC-3)',
+      statusLine: 'Available (Business Hours) · B2B / EOR · Remote, Hybrid or Relocation · Rio de Janeiro (UTC-3)',
     },
     blocks: [
       {
@@ -182,7 +182,7 @@ const ABOUT_I18N: Record<SupportedLang, AboutI18n> = {
     profile: {
       imageSrc: '/assets/profile/yuri-vieira.webp',
       imageAlt: 'Retrato profesional de Yuri Vieira Teixeira',
-      statusLine: 'Junior & Semi-Senior · B2B · Remoto, Híbrido o Reubicación · Río de Janeiro (UTC-3)',
+      statusLine: 'Disponible (Horario Comercial) · B2B · Remoto, Híbrido o Reubicación · Río de Janeiro (UTC-3)',
     },
     blocks: [
       {

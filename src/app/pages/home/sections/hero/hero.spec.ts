@@ -52,7 +52,7 @@ describe('HeroSection', () => {
 
   it('should render above-the-fold availability badge and download CV directly from menu selection', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.hero__status-pill')?.textContent).toContain('Júnior & Pleno');
+    expect(compiled.querySelector('.hero__status-pill')?.textContent).toContain('Horário Comercial');
 
     component.toggleCvMenu();
     fixture.detectChanges();

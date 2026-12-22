@@ -11,10 +11,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'Automação de Tarefas Repetitivas (n8n)',
+        title: 'Agentes de IA, LangGraph, MCP & n8n',
         description:
-          'Delego o trabalho mecânico e operacional para o n8n e Webhooks (como integração de APIs e disparos de rotina), liberando minha energia mental para focar na regra de negócio e na arquitetura do sistema.',
-        tags: ['n8n', 'Webhooks', 'API Integration', 'Async Workflows'],
+          'Projeto agentes orientados a grafos em LangGraph, servidores/clientes MCP (Model Context Protocol) e fluxos assíncronos no n8n com Webhooks para conectar LLMs a APIs externas, liberando foco para regras de negócio e arquitetura.',
+        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
       },
       {
         index: '02',
@@ -185,10 +185,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'Repetitive Task Automation (n8n)',
+        title: 'AI Agents, LangGraph, MCP & n8n',
         description:
-          'Offloading routine mechanical work to n8n and Webhooks (such as API integrations and automated alerts), freeing my mental energy to focus on core business logic and software architecture.',
-        tags: ['n8n', 'Webhooks', 'API Integration', 'Async Workflows'],
+          'Designing graph-based LLM agents in LangGraph, Model Context Protocol (MCP) servers/clients, and asynchronous n8n Webhook workflows to integrate external APIs while keeping core focus on business logic and software architecture.',
+        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
       },
       {
         index: '02',
@@ -359,10 +359,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'Automatización de Tareas Repetitivas (n8n)',
+        title: 'Agentes de IA, LangGraph, MCP & n8n',
         description:
-          'Delego el trabajo mecánico rutinario a n8n y Webhooks (como integraciones de APIs y alertas automatizadas), liberando mi energía mental para enfocarme en la lógica de negocio central y la arquitectura de software.',
-        tags: ['n8n', 'Webhooks', 'API Integration', 'Async Workflows'],
+          'Diseño agentes basados en grafos con LangGraph, servidores/clientes MCP (Model Context Protocol) y flujos asíncronos en n8n con Webhooks para integrar APIs externas, manteniendo el foco en la lógica de negocio y la arquitectura.',
+        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
       },
       {
         index: '02',

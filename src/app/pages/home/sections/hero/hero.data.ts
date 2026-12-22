@@ -3,7 +3,7 @@ import { HeroSectionData } from './hero.model';
 
 const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
   'pt-BR': {
-    availabilityBadge: 'Disponível (Horário Comercial) · Vagas Júnior & Pleno · CLT / PJ / B2B',
+    availabilityBadge: 'Disponível (Horário Comercial) · CLT / PJ / B2B · Remoto & Híbrido',
     eyebrow: 'Full-Stack Software Engineer | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -50,14 +50,14 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Principais indicadores de engenharia',
     metrics: [
-      { value: '1.900+', label: 'Testes automatizados' },
+      { value: '1.950+', label: 'Testes automatizados' },
       { value: '910h+', label: 'Residência técnica' },
       { value: '100/100', label: 'Lighthouse em produção' },
       { value: 'PT · EN · ES', label: 'Remoto · Híbrido · Presencial' },
     ],
   },
   en: {
-    availabilityBadge: 'Available (Business Hours) · Junior & Mid-Level · Remote B2B / EOR',
+    availabilityBadge: 'Available (Business Hours) · Remote B2B / EOR · Hybrid & Relocation',
     eyebrow: 'Full-Stack Software Engineer | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -103,14 +103,14 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Key engineering highlights',
     metrics: [
-      { value: '1,900+', label: 'Automated tests' },
+      { value: '1,950+', label: 'Automated tests' },
       { value: '910h+', label: 'Tech residency' },
       { value: '100/100', label: 'Production Lighthouse' },
       { value: 'EN · PT · ES', label: 'Remote · Hybrid · On-site' },
     ],
   },
   es: {
-    availabilityBadge: 'Disponible (Horario Comercial) · Junior & Semi-Senior · Remoto B2B',
+    availabilityBadge: 'Disponible (Horario Comercial) · Remoto B2B / EOR · Híbrido',
     eyebrow: 'Ingeniero de Software Full-Stack | Java · .NET/C# | TypeScript · React · Angular',
     name: 'Yuri Vieira Teixeira',
     description:
@@ -156,7 +156,7 @@ const HERO_I18N: Record<SupportedLang, HeroSectionData> = {
     ],
     metricsAriaLabel: 'Principales indicadores de ingeniería',
     metrics: [
-      { value: '1.900+', label: 'Pruebas automatizadas' },
+      { value: '1.950+', label: 'Pruebas automatizadas' },
       { value: '910h+', label: 'Residencia técnica' },
       { value: '100/100', label: 'Lighthouse en producción' },
       { value: 'ES · EN · PT', label: 'Remoto · Híbrido · Presencial' },

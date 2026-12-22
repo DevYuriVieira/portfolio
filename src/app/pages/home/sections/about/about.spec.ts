@@ -53,7 +53,7 @@ describe('AboutSection', () => {
     expect(avatar.getAttribute('src')).toBe('/assets/profile/yuri-vieira.webp');
     expect(avatar.getAttribute('loading')).toBe('lazy');
     expect(compiled.querySelector('.about__status-line')?.textContent).toContain(
-      'Júnior & Pleno · CLT / PJ / B2B · Remoto, Híbrido ou Mudança · Nova Friburgo, RJ',
+      'Disponível (Horário Comercial) · CLT / PJ / B2B · Remoto, Híbrido ou Mudança · Nova Friburgo, RJ',
     );
     expect(metaItems.length).toBe(3);
   });

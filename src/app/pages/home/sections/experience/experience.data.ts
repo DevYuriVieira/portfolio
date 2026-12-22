@@ -39,7 +39,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         id: 'senai-faetec-instructor',
         year: 'Ago 2026 – Presente',
         title: 'Instrutor de Programação & Tecnologia da Informação',
-        subtitle: 'Firjan SENAI / FAETEC · Docência Técnica (Noturno · Remoto)',
+        subtitle: 'Firjan SENAI / FAETEC · Docência Técnica (Noturno · 18h–22h · Remoto)',
         description:
           'Docência em lógica de programação (JavaScript), bancos de dados relacionais (PostgreSQL/DBeaver), POO em Java e APIs RESTful com Spring Boot, além de atuação remota noturna na Firjan SENAI em Sistemas Operacionais, Virtualização (VirtualBox), Segurança da Informação e Fundamentos de Redes (Cisco Packet Tracer).',
         tag: 'DOCÊNCIA TÉCNICA · FIRJAN SENAI',
@@ -199,7 +199,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         id: 'senai-faetec-instructor',
         year: 'Aug 2026 – Present',
         title: 'Programming & IT Instructor',
-        subtitle: 'Firjan SENAI / FAETEC · Technical Instruction (Part-Time Evening · Remote)',
+        subtitle: 'Firjan SENAI / FAETEC · Technical Instruction (Part-Time Evening · 18:00–22:00 BRT · Remote)',
         description:
           'Technical instruction in programming logic (JavaScript), relational databases (PostgreSQL/DBeaver), OOP in Java, and RESTful APIs with Spring Boot, alongside remote evening instruction at Firjan SENAI in Operating Systems, Virtualization (VirtualBox), Information Security, and Networking Fundamentals (Cisco Packet Tracer).',
         tag: 'TECHNICAL TEACHING · FIRJAN SENAI',
@@ -359,7 +359,7 @@ const EXPERIENCE_I18N: Record<SupportedLang, ExperienceI18n> = {
         id: 'senai-faetec-instructor',
         year: 'Ago 2026 – Presente',
         title: 'Instructor de Programación & TI',
-        subtitle: 'Firjan SENAI / FAETEC · Docencia Técnica (Nocturno · Remoto)',
+        subtitle: 'Firjan SENAI / FAETEC · Docencia Técnica (Nocturno · 18h–22h BRT · Remoto)',
         description:
           'Docencia en lógica de programación (JavaScript), bases de datos relacionales (PostgreSQL/DBeaver), POO en Java y APIs RESTful con Spring Boot, junto con docencia remota nocturna en Firjan SENAI en Sistemas Operativos, Virtualización (VirtualBox), Seguridad de la Información y Fundamentos de Redes (Cisco Packet Tracer).',
         tag: 'DOCENCIA TÉCNICA · FIRJAN SENAI',
