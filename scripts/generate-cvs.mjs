@@ -362,7 +362,7 @@ const FULLSTACK_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Full-Stack com Pós-Graduação em Engenharia de Software, Bacharelado em Engenharia de Produção (visão sistêmica, Lean e melhoria de processos) e mais de <strong>910 horas</strong> de residência prática. Experiência real em entregas comerciais, corporativas e docência técnica (<strong>Carl Zeiss Vision, Work-Fitness e SENAI/FAETEC</strong>), desenvolvendo soluções de ponta a ponta com <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong> e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Engenheiro de Software Full-Stack com Pós-Graduação em Engenharia de Software, Bacharelado em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência corporativa, comercial e docente (<strong>Carl Zeiss Vision, Work-Fitness e SENAI/FAETEC</strong>) com <strong>Java 17/21 (Spring Boot, WebFlux)</strong>, <strong>PostgreSQL</strong> e <strong>TypeScript (React / Vite)</strong>, complementada por sistemas autorais em produção e arquitetura distribuída com <strong>C# / .NET</strong>, <strong>Angular</strong>, <strong>React Native</strong> e <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -514,7 +514,7 @@ const FULLSTACK_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Full-Stack Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering (systems thinking, Lean process optimization), and <strong>910+ hours</strong> of hands-on software residency. Practical commercial, corporate, and teaching background (<strong>Carl Zeiss Vision MVP, Work-Fitness, and SENAI/FAETEC</strong>), delivering end-to-end applications across <strong>Java 17/21 (Spring Boot, JPA/Hibernate)</strong>, <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, <strong>TypeScript (React, Angular, React Native)</strong>, <strong>PostgreSQL</strong>, and <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Full-Stack Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of hands-on software residency. Corporate, commercial, and teaching background (<strong>Carl Zeiss Vision MVP, Work-Fitness, and SENAI/FAETEC</strong>) in <strong>Java 17/21 (Spring Boot, WebFlux)</strong>, <strong>PostgreSQL</strong>, and <strong>TypeScript (React / Vite)</strong>, complemented by end-to-end distributed and web systems built with <strong>C# / .NET</strong>, <strong>Angular</strong>, <strong>React Native</strong>, and <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -666,7 +666,7 @@ const FRONTEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Front-End e Mobile com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência comprovada em entregas comerciais e corporativas (<strong>Work-Fitness, Carl Zeiss Vision e docência no SENAI/FAETEC</strong>), criando interfaces responsivas em <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS) e React Native</strong> com nota <strong>100/100 no Google Lighthouse</strong>, WebGL/Three.js, Offline-First e acessibilidade <strong>WCAG 2.1 AA/AAA</strong>.
+        Engenheiro de Software Front-End e Mobile com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência comercial e corporativa (<strong>Work-Fitness, Carl Zeiss Vision e docência no SENAI/FAETEC</strong>) em <strong>TypeScript, React e Vite</strong> (<strong>100/100 no Lighthouse</strong> e <strong>WCAG 2.1 AA</strong>), complementada por aplicações completas em <strong>Angular (Signals, Zoneless, RxJS)</strong>, <strong>React Native (Expo)</strong> e WebGL/Three.js.
       </p>
     </section>
 
@@ -813,7 +813,7 @@ const FRONTEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Front-End &amp; Mobile Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Proven commercial and corporate experience (<strong>Work-Fitness, Carl Zeiss Vision MVP, and SENAI/FAETEC</strong>), crafting fast, accessible interfaces in <strong>TypeScript, React, Angular (Signals, Zoneless, RxJS), and React Native</strong> with <strong>100/100 Google Lighthouse</strong> scores, Three.js/WebGL visuals, Offline-First mobile sync, and <strong>WCAG 2.1 AA/AAA</strong> compliance.
+        Front-End &amp; Mobile Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Commercial and corporate experience (<strong>Work-Fitness, Carl Zeiss Vision MVP, and SENAI/FAETEC</strong>) in <strong>TypeScript, React, and Vite</strong> (<strong>100/100 Lighthouse</strong> and <strong>WCAG 2.1 AA</strong>), complemented by full-scale applications in <strong>Angular (Signals, Zoneless, RxJS)</strong>, <strong>React Native (Expo)</strong>, and Three.js/WebGL.
       </p>
     </section>
 
@@ -960,7 +960,7 @@ const BACKEND_PT = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">RESUMO PROFISSIONAL</h2>
       <p class="summary">
-        Engenheiro de Software Back-End com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Experiência concreta na construção de APIs corporativas e docência técnica (<strong>MVP Carl Zeiss Vision, SENAI/FAETEC e Work-Fitness</strong>), focado em <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> e <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, modelagem e tuning em <strong>PostgreSQL</strong>, mensageria (<strong>RabbitMQ, AWS SQS, Redis</strong>) e nuvem <strong>AWS (Docker, Terraform, CI/CD)</strong>.
+        Engenheiro de Software Back-End com Pós-Graduação em Engenharia de Software, graduação em Engenharia de Produção e mais de <strong>910 horas</strong> de residência prática. Vivência corporativa e docente em APIs REST (<strong>MVP Carl Zeiss Vision, SENAI/FAETEC e Work-Fitness</strong>) com <strong>Java 17/21 (Spring Boot, WebFlux, JPA)</strong> e <strong>PostgreSQL</strong>, complementada por sistemas distribuídos autorais em <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, mensageria (<strong>RabbitMQ, AWS SQS, Redis</strong>) e <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
@@ -1107,7 +1107,7 @@ const BACKEND_EN = `<!DOCTYPE html>
     <section class="section">
       <h2 class="section-title">PROFESSIONAL SUMMARY</h2>
       <p class="summary">
-        Back-End Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Hands-on corporate API and technical teaching experience (<strong>Carl Zeiss Vision MVP, SENAI/FAETEC, and Work-Fitness</strong>), focused on <strong>Java 17/21 (Spring Boot, JPA/Hibernate, WebFlux)</strong> and <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, relational modeling in <strong>PostgreSQL</strong>, resilient messaging (<strong>RabbitMQ, AWS SQS, Redis</strong>), and <strong>AWS infrastructure (Docker, Terraform, CI/CD)</strong>.
+        Back-End Software Engineer holding a Postgraduate degree in Software Engineering, a B.S. in Industrial Engineering, and <strong>910+ hours</strong> of practical software residency. Corporate API and technical teaching background (<strong>Carl Zeiss Vision MVP, SENAI/FAETEC, and Work-Fitness</strong>) in <strong>Java 17/21 (Spring Boot, WebFlux, JPA)</strong> and <strong>PostgreSQL</strong>, complemented by authorial distributed systems in <strong>C# / .NET (ASP.NET Core, EF Core)</strong>, resilient messaging (<strong>RabbitMQ, AWS SQS, Redis</strong>), and <strong>AWS (Docker, Terraform, CI/CD)</strong>.
       </p>
     </section>
 
