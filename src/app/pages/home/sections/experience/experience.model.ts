@@ -30,6 +30,7 @@ export interface CertificationBadge {
   readonly title: string;
   readonly issuer: string;
   readonly badge?: string;
+  readonly url?: string;
 }
 
 export interface ExperienceSectionData {

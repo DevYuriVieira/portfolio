@@ -110,11 +110,22 @@
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid var(--border-subtle);
+    color: inherit;
+    text-decoration: none;
     transition: border-color 180ms ease, transform 180ms ease;
 
     &:hover {
       border-color: rgba(56, 189, 248, 0.35);
       transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 2px;
+    }
+
+    &--verified {
+      cursor: pointer;
     }
   }
 

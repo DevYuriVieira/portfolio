@@ -78,15 +78,33 @@
         <span class="experience__certs-eyebrow">{{ data().certsEyebrow }}</span>
         <div class="experience__certs-grid">
           @for (cert of certifications(); track cert.id) {
-            <article class="experience__cert-card" appSpotlight>
-              <div class="experience__cert-top">
-                <span class="experience__cert-title">{{ cert.title }}</span>
-                @if (cert.badge) {
-                  <span class="experience__cert-badge">{{ cert.badge }}</span>
-                }
-              </div>
-              <span class="experience__cert-issuer">{{ cert.issuer }}</span>
-            </article>
+            @if (cert.url) {
+              <a
+                class="experience__cert-card experience__cert-card--verified"
+                appSpotlight
+                [href]="cert.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="cert.title + ' - ' + cert.issuer">
+                <div class="experience__cert-top">
+                  <span class="experience__cert-title">{{ cert.title }}</span>
+                  @if (cert.badge) {
+                    <span class="experience__cert-badge">{{ cert.badge }}</span>
+                  }
+                </div>
+                <span class="experience__cert-issuer">{{ cert.issuer }} ↗</span>
+              </a>
+            } @else {
+              <article class="experience__cert-card" appSpotlight>
+                <div class="experience__cert-top">
+                  <span class="experience__cert-title">{{ cert.title }}</span>
+                  @if (cert.badge) {
+                    <span class="experience__cert-badge">{{ cert.badge }}</span>
+                  }
+                </div>
+                <span class="experience__cert-issuer">{{ cert.issuer }}</span>
+              </article>
+            }
           }
         </div>
       </section>

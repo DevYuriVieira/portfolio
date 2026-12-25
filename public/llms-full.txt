@@ -1,7 +1,7 @@
 # Full Context & Technical Dossier: Yuri Vieira Teixeira
 
-> Document Version: 2026.4  
-> Last Updated: 2026-12-21  
+> Document Version: 2026.5  
+> Last Updated: 2026-12-25  
 > Canonical Location: https://devyurivieira.vercel.app/llms-full.txt  
 > Concise Index (llmstxt.org): https://devyurivieira.vercel.app/llms.txt  
 > Live Portfolio: https://devyurivieira.vercel.app/  
@@ -221,11 +221,12 @@ Yuri treats AI as a high-velocity **engineering co-worker**, never as a substitu
 - **ICT Software Residency 12 - Java & Relational Databases (120 hours)** - *Universidade Estadual do Ceará (UECE)* (Oct 2025 - Dec 2025)
 
 ### Technical & Process Certifications
-- **Building Intelligent AI Agents (LangGraph, n8n & MCP - 24h)** - PUC-Rio / Ecoa · TIC em Trilhas (Dec 2026)
-- **Containers in Practice: From First Container to Production (Docker, Security, CI/CD & MCP - 24h)** - Universidade Presbiteriana Mackenzie · TIC em Trilhas (Dec 2026)
+- **AI in Action: RAG for Intelligent Responses (LangChain & Vector Databases - 24h)** - PUC-Rio / Ecoa · TIC em Trilhas (Dec 2026 · [Verify](https://ticemtrilhas.org.br/certificate-validation?code=56dd1c28-f716-4af0-8f77-5479d73bf1cd))
+- **Building Intelligent AI Agents (LangGraph, n8n & MCP - 24h)** - PUC-Rio / Ecoa · TIC em Trilhas (Dec 2026 · [Verify](https://ticemtrilhas.org.br/certificate-validation?code=d725623d-47d0-4a73-b7ed-811f3ebe0819))
+- **Containers in Practice: From First Container to Production (Docker, Security, CI/CD & MCP - 24h)** - Universidade Presbiteriana Mackenzie · TIC em Trilhas (Dec 2026 · [Verify](https://ticemtrilhas.org.br/certificate-validation?code=75335c3b-ea53-4ca3-ba53-e1a162c7dfcc))
+- **Applied Cloud Computing (AWS Architecture - 30h)** - Venturus · TIC em Trilhas (Dec 2026 · [Verify](https://ticemtrilhas.org.br/certificate-validation?code=6cc0de41-afd5-4c73-a366-0ac9a14dd67d))
+- **Software Testing Fundamentals (24h)** - Instituto de Pesquisas Eldorado · TIC em Trilhas (Oct 2026 · [Verify](https://ticemtrilhas.org.br/certificate-validation?code=0f826bae-aeb4-4a20-bd08-2e4ea12f2d87))
 - **Product Owner & Scrum Master (Scrum Fundamentals)** - FEST / T2M (2026)
-- **Applied Cloud Computing** - Venturus (2026)
-- **Software Testing Fundamentals** - Instituto de Pesquisas Eldorado (2026)
 - **Advanced SQL** - Instituto Matera (2025)
 - **Python & Django Full-Stack** - Senac RJ (2025)
 - **Front-End Web Development with AI** - Senac RJ (2025)

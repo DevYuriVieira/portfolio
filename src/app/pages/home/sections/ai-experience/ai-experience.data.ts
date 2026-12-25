@@ -11,10 +11,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'Agentes de IA, LangGraph, MCP & n8n',
+        title: 'Agentes de IA, RAG, LangGraph, MCP & n8n',
         description:
-          'Projeto agentes orientados a grafos em LangGraph, servidores/clientes MCP (Model Context Protocol) e fluxos assíncronos no n8n com Webhooks para conectar LLMs a APIs externas, liberando foco para regras de negócio e arquitetura.',
-        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
+          'Projeto pipelines RAG com LangChain e bancos vetoriais, agentes orientados a grafos em LangGraph, servidores/clientes MCP (FastMCP) e fluxos assíncronos no n8n com Webhooks para conectar LLMs a APIs externas com rigor de arquitetura.',
+        tags: ['RAG / LangChain', 'LangGraph', 'MCP', 'n8n'],
       },
       {
         index: '02',
@@ -185,10 +185,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'AI Agents, LangGraph, MCP & n8n',
+        title: 'AI Agents, RAG, LangGraph, MCP & n8n',
         description:
-          'Designing graph-based LLM agents in LangGraph, Model Context Protocol (MCP) servers/clients, and asynchronous n8n Webhook workflows to integrate external APIs while keeping core focus on business logic and software architecture.',
-        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
+          'Designing RAG pipelines with LangChain and vector databases, graph-based LLM agents in LangGraph, Model Context Protocol (MCP / FastMCP) servers/clients, and asynchronous n8n Webhook workflows integrated with external APIs.',
+        tags: ['RAG / LangChain', 'LangGraph', 'MCP', 'n8n'],
       },
       {
         index: '02',
@@ -359,10 +359,10 @@ const AI_I18N: Record<SupportedLang, AiManifestoData> = {
     features: [
       {
         index: '01',
-        title: 'Agentes de IA, LangGraph, MCP & n8n',
+        title: 'Agentes de IA, RAG, LangGraph, MCP & n8n',
         description:
-          'Diseño agentes basados en grafos con LangGraph, servidores/clientes MCP (Model Context Protocol) y flujos asíncronos en n8n con Webhooks para integrar APIs externas, manteniendo el foco en la lógica de negocio y la arquitectura.',
-        tags: ['LangGraph', 'MCP', 'n8n', 'API Integration'],
+          'Diseño pipelines RAG con LangChain y bases vectoriales, agentes en grafos con LangGraph, servidores/clientes MCP (FastMCP) y flujos asíncronos en n8n con Webhooks para conectar LLMs con APIs externas bajo arquitectura limpia.',
+        tags: ['RAG / LangChain', 'LangGraph', 'MCP', 'n8n'],
       },
       {
         index: '02',
